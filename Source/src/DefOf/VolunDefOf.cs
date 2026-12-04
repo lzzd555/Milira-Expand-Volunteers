@@ -1,0 +1,38 @@
+using RimWorld;
+using Verse;
+
+namespace MiliraVolunteers;
+
+[DefOf]
+public static class VolunDefOf
+{
+    // PawnKinds
+    public static PawnKindDef Volun_Gunner;
+    public static PawnKindDef Volun_Researcher;
+    public static PawnKindDef Volun_Sister;
+    public static PawnKindDef Volun_Soldier;
+    public static PawnKindDef Volun_ExiledMilira;
+
+    // Hediffs
+    public static HediffDef Volun_Marker_Sister;
+    public static HediffDef Volun_UnforgettablePast;
+    public static HediffDef Volun_BrightFuture;
+    public static HediffDef Volun_NetBound;
+    public static HediffDef Volun_GeneralRank;
+
+    // MentalStates
+    public static MentalStateDef Volun_PanicBreakdown;
+
+    // Research
+    public static ResearchProjectDef Volun_Tech_Base;
+    public static ResearchProjectDef Volun_Tech_Scrap1;
+    public static ResearchProjectDef Volun_Tech_Scrap2;
+    public static ResearchProjectDef Volun_Tech_Scrap3;
+    public static ResearchProjectDef Volun_Tech_Scrap4;
+    public static ResearchProjectDef Volun_Tech_Scrap5;
+
+    static VolunDefOf()
+    {
+        DefOfHelper.EnsureInitializedInCtor(typeof(VolunDefOf));
+    }
+}

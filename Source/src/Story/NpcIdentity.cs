@@ -1,0 +1,203 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace MiliraVolunteers;
+
+/// <summary>
+/// 三名关键 NPC 的固定档案与身份锁定。
+/// 数值来源 PLAN §1.2/§2.4/§3.3：技能为公式推导后的基础等级（SetSkill 钉死，
+/// 米莉拉 aptitude 由游戏运行时自动叠加，见 §3.3 两段式公式）。
+/// Apply 幂等：任何来源生成到这三个 kind 都会被校正为同一张面孔。
+/// </summary>
+public static class NpcIdentity
+{
+    public const string GunnerTag = "Gunner";
+    public const string ResearcherTag = "Researcher";
+    public const string SisterTag = "Sister";
+
+    private class NpcProfile
+    {
+        public string First;
+        public string Nick;
+        public string Last;
+        public Gender Gender;
+        public float BiologicalAge;
+        public List<(string defName, int degree)> Traits;
+        // (技能, 基础等级, 激情)
+        public List<(SkillDef skill, int level, Passion passion)> Skills;
+        public bool IsSister;
+    }
+
+    private static readonly Dictionary<string, NpcProfile> Profiles = new()
+    {
+        [GunnerTag] = new NpcProfile
+        {
+            First = "薇拉", Nick = "薇拉", Last = "灰雀",
+            Gender = Gender.Female, BiologicalAge = 25f,
+            Traits = new List<(string defName, int degree)>
+            {
+                ("ShootingAccuracy", -1),
+                ("Tough", 0),
+                ("Nerves", 2),
+            },
+            Skills = new List<(SkillDef, int, Passion)>
+            {
+                (SkillDefOf.Shooting, 15, Passion.Major),
+                (SkillDefOf.Medicine, 7, Passion.Major),
+                (SkillDefOf.Melee, 6, Passion.Minor),
+                (SkillDefOf.Plants, 4, Passion.Minor),
+                (SkillDefOf.Animals, 3, Passion.Minor),
+                (SkillDefOf.Construction, 2, Passion.None),
+                (SkillDefOf.Cooking, 2, Passion.None),
+                (SkillDefOf.Crafting, 1, Passion.None),
+                (SkillDefOf.Mining, 1, Passion.None),
+                (SkillDefOf.Intellectual, 1, Passion.None),
+                (SkillDefOf.Artistic, 1, Passion.None),
+                (SkillDefOf.Social, 0, Passion.None),
+            },
+        },
+        [ResearcherTag] = new NpcProfile
+        {
+            First = "奥托", Nick = "扳手", Last = "维尔纳",
+            Gender = Gender.Male, BiologicalAge = 28f,
+            Traits = new List<(string defName, int degree)>
+            {
+                ("TooSmart", 0),
+                ("NaturalMood", 2),
+                ("Industriousness", 2),
+            },
+            Skills = new List<(SkillDef, int, Passion)>
+            {
+                (SkillDefOf.Intellectual, 14, Passion.Major),
+                (SkillDefOf.Crafting, 11, Passion.Major),
+                (SkillDefOf.Social, 4, Passion.Major),
+                (SkillDefOf.Construction, 7, Passion.Minor),
+                (SkillDefOf.Artistic, 3, Passion.None),
+                (SkillDefOf.Mining, 2, Passion.None),
+                (SkillDefOf.Shooting, 1, Passion.None),
+                (SkillDefOf.Melee, 1, Passion.None),
+                (SkillDefOf.Medicine, 1, Passion.None),
+                (SkillDefOf.Cooking, 1, Passion.None),
+                (SkillDefOf.Plants, 1, Passion.None),
+                (SkillDefOf.Animals, 1, Passion.None),
+            },
+        },
+        [SisterTag] = new NpcProfile
+        {
+            First = "薇丝特拉", Nick = "晨祷", Last = "",
+            Gender = Gender.Female, BiologicalAge = 115f,
+            Traits = new List<(string defName, int degree)>
+            {
+                ("Xenophile", 0),
+                ("Kind", 0),
+                ("Beauty", 1),
+                ("GreatMemory", 0),
+            },
+            Skills = new List<(SkillDef, int, Passion)>
+            {
+                (SkillDefOf.Social, 10, Passion.Major),
+                (SkillDefOf.Medicine, 9, Passion.Major),
+                (SkillDefOf.Intellectual, 6, Passion.Minor),
+                (SkillDefOf.Artistic, 6, Passion.Minor),
+                (SkillDefOf.Cooking, 1, Passion.Minor),
+                (SkillDefOf.Plants, 2, Passion.None),
+                (SkillDefOf.Shooting, 1, Passion.None),
+                (SkillDefOf.Melee, 1, Passion.None),
+                (SkillDefOf.Construction, 1, Passion.None),
+                (SkillDefOf.Crafting, 1, Passion.None),
+                (SkillDefOf.Mining, 1, Passion.None),
+                (SkillDefOf.Animals, 1, Passion.None),
+            },
+            IsSister = true,
+        },
+    };
+
+    private static readonly Dictionary<string, TraitDef> TraitCache = new();
+
+    private static TraitDef ResolveTrait(string defName)
+    {
+        if (!TraitCache.TryGetValue(defName, out TraitDef def))
+        {
+            def = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+            TraitCache[defName] = def;
+        }
+        return def;
+    }
+
+    /// <summary>该 pawnKind 是否属于三关键 NPC（用于生成器 patch 的快速判定）。</summary>
+    public static bool IsStoryNpcKind(PawnKindDef kind)
+    {
+        return kind == VolunDefOf.Volun_Gunner || kind == VolunDefOf.Volun_Researcher || kind == VolunDefOf.Volun_Sister;
+    }
+
+    public static string TagForKind(PawnKindDef kind)
+    {
+        if (kind == VolunDefOf.Volun_Gunner) return GunnerTag;
+        if (kind == VolunDefOf.Volun_Researcher) return ResearcherTag;
+        if (kind == VolunDefOf.Volun_Sister) return SisterTag;
+        return null;
+    }
+
+    /// <summary>身份锁定（幂等）：清库存 → 固定姓名 → 固定特性 → 技能钉公式值 → 修女创伤 hediff。</summary>
+    public static void Apply(Pawn pawn, string tag)
+    {
+        if (pawn == null || !Profiles.TryGetValue(tag, out var profile))
+        {
+            return;
+        }
+
+        // 清库存与装备（装备由剧情后续配发）
+        pawn.inventory?.DestroyAll();
+        pawn.equipment?.DestroyAllEquipment();
+
+        // 固定姓名
+        pawn.Name = new NameTriple(profile.First, profile.Nick, profile.Last);
+
+        // 固定性别（防止极端情况下的随机覆盖）
+        pawn.gender = profile.Gender;
+
+        // 固定特性：清空后逐一授予（§2.4 表，defName 按名解析+静态缓存）
+        if (pawn.story?.traits != null)
+        {
+            pawn.story.traits.allTraits.Clear();
+            foreach (var (defName, degree) in profile.Traits)
+            {
+                TraitDef def = ResolveTrait(defName);
+                if (def != null)
+                {
+                    pawn.story.traits.GainTrait(new Trait(def, degree, true));
+                }
+                else
+                {
+                    Log.Error($"[MiliraVolunteers] trait def not found: {defName}");
+                }
+            }
+        }
+
+        // 技能钉公式值 + 激情（§3.3：SetSkill 消除随机浮动；aptitude 由游戏运行时叠加）
+        if (pawn.skills != null)
+        {
+            foreach (var (skill, level, passion) in profile.Skills)
+            {
+                var record = pawn.skills.GetSkill(skill);
+                record.Level = level;
+                record.passion = passion;
+                record.xpSinceLastLevel = 0f;
+            }
+        }
+
+        // 修女：创伤 + 永久身份标记（治愈只摘创伤，标记永在，PLAN §2.4）
+        if (profile.IsSister && pawn.health != null)
+        {
+            if (!pawn.health.hediffSet.HasHediff(VolunDefOf.Volun_UnforgettablePast))
+            {
+                pawn.health.AddHediff(VolunDefOf.Volun_UnforgettablePast);
+            }
+            if (!pawn.health.hediffSet.HasHediff(VolunDefOf.Volun_Marker_Sister))
+            {
+                pawn.health.AddHediff(VolunDefOf.Volun_Marker_Sister);
+            }
+        }
+    }
+}

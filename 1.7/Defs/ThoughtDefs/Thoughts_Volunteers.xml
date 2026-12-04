@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 修女创伤常态心情：由 Volun_UnforgettablePast hediff 驱动（P4 治愈摘除即失效） -->
+	<ThoughtDef>
+		<defName>Volun_UnforgettablePastMood</defName>
+		<workerClass>MiliraVolunteers.ThoughtWorker_UnforgettablePast</workerClass>
+		<stages>
+			<li>
+				<label>unforgettable past</label>
+				<description>She knows the truth of that night, and can never bring herself to speak of it.</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 治愈后常态心情：由 Volun_BrightFuture hediff 驱动 -->
+	<ThoughtDef>
+		<defName>Volun_BrightFutureMood</defName>
+		<workerClass>MiliraVolunteers.ThoughtWorker_BrightFuture</workerClass>
+		<stages>
+			<li>
+				<label>bright future ahead</label>
+				<description>The burden is shared now. She can speak of the past — and look forward.</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

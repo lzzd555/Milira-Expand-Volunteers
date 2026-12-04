@@ -359,7 +359,7 @@ DoD：
 8. `Building_VolunHQ.xml`：`Volun_Headquarters`（3x3，costList 钢铁+零部件+组件，researchPrereq=Volun_Tech_Base，DesignationCategory 估算临时放"建筑"）
 9. `ResearchProjects_Volunteers.xml`：`Volun_Tech_Base`（初始隐藏，Q1 研究图解锁为可研究，玩家研究完成后解锁指挥部建造）、`Volun_Tech_Scrap1~5`（隐藏，点数蓝图完成；前置链 1→2→{3,4,5}）
 10. `Patch_MiliraFaction.xml`：`Milira_Faction` 加 `permanentEnemy=true`（P7 改为设置项开关）
-11. ThoughtDefs：修女崩溃后心情、治愈后心情等 3-4 条
+11. ~~ThoughtDefs~~ 移至 P2：心情类 Thought 需要 C# ThoughtWorker（检查 hediff 存在）配套，与 P2 生成代码同批实现
 
 DoD：
 - [ ] 新世界生成 `Volun_Faction`：**地图上无任何定居点**、派系列表可见、可被 `Milira_Faction` 袭击

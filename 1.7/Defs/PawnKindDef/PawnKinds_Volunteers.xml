@@ -57,6 +57,12 @@
 		<weaponTags>
 			<li>GunHeavy</li>
 		</weaponTags>
+		<fixedChildBackstories>
+			<li>Volun_Backstory_GunnerChild</li>
+		</fixedChildBackstories>
+		<fixedAdultBackstories>
+			<li>Volun_Backstory_GunnerAdult</li>
+		</fixedAdultBackstories>
 	</PawnKindDef>
 
 	<!-- 奥托·维尔纳：Q1 男研究员 -->
@@ -69,6 +75,12 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
+		<fixedChildBackstories>
+			<li>Volun_Backstory_ResearcherChild</li>
+		</fixedChildBackstories>
+		<fixedAdultBackstories>
+			<li>Volun_Backstory_ResearcherAdult</li>
+		</fixedAdultBackstories>
 	</PawnKindDef>
 
 	<!-- 薇丝特拉：米莉拉修女（Q3 发现） -->
@@ -81,6 +93,12 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
+		<fixedChildBackstories>
+			<li>Volun_Backstory_SisterChild</li>
+		</fixedChildBackstories>
+		<fixedAdultBackstories>
+			<li>Volun_Backstory_SisterAdult</li>
+		</fixedAdultBackstories>
 	</PawnKindDef>
 
 	<!-- 义勇军士兵：招募/增援兵源（正式殖民者） -->
