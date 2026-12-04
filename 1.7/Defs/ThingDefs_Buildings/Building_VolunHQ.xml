@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 义勇军指挥部：系统入口（Gizmo 开窗，P3 实现）
+	     研究 Volun_Tech_Base 由 Q1 剧情解锁为可研究，完成后本建筑可建造
+	     贴图为占位（P7 美术替换） -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>Volun_Headquarters</defName>
+		<label>volunteer headquarters</label>
+		<description>The command post of the volunteer army. From here the general coordinates missions, recruitment, outposts and scrap-tech blueprints.</description>
+		<thingClass>Building</thingClass>
+		<category>Building</category>
+		<graphicData>
+			<texPath>Things/Building/Misc/CommsConsole</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,3)</drawSize>
+			<damageData>
+				<rect>(0.05,0.1,0.9,0.85)</rect>
+			</damageData>
+		</graphicData>
+		<uiIconPath>Things/Building/Misc/CommsConsole</uiIconPath>
+		<size>(3,3)</size>
+		<passability>Impassable</passability>
+		<castEdgeShadows>true</castEdgeShadows>
+		<fillPercent>1.0</fillPercent>
+		<coversFloor>true</coversFloor>
+		<canOverlapZones>false</canOverlapZones>
+		<statBases>
+			<WorkToBuild>3200</WorkToBuild>
+			<MaxHitPoints>220</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<Cleanliness>-2</Cleanliness>
+		</statBases>
+		<costList>
+			<Steel>300</Steel>
+			<ComponentIndustrial>8</ComponentIndustrial>
+		</costList>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<designationCategory>Misc</designationCategory>
+		<researchPrerequisites>
+			<li>Volun_Tech_Base</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<leaveResourcesWhenDeconstructed>true</leaveResourcesWhenDeconstructed>
+		<filth>
+			<filthSound>Filth_RubbleRock</filthSound>
+		</filth>
+	</ThingDef>
+
+</Defs>

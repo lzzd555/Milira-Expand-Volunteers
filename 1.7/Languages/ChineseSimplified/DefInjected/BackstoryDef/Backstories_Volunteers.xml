@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_Backstory_GunnerChild.title>唱诗班的灰雀</Volun_Backstory_GunnerChild.title>
+	<Volun_Backstory_GunnerChild.titleShort>灰雀</Volun_Backstory_GunnerChild.titleShort>
+	<Volun_Backstory_GunnerChild.description>双亲死于官方口径的「神罚前夜」，[PAWN_nameDef]进了孤儿院最偏的厢房——高层早就知道她家知晓什么，只是一直不动声色地排挤：家人被调去边远教区，她在唱诗班里永远站最后一排。栅栏外是卫队靶场，她把弹弓玩成了艺术，「灰雀」由此得名。</Volun_Backstory_GunnerChild.description>
+	<Volun_Backstory_GunnerAdult.title>义勇军的断后者</Volun_Backstory_GunnerAdult.title>
+	<Volun_Backstory_GunnerAdult.titleShort>断后者</Volun_Backstory_GunnerAdult.titleShort>
+	<Volun_Backstory_GunnerAdult.description>十三岁够到卫队门坎，排挤也跟了进来——功劳被抹、晋升无门、最险的岗永远有她。直到整理双亲遗物翻出那半页密信残页，[PAWN_nameDef]才明白这份「关照」的来历。她带着残页翻出教会围墙，把十字徽章留在岗哨上。义勇军不问她从哪来：三次断后、七次掩护撤离，「灰雀」的名字比她本人先传遍防线。</Volun_Backstory_GunnerAdult.description>
+	<Volun_Backstory_ResearcherChild.title>车间里的禁书</Volun_Backstory_ResearcherChild.title>
+	<Volun_Backstory_ResearcherChild.titleShort>车间孩童</Volun_Backstory_ResearcherChild.titleShort>
+	<Volun_Backstory_ResearcherChild.description>[PAWN_nameDef]祖父的车间里有拆散的钟表、咬合的齿轮，和半册以奇特字体写就的手札。别的孩子背经文，他背传动图。教义说米莉安是神的造物、凡人不可僭越——而那半册手札的每一页都在说「你可以理解它」。</Volun_Backstory_ResearcherChild.description>
+	<Volun_Backstory_ResearcherAdult.title>义勇军的「扳手」</Volun_Backstory_ResearcherAdult.title>
+	<Volun_Backstory_ResearcherAdult.titleShort>扳手</Volun_Backstory_ResearcherAdult.titleShort>
+	<Volun_Backstory_ResearcherAdult.description>白日替教会修水泵钟楼、夜里拼装造物的日子在布道点了「僭越」之名后结束——[PAWN_nameDef]收拾工具箱，把祖父的半册手札贴身藏好，走出教会大门，没有回头。义勇军不设禁令不问出身，他在废墟与残骸间搭起工棚，用捡来的零件拼出第一台能站起来的「废品」。人们叫他「扳手」，他管那些造物叫「孩子们」。</Volun_Backstory_ResearcherAdult.description>
+	<Volun_Backstory_SisterChild.title>米莉拉 云端圣咏队</Volun_Backstory_SisterChild.title>
+	<Volun_Backstory_SisterChild.titleShort>圣咏者</Volun_Backstory_SisterChild.titleShort>
+	<Volun_Backstory_SisterChild.description>卡利多的晨钟敲过三巡，圣咏队的和声漫过云海。[PAWN_nameDef]过目不忘：第七卷注疏背得一字不差，也把画册上每一张人类的脸记进心里——弯的眼睛、笑的皱纹，与云端的面孔如此不同。先生们说这孩子的心朝向地面，她把这当成赞美，还偷偷把一首圣咏填进了人类民谣的调子里；为此被罚抄经卷一整库，她抄完了，也背下来了。</Volun_Backstory_SisterChild.description>
+	<Volun_Backstory_SisterAdult.title>米莉拉 第十七位修女</Volun_Backstory_SisterAdult.title>
+	<Volun_Backstory_SisterAdult.titleShort>第十七位</Volun_Backstory_SisterAdult.titleShort>
+	<Volun_Backstory_SisterAdult.description>十七位下地的修女里[PAWN_nameDef]最年轻，请命书上只写了一句话：「我想去听听他们自己怎么说。」此后数十年，她在人类社区缝合伤口、翻译术语、调解纠纷、守望播种；她的祈祷词用两种语言念，人类的孩子喊她「羽毛阿姨」。然后是那一夜：钟声不对，身披教袍的身影举起武器，她认出其中几张脸不属于任何教会。老执事把她塞进冷冻仓时只说了一句——「活下去。」仓门合拢，此后是长久的沉眠。</Volun_Backstory_SisterAdult.description>
+	<Volun_ExileAdult_Scholar.title>米莉拉 流放学者</Volun_ExileAdult_Scholar.title>
+	<Volun_ExileAdult_Scholar.titleShort>学者</Volun_ExileAdult_Scholar.titleShort>
+	<Volun_ExileAdult_Scholar.description>温和派时期的学者，[PAWN_nameDef]研究两个物种如何共存。清洗那年她的著作被当众焚烧，本人改判流放——行刑官说这是仁慈。地面岁月里，她把论文写在羊皮纸、收据和一切能写字的东西背面。</Volun_ExileAdult_Scholar.description>
+	<Volun_ExileAdult_Deserter.title>米莉拉 叛逃军官</Volun_ExileAdult_Deserter.title>
+	<Volun_ExileAdult_Deserter.titleShort>叛逃者</Volun_ExileAdult_Deserter.titleShort>
+	<Volun_ExileAdult_Deserter.description>守旧派舰队的炮术军官。拒绝执行对地面难民营的齐射命令后，[PAWN_nameDef]带着座舰的钥匙叛逃——那把钥匙至今还挂在她颈间，一次也没用上。她不再为卡利多而战，但射击的本事还在。</Volun_ExileAdult_Deserter.description>
+	<Volun_ExileAdult_Printer.title>米莉拉 地下印刷工</Volun_ExileAdult_Printer.title>
+	<Volun_ExileAdult_Printer.titleShort>印刷工</Volun_ExileAdult_Printer.titleShort>
+	<Volun_ExileAdult_Printer.description>[PAWN_nameDef]在卡利多底层经营一间地下印刷室，印温和派的传单和未被删改的经文。被举报那天，她把最后一册书塞进了排水管——书页泡烂了，字她都记得。</Volun_ExileAdult_Printer.description>
+	<Volun_ExileAdult_JailDoctor.title>米莉拉 牢区的医者</Volun_ExileAdult_JailDoctor.title>
+	<Volun_ExileAdult_JailDoctor.titleShort>牢区医者</Volun_ExileAdult_JailDoctor.titleShort>
+	<Volun_ExileAdult_JailDoctor.description>因「资敌」入狱后，[PAWN_nameDef]成了监押要塞牢区的医生——用偷来的绷带、以物易物的药品和大量祈祷治疗同胞。押送处决名单上她名字后面的勾，被某位狱卒悄悄划掉了。她一直想知道那个人是谁。</Volun_ExileAdult_JailDoctor.description>
+	<Volun_ExileAdult_Mechanist.title>米莉拉 不问来处的机械师</Volun_ExileAdult_Mechanist.title>
+	<Volun_ExileAdult_Mechanist.titleShort>机械师</Volun_ExileAdult_Mechanist.titleShort>
+	<Volun_ExileAdult_Mechanist.description>卡利多地下网络里最好的修理匠，[PAWN_nameDef]的规矩只有一条：不问零件的来处，不问成品的去处。她给印刷室修过印机、给逃亡者修过假翼关节，最后栽在一次过于认真的维修上——某个零件的编号，指向了不该存在的名单。</Volun_ExileAdult_Mechanist.description>
+	<Volun_ExileAdult_Courier.title>米莉拉 地下信使</Volun_ExileAdult_Courier.title>
+	<Volun_ExileAdult_Courier.titleShort>信使</Volun_ExileAdult_Courier.titleShort>
+	<Volun_ExileAdult_Courier.description>[PAWN_nameDef]在卡利多与地面据点之间传递未经审查的信件，七年没丢过一封。被捕入狱后她一个字也没说——信使的规矩：信比命重要。监押要塞的牢区里，她仍记得每一封经手的信该去往何处。</Volun_ExileAdult_Courier.description>
+	<Volun_ExileAdult_Farmer.title>米莉拉 垦荒修士</Volun_ExileAdult_Farmer.title>
+	<Volun_ExileAdult_Farmer.titleShort>修士</Volun_ExileAdult_Farmer.titleShort>
+	<Volun_ExileAdult_Farmer.description>修会垦荒团的修士，信条是「食物不分种族」。[PAWN_nameDef]偷偷把卡利多的种子分给歉收的地面农庄，事发后被判「资敌」流放。她的口袋里永远揣着一把麦种——种下去，就还能长出来。</Volun_ExileAdult_Farmer.description>
+	<Volun_ExileAdult_Drummer.title>米莉拉 无名的鼓手</Volun_ExileAdult_Drummer.title>
+	<Volun_ExileAdult_Drummer.titleShort>鼓手</Volun_ExileAdult_Drummer.titleShort>
+	<Volun_ExileAdult_Drummer.description>原军乐队鼓手，清洗后乐队解散、乐谱上缴。[PAWN_nameDef]用鼓点记住了每一位被押走同胞的名字——快板是活着的，慢板是死了的。行军鼓在她手里成了一册名录，没人读得懂，除了她自己。</Volun_ExileAdult_Drummer.description>
+	<Volun_ExileAdult_Poet.title>米莉拉 被查禁的诗人</Volun_ExileAdult_Poet.title>
+	<Volun_ExileAdult_Poet.titleShort>诗人</Volun_ExileAdult_Poet.titleShort>
+	<Volun_ExileAdult_Poet.description>[PAWN_nameDef]的第三本诗集在清洗那年成为禁书——罪名是「以隐喻动摇秩序」。有趣的是，禁令之后，手抄本反而传遍了卡利多的每一间阁楼。她现在为流放者们写诗：不押韵，但真实。</Volun_ExileAdult_Poet.description>
+	<Volun_ExileAdult_BannerWeaver.title>米莉拉 军旗织工</Volun_ExileAdult_BannerWeaver.title>
+	<Volun_ExileAdult_BannerWeaver.titleShort>织工</Volun_ExileAdult_BannerWeaver.titleShort>
+	<Volun_ExileAdult_BannerWeaver.description>[PAWN_nameDef]为守旧派的仪仗织了半辈子军旗，直到有人发现每面旗的旗角都织着一行小到看不清的名字——那些被抹去者的名字。审讯官问她为什么，她说：总得有人记得针脚数。</Volun_ExileAdult_BannerWeaver.description>
+	<Volun_ExileAdult_Teacher.title>米莉拉 抗命的教员</Volun_ExileAdult_Teacher.title>
+	<Volun_ExileAdult_Teacher.titleShort>教员</Volun_ExileAdult_Teacher.titleShort>
+	<Volun_ExileAdult_Teacher.description>学院的历史教员。新教材下发那天，[PAWN_nameDef]把旧讲义锁进讲桌，继续按原来的讲。第三次警告之后，讲桌被劈开，讲义被焚，她被流放。学生们记住了最后一课：历史不在课本里。</Volun_ExileAdult_Teacher.description>
+	<Volun_ExileAdult_Watcher.title>米莉拉 哨站的瞭望者</Volun_ExileAdult_Watcher.title>
+	<Volun_ExileAdult_Watcher.titleShort>瞭望者</Volun_ExileAdult_Watcher.titleShort>
+	<Volun_ExileAdult_Watcher.description>边境瞭望塔的观测员，[PAWN_nameDef]的职责是标记「威胁目标」。某夜她在报告里如实写下「热源为平民聚居点」，齐射被叫停，她也被带走。她的观测记录至今没有一行涂改。</Volun_ExileAdult_Watcher.description>
+	<Volun_ExileAdult_Archaeologist.title>米莉拉 废墟考古者</Volun_ExileAdult_Archaeologist.title>
+	<Volun_ExileAdult_Archaeologist.titleShort>考古者</Volun_ExileAdult_Archaeologist.titleShort>
+	<Volun_ExileAdult_Archaeologist.description>[PAWN_nameDef]研究大毁灭前的地面文明——未经批准的怀旧，在卡利多是罪。收缴文物那天，她把一枚人类文明的硬币含在嘴里，一直含到流放地。</Volun_ExileAdult_Archaeologist.description>
+	<Volun_ExileAdult_Cook.title>米莉拉 篝火的厨子</Volun_ExileAdult_Cook.title>
+	<Volun_ExileAdult_Cook.titleShort>厨子</Volun_ExileAdult_Cook.titleShort>
+	<Volun_ExileAdult_Cook.description>米莉拉的味觉与厨房天生为敌——[PAWN_nameDef]的手艺常年徘徊在「可疑」的水准，军营里把她的饭当作非致命性威慑。几十年炊事生涯，她硬是把「能吃」练成了稳定发挥，这在米莉拉中近乎奇迹。某夜她给待审囚犯送了热饭，军法官翻遍条令，最终以「投毒」定罪。流放者对她的评价只有四个字：居然能吃。</Volun_ExileAdult_Cook.description>
+	<Volun_ExileAdult_Navigator.title>米莉拉 夜航的领航员</Volun_ExileAdult_Navigator.title>
+	<Volun_ExileAdult_Navigator.titleShort>领航员</Volun_ExileAdult_Navigator.titleShort>
+	<Volun_ExileAdult_Navigator.description>空运船领航员，[PAWN_nameDef]的航线记录完美得可疑——完美地「绕开」了七次巡逻，把物资送到了不该去的地方。被查获时她解释那是气流问题；被判流放时她没再解释。</Volun_ExileAdult_Navigator.description>
+</LanguageData>

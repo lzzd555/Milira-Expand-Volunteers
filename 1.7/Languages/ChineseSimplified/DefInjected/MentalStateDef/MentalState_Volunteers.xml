@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_PanicBreakdown.label>创伤性崩溃</Volun_PanicBreakdown.label>
+	<Volun_PanicBreakdown.beginLetterLabel>创伤性崩溃</Volun_PanicBreakdown.beginLetterLabel>
+	<Volun_PanicBreakdown.beginLetter>{0}陷入创伤性崩溃。族人的身影把她拽回了清洗之夜，她正惊恐逃窜。</Volun_PanicBreakdown.beginLetter>
+	<Volun_PanicBreakdown.recoveryMessage>{0}停止了逃窜，但翅膀仍在颤抖。</Volun_PanicBreakdown.recoveryMessage>
+	<Volun_PanicBreakdown.baseInspectLine>精神状态：创伤性崩溃</Volun_PanicBreakdown.baseInspectLine>
+</LanguageData>

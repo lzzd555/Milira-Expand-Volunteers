@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 卡利多对地面所有派系宣战（原节点为空列表，整体替换为 permanentEnemy）
+	     P7 改为 Mod 设置开关（goodwill 兜底），见 PLAN §7-4 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/FactionDef[defName="Milira_Faction"]/permanentEnemyToEveryoneExcept</xpath>
+		<value>
+			<permanentEnemy>true</permanentEnemy>
+		</value>
+	</Operation>
+</Patch>

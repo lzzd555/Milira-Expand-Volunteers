@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 修女永久身份标记：治愈后仍保留（StoryComponent 抗GC/复用依据） -->
+	<HediffDef>
+		<defName>Volun_Marker_Sister</defName>
+		<label>Milira sister</label>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+	</HediffDef>
+
+	<!-- 不堪回首的过去（创伤）：禁社交（P3 patch）+ 恐惧检测（P4 comp 挂载） -->
+	<HediffDef>
+		<defName>Volun_UnforgettablePast</defName>
+		<label>unforgettable past</label>
+		<labelNoun>an unforgettable past</labelNoun>
+		<description>She knows the truth of that night, but cannot face the sin of her own kin. She refuses to speak of the past, and the sight of Milira or Milian drags her back to the purge.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+	</HediffDef>
+
+	<!-- 光明美好的未来（治愈后）：崩溃阈值 -10% + 疼痛偏移 -10% -->
+	<HediffDef>
+		<defName>Volun_BrightFuture</defName>
+		<label>bright future ahead</label>
+		<description>The truth is out, the burden is shared. She can finally speak of the past — and look forward.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<statOffsets>
+					<MentalBreakThreshold>-0.1</MentalBreakThreshold>
+				</statOffsets>
+				<painOffset>-0.1</painOffset>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 捕网禁移：移动 0%，5 秒后自动消退 -->
+	<HediffDef>
+		<defName>Volun_NetBound</defName>
+		<label>net-bound</label>
+		<description>Bound by a scrap-net. Cannot move.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<displayPriority>50</displayPriority>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<MoveSpeed>0</MoveSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 义勇军将军头衔：能力由 P5 的 HediffComp_VolunGeneral 动态授予 -->
+	<HediffDef>
+		<defName>Volun_GeneralRank</defName>
+		<label>volunteer general</label>
+		<description>The appointed general of the volunteer army. Support abilities unlock as total earned volunteer points reach milestones.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<comps>
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+	</HediffDef>
+
+</Defs>

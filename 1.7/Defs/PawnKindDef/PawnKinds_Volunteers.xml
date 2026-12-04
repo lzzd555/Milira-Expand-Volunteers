@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 人类基底（义勇军成员） -->
+	<PawnKindDef Name="Volun_HumanBase" Abstract="True">
+		<race>Human</race>
+		<backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+		<invNutrition>2</invNutrition>
+		<gearHealthRange>0.7~1.0</gearHealthRange>
+		<apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+		<apparelMoney>250~600</apparelMoney>
+		<apparelTags>
+			<li>Industrial</li>
+		</apparelTags>
+		<initialWillRange>65~85</initialWillRange>
+		<initialResistanceRange>50~70</initialResistanceRange>
+	</PawnKindDef>
+
+	<!-- 米莉拉基底（修女/流放者）：走 MiliraXenotype 保证 aptitude（研究+8/烹饪-8/驯兽-8） -->
+	<PawnKindDef Name="Volun_MiliraBase" ParentName="Volun_HumanBase" Abstract="True">
+		<race>Milira_Race</race>
+		<fixedGender>Female</fixedGender>
+		<defaultFactionType>Milira_Faction</defaultFactionType>
+		<apparelMoney>200~500</apparelMoney>
+		<minGenerationAge>75</minGenerationAge>
+		<maxGenerationAge>300</maxGenerationAge>
+		<initialWillRange>60~90</initialWillRange>
+		<initialResistanceRange>60~90</initialResistanceRange>
+		<styleItemTags>
+			<li>
+				<tag>Milira</tag>
+				<baseWeight>1</baseWeight>
+				<weightFactor>1</weightFactor>
+			</li>
+		</styleItemTags>
+		<abilities>
+			<li>Milira_ShortFly</li>
+		</abilities>
+		<useFactionXenotypes>false</useFactionXenotypes>
+		<xenotypeSet>
+			<xenotypeChances>
+				<MiliraXenotype MayRequire="Ludeon.RimWorld.Biotech">1</MiliraXenotype>
+			</xenotypeChances>
+		</xenotypeSet>
+	</PawnKindDef>
+
+	<!-- 薇拉·灰雀：Q1 女抢手（背景/技能由 P2 生成代码固定） -->
+	<PawnKindDef ParentName="Volun_HumanBase">
+		<defName>Volun_Gunner</defName>
+		<label>volunteer gunner</label>
+		<combatPower>90</combatPower>
+		<fixedGender>Female</fixedGender>
+		<apparelRequired>
+			<li MayRequire="Ludeon.RimWorld.Royalty">Apparel_FlakVest</li>
+		</apparelRequired>
+		<weaponMoney>300~500</weaponMoney>
+		<weaponTags>
+			<li>GunHeavy</li>
+		</weaponTags>
+	</PawnKindDef>
+
+	<!-- 奥托·维尔纳：Q1 男研究员 -->
+	<PawnKindDef ParentName="Volun_HumanBase">
+		<defName>Volun_Researcher</defName>
+		<label>volunteer engineer</label>
+		<combatPower>60</combatPower>
+		<fixedGender>Male</fixedGender>
+		<weaponMoney>100~200</weaponMoney>
+		<weaponTags>
+			<li>GunLight</li>
+		</weaponTags>
+	</PawnKindDef>
+
+	<!-- 薇丝特拉：米莉拉修女（Q3 发现） -->
+	<PawnKindDef ParentName="Volun_MiliraBase">
+		<defName>Volun_Sister</defName>
+		<label>Milira sister</label>
+		<combatPower>100</combatPower>
+		<minGenerationAge>100</minGenerationAge>
+		<weaponMoney>80~160</weaponMoney>
+		<weaponTags>
+			<li>GunLight</li>
+		</weaponTags>
+	</PawnKindDef>
+
+	<!-- 义勇军士兵：招募/增援兵源（正式殖民者） -->
+	<PawnKindDef ParentName="Volun_HumanBase">
+		<defName>Volun_Soldier</defName>
+		<label>volunteer soldier</label>
+		<combatPower>70</combatPower>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<weaponMoney>200~400</weaponMoney>
+		<weaponTags>
+			<li>Gun</li>
+		</weaponTags>
+		<backstoryCategories>
+			<li>Volun_Backstory</li>
+		</backstoryCategories>
+	</PawnKindDef>
+
+	<!-- 流放米莉拉：Q4 后解锁招募（背景池 Volun_ExilePool） -->
+	<PawnKindDef ParentName="Volun_MiliraBase">
+		<defName>Volun_ExiledMilira</defName>
+		<label>exiled Milira</label>
+		<combatPower>110</combatPower>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<weaponMoney>200~450</weaponMoney>
+		<weaponTags>
+			<li>Gun</li>
+		</weaponTags>
+		<backstoryCategories>
+			<li>Volun_ExilePool</li>
+		</backstoryCategories>
+	</PawnKindDef>
+
+</Defs>

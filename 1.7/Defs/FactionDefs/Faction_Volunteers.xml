@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 义勇军：世界观上无势力限制的群众自卫组织；游戏内独立友好阵营
+	     无定居点 + 对玩家恒定 100 好感（好感锁见 Source/src/Patches/Patch_VolunGoodwillLock.cs） -->
+	<FactionDef>
+		<defName>Volun_Faction</defName>
+		<label>volunteer army</label>
+		<description>A grassroots self-defense network of ground dwellers who took up arms after the purge. Bound by no banner, they answer to whoever shares the front line against Caledo.</description>
+		<pawnSingular>volunteer</pawnSingular>
+		<pawnsPlural>volunteers</pawnsPlural>
+		<techLevel>Industrial</techLevel>
+		<requiredCountAtGameStart>1</requiredCountAtGameStart>
+		<maxCountAtGameStart>1</maxCountAtGameStart>
+		<settlementGenerationWeight>0</settlementGenerationWeight>
+		<naturalEnemy>false</naturalEnemy>
+		<playerInitialGoodwill>100~100</playerInitialGoodwill>
+		<allowedArrivalTemperatureRange>-55~70</allowedArrivalTemperatureRange>
+		<apparelStuffFilterChance>0.5</apparelStuffFilterChance>
+		<backstoryCategories>
+			<li>Volun_Backstory</li>
+		</backstoryCategories>
+		<raidAgeSettings>
+			<li>
+				<minAge>18</minAge>
+			</li>
+		</raidAgeSettings>
+		<pawnGroupMakers>
+			<li>
+				<kindDef>Combat</kindDef>
+				<options>
+					<li>Volun_Soldier</li>
+				</options>
+			</li>
+		</pawnGroupMakers>
+		<settlementTexture>World/WorldObjects/DefaultSettlement</settlementTexture>
+	</FactionDef>
+
+</Defs>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 薇丝特拉恐惧崩溃：复用原版 PanicFlee 行为（逃离威胁源），触发由 P4 的
+	     HediffComp_FearOfMilira 控制（5 格内米莉拉/米莉安 按概率触发） -->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>Volun_PanicBreakdown</defName>
+		<label>traumatic breakdown</label>
+		<stateClass>MentalState_PanicFlee</stateClass>
+		<category>Misc</category>
+		<nameColor>(0.75, 0.6, 0.9)</nameColor>
+		<beginLetterLabel>traumatic breakdown</beginLetterLabel>
+		<beginLetter>{0} is having a traumatic breakdown. The sight of her own kin drags her back to the night of the purge, and she flees in panic.</beginLetter>
+		<beginLetterDef>NegativeEvent</beginLetterDef>
+		<recoveryMessage>{0} has stopped fleeing, but her wings are still trembling.</recoveryMessage>
+		<baseInspectLine>Mental state: Traumatic breakdown</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<inCaravanCanDo>true</inCaravanCanDo>
+	</MentalStateDef>
+
+</Defs>

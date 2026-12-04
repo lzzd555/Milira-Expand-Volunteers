@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_Faction.label>义勇军</Volun_Faction.label>
+	<Volun_Faction.description>清洗之后拿起武器自卫的地面群众网络。不隶属任何旗帜，只与共守战线的人站在一起。</Volun_Faction.description>
+	<Volun_Faction.pawnSingular>义勇军成员</Volun_Faction.pawnSingular>
+	<Volun_Faction.pawnsPlural>义勇军</Volun_Faction.pawnsPlural>
+</LanguageData>

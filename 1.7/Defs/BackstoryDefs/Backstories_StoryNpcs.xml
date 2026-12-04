@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<AlienRace.AlienBackstoryDef Name="Volun_StoryBase" Abstract="True">
+		<workDisables></workDisables>
+		<bodyTypeFemale>Female</bodyTypeFemale>
+		<bodyTypeMale>Male</bodyTypeMale>
+		<spawnCategories></spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_GunnerChild</defName>
+		<title>choir sparrow</title>
+		<titleShort>sparrow</titleShort>
+		<description>[PAWN_nameDef]'s parents died in the night the church calls the 'Eve of Divine Punishment', and she got the farthest room of the orphanage — the leadership always knew what her family knew, and quietly squeezed them for it: relatives reassigned to remote parishes, herself forever in the last row of the choir. Beyond the fence was the garrison firing range. She turned a slingshot into art, and earned the name 'Sparrow'.</description>
+		<slot>Childhood</slot>
+		<skillGains>
+			<Shooting>4</Shooting>
+			<Animals>2</Animals>
+			<Plants>2</Plants>
+			<Social>-1</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_GunnerAdult</defName>
+		<title>volunteer rearguard</title>
+		<titleShort>rearguard</titleShort>
+		<description>[PAWN_nameDef] reached the garrison's threshold at thirteen, and the quiet squeeze followed her in — credit erased, promotion denied, the most dangerous post always hers. Not until she found half a coded letter among her parents' belongings did she understand where this 'attention' came from. She climbed the church wall with the letter, leaving her cross badge on the sentry post. The volunteers never asked where she came from: three rearguard actions, seven covered withdrawals — the name 'Sparrow' reached the front line before she did.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Shooting>8</Shooting>
+			<Melee>4</Melee>
+			<Medicine>5</Medicine>
+			<Construction>1</Construction>
+			<Social>-1</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_ResearcherChild</defName>
+		<title>forbidden book in the workshop</title>
+		<titleShort>workshop kid</titleShort>
+		<description>[PAWN_nameDef]'s grandfather's workshop held disassembled clocks, meshing gears, and a half-volume handwritten manual in an odd script. While other children memorized scripture, [PAWN_nameDef] memorized gear trains. Doctrine said Milians are the works of god, untouchable by mortals — and every page of that half manual said 'you can understand it'.</description>
+		<slot>Childhood</slot>
+		<skillGains>
+			<Intellectual>4</Intellectual>
+			<Crafting>3</Crafting>
+			<Artistic>1</Artistic>
+			<Social>-1</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_ResearcherAdult</defName>
+		<title>volunteer 'Wrench'</title>
+		<titleShort>Wrench</titleShort>
+		<description>The days of repairing pumps and clock towers for the church by daylight and assembling nameless machines by night ended the day a sermon named 'presumption'. [PAWN_nameDef] packed his toolbox, tucked his grandfather's half manual against his chest, walked out of the church gate, and never looked back. The volunteers set no bans and asked no origins. He built a shed among ruins and wreckage, and assembled the first 'scrap' that could stand up from scavenged parts. People call him 'Wrench'; he calls those machines 'my children'.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Intellectual>7</Intellectual>
+			<Crafting>5</Crafting>
+			<Construction>4</Construction>
+			<Social>3</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_SisterChild</defName>
+		<title>cloudside chorister</title>
+		<titleShort>chorister</titleShort>
+		<description>After the third morning bell of Caledo, the choir's harmony drifted over the sea of clouds. [PAWN_nameDef] never forgot anything: the seventh commentary volume recited word for word, and every human face from the picture books kept in her heart — curved eyes, smiling wrinkles, so unlike the faces of the clouds. Teachers said this child's heart faced the ground; she took it as praise, and even set one hymn to a human folk tune. Punished with copying an entire library of scripture, she finished copying it — and memorized it too.</description>
+		<slot>Childhood</slot>
+		<skillGains>
+			<Artistic>4</Artistic>
+			<Social>3</Social>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
+		<defName>Volun_Backstory_SisterAdult</defName>
+		<title>the seventeenth sister</title>
+		<titleShort>seventeenth</titleShort>
+		<description>The youngest of the seventeen sisters sent down, [PAWN_nameDef]'s petition held a single sentence: 'I want to hear them say it themselves.' For decades after, she sutured wounds, translated terms, mediated disputes, and watched over sowings in human settlements; her prayers were spoken in two languages, and human children called her the 'feather auntie'. Then came that night: the bells were wrong, robed figures raised weapons, and she recognized faces that belonged to no church. The old deacon, stuffing her into the cryptopod, said only one thing — 'Live.' The pod sealed, and the long sleep began.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Medicine>7</Medicine>
+			<Social>5</Social>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+</Defs>

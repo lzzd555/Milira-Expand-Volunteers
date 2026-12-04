@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<AlienRace.AlienBackstoryDef Name="Volun_ExileBase" Abstract="True">
+		<workDisables></workDisables>
+		<bodyTypeFemale>Female</bodyTypeFemale>
+		<bodyTypeMale>Female</bodyTypeMale>
+		<spawnCategories>
+			<li>Volun_ExilePool</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Scholar</defName>
+		<title>exiled scholar</title>
+		<titleShort>scholar</titleShort>
+		<description>A scholar of the conciliation faction, [PAWN_nameDef] studied how two species might coexist. The year of the purge her works were burned in public and her sentence commuted to exile — the executioner called it mercy. In her groundside years she wrote her theses on parchment, receipts, and anything that holds ink.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Intellectual>10</Intellectual>
+			<Social>2</Social>
+			<Artistic>2</Artistic>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Deserter</defName>
+		<title>deserter officer</title>
+		<titleShort>deserter</titleShort>
+		<description>A gunnery officer of the old guard fleet. After refusing the order to fire a full salvo on a ground refugee camp, [PAWN_nameDef] deserted with her ship's key — it still hangs at her neck, never once used. She no longer fights for Caledo, but the marksmanship remains.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Shooting>8</Shooting>
+			<Melee>4</Melee>
+			<Social>3</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Printer</defName>
+		<title>underground printer</title>
+		<titleShort>printer</titleShort>
+		<description>[PAWN_nameDef] ran an underground print shop in Caledo's underlevels, printing conciliation pamphlets and uncensored scripture. The day she was reported, she shoved the last book into a drain pipe — the pages rotted, but she remembers every word.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Crafting>8</Crafting>
+			<Artistic>4</Artistic>
+			<Intellectual>3</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_JailDoctor</defName>
+		<title>ward healer</title>
+		<titleShort>ward healer</titleShort>
+		<description>Jailed for 'aiding the enemy', [PAWN_nameDef] became the prison fortress ward's doctor — stolen bandages, bartered medicine, and a great deal of prayer. The checkmark behind her name on the execution transfer list was quietly erased by some warden. She still wonders who it was.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Medicine>8</Medicine>
+			<Social>4</Social>
+			<Plants>3</Plants>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Mechanist</defName>
+		<title>no-questions machinist</title>
+		<titleShort>machinist</titleShort>
+		<description>The best repair hand in Caledo's underground network, [PAWN_nameDef]'s only rule: never ask where parts come from, never ask where products go. She fixed the print shop's press, mended fugitives' false wing joints — and finally fell to one overly thorough repair, when a part's serial number pointed to a list that should not exist.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Crafting>10</Crafting>
+			<Construction>4</Construction>
+			<Intellectual>1</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Courier</defName>
+		<title>underground courier</title>
+		<titleShort>courier</titleShort>
+		<description>[PAWN_nameDef] carried uncensored letters between Caledo and ground stations for seven years without losing one. Captured, she said nothing — a courier's rule: the letter outweighs the life. In the prison ward she still remembers where every letter she handled was meant to go.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Social>6</Social>
+			<Shooting>4</Shooting>
+			<Melee>2</Melee>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Farmer</defName>
+		<title>reclamation friar</title>
+		<titleShort>friar</titleShort>
+		<description>An order friar of the reclamation corps whose creed was 'food knows no species'. [PAWN_nameDef] quietly shared Caledo seeds with failing ground farms, and was exiled for 'aiding the enemy'. A handful of wheat seeds is always in her pocket — plant them, and they will grow again.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Plants>8</Plants>
+			<Cooking>4</Cooking>
+			<Medicine>3</Medicine>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Drummer</defName>
+		<title>nameless drummer</title>
+		<titleShort>drummer</titleShort>
+		<description>A former military band drummer, discharged in the purge with the scores confiscated. [PAWN_nameDef] memorized the name of every taken comrade in drumbeats — quick time for the living, slow for the dead. The marching drum became a roll call no one else can read.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Artistic>8</Artistic>
+			<Social>4</Social>
+			<Melee>2</Melee>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Poet</defName>
+		<title>banned poet</title>
+		<titleShort>poet</titleShort>
+		<description>[PAWN_nameDef]'s third poetry collection became a banned book the year of the purge — the charge, 'subverting order through metaphor'. Curiously, after the ban the hand-copied editions spread through every attic of Caledo. She now writes for the exiles: no rhyme, but true.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Artistic>8</Artistic>
+			<Social>5</Social>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_BannerWeaver</defName>
+		<title>banner weaver</title>
+		<titleShort>weaver</titleShort>
+		<description>[PAWN_nameDef] wove ceremonial banners for the old guard for half a lifetime, until someone found in every banner's corner a line of text too small to read — the names of the erased. Asked why, she said: someone must remember the stitch count.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Crafting>8</Crafting>
+			<Artistic>5</Artistic>
+			<Social>2</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Teacher</defName>
+		<title>defiant teacher</title>
+		<titleShort>teacher</titleShort>
+		<description>A history teacher of the academy. The day the revised textbooks arrived, [PAWN_nameDef] locked the old lecture notes in the lectern and taught on as before. After the third warning the lectern was split, the notes burned, and she was exiled. Her students remember the last lesson: history is not in the textbook.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Intellectual>10</Intellectual>
+			<Social>5</Social>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Watcher</defName>
+		<title>outpost watcher</title>
+		<titleShort>watcher</titleShort>
+		<description>An observer of a border watchtower, [PAWN_nameDef]'s duty was marking 'threats'. One night her report honestly stated 'heat sources are a civilian settlement'; the salvo was called off, and she was taken away. Her observation logs have not one line of correction.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Shooting>6</Shooting>
+			<Intellectual>4</Intellectual>
+			<Social>2</Social>
+			<Plants>2</Plants>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Archaeologist</defName>
+		<title>ruin archaeologist</title>
+		<titleShort>archaeologist</titleShort>
+		<description>[PAWN_nameDef] studied pre-ruin ground civilizations — unlicensed nostalgia, a crime in Caledo. The day the confiscators came, she held a coin of human civilization in her mouth, and kept it there all the way to the place of exile.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Intellectual>6</Intellectual>
+			<Mining>6</Mining>
+			<Artistic>2</Artistic>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Cook</defName>
+		<title>campfire cook</title>
+		<titleShort>cook</titleShort>
+		<description>Milira taste and kitchens are born enemies — [PAWN_nameDef]'s cooking was long held at 'suspicious' in the barracks, her meals treated as non-lethal deterrence. Decades of kitchen duty turned 'edible' into a stable achievement, near miracle among her kind. One night she brought hot meals to awaiting prisoners; the judge searched the statutes and settled on 'poisoning'. The exiles' verdict on her cooking is four words: surprisingly edible.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Cooking>8</Cooking>
+			<Social>4</Social>
+			<Medicine>2</Medicine>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="Volun_ExileBase">
+		<defName>Volun_ExileAdult_Navigator</defName>
+		<title>night-flight navigator</title>
+		<titleShort>navigator</titleShort>
+		<description>An air-transport navigator whose route records were suspiciously perfect — perfectly 'skirting' seven patrols to deliver supplies where they should not go. When caught, [PAWN_nameDef] explained it was the air currents; when sentenced, she offered no explanation.</description>
+		<slot>Adulthood</slot>
+		<skillGains>
+			<Social>4</Social>
+			<Intellectual>4</Intellectual>
+			<Shooting>5</Shooting>
+			<Crafting>1</Crafting>
+		</skillGains>
+	</AlienRace.AlienBackstoryDef>
+
+</Defs>
