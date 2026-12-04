@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- P0 占位键：后续阶段按 §2.5 约定统一走 Keyed -->
+	<MiliraVolunteers.Loaded>Volunteers mod loaded</MiliraVolunteers.Loaded>
+</LanguageData>

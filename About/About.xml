@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Milira: Expand Volunteers</name>
+	<author>lzzd</author>
+	<packageId>lzzd.MiliraExpandVolunteers</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>义勇军的火种在废墟上重燃。营救被追杀的义勇军成员，揭开卡利多政变与天羽教会起源的真相，建立义勇军指挥部，用捡来的零件拼装废品米莉安军团。A story and systems expansion for Milira Race: rescue the volunteers, uncover the truth of the false-flag purge, and build a scrap-Milian army.</description>
+	<modDependencies>
+		<li>
+			<packageId>Ancot.MiliraRace</packageId>
+			<displayName>Milira Race</displayName>
+			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>Ancot.MiliraRace</li>
+		<li>brrainz.harmony</li>
+	</loadAfter>
+</ModMetaData>
