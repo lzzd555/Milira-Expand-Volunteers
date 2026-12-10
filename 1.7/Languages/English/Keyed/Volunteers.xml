@@ -11,9 +11,40 @@ The source pins to an ambushed camp. The intel these two carry may matter more t
 	<Volunteers.Q1.JumpToSite>Mark the ambushed camp</Volunteers.Q1.JumpToSite>
 	<Volunteers.Q1.Postpone>Deal with it later</Volunteers.Q1.Postpone>
 	<Volunteers.Q1.WonTitle>Camp retaken</Volunteers.Q1.WonTitle>
-	<Volunteers.Q1.WonText>The Milira kill team has been driven off and the camp has gone quiet. The surviving volunteers are walking toward you.
+	<Volunteers.Q1.WonText>The Milira kill team has been driven off and the camp has gone quiet. The surviving volunteers are walking toward you.</Volunteers.Q1.WonText>
+	<Volunteers.Q1.DialogTitle>After the fireline</Volunteers.Q1.DialogTitle>
+	<Volunteers.Q1.N1>"Grayfinch" lowers her rifle and nods to you. "...We owe you one. I'm Vera. The talkative one is Otto."
 
-(Closing scene lands in the next phase.)</Volunteers.Q1.WonText>
+Otto is already digging through his toolbox: "Technically we owe you many! You arrived faster than the seventh covering withdrawal ever did—"
+
+Vera: "Point."
+
+Otto: "The point is we have a proposal. The volunteers need a real commander on the ground — and you look like the fighting kind."</Volunteers.Q1.N1>
+	<Volunteers.Q1.N2>Otto pats the oilcloth-wrapped bundle in his coat. "My grandfather's manual, plus my annotations — enough to raise a proper command post. The Milira chased us across three settlements for this."
+
+Vera: "They weren't only after paper." Her eyes darken. "Otto knows too much. And I know why they started. It is a long story."
+
+Otto: "Then it waits! Business first — the blueprints. Find a research bench, start with Volunteer Command Basics."</Volunteers.Q1.N2>
+	<Volunteers.Q1.N3>Vera surveys your people. "The volunteers' code is simple: whoever saves us on the fireline is a friend. But the command post needs a general — one of yours."
+
+Otto: "Not me, I only fix things. Pick someone you trust. That general will lead the local volunteer line — and carry the same weight of responsibility."</Volunteers.Q1.N3>
+	<Volunteers.Q1.OptContinue>Listen on</Volunteers.Q1.OptContinue>
+	<Volunteers.Q1.OptTakeBlueprint>Take the blueprints</Volunteers.Q1.OptTakeBlueprint>
+	<Volunteers.Q1.OptChooseGeneral>Choose a colonist as general</Volunteers.Q1.OptChooseGeneral>
+	<Volunteers.Q1.BlueprintUnlocked>Wrench delivered the blueprints: Volunteer Command Basics can now be researched.</Volunteers.Q1.BlueprintUnlocked>
+	<Volunteers.Q1.GuideTitle>Volunteer command</Volunteers.Q1.GuideTitle>
+	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general. Vera and Otto have joined your colony.
+
+Next: complete the Volunteer Command Basics research at a research bench, then build the Volunteer Command Post to unlock missions, recruitment, outposts and tech.</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.DeadTitle>Too late</Volunteers.Q1.DeadTitle>
+	<Volunteers.Q1.DeadText>By the time you arrived, the fight was over. Only volunteer bodies remain in the camp, and intel that was never carried away.
+
+The Milira kill team left no one alive. The volunteer storyline ends here.</Volunteers.Q1.DeadText>
+	<Volunteers.ChooseLeader.Title>Choose the volunteer general</Volunteers.ChooseLeader.Title>
+	<Volunteers.ChooseLeader.Hint>The general will lead the local volunteer line and unlock three tiers of abilities as points accumulate (reinforcement call / upgraded reinforcements / full-line support). Choose one of your colonists.</Volunteers.ChooseLeader.Hint>
+	<Volunteers.ChooseLeader.Skills>Shooting {SHOOTING} / Research {RESEARCH}</Volunteers.ChooseLeader.Skills>
+	<Volunteers.ChooseLeader.Confirm>Take the post</Volunteers.ChooseLeader.Confirm>
+	<Volunteers.ChooseLeader.Cancel>Not yet</Volunteers.ChooseLeader.Cancel>
 	<Volunteers.Q3.LetterTitle>Hymn in the ruins</Volunteers.Q3.LetterTitle>
 	<Volunteers.Q3.LetterText>Refugees fleeing to the Skyfeathered Church ruins call for an escort.
 

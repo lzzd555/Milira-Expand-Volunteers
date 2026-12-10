@@ -1,0 +1,137 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MiliraVolunteers;
+
+/// <summary>
+/// Q1 收尾演出（PLAN §2.1/§2.5）：战斗胜利 → 答谢对话树（Dialog_NodeTree，不落存档）
+/// → 选领袖（Dialog_ChooseLeader，动态列殖民者）→ 将军 hediff + LeaderPawnId flag
+/// → 奥托交付研究图（ResearchGate 解锁 Volun_Tech_Base）→ 幸存者入队 → 指引信。
+/// 进度一律走 storyFlags（Q1Stage/Q1Closed/LeaderPawnId），对话中途存读档安全。
+/// 死亡分支：双亡 → 失败信 + 任务 Fail（简化处理，注释见 OnAllDead）。
+/// </summary>
+public static class Q1Finale
+{
+    public static void Start(Pawn gunner, Pawn researcher)
+    {
+        VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
+        if (story == null || story.GetFlag(StoryFlags.Q1Closed) != 0)
+        {
+            return;
+        }
+
+        bool gunnerAlive = gunner != null && !gunner.Dead;
+        bool researcherAlive = researcher != null && !researcher.Dead;
+        if (!gunnerAlive && !researcherAlive)
+        {
+            OnAllDead(story);
+            return;
+        }
+
+        Find.WindowStack.Add(new Dialog_NodeTree(BuildThanksTree(story, gunner, researcher), title: "Volunteers.Q1.DialogTitle".Translate()));
+    }
+
+    /// <summary>答谢对话树：答谢 → 研究图缘由（交付）→ 选将军入口。</summary>
+    private static DiaNode BuildThanksTree(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
+    {
+        // N1 答谢（薇拉主导，奥托插话——寡言枪手 × 话痨技师，PLAN §1.2）
+        var n1 = new DiaNode("Volunteers.Q1.N1".Translate())
+        {
+            options = { new DiaOption("Volunteers.Q1.OptContinue".Translate()) },
+        };
+
+        // N2 研究图交付（action 内解锁，幂等；对话不落存档，解锁状态在 ResearchGate 持久化）
+        var deliver = new DiaOption("Volunteers.Q1.OptTakeBlueprint".Translate())
+        {
+            action = () =>
+            {
+                ResearchGate.UnlockBaseResearch();
+                Messages.Message("Volunteers.Q1.BlueprintUnlocked".Translate(), MessageTypeDefOf.PositiveEvent, false);
+            },
+        };
+        var n2 = new DiaNode("Volunteers.Q1.N2".Translate()) { options = { deliver } };
+
+        // N3 选将军：对话只做引导，实际选择在 Dialog_ChooseLeader（原版对话树无动态列表）
+        var choose = new DiaOption("Volunteers.Q1.OptChooseGeneral".Translate())
+        {
+            action = () => OpenChooseLeader(story, gunner, researcher),
+            resolveTree = true, // 关闭整树后开列表窗
+        };
+        var n3 = new DiaNode("Volunteers.Q1.N3".Translate()) { options = { choose } };
+
+        n1.options[0].link = n2;
+        deliver.link = n3;
+        return n1;
+    }
+
+    private static void OpenChooseLeader(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
+    {
+        List<Pawn> candidates = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.OrderBy(p => p.LabelShortCap).ToList();
+        if (candidates.Count == 0)
+        {
+            Log.Error("[MiliraVolunteers] no free colonists to choose a general from");
+            CompleteWithoutLeader(story, gunner, researcher);
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_ChooseLeader(candidates, leader =>
+        {
+            MakeGeneral(leader);
+            Complete(story, gunner, researcher, leader);
+        }));
+    }
+
+    private static void MakeGeneral(Pawn pawn)
+    {
+        if (pawn == null || pawn.health == null)
+        {
+            return;
+        }
+        pawn.health.AddHediff(VolunDefOf.Volun_GeneralRank);
+        VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.LeaderPawnId, pawn.thingIDNumber);
+    }
+
+    /// <summary>收尾公共段：幸存者入队 + 指引信 + flags。</summary>
+    private static void Complete(VolunteersStoryComponent story, Pawn gunner, Pawn researcher, Pawn leader)
+    {
+        RecruitSurvivor(gunner);
+        RecruitSurvivor(researcher);
+        story.SetFlag(StoryFlags.Q1Closed, 1);
+
+        TaggedString title = "Volunteers.Q1.GuideTitle".Translate();
+        TaggedString text = "Volunteers.Q1.GuideText".Translate(
+            (leader?.LabelShortCap ?? "?").Named("LEADER"));
+        Letter letter = LetterMaker.MakeLetter(title, text, LetterDefOf.PositiveEvent, leader);
+        Find.LetterStack.ReceiveLetter(letter);
+    }
+
+    /// <summary>无候选殖民者兜底（极端场景）：研究图照付，将军留空可后补。</summary>
+    private static void CompleteWithoutLeader(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
+    {
+        RecruitSurvivor(gunner);
+        RecruitSurvivor(researcher);
+        story.SetFlag(StoryFlags.Q1Closed, 1);
+    }
+
+    private static void RecruitSurvivor(Pawn pawn)
+    {
+        if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.Faction == Faction.OfPlayer)
+        {
+            return;
+        }
+        pawn.SetFaction(Faction.OfPlayer);
+    }
+
+    /// <summary>双亡分支：主线中断（简化处理——后续可选加"遗物研究图"补偿路线）。</summary>
+    private static void OnAllDead(VolunteersStoryComponent story)
+    {
+        story.SetFlag(StoryFlags.Q1Closed, 1);
+        Letter letter = LetterMaker.MakeLetter(
+            "Volunteers.Q1.DeadTitle".Translate(),
+            "Volunteers.Q1.DeadText".Translate(),
+            LetterDefOf.NegativeEvent);
+        Find.LetterStack.ReceiveLetter(letter);
+    }
+}

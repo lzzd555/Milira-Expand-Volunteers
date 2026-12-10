@@ -11,9 +11,40 @@
 	<Volunteers.Q1.JumpToSite>标记遇袭地点</Volunteers.Q1.JumpToSite>
 	<Volunteers.Q1.Postpone>稍后处理</Volunteers.Q1.Postpone>
 	<Volunteers.Q1.WonTitle>营地夺回</Volunteers.Q1.WonTitle>
-	<Volunteers.Q1.WonText>米莉拉的猎杀队已被击退，遇袭营地安静了下来。幸存的义勇军成员向你们的方向走来。
+	<Volunteers.Q1.WonText>米莉拉的猎杀队已被击退，遇袭营地安静了下来。幸存的义勇军成员向你们的方向走来。</Volunteers.Q1.WonText>
+	<Volunteers.Q1.DialogTitle>火线之后</Volunteers.Q1.DialogTitle>
+	<Volunteers.Q1.N1>"灰雀"放下枪，朝你们点了点头："……欠你们一次。我叫薇拉。这位话多的，叫奥托。"
 
-（收尾剧情将在下一阶段实装。）</Volunteers.Q1.WonText>
+奥托已经在翻他的工具箱："准确地说，是欠你们很多次！你们来得比当年第七次掩护撤离还及时——"
+
+薇拉："重点。"
+
+奥托："重点是我们有个提议。义勇军在地面需要一位真正的指挥官——而你们看起来就是能打的那种。"</Volunteers.Q1.N1>
+	<Volunteers.Q1.N2>奥托拍了拍怀里油布包着的东西："祖父的手札，加上我这些年的批注——足够你们把一座真正的指挥部立起来。米莉拉为了这个东西，追了我们三个定居点。"
+
+薇拉："他们追的不只是纸。"她的目光暗了一下，"奥托知道得太多。而我，知道他们为什么动手。这事说来话长。"
+
+奥托："说来话长就以后再说！先办正事——研究图你们拿好。找个研究桌，从《义勇军指挥基础》开始。"</Volunteers.Q1.N2>
+	<Volunteers.Q1.N3>薇拉环视你们的队伍："义勇军的章程很简单：在火线上救过我们的人，就是朋友。但指挥部需要一位将军——由你们中间的人来担任。"
+
+奥托："别选我，我只修东西。挑一个你们信得过的人。这位将军将统领本地的义勇军防线——也承担同样分量的责任。"</Volunteers.Q1.N3>
+	<Volunteers.Q1.OptContinue>听下去</Volunteers.Q1.OptContinue>
+	<Volunteers.Q1.OptTakeBlueprint>收下研究图</Volunteers.Q1.OptTakeBlueprint>
+	<Volunteers.Q1.OptChooseGeneral>选择一位殖民者出任将军</Volunteers.Q1.OptChooseGeneral>
+	<Volunteers.Q1.BlueprintUnlocked>奥托交付了研究图：《义勇军指挥基础》现在可以研究了。</Volunteers.Q1.BlueprintUnlocked>
+	<Volunteers.Q1.GuideTitle>义勇军指挥部</Volunteers.Q1.GuideTitle>
+	<Volunteers.Q1.GuideText>{LEADER} 已就任义勇军将军。薇拉与奥托加入了你的殖民地。
+
+下一步：在研究桌完成《义勇军指挥基础》研究，之后即可建造义勇军指挥部，解锁任务、招募、据点与科技系统。</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.DeadTitle>为时已晚</Volunteers.Q1.DeadTitle>
+	<Volunteers.Q1.DeadText>你们赶到时，战斗已经结束。营地里只剩义勇军的遗体，和来不及被带走的情报。
+
+米莉拉的猎杀队没有留下活口。义勇军剧情线就此中断。</Volunteers.Q1.DeadText>
+	<Volunteers.ChooseLeader.Title>选择义勇军将军</Volunteers.ChooseLeader.Title>
+	<Volunteers.ChooseLeader.Hint>将军将统领本地义勇军防线，随点数积累解锁三档将军能力（增援呼叫/强化增援/全线支援）。请从你的殖民者中选择一人。</Volunteers.ChooseLeader.Hint>
+	<Volunteers.ChooseLeader.Skills>射击 {SHOOTING} / 研究 {RESEARCH}</Volunteers.ChooseLeader.Skills>
+	<Volunteers.ChooseLeader.Confirm>就任将军</Volunteers.ChooseLeader.Confirm>
+	<Volunteers.ChooseLeader.Cancel>再想想</Volunteers.ChooseLeader.Cancel>
 	<Volunteers.Q3.LetterTitle>废墟中的圣歌</Volunteers.Q3.LetterTitle>
 	<Volunteers.Q3.LetterText>逃往天羽教会遗址的难民发来讯息：他们需要一支护卫队。
 
