@@ -41,6 +41,9 @@
 			<li>Volun_Tech_Base</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_VolunHQ"/>
+		</comps>
 	</ThingDef>
 
 </Defs>

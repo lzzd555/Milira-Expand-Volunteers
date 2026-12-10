@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volunteers.OpenHQ>Open volunteer HQ</Volunteers.OpenHQ>
+	<Volunteers.OpenHQDesc>Open the volunteer command system: missions, recruitment, outposts and scrap-tech blueprints.</Volunteers.OpenHQDesc>
+	<Volunteers.Q1.LetterTitle>Distress signal</Volunteers.Q1.LetterTitle>
+	<Volunteers.Q1.LetterText>A faint encrypted signal cuts into your channel — two volunteer members are being hunted by a Milira kill team. They ask anyone willing to reach out.
+
+(Q1 mission lands in a later phase; placeholder letter.)</Volunteers.Q1.LetterText>
+	<Volunteers.Q3.LetterTitle>Hymn in the ruins</Volunteers.Q3.LetterTitle>
+	<Volunteers.Q3.LetterText>Refugees fleeing to the Skyfeathered Church ruins call for an escort.
+
+(Q3 mission lands in a later phase; placeholder letter.)</Volunteers.Q3.LetterText>
+	<Volunteers.Q4.LetterTitle>Before the dawn</Volunteers.Q4.LetterTitle>
+	<Volunteers.Q4.LetterText>The volunteer intelligence network has located a prison fortress. General, it is time.
+
+(Q4 mission lands in a later phase; placeholder letter.)</Volunteers.Q4.LetterText>
+	<Volunteers.HQ.Title>Volunteer Headquarters</Volunteers.HQ.Title>
+	<Volunteers.HQ.Status>Points: {POINTS}    Total earned: {TOTAL}    General tier: {TIER} / 3</Volunteers.HQ.Status>
+	<Volunteers.HQ.TabMissions>Missions</Volunteers.HQ.TabMissions>
+	<Volunteers.HQ.TabRecruit>Recruit</Volunteers.HQ.TabRecruit>
+	<Volunteers.HQ.TabOutposts>Outposts</Volunteers.HQ.TabOutposts>
+	<Volunteers.HQ.TabTech>Tech</Volunteers.HQ.TabTech>
+	<Volunteers.HQ.Missions.Header>Volunteer missions</Volunteers.HQ.Missions.Header>
+	<Volunteers.HQ.Missions.Placeholder>Mission system lands in a later phase: accept missions, earn points on completion.</Volunteers.HQ.Missions.Placeholder>
+	<Volunteers.HQ.Missions.PoolState>Current pool: {COUNT}</Volunteers.HQ.Missions.PoolState>
+	<Volunteers.HQ.Recruit.Header>Recruit volunteers</Volunteers.HQ.Recruit.Header>
+	<Volunteers.HQ.Recruit.Placeholder>Recruitment lands in a later phase: spend points to recruit volunteer soldiers (full colonists).</Volunteers.HQ.Recruit.Placeholder>
+	<Volunteers.HQ.Recruit.ExiledState>Exiled Milira: unlocked at Q4 after point milestones (total {TOTAL}).</Volunteers.HQ.Recruit.ExiledState>
+	<Volunteers.HQ.Outposts.Header>Volunteer outposts</Volunteers.HQ.Outposts.Header>
+	<Volunteers.HQ.Outposts.Placeholder>Outpost system lands in a later phase: hidden world outposts with daily resource output.</Volunteers.HQ.Outposts.Placeholder>
+	<Volunteers.HQ.Outposts.State>Outposts built: {COUNT}</Volunteers.HQ.Outposts.State>
+	<Volunteers.HQ.Tech.Header>Scrap-tech blueprints</Volunteers.HQ.Tech.Header>
+	<Volunteers.HQ.Tech.Placeholder>Blueprint exchange lands in a later phase: spend points on scrap-Milian blueprints from Wrench.</Volunteers.HQ.Tech.Placeholder>
+	<Volunteers.HQ.Tech.State>Blueprints unlocked: {COUNT}</Volunteers.HQ.Tech.State>
+</LanguageData>
