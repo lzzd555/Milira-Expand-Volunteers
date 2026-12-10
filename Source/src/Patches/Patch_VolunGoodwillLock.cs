@@ -47,4 +47,25 @@ public static class Patch_VolunGoodwillLock
             return !IsVolun(__instance);
         }
     }
+
+    [HarmonyPatch(typeof(Faction), nameof(Faction.Notify_GoodwillSituationsChanged))]
+    private static class Faction_Notify_GoodwillSituationsChanged_Patch
+    {
+        private static bool Prefix(Faction __instance, Faction other)
+        {
+            // 好感情境管理器（"共同的敌人"等情境变化）的回调：内部 CheckKindThresholds
+            // 按含情境修正的动态好感重新评级——不看我们钉的 baseGoodwill=100，
+            // 会把 Ally 判回 Neutral 并发"转为中立"信，随后 Pin 又钉回 → 循环弹信。
+            // 义勇军↔玩家的关系 kind 由 PinVolunteerFactionGoodwill 唯一管理，此处拦截。
+            if (IsVolun(__instance) && other != null && other.IsPlayer)
+            {
+                return false;
+            }
+            if (__instance != null && __instance.IsPlayer && IsVolun(other))
+            {
+                return false;
+            }
+            return true;
+        }
+    }
 }
