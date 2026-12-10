@@ -120,6 +120,7 @@
 		<label>volunteer soldier</label>
 		<combatPower>70</combatPower>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<!-- 人类士兵用原版 Outlander 背景池（Volun_Backstory 为空类别会导致生成报错） -->
 		<weaponMoney>200~400</weaponMoney>
 		<weaponTags>
 			<li>Gun</li>

@@ -123,22 +123,24 @@ public static class NpcIdentity
         },
     };
 
-    private static void TryWear(Pawn pawn, string defName)
+    /// <summary>穿戴指定 apparel；返回是否成功（已穿着视为成功）。</summary>
+    private static bool TryWear(Pawn pawn, string defName)
     {
         if (pawn.apparel.WornApparel.Any(a => a.def.defName == defName))
         {
-            return; // 幂等
+            return true; // 幂等
         }
         var def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
         if (def == null)
         {
-            Log.Warning($"[MiliraVolunteers] apparel def not found: {defName}（需要 Milira Race）");
-            return;
+            return false; // 交给 fallback 链
         }
         if (ThingMaker.MakeThing(def) is Apparel apparel)
         {
             pawn.apparel.Wear(apparel, false);
+            return true;
         }
+        return false;
     }
 
     private static readonly Dictionary<string, TraitDef> TraitCache = new();
@@ -227,11 +229,17 @@ public static class NpcIdentity
             }
         }
 
-        // 修女：米莉拉修女服（本体 Milira_SisterDressI/SisterHatI）
+        // 修女：装束两级 fallback——KiiroRace 的修女服套装 → 本体传统服饰+兜帽
         if (profile.IsSister && pawn.apparel != null)
         {
-            TryWear(pawn, "Milira_SisterDressI");
-            TryWear(pawn, "Milira_SisterHatI");
+            if (!TryWear(pawn, "Milira_SisterDressI"))
+            {
+                TryWear(pawn, "Milira_BasicDressI");
+            }
+            if (!TryWear(pawn, "Milira_SisterHatI"))
+            {
+                TryWear(pawn, "Milira_Hood");
+            }
         }
 
         // 修女：创伤 + 永久身份标记（治愈只摘创伤，标记永在，PLAN §2.4）
