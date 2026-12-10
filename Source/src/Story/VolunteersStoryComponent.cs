@@ -229,9 +229,19 @@ public class VolunteersStoryComponent : WorldComponent
             return;
         }
         FactionRelation relation = volun.RelationWith(player);
-        if (relation != null && relation.baseGoodwill != 100)
+        if (relation == null)
+        {
+            return;
+        }
+        if (relation.baseGoodwill != 100)
         {
             relation.baseGoodwill = 100;
+        }
+        // 原版 CheckKindThresholds：goodwill>=75 → Ally；但该检查只在好感变化时触发，
+        // 而好感锁拦截了一切变化 → 关系会卡在初始 Neutral。此处一并钉为 Ally。
+        if (relation.kind != FactionRelationKind.Ally)
+        {
+            relation.kind = FactionRelationKind.Ally;
         }
     }
 

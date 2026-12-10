@@ -123,6 +123,24 @@ public static class NpcIdentity
         },
     };
 
+    private static void TryWear(Pawn pawn, string defName)
+    {
+        if (pawn.apparel.WornApparel.Any(a => a.def.defName == defName))
+        {
+            return; // 幂等
+        }
+        var def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+        if (def == null)
+        {
+            Log.Warning($"[MiliraVolunteers] apparel def not found: {defName}（需要 Milira Race）");
+            return;
+        }
+        if (ThingMaker.MakeThing(def) is Apparel apparel)
+        {
+            pawn.apparel.Wear(apparel, false);
+        }
+    }
+
     private static readonly Dictionary<string, TraitDef> TraitCache = new();
 
     private static TraitDef ResolveTrait(string defName)
@@ -207,6 +225,13 @@ public static class NpcIdentity
                 record.passion = passion;
                 record.xpSinceLastLevel = 0f;
             }
+        }
+
+        // 修女：米莉拉修女服（本体 Milira_SisterDressI/SisterHatI）
+        if (profile.IsSister && pawn.apparel != null)
+        {
+            TryWear(pawn, "Milira_SisterDressI");
+            TryWear(pawn, "Milira_SisterHatI");
         }
 
         // 修女：创伤 + 永久身份标记（治愈只摘创伤，标记永在，PLAN §2.4）
