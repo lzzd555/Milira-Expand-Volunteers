@@ -77,7 +77,7 @@ public class VolunteerSystemComponent : GameComponent
         if (Find.TickManager.TicksGame >= Q1TriggerTicks && Find.Maps.Any(m => m.IsPlayerHome))
         {
             q1LetterSent = true;
-            SendQ1Letter();
+            Q1Rescue.Start(); // PLAN §2.1 Q1：求救信+自动接受任务+遇袭营地 Site 一体启动
         }
     }
 
@@ -134,13 +134,6 @@ public class VolunteerSystemComponent : GameComponent
         q1LetterSent = false;
         q3Triggered = false;
         q4Triggered = false;
-    }
-
-    private static void SendQ1Letter()
-    {
-        TaggedString title = "Volunteers.Q1.LetterTitle".Translate();
-        TaggedString text = "Volunteers.Q1.LetterText".Translate();
-        SendPlaceholderLetter("Q1", title, text);
     }
 
     private static void SendPlaceholderLetter(string debugTag, TaggedString title, TaggedString text)

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Q1 求救信（PLAN §2.5）：ChoiceLetter 双按钮，禁右键误删。 -->
+	<LetterDef>
+		<defName>Volun_Q1Letter</defName>
+		<letterClass>MiliraVolunteers.ChoiceLetter_Q1</letterClass>
+		<color>(204, 155, 125)</color>
+		<flashColor>(255, 155, 95)</flashColor>
+		<flashInterval>16</flashInterval>
+		<bounce>true</bounce>
+		<arriveSound>LetterArrive_BadUrgent</arriveSound>
+		<pauseMode>AnyThreat</pauseMode>
+	</LetterDef>
+
+</Defs>

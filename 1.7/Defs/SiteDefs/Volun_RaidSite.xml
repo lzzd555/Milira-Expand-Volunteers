@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Q1 遇袭营地（PLAN §2.1）：薇拉+奥托被米莉拉小队围攻。
+	     无时限永久有效（不加 quest timeout，Site 世界对象不自动消失）；
+	     敌人固定规模（GenStep 内定），不走威胁点。 -->
+	<SitePartDef ParentName="Outpost">
+		<defName>Volun_RaidSite</defName>
+		<label>ambushed camp</label>
+		<description>A volunteer squad is pinned down under Milira fire.</description>
+		<workerClass>MiliraVolunteers.SitePartWorker_VolunRaidSite</workerClass>
+		<arrivedLetter>Volunteer positions, still under fire. Two of them are still moving.</arrivedLetter>
+		<arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+		<wantsThreatPoints>false</wantsThreatPoints>
+		<minThreatPoints>0</minThreatPoints>
+		<tags Inherit="False"></tags>
+	</SitePartDef>
+
+	<GenStepDef>
+		<defName>Volun_RaidSite</defName>
+		<linkWithSite>Volun_RaidSite</linkWithSite>
+		<order>400</order>
+		<genStep Class="MiliraVolunteers.GenStep_VolunRaidSite" />
+	</GenStepDef>
+
+</Defs>

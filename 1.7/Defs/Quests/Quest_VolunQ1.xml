@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Q1 火线救援（PLAN §2.1）：自动接受任务，由 Q1 落地定时器代码触发
+	    （Q1Rescue.Start → QuestGen.Generate），不进自然任务池。
+	     任务名/描述在 C# 用 Keyed 覆盖以支持双语；此处英文兜底。 -->
+	<QuestScriptDef>
+		<defName>Volun_Q1_Rescue</defName>
+		<rootSelectionWeight>0</rootSelectionWeight>
+		<randomlySelectable>false</randomlySelectable>
+		<autoAccept>true</autoAccept>
+		<sendAvailableLetter>false</sendAvailableLetter>
+		<epic>false</epic>
+		<questNameRules>
+			<rulesStrings>
+				<li>questName->Fireline Rescue</li>
+			</rulesStrings>
+		</questNameRules>
+		<questDescriptionRules>
+			<rulesStrings>
+				<li>questDescription->A volunteer squad is pinned down by Milira combat units nearby. Reach the camp and save the survivors.</li>
+			</rulesStrings>
+		</questDescriptionRules>
+		<root Class="MiliraVolunteers.QuestNode_Root_VolunRescue" />
+	</QuestScriptDef>
+
+</Defs>

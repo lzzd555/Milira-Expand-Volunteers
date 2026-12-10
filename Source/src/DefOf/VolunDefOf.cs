@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace MiliraVolunteers;
@@ -34,6 +35,11 @@ public static class VolunDefOf
     public static ResearchProjectDef Volun_Tech_Scrap3;
     public static ResearchProjectDef Volun_Tech_Scrap4;
     public static ResearchProjectDef Volun_Tech_Scrap5;
+
+    // Quest / Site / Letter
+    public static QuestScriptDef Volun_Q1_Rescue;
+    public static SitePartDef Volun_RaidSite;
+    public static LetterDef Volun_Q1Letter;
 
     static VolunDefOf()
     {

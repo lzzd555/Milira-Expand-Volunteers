@@ -2,10 +2,18 @@
 <LanguageData>
 	<Volunteers.OpenHQ>Open volunteer HQ</Volunteers.OpenHQ>
 	<Volunteers.OpenHQDesc>Open the volunteer command system: missions, recruitment, outposts and scrap-tech blueprints.</Volunteers.OpenHQDesc>
-	<Volunteers.Q1.LetterTitle>Distress signal</Volunteers.Q1.LetterTitle>
-	<Volunteers.Q1.LetterText>A faint encrypted signal cuts into your channel — two volunteer members are being hunted by a Milira kill team. They ask anyone willing to reach out.
+	<Volunteers.Q1.LetterTitle>Volunteer distress signal</Volunteers.Q1.LetterTitle>
+	<Volunteers.Q1.LetterText>A faint encrypted signal cuts into your channel: "...Grayfinch here, and Wrench — a Milira kill team has our scent and our ammo won't last. Anyone nearby, please respond..."
 
-(Q1 mission lands in a later phase; placeholder letter.)</Volunteers.Q1.LetterText>
+The source pins to an ambushed camp. The intel these two carry may matter more than their lives.</Volunteers.Q1.LetterText>
+	<Volunteers.Q1.QuestName>Fireline Rescue</Volunteers.Q1.QuestName>
+	<Volunteers.Q1.QuestDesc>Two volunteers — "Grayfinch" and "Wrench" — are pinned down by Milira combat units in a nearby camp. They ask anyone willing to reach out. The camp does not expire, but their ammunition will not last.</Volunteers.Q1.QuestDesc>
+	<Volunteers.Q1.JumpToSite>Mark the ambushed camp</Volunteers.Q1.JumpToSite>
+	<Volunteers.Q1.Postpone>Deal with it later</Volunteers.Q1.Postpone>
+	<Volunteers.Q1.WonTitle>Camp retaken</Volunteers.Q1.WonTitle>
+	<Volunteers.Q1.WonText>The Milira kill team has been driven off and the camp has gone quiet. The surviving volunteers are walking toward you.
+
+(Closing scene lands in the next phase.)</Volunteers.Q1.WonText>
 	<Volunteers.Q3.LetterTitle>Hymn in the ruins</Volunteers.Q3.LetterTitle>
 	<Volunteers.Q3.LetterText>Refugees fleeing to the Skyfeathered Church ruins call for an escort.
 
