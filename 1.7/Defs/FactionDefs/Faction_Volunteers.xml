@@ -2,7 +2,7 @@
 <Defs>
 
 	<!-- 义勇军：世界观上无势力限制的群众自卫组织；游戏内独立友好阵营
-	     无定居点 + 对玩家恒定 100 好感（好感锁见 Source/src/Patches/Patch_VolunGoodwillLock.cs） -->
+	     无定居点 + 对玩家恒定 100 好感（1.7 FactionDef 无初始好感字段：好感由 StoryComponent 每 2500 tick 钉 100，变化拦截见 Patch_VolunGoodwillLock.cs） -->
 	<FactionDef>
 		<defName>Volun_Faction</defName>
 		<label>volunteer army</label>
@@ -14,26 +14,16 @@
 		<maxCountAtGameStart>1</maxCountAtGameStart>
 		<settlementGenerationWeight>0</settlementGenerationWeight>
 		<naturalEnemy>false</naturalEnemy>
-		<playerInitialGoodwill>100~100</playerInitialGoodwill>
 		<allowedArrivalTemperatureRange>-55~70</allowedArrivalTemperatureRange>
-		<apparelStuffFilterChance>0.5</apparelStuffFilterChance>
-		<backstoryCategories>
-			<li>Volun_Backstory</li>
-		</backstoryCategories>
-		<raidAgeSettings>
-			<li>
-				<minAge>18</minAge>
-			</li>
-		</raidAgeSettings>
 		<pawnGroupMakers>
 			<li>
 				<kindDef>Combat</kindDef>
 				<options>
-					<li>Volun_Soldier</li>
+					<Volun_Soldier>1</Volun_Soldier>
 				</options>
 			</li>
 		</pawnGroupMakers>
-		<settlementTexture>World/WorldObjects/DefaultSettlement</settlementTexture>
+		<settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
 	</FactionDef>
 
 </Defs>

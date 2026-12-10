@@ -51,6 +51,7 @@
 		<combatPower>90</combatPower>
 		<fixedGender>Female</fixedGender>
 		<apparelRequired>
+			<li>Volun_Apparel_GunnerCoat</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">Apparel_FlakVest</li>
 		</apparelRequired>
 		<weaponMoney>300~500</weaponMoney>
@@ -71,6 +72,9 @@
 		<label>volunteer engineer</label>
 		<combatPower>60</combatPower>
 		<fixedGender>Male</fixedGender>
+		<apparelRequired>
+			<li>Volun_Apparel_MechanicCoat</li>
+		</apparelRequired>
 		<weaponMoney>100~200</weaponMoney>
 		<weaponTags>
 			<li>GunLight</li>

@@ -13,6 +13,10 @@ public static class VolunDefOf
     public static PawnKindDef Volun_Soldier;
     public static PawnKindDef Volun_ExiledMilira;
 
+    // Apparel
+    public static ThingDef Volun_Apparel_GunnerCoat;
+    public static ThingDef Volun_Apparel_MechanicCoat;
+
     // Hediffs
     public static HediffDef Volun_Marker_Sister;
     public static HediffDef Volun_UnforgettablePast;

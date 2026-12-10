@@ -41,10 +41,6 @@
 			<li>Volun_Tech_Base</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
-		<leaveResourcesWhenDeconstructed>true</leaveResourcesWhenDeconstructed>
-		<filth>
-			<filthSound>Filth_RubbleRock</filthSound>
-		</filth>
 	</ThingDef>
 
 </Defs>

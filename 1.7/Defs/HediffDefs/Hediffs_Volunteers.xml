@@ -48,7 +48,6 @@
 		<description>Bound by a scrap-net. Cannot move.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
-		<displayPriority>50</displayPriority>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
 				<disappearsAfterTicks>300</disappearsAfterTicks>

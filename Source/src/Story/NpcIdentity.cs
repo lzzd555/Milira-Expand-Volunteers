@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MiliraVolunteers;
@@ -27,6 +28,9 @@ public static class NpcIdentity
         // (技能, 基础等级, 激情)
         public List<(SkillDef skill, int level, Passion passion)> Skills;
         public bool IsSister;
+        public BodyTypeDef BodyType;
+        public string ApparelDefName;
+        public Color ApparelColor;
     }
 
     private static readonly Dictionary<string, NpcProfile> Profiles = new()
@@ -56,6 +60,9 @@ public static class NpcIdentity
                 (SkillDefOf.Artistic, 1, Passion.None),
                 (SkillDefOf.Social, 0, Passion.None),
             },
+            BodyType = BodyTypeDefOf.Female,
+            ApparelDefName = "Volun_Apparel_GunnerCoat",
+            ApparelColor = new Color(0.455f, 0.490f, 0.443f),
         },
         [ResearcherTag] = new NpcProfile
         {
@@ -82,6 +89,9 @@ public static class NpcIdentity
                 (SkillDefOf.Plants, 1, Passion.None),
                 (SkillDefOf.Animals, 1, Passion.None),
             },
+            BodyType = BodyTypeDefOf.Male,
+            ApparelDefName = "Volun_Apparel_MechanicCoat",
+            ApparelColor = new Color(0.569f, 0.510f, 0.459f),
         },
         [SisterTag] = new NpcProfile
         {
@@ -154,8 +164,15 @@ public static class NpcIdentity
         // 固定姓名
         pawn.Name = new NameTriple(profile.First, profile.Nick, profile.Last);
 
-        // 固定性别（防止极端情况下的随机覆盖）
+        // 固定性别与体型（防止随机生成体型与专属贴图不匹配）
         pawn.gender = profile.Gender;
+        if (pawn.story != null && profile.BodyType != null)
+        {
+            pawn.story.bodyType = profile.BodyType;
+        }
+
+        // 专属外套（幂等配发与封面配色染色）
+        EnsureSignatureApparel(pawn, profile);
 
         // 固定特性：清空后逐一授予（§2.4 表，defName 按名解析+静态缓存）
         if (pawn.story?.traits != null)
@@ -198,6 +215,35 @@ public static class NpcIdentity
             {
                 pawn.health.AddHediff(VolunDefOf.Volun_Marker_Sister);
             }
+        }
+    }
+
+    private static void EnsureSignatureApparel(Pawn pawn, NpcProfile profile)
+    {
+        if (pawn.apparel == null || string.IsNullOrEmpty(profile.ApparelDefName))
+        {
+            return;
+        }
+        ThingDef apparelDef = DefDatabase<ThingDef>.GetNamedSilentFail(profile.ApparelDefName);
+        if (apparelDef == null)
+        {
+            return;
+        }
+
+        Apparel worn = pawn.apparel.WornApparel?.Find(a => a.def == apparelDef);
+        if (worn == null)
+        {
+            worn = ThingMaker.MakeThing(apparelDef, ThingDefOf.Cloth) as Apparel;
+            if (worn == null)
+            {
+                return;
+            }
+            worn.SetColor(profile.ApparelColor, reportFailure: false);
+            pawn.apparel.Wear(worn, dropReplacedApparel: false, locked: false);
+        }
+        else
+        {
+            worn.SetColor(profile.ApparelColor, reportFailure: false);
         }
     }
 }

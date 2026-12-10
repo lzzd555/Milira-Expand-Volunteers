@@ -60,6 +60,7 @@ public class VolunteersStoryComponent : WorldComponent
         {
             nextProtectTick = Find.TickManager.TicksGame + ProtectIntervalTicks;
             ProtectRegisteredStoryNpcsFromGc();
+            PinVolunteerFactionGoodwill();
         }
     }
 
@@ -206,6 +207,30 @@ public class VolunteersStoryComponent : WorldComponent
                 continue; // 天然 critical（Colonist/Spawned），无需重申
             }
             ForceKeepStoryNpc(pawn);
+        }
+    }
+
+    /// <summary>
+    /// 义勇军对玩家好感恒定 100（PLAN §2.2）。1.7 FactionDef 无 playerInitialGoodwill 字段，
+    /// 变化已被 Patch_VolunGoodwillLock 拦截，此处只负责把初始/异常值钉回 100
+    /// 1.7 运行时好感 = baseGoodwill + 情境修正；直接字段赋值绕过 TryAffectGoodwillWith 避免自我拦截。
+    /// </summary>
+    private static void PinVolunteerFactionGoodwill()
+    {
+        Faction player = Faction.OfPlayer;
+        if (player == null)
+        {
+            return;
+        }
+        Faction volun = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
+        if (volun == null)
+        {
+            return;
+        }
+        FactionRelation relation = volun.RelationWith(player);
+        if (relation != null && relation.baseGoodwill != 100)
+        {
+            relation.baseGoodwill = 100;
         }
     }
 
