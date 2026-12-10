@@ -60,6 +60,11 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Values.Look(ref q4Triggered, "q4Triggered");
         Scribe_Collections.Look(ref outposts, "outposts", LookMode.Deep);
         Scribe_Collections.Look(ref unlockedResearches, "unlockedResearches", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            // 静态锁在每次启动时重新注入，读档后重放已解锁项（PLAN §3.1 剧情调度）
+            ResearchGate.ReplayUnlocked(unlockedResearches);
+        }
     }
 
     public override void GameComponentTick()

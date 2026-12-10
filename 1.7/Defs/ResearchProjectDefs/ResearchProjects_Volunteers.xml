@@ -76,4 +76,19 @@
 		</prerequisites>
 	</ResearchProjectDef>
 
+	<!-- 哑锁定项目：自环前置 → PrerequisitesCompleted 永 false，自身不可研究。
+	     作为六条 Volun 研究的动态前置（ResearchGate 注入）：
+	     Q1 研究图移除 Base 的锁定（P4）；科技页蓝图移除 Scrap 系锁定（P6）。 -->
+	<ResearchProjectDef>
+		<defName>Volun_Tech_Locked</defName>
+		<label>sealed blueprints</label>
+		<description>Sealed volunteer blueprints. They will be unsealed when the time is right.</description>
+		<techLevel>Transcendent</techLevel>
+		<baseCost>1</baseCost>
+		<tab>Main</tab>
+		<prerequisites>
+			<li>Volun_Tech_Locked</li>
+		</prerequisites>
+	</ResearchProjectDef>
+
 </Defs>
