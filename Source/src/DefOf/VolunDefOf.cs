@@ -36,10 +36,11 @@ public static class VolunDefOf
     public static ResearchProjectDef Volun_Tech_Scrap4;
     public static ResearchProjectDef Volun_Tech_Scrap5;
 
-    // Quest / Site / Letter
+    // Quest / Site / Letter / Prefab
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;
     public static LetterDef Volun_Q1Letter;
+    public static PrefabDef Volun_RaidCamp;
 
     static VolunDefOf()
     {

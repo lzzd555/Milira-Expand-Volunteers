@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Q1 遇袭营地固定布局（用户方案：PrefabDef 建筑固定，地形随生物群系）。
+	     叙事：义勇军依托沙袋弧形阵地向北防守，北面正中被撕开缺口——米莉拉从缺口涌入。
+	     坐标 (x, 0, z)：x 0-23 东西，z 0 北 / 19 南；薇拉奥托站位于 (9,5)/(14,5)（GenStep 代码落位）。
+	     尸体无法进 prefab（pawn 非 thing 布局项），由 GenStep 生成两名 Volun_Soldier 后 Kill 留尸。 -->
+	<PrefabDef>
+		<defName>Volun_RaidCamp</defName>
+		<size>(24,20)</size>
+		<things>
+			<!-- 主防线（z=2）：x 5~18，中间 x 10~11 缺口（被突破处） -->
+			<Barricade>
+				<rects>
+					<li>(5,2,9,2)</li>
+					<li>(12,2,18,2)</li>
+				</rects>
+				<stuff>Steel</stuff>
+				<hp>100</hp>
+			</Barricade>
+			<!-- 两翼斜收（z=3~6） -->
+			<Barricade>
+				<rects>
+					<li>(3,3,4,3)</li>
+					<li>(19,3,20,3)</li>
+					<li>(2,4,2,6)</li>
+					<li>(21,4,21,6)</li>
+				</rects>
+				<stuff>Steel</stuff>
+				<hp>110</hp>
+			</Barricade>
+			<!-- 阵亡者遗落的武器（残破） -->
+			<Gun_BoltActionRifle>
+				<position>(6,0,5)</position>
+				<hp>35</hp>
+			</Gun_BoltActionRifle>
+			<Gun_Revolver>
+				<position>(16,0,6)</position>
+				<hp>55</hp>
+			</Gun_Revolver>
+			<!-- 阵内钢渣/杂物 -->
+			<ChunkSlagSteel>
+				<position>(4,0,7)</position>
+			</ChunkSlagSteel>
+			<ChunkSlagSteel>
+				<position>(19,0,7)</position>
+			</ChunkSlagSteel>
+			<!-- 北面缺口外的破口杂物 -->
+			<ChunkSlagSteel>
+				<position>(10,0,0)</position>
+			</ChunkSlagSteel>
+			<ChunkSlagSteel>
+				<position>(11,0,1)</position>
+			</ChunkSlagSteel>
+			<!-- 撤退路线上遗落的医疗包 -->
+			<MedicineIndustrial>
+				<position>(10,0,13)</position>
+				<hp>60</hp>
+			</MedicineIndustrial>
+			<!-- 血迹（阵地内外） -->
+			<Filth_Blood>
+				<position>(8,0,3)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(12,0,4)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(11,0,6)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(7,0,6)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(15,0,3)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(8,0,12)</position>
+			</Filth_Blood>
+			<Filth_Blood>
+				<position>(14,0,13)</position>
+			</Filth_Blood>
+		</things>
+	</PrefabDef>
+
+</Defs>

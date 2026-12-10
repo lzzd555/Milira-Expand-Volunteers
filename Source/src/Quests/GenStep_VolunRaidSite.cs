@@ -8,13 +8,20 @@ using Verse.AI.Group;
 namespace MiliraVolunteers;
 
 /// <summary>
-/// Q1 遇袭营地内容生成（PLAN §2.1）：薇拉+奥托落图（规范4：先 RemovePawn）+ 武装，
-/// 米莉拉 Combat 组围攻（LordJob_AssaultThings）。幂等：战斗已结束/二人已入队则不再生成。
+/// Q1 遇袭营地内容生成（PLAN §2.1 + 用户定制：PrefabDef 固定布局）：
+/// 放置 Volun_RaidCamp 预制阵地（沙袋弧形防线+战斗痕迹）→ 薇拉+奥托落图（规范4）+ 武装
+/// → 阵亡者尸体（叙事：缺口处两名义勇军士兵）→ 米莉拉 Combat 组从北面缺口外涌入围攻。
+/// 幂等：战斗已结束/二人已入队则只放空营地（不放敌人）。
 /// </summary>
 public class GenStep_VolunRaidSite : GenStep
 {
     // 固定围攻强度（Q1 为开局第 2 天剧情，不随威胁点膨胀）
     private const float AssaultPoints = 450f;
+
+    // 预制阵地局部坐标（相对锚点，North 朝向；锚点=prefab 中心）
+    private static readonly IntVec3 GunnerSpot = new(9, 0, 5);
+    private static readonly IntVec3 ResearcherSpot = new(14, 0, 5);
+    private static readonly IntVec3[] CorpseSpots = { new(9, 0, 1), new(12, 0, 2) };
 
     public override int SeedPart => 761234501;
 
@@ -25,7 +32,15 @@ public class GenStep_VolunRaidSite : GenStep
         {
             return;
         }
-        // 战斗已胜利（含图重建场景）→ 空营地
+
+        // 固定布局：地图中心附近找可放置锚点（地形边缘/水域等场景偏移重试）
+        if (!TryPlaceCampPrefab(map, out IntVec3 anchor))
+        {
+            Log.Warning("[MiliraVolunteers] failed to place Volun_RaidCamp prefab — falling back without it");
+            anchor = map.Center;
+        }
+
+        // 战斗已胜利（含图重建场景）→ 只留空营地
         if (story.GetFlag(StoryFlags.Q1Stage) >= 3)
         {
             return;
@@ -44,10 +59,10 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
-        IntVec3 center = map.Center;
-        SpawnStoryNpc(map, gunner, center, 8);
-        SpawnStoryNpc(map, researcher, center, 8);
+        SpawnStoryNpc(map, gunner, LocalToWorld(anchor, GunnerSpot));
+        SpawnStoryNpc(map, researcher, LocalToWorld(anchor, ResearcherSpot));
         GiveBattleLoadout(gunner, researcher);
+        SpawnFallenSoldiers(map, anchor);
 
         Faction milira = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction"));
         if (milira == null)
@@ -71,9 +86,10 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
+        // 敌人从阵地北面（缺口方向）外围涌入
         foreach (Pawn enemy in enemies)
         {
-            IntVec3 cell = CellFinder.RandomClosewalkCellNear(center, map, 32, c => c.Standable(map));
+            IntVec3 cell = FindEnemyCell(map, anchor);
             GenSpawn.Spawn(enemy, cell, map);
         }
 
@@ -84,8 +100,61 @@ public class GenStep_VolunRaidSite : GenStep
         story.SetFlag(StoryFlags.Q1Stage, 2);
     }
 
+    /// <summary>prefab 局部坐标 → 世界坐标（SpawnPrefab 的 pos 为中心，root=左下角=中心-size/2）。</summary>
+    private static IntVec3 LocalToWorld(IntVec3 anchor, IntVec3 local)
+    {
+        PrefabDef prefab = VolunDefOf.Volun_RaidCamp;
+        IntVec3 half = new(prefab.size.x / 2, 0, prefab.size.z / 2);
+        return anchor + (local - half);
+    }
+
+    /// <summary>中心锚点 + 螺旋偏移重试，要求 prefab 区域可放置且锚点邻域可站人。</summary>
+    private static bool TryPlaceCampPrefab(Map map, out IntVec3 anchor)
+    {
+        PrefabDef prefab = VolunDefOf.Volun_RaidCamp;
+        if (prefab == null)
+        {
+            anchor = IntVec3.Invalid;
+            return false;
+        }
+        IntVec3 center = map.Center;
+        var candidates = new List<IntVec3> { center };
+        for (int ring = 6; ring <= 30; ring += 6)
+        {
+            candidates.Add(center + new IntVec3(ring, 0, 0));
+            candidates.Add(center + new IntVec3(-ring, 0, 0));
+            candidates.Add(center + new IntVec3(0, 0, ring));
+            candidates.Add(center + new IntVec3(0, 0, -ring));
+        }
+        foreach (IntVec3 pos in candidates)
+        {
+            if (PrefabUtility.CanSpawnPrefab(prefab, map, pos, Rot4.North))
+            {
+                PrefabUtility.SpawnPrefab(prefab, map, pos, Rot4.North);
+                anchor = pos;
+                return true;
+            }
+        }
+        anchor = IntVec3.Invalid;
+        return false;
+    }
+
+    /// <summary>敌人生成格：阵地北面外围（锚点 z-25~-15），可站立。</summary>
+    private static IntVec3 FindEnemyCell(Map map, IntVec3 anchor)
+    {
+        for (int attempt = 0; attempt < 60; attempt++)
+        {
+            IntVec3 candidate = anchor + new IntVec3(Rand.RangeInclusive(-14, 14), 0, Rand.RangeInclusive(-25, -15));
+            if (candidate.InBounds(map) && candidate.Standable(map))
+            {
+                return candidate;
+            }
+        }
+        return CellFinder.RandomClosewalkCellNear(anchor, map, 25);
+    }
+
     /// <summary>世界 pawn 落图（PLAN §3.2 规范4：Spawn 前必须 RemovePawn，防双重持有）。</summary>
-    private static void SpawnStoryNpc(Map map, Pawn pawn, IntVec3 near, int radius)
+    private static void SpawnStoryNpc(Map map, Pawn pawn, IntVec3 cell)
     {
         if (pawn.Spawned)
         {
@@ -95,7 +164,10 @@ public class GenStep_VolunRaidSite : GenStep
         {
             Find.WorldPawns.RemovePawn(pawn);
         }
-        IntVec3 cell = CellFinder.RandomClosewalkCellNear(near, map, radius);
+        if (!cell.Standable(map))
+        {
+            cell = CellFinder.RandomClosewalkCellNear(cell, map, 6);
+        }
         GenSpawn.Spawn(pawn, cell, map);
     }
 
@@ -120,5 +192,46 @@ public class GenStep_VolunRaidSite : GenStep
         }
         ThingWithComps weapon = (ThingWithComps)ThingMaker.MakeThing(def);
         pawn.equipment.AddEquipment(weapon);
+    }
+
+    /// <summary>阵亡者叙事：缺口处两名义勇军士兵遗体（生成后即 Kill，尸体与随身装备留在原地）。</summary>
+    private static void SpawnFallenSoldiers(Map map, IntVec3 anchor)
+    {
+        Faction volun = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
+        if (volun == null)
+        {
+            return;
+        }
+        foreach (IntVec3 spot in CorpseSpots)
+        {
+            PawnKindDef kind = VolunDefOf.Volun_Soldier;
+            if (kind == null)
+            {
+                return;
+            }
+            var request = new PawnGenerationRequest(kind, volun, PawnGenerationContext.NonPlayer, map.Tile)
+            {
+                ForceGenerateNewPawn = true,
+                AllowDead = false,
+                AllowDowned = false,
+                DontGiveWeapon = true,
+            };
+            Pawn fallen;
+            try
+            {
+                fallen = PawnGenerator.GeneratePawn(request);
+            }
+            catch
+            {
+                continue; // 氛围件，失败即跳过
+            }
+            IntVec3 cell = LocalToWorld(anchor, spot);
+            if (!cell.InBounds(map) || !cell.Standable(map))
+            {
+                cell = CellFinder.RandomClosewalkCellNear(anchor, map, 10);
+            }
+            GenSpawn.Spawn(fallen, cell, map);
+            fallen.Kill(null);
+        }
     }
 }
