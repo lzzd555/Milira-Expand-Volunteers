@@ -58,6 +58,9 @@
 		<weaponTags>
 			<li>GunHeavy</li>
 		</weaponTags>
+		<backstoryCategories>
+			<li>Volun_StoryNpc</li>
+		</backstoryCategories>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_GunnerChild</li>
 		</fixedChildBackstories>
@@ -79,6 +82,9 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
+		<backstoryCategories>
+			<li>Volun_StoryNpc</li>
+		</backstoryCategories>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_ResearcherChild</li>
 		</fixedChildBackstories>
@@ -97,6 +103,9 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
+		<backstoryCategories>
+			<li>Volun_StoryNpc</li>
+		</backstoryCategories>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_SisterChild</li>
 		</fixedChildBackstories>

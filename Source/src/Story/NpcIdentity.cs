@@ -185,6 +185,11 @@ public static class NpcIdentity
                 {
                     pawn.story.traits.GainTrait(new Trait(def, degree, true));
                 }
+                else if (defName == "Xenophile")
+                {
+                    // Ideology DLC 未启用时的优雅降级：跳过亲外主义，其余特性照给
+                    Log.Warning("[MiliraVolunteers] Xenophile (Ideology DLC) not found — sister keeps other traits.");
+                }
                 else
                 {
                     Log.Error($"[MiliraVolunteers] trait def not found: {defName}");

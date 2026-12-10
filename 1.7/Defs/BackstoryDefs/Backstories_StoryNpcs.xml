@@ -5,7 +5,9 @@
 		<workDisables></workDisables>
 		<bodyTypeFemale>Female</bodyTypeFemale>
 		<bodyTypeMale>Male</bodyTypeMale>
-		<spawnCategories></spawnCategories>
+		<spawnCategories>
+			<li>Volun_StoryNpc</li>
+		</spawnCategories>
 	</AlienRace.AlienBackstoryDef>
 
 	<AlienRace.AlienBackstoryDef ParentName="Volun_StoryBase">
