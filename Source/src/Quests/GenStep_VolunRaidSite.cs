@@ -18,8 +18,8 @@ public class GenStep_VolunRaidSite : GenStep
     // 固定围攻强度（Q1 为开局第 2 天剧情，不随威胁点膨胀）
     private const float AssaultPoints = 450f;
 
-    // 敌军待机时长（进图后多少 tick 才总攻；1200=20 秒，给玩家布阵先手的窗口）
-    private const int AssaultDelayTicks = 1200;
+    // 敌军待机时长（进图后多少 tick 才总攻；7200=120 秒，给玩家布阵先手的窗口）
+    private const int AssaultDelayTicks = 7200;
 
     // 预制阵地局部坐标（相对锚点，North 朝向；锚点=prefab 中心）
     private static readonly IntVec3 GunnerSpot = new(9, 0, 5);
