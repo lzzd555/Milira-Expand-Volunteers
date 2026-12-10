@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<Volun_Tech_Base.label>义勇军指挥基础</Volun_Tech_Base.label>
+	<Volun_Tech_Base.description>扳手的信里夹着搭建一座像样指挥部所需的全部知识：规划桌、信号桅杆，还有把防线共同守住的那份信任。</Volun_Tech_Base.description>
+
+	<Volun_Tech_Scrap1.label>废品米莉安</Volun_Tech_Scrap1.label>
+	<Volun_Tech_Scrap1.description>把扳手那半册手册用在战场回收件上。破旧废品与废品米莉安：便宜、脆弱，却可以无限补充。</Volun_Tech_Scrap1.description>
+
+	<Volun_Tech_Scrap2.label>猎手废品</Volun_Tech_Scrap2.label>
+	<Volun_Tech_Scrap2.description>用回收件拼装的作战平台：钩索废品把远处的敌人拽到面前，捕网废品把一整片区域钉在原地。</Volun_Tech_Scrap2.description>
+
+	<Volun_Tech_Scrap3.label>米莉安护卫</Volun_Tech_Scrap3.label>
+	<Volun_Tech_Scrap3.description>保镖废品会抱起敌人丢到别处响亮地砸落；死侍废品纵身跃出，用环状巨石把目标困在中间。</Volun_Tech_Scrap3.description>
+
+	<Volun_Tech_Scrap4.label>米莉安爆破手</Volun_Tech_Scrap4.label>
+	<Volun_Tech_Scrap4.description>战场饱和布雷：在圆形区域内撒满不稳定的废品地雷，并在友军踏进去之前自行消失。</Volun_Tech_Scrap4.description>
+
+	<Volun_Tech_Scrap5.label>米莉安甲胄骑兵</Volun_Tech_Scrap5.label>
+	<Volun_Tech_Scrap5.description>动能冲撞系统：甲胄骑兵废品在移动中积蓄动量，再把它原样还成钝击之力。</Volun_Tech_Scrap5.description>
+
+	<Volun_Tech_Locked.label>封存的蓝图</Volun_Tech_Locked.label>
+	<Volun_Tech_Locked.description>封存起来的义勇军蓝图。时机成熟之时，它们自会开封。</Volun_Tech_Locked.description>
+
+</LanguageData>
