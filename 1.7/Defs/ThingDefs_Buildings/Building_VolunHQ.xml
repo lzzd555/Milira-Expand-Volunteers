@@ -11,14 +11,14 @@
 		<thingClass>Building</thingClass>
 		<category>Building</category>
 		<graphicData>
-			<texPath>Things/Building/Misc/CommsConsole</texPath>
+			<texPath>Volun/HQ</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>(3,3)</drawSize>
 			<damageData>
 				<rect>(0.05,0.1,0.9,0.85)</rect>
 			</damageData>
 		</graphicData>
-		<uiIconPath>Things/Building/Misc/CommsConsole</uiIconPath>
+		<uiIconPath>Volun/HQ</uiIconPath>
 		<size>(3,3)</size>
 		<passability>Impassable</passability>
 		<castEdgeShadows>true</castEdgeShadows>

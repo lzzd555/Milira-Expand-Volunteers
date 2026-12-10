@@ -61,6 +61,7 @@ public class VolunteersStoryComponent : WorldComponent
             nextProtectTick = Find.TickManager.TicksGame + ProtectIntervalTicks;
             ProtectRegisteredStoryNpcsFromGc();
             PinVolunteerFactionGoodwill();
+            SetMiliraFactionPermanentEnemy();
         }
     }
 
@@ -231,6 +232,20 @@ public class VolunteersStoryComponent : WorldComponent
         if (relation != null && relation.baseGoodwill != 100)
         {
             relation.baseGoodwill = 100;
+        }
+    }
+
+    /// <summary>
+    /// 卡利多对地面所有派系宣战（PLAN §1.1 ④）。不能用 XML patch：本体组件直接读写
+    /// Milira_Faction.permanentEnemyToEveryoneExcept 列表，替换节点会 NRE；
+    /// 此处运行时设 permanentEnemy=true（幂等），不触碰本体的 Except 列表。
+    /// </summary>
+    private static void SetMiliraFactionPermanentEnemy()
+    {
+        FactionDef miliraDef = DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction");
+        if (miliraDef != null && !miliraDef.permanentEnemy)
+        {
+            miliraDef.permanentEnemy = true;
         }
     }
 

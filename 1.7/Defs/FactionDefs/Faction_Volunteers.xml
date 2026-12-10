@@ -6,6 +6,7 @@
 	<FactionDef>
 		<defName>Volun_Faction</defName>
 		<label>volunteer army</label>
+		<fixedName>义勇军</fixedName>
 		<description>A grassroots self-defense network of ground dwellers who took up arms after the purge. Bound by no banner, they answer to whoever shares the front line against Caledo.</description>
 		<pawnSingular>volunteer</pawnSingular>
 		<pawnsPlural>volunteers</pawnsPlural>
