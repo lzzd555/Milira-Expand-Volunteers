@@ -18,6 +18,9 @@ public class GenStep_VolunRaidSite : GenStep
     // 固定围攻强度（Q1 为开局第 2 天剧情，不随威胁点膨胀）
     private const float AssaultPoints = 450f;
 
+    // 敌军待机时长（进图后多少 tick 才总攻；1200=20 秒，给玩家布阵先手的窗口）
+    private const int AssaultDelayTicks = 1200;
+
     // 预制阵地局部坐标（相对锚点，North 朝向；锚点=prefab 中心）
     private static readonly IntVec3 GunnerSpot = new(9, 0, 5);
     private static readonly IntVec3 ResearcherSpot = new(14, 0, 5);
@@ -86,15 +89,20 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
-        // 敌人从阵地北面（缺口方向）外围涌入
+        // 敌人在阵地北面（缺口方向）外围集结待机，AssaultDelayTicks 后总攻
+        IntVec3 staging = anchor + new IntVec3(0, 0, -22);
         foreach (Pawn enemy in enemies)
         {
-            IntVec3 cell = FindEnemyCell(map, anchor);
+            IntVec3 cell = FindEnemyCell(map, staging);
             GenSpawn.Spawn(enemy, cell, map);
         }
 
-        // 围攻二人（玩家参战后自动与袭击者敌对）
-        var lordJob = new LordJob_AssaultThings(milira, new List<Thing> { gunner, researcher });
+        // 两段式 AI（用户定制）：待机集结 → 定时总攻二人；玩家先手时待机单位会还击
+        var lordJob = new LordJob_VolunTimedAssault(
+            milira,
+            new List<Thing> { gunner, researcher },
+            staging,
+            AssaultDelayTicks);
         LordMaker.MakeNewLord(milira, lordJob, map, enemies);
 
         story.SetFlag(StoryFlags.Q1Stage, 2);
@@ -139,18 +147,18 @@ public class GenStep_VolunRaidSite : GenStep
         return false;
     }
 
-    /// <summary>敌人生成格：阵地北面外围（锚点 z-25~-15），可站立。</summary>
-    private static IntVec3 FindEnemyCell(Map map, IntVec3 anchor)
+    /// <summary>敌人生成格：集结点周边（±8 格），可站立。</summary>
+    private static IntVec3 FindEnemyCell(Map map, IntVec3 staging)
     {
         for (int attempt = 0; attempt < 60; attempt++)
         {
-            IntVec3 candidate = anchor + new IntVec3(Rand.RangeInclusive(-14, 14), 0, Rand.RangeInclusive(-25, -15));
+            IntVec3 candidate = staging + new IntVec3(Rand.RangeInclusive(-8, 8), 0, Rand.RangeInclusive(-8, 8));
             if (candidate.InBounds(map) && candidate.Standable(map))
             {
                 return candidate;
             }
         }
-        return CellFinder.RandomClosewalkCellNear(anchor, map, 25);
+        return CellFinder.RandomClosewalkCellNear(staging, map, 10);
     }
 
     /// <summary>世界 pawn 落图（PLAN §3.2 规范4：Spawn 前必须 RemovePawn，防双重持有）。</summary>
