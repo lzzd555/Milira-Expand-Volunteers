@@ -11,7 +11,7 @@
 		<everCurableByItem>false</everCurableByItem>
 	</HediffDef>
 
-	<!-- 不堪回首的过去（创伤）：禁社交（P3 patch）+ 恐惧检测（P4 comp 挂载） -->
+	<!-- 不堪回首的过去（创伤）：禁社交（P3 patch）+ 恐惧检测（下方 comp） -->
 	<HediffDef>
 		<defName>Volun_UnforgettablePast</defName>
 		<label>unforgettable past</label>
@@ -21,6 +21,14 @@
 		<isBad>true</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
+		<comps>
+			<!-- 恐惧扫描（PLAN §2.4）：250tick 扫半径5格米莉拉/米莉安 → 15%/次触发恐惧崩溃；治愈摘除即失效 -->
+			<li Class="MiliraVolunteers.HediffCompProperties_FearOfMilira">
+				<scanIntervalTicks>250</scanIntervalTicks>
+				<radius>5</radius>
+				<baseChancePerScan>0.15</baseChancePerScan>
+			</li>
+		</comps>
 	</HediffDef>
 
 	<!-- 光明美好的未来（治愈后）：崩溃阈值 -10% + 疼痛偏移 -10% -->
