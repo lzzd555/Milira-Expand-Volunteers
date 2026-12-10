@@ -5,6 +5,7 @@
 	<HediffDef>
 		<defName>Volun_Marker_Sister</defName>
 		<label>Milira sister</label>
+		<description>One of the seventeen mediator sisters sent to the ground — the last of her order.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>

@@ -50,11 +50,11 @@
 		<label>volunteer gunner</label>
 		<combatPower>90</combatPower>
 		<fixedGender>Female</fixedGender>
+		<weaponMoney>1200~1800</weaponMoney>
 		<apparelRequired>
 			<li>Volun_Apparel_GunnerCoat</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">Apparel_FlakVest</li>
 		</apparelRequired>
-		<weaponMoney>300~500</weaponMoney>
 		<weaponTags>
 			<li>GunHeavy</li>
 		</weaponTags>
