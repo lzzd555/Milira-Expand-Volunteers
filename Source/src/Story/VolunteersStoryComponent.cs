@@ -298,6 +298,11 @@ public static class StoryNpcGenerator
         if (tag != NpcIdentity.SisterTag)
         {
             faction = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
+            if (faction == null)
+            {
+                // 常见于"派系生成失败时期"的旧档：新档不会发生
+                Log.Error("[MiliraVolunteers] Volun_Faction not found in this save — Gunner/Researcher will be factionless. Use a new save.");
+            }
         }
 
         float age = tag switch
