@@ -84,4 +84,39 @@ public static class DevDebug
         VolunteersStoryComponent.GetOrCreate()?.ProtectRegisteredStoryNpcsFromGc();
         Messages.Message("[MiliraVolunteers] GC protection sweep done (dev)", MessageTypeDefOf.SilentInput, false);
     }
+
+    /// <summary>绕过落地 1 天定时器立即触发 Q1（验收用；尊重防重，已启动则提示）。</summary>
+    [DebugAction("MiliraVolunteers", "Q1: trigger now (dev)", actionType = DebugActionType.Action)]
+    private static void TriggerQ1Now()
+    {
+        VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
+        if (story == null)
+        {
+            Messages.Message("[MiliraVolunteers] no story component (not in game?)", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        if (story.GetFlag(StoryFlags.Q1Stage) > 0)
+        {
+            Messages.Message($"[MiliraVolunteers] Q1 already started (stage={story.GetFlag(StoryFlags.Q1Stage)}) — use 'Q1: reset (dev)' first to retest", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        VolunteerSystemComponent.GetOrCreate().q1LetterSent = true; // 防定时器稍后重复点火
+        Q1Rescue.Start();
+    }
+
+    /// <summary>清 Q1 相关 flags（两层组件），供反复测试全流程。</summary>
+    [DebugAction("MiliraVolunteers", "Q1: reset (dev)", actionType = DebugActionType.Action)]
+    private static void ResetQ1()
+    {
+        VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
+        VolunteerSystemComponent system = VolunteerSystemComponent.GetOrCreate();
+        if (story == null || system == null)
+        {
+            return;
+        }
+        system.q1LetterSent = false;
+        story.SetFlag(StoryFlags.Q1Stage, 0);
+        story.SetFlag(StoryFlags.Q1Closed, 0);
+        Messages.Message("[MiliraVolunteers] Q1 flags reset — 注意：已生成的任务/营地/已入队小人不会回滚，建议配合新档测试", MessageTypeDefOf.SilentInput, false);
+    }
 }
