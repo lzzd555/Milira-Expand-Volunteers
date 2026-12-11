@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-	<!-- Q1 遇袭营地固定布局（用户方案：PrefabDef 建筑固定，地形随生物群系）。
-	     叙事：义勇军依托沙袋弧形阵地向北防守，北面正中被撕开缺口——米莉拉从缺口涌入。
+	<!-- Q1 遇袭营地固定布局（用户方案：PrefabDef 建筑固定 + 三面墙一面沙袋布防）。
+	     叙事：义勇军退守残破围墙（东/西/南三面石墙，南墙留救援入口），北面唯一的开口
+	     是沙袋防线——正中被撕开缺口，米莉拉从缺口涌入；薇拉奥托在墙角据守。
 	     坐标 (x, 0, z)：x 0-23 东西，z 0 北 / 19 南；薇拉奥托站位于 (9,5)/(14,5)（GenStep 代码落位）。
 	     尸体无法进 prefab（pawn 非 thing 布局项），由 GenStep 生成两名 Volun_Soldier 后 Kill 留尸。 -->
 	<PrefabDef>
 		<defName>Volun_RaidCamp</defName>
 		<size>(24,20)</size>
 		<things>
-			<!-- 主防线（z=2）：x 5~18，中间 x 10~11 缺口（被突破处） -->
+			<!-- 北面（z=2）：唯一沙袋面，x 5~18，中间 x 10~11 缺口（被突破处） -->
 			<Barricade>
 				<rects>
 					<li>(5,2,9,2)</li>
@@ -18,7 +19,7 @@
 				<stuff>Steel</stuff>
 				<hp>100</hp>
 			</Barricade>
-			<!-- 两翼斜收（z=3~6） -->
+			<!-- 外围警戒沙袋（两翼，z=3~6） -->
 			<Barricade>
 				<rects>
 					<li>(3,3,4,3)</li>
@@ -29,7 +30,26 @@
 				<stuff>Steel</stuff>
 				<hp>110</hp>
 			</Barricade>
-			<!-- 阵亡者遗落的武器（残破） -->
+			<!-- 核心工事：三面残破石墙（西/东 z=3~7，南 z=8；南墙 x 11~12 留缺口=玩家救援入口） -->
+			<Wall>
+				<rects>
+					<li>(5,3,5,7)</li>
+					<li>(18,3,18,7)</li>
+					<li>(5,8,10,8)</li>
+					<li>(13,8,18,8)</li>
+				</rects>
+				<stuff>Granite</stuff>
+				<hp>260</hp>
+			</Wall>
+			<!-- 南墙半塌段（残破感） -->
+			<Wall>
+				<rects>
+					<li>(5,8,7,8)</li>
+				</rects>
+				<stuff>Granite</stuff>
+				<hp>120</hp>
+			</Wall>
+			<!-- 墙角据守位内：阵亡者遗落的武器（残破） -->
 			<Gun_BoltActionRifle>
 				<position>(6,0,5)</position>
 				<hp>35</hp>
@@ -38,7 +58,7 @@
 				<position>(16,0,6)</position>
 				<hp>55</hp>
 			</Gun_Revolver>
-			<!-- 阵内钢渣/杂物 -->
+			<!-- 墙外钢渣/杂物 -->
 			<ChunkSlagSteel>
 				<position>(4,0,7)</position>
 			</ChunkSlagSteel>
@@ -52,12 +72,12 @@
 			<ChunkSlagSteel>
 				<position>(11,0,1)</position>
 			</ChunkSlagSteel>
-			<!-- 撤退路线上遗落的医疗包 -->
+			<!-- 撤退路线上遗落的医疗包（南墙外） -->
 			<MedicineIndustrial>
 				<position>(10,0,13)</position>
 				<hp>60</hp>
 			</MedicineIndustrial>
-			<!-- 血迹（阵地内外） -->
+			<!-- 血迹（墙围内为主） -->
 			<Filth_Blood>
 				<position>(8,0,3)</position>
 			</Filth_Blood>
