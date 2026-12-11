@@ -217,7 +217,8 @@ public class GenStep_VolunRaidSite : GenStep
             && !researcher.health.hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
         {
             // 原版 Mechlink 植入部位：大脑（CompProperties_UseEffectInstallImplant.bodyPart=Brain）
-            BodyPartRecord brain = researcher.RaceProps.body.GetPartsWithDef(BodyPartDefOf.Brain).FirstOrFallback();
+            BodyPartDef brainDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Brain");
+            BodyPartRecord brain = brainDef == null ? null : researcher.RaceProps.body.GetPartsWithDef(brainDef).FirstOrFallback();
             researcher.health.AddHediff(HediffDefOf.MechlinkImplant, brain);
         }
         if (researcher.mechanitor == null || VolunDefOf.Volun_Scrap_II == null)
