@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 培育废品 1（不耗日凌晶/职阶芯片，用标准次生核心驱动；双挂 MechGestator 与 Milian_Gestator） -->
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapI</defName>
+		<label>gestate Scrap-I</label>
+		<description>Assemble a Scrap-I volunteer Milian from salvaged steel, industrial components, and a standard secondary core.</description>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<gestationCycles>1</gestationCycles>
+		<formingTicks>60000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_SecondaryCore</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>60</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_I>1</Volun_Scrap_I>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_I</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!-- 培育废品 2 -->
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapII</defName>
+		<label>gestate Scrap-II</label>
+		<description>Assemble a reinforced Scrap-II volunteer Milian with structural wing-struts and a standard secondary core.</description>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<gestationCycles>2</gestationCycles>
+		<formingTicks>90000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_SecondaryCore</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>95</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_II>1</Volun_Scrap_II>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_II</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!-- 复活废品（仅限废品 1 / 废品 2 尸体） -->
+	<RecipeDef ParentName="BaseMechanoidResurrectionRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Resurrect_Scrap</defName>
+		<label>resurrect scrap Milian</label>
+		<description>Resurrect a destroyed Scrap-I or Scrap-II volunteer Milian using a replacement secondary core and steel.</description>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<gestationCycles>1</gestationCycles>
+		<formingTicks>60000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Corpses</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_SecondaryCore</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>30</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Corpse_Volun_Scrap_I</li>
+				<li>Corpse_Volun_Scrap_II</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+</Defs>

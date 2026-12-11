@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 废品 1 渲染树：沿用本体 Milian_Milian 结构，替换头部节点为 PawnRenderNode_ScrapMilianHead
+	     （保留本体头发切换/色板与服装渲染体系） -->
+	<PawnRenderTreeDef>
+		<defName>Volun_ScrapMilian_I</defName>
+		<root Class="PawnRenderNodeProperties_Parent">
+			<debugLabel>Root</debugLabel>
+			<tagDef>Root</tagDef>
+			<children>
+				<li>
+					<debugLabel>Body</debugLabel>
+					<tagDef>Body</tagDef>
+					<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+					<useRottenColor>true</useRottenColor>
+					<children>
+						<li>
+							<debugLabel>Wounds</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>3</baseLayer>
+						</li>
+						<li>
+							<debugLabel>Firefoam</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>5</baseLayer>
+						</li>
+						<li Class="PawnRenderNodeProperties_Parent">
+							<debugLabel>Apparel root</debugLabel>
+							<tagDef>ApparelBody</tagDef>
+							<baseLayer>20</baseLayer>
+						</li>
+						<li Class="PawnRenderNodeProperties_Carried">
+							<debugLabel>Weapon/carried thing</debugLabel>
+							<workerClass>PawnRenderNodeWorker_Carried</workerClass>
+						</li>
+					</children>
+				</li>
+				<li>
+					<debugLabel>Head</debugLabel>
+					<nodeClass>MiliraVolunteers.PawnRenderNode_ScrapMilianHead</nodeClass>
+					<workerClass>Milira.PawnRenderNodeWorker_MilianHead</workerClass>
+					<tagDef>Head</tagDef>
+					<skipFlag>Head</skipFlag>
+					<baseLayer>50</baseLayer>
+					<useRottenColor>true</useRottenColor>
+					<children>
+						<li Class="Milira.PawnRenderNodeProperties_MilianHair">
+							<debugLabel>Hair</debugLabel>
+							<nodeClass>Milira.PawnRenderNode_MilianHair</nodeClass>
+							<workerClass>Milira.PawnRenderNodeWorker_MilianHair</workerClass>
+							<rotDrawMode>Fresh, Rotting</rotDrawMode>
+							<hairColorOffset>0.2</hairColorOffset>
+							<skipFlag>Hair</skipFlag>
+							<baseLayer>62</baseLayer>
+							<children>
+								<li Class="Milira.PawnRenderNodeProperties_MilianHair">
+									<debugLabel>HairBG</debugLabel>
+									<nodeClass>Milira.PawnRenderNode_MilianHairBG</nodeClass>
+									<workerClass>Milira.PawnRenderNodeWorker_MilianHair</workerClass>
+									<rotDrawMode>Fresh, Rotting</rotDrawMode>
+									<hairColorOffset>0.2</hairColorOffset>
+									<skipFlag>Hair</skipFlag>
+									<baseLayer>-1</baseLayer>
+								</li>
+							</children>
+						</li>
+						<li Class="PawnRenderNodeProperties_Parent">
+							<debugLabel>Apparel root</debugLabel>
+							<tagDef>ApparelHead</tagDef>
+							<baseLayer>70</baseLayer>
+						</li>
+					</children>
+				</li>
+			</children>
+		</root>
+	</PawnRenderTreeDef>
+
+	<!-- 废品 2 渲染树：在废品 1 基础上新增 ScrapWings（基类 PawnRenderNode 以读取 texPath；南/侧在身后，北面在体表前） -->
+	<PawnRenderTreeDef>
+		<defName>Volun_ScrapMilian_II</defName>
+		<root Class="PawnRenderNodeProperties_Parent">
+			<debugLabel>Root</debugLabel>
+			<tagDef>Root</tagDef>
+			<children>
+				<li>
+					<debugLabel>Body</debugLabel>
+					<tagDef>Body</tagDef>
+					<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+					<useRottenColor>true</useRottenColor>
+					<children>
+						<li>
+							<debugLabel>ScrapWings</debugLabel>
+							<texPath>Volun/Scrap/Addon/ScrapWings</texPath>
+							<baseLayer>-5</baseLayer>
+							<overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+							<drawData>
+								<dataNorth>
+									<layer>45</layer>
+								</dataNorth>
+							</drawData>
+						</li>
+						<li>
+							<debugLabel>Wounds</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>3</baseLayer>
+						</li>
+						<li>
+							<debugLabel>Firefoam</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>5</baseLayer>
+						</li>
+						<li Class="PawnRenderNodeProperties_Parent">
+							<debugLabel>Apparel root</debugLabel>
+							<tagDef>ApparelBody</tagDef>
+							<baseLayer>20</baseLayer>
+						</li>
+						<li Class="PawnRenderNodeProperties_Carried">
+							<debugLabel>Weapon/carried thing</debugLabel>
+							<workerClass>PawnRenderNodeWorker_Carried</workerClass>
+						</li>
+					</children>
+				</li>
+				<li>
+					<debugLabel>Head</debugLabel>
+					<nodeClass>MiliraVolunteers.PawnRenderNode_ScrapMilianHead</nodeClass>
+					<workerClass>Milira.PawnRenderNodeWorker_MilianHead</workerClass>
+					<tagDef>Head</tagDef>
+					<skipFlag>Head</skipFlag>
+					<baseLayer>50</baseLayer>
+					<useRottenColor>true</useRottenColor>
+					<children>
+						<li Class="Milira.PawnRenderNodeProperties_MilianHair">
+							<debugLabel>Hair</debugLabel>
+							<nodeClass>Milira.PawnRenderNode_MilianHair</nodeClass>
+							<workerClass>Milira.PawnRenderNodeWorker_MilianHair</workerClass>
+							<rotDrawMode>Fresh, Rotting</rotDrawMode>
+							<hairColorOffset>0.2</hairColorOffset>
+							<skipFlag>Hair</skipFlag>
+							<baseLayer>62</baseLayer>
+							<children>
+								<li Class="Milira.PawnRenderNodeProperties_MilianHair">
+									<debugLabel>HairBG</debugLabel>
+									<nodeClass>Milira.PawnRenderNode_MilianHairBG</nodeClass>
+									<workerClass>Milira.PawnRenderNodeWorker_MilianHair</workerClass>
+									<rotDrawMode>Fresh, Rotting</rotDrawMode>
+									<hairColorOffset>0.2</hairColorOffset>
+									<skipFlag>Hair</skipFlag>
+									<baseLayer>-1</baseLayer>
+								</li>
+							</children>
+						</li>
+						<li Class="PawnRenderNodeProperties_Parent">
+							<debugLabel>Apparel root</debugLabel>
+							<tagDef>ApparelHead</tagDef>
+							<baseLayer>70</baseLayer>
+						</li>
+					</children>
+				</li>
+			</children>
+		</root>
+	</PawnRenderTreeDef>
+
+</Defs>

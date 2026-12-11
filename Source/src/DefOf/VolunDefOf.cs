@@ -13,10 +13,18 @@ public static class VolunDefOf
     public static PawnKindDef Volun_Sister;
     public static PawnKindDef Volun_Soldier;
     public static PawnKindDef Volun_ExiledMilira;
+    public static PawnKindDef Volun_Scrap_I;
+    public static PawnKindDef Volun_Scrap_II;
 
-    // Apparel
+    // Apparel & Scrap Items/Weapons
     public static ThingDef Volun_Apparel_GunnerCoat;
     public static ThingDef Volun_Apparel_MechanicCoat;
+    public static ThingDef Volun_SecondaryCore;
+    public static ThingDef Volun_Scrap_LightArmor;
+    public static ThingDef Volun_Scrap_PlateArmor;
+    public static ThingDef Volun_Scrap_Goggle;
+    public static ThingDef Volun_Weapon_ScrapRifle;
+    public static ThingDef Volun_Weapon_ScrapArcCarbine;
 
     // Hediffs
     public static HediffDef Volun_Marker_Sister;

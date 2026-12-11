@@ -66,6 +66,7 @@ public class GenStep_VolunRaidSite : GenStep
         SpawnStoryNpc(map, researcher, LocalToWorld(anchor, ResearcherSpot));
         GiveBattleLoadout(gunner, researcher);
         SpawnFallenSoldiers(map, anchor);
+        SpawnOttoScrapUnit(map, anchor, researcher);
 
         Faction milira = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction"));
         if (milira == null)
@@ -200,6 +201,52 @@ public class GenStep_VolunRaidSite : GenStep
         }
         ThingWithComps weapon = (ThingWithComps)ThingMaker.MakeThing(def);
         pawn.equipment.AddEquipment(weapon);
+    }
+
+    // 废品2 站位（墙围据守角内，奥托身旁）
+    private static readonly IntVec3 ScrapSpot = new(12, 0, 6);
+
+    /// <summary>
+    /// 奥托的机械中枢与废品护卫（用户定制）：奥托自带 Mechlink（机械师），
+    /// 控制一只 Volun_Scrap_II 废品米莉安，随他守在据守角内。
+    /// 入队时废品随奥托一并转玩家派系（Q1Finale.RecruiSurvivor）。
+    /// </summary>
+    private static void SpawnOttoScrapUnit(Map map, IntVec3 anchor, Pawn researcher)
+    {
+        if (ModsConfig.BiotechActive
+            && !researcher.health.hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
+        {
+            researcher.health.AddHediff(HediffDefOf.MechlinkImplant);
+        }
+        if (researcher.mechanitor == null || VolunDefOf.Volun_Scrap_II == null)
+        {
+            Log.Warning("[MiliraVolunteers] Otto mechanitor/scrap kind unavailable — scrap escort skipped");
+            return;
+        }
+        var request = new PawnGenerationRequest(VolunDefOf.Volun_Scrap_II, researcher.Faction, PawnGenerationContext.NonPlayer, map.Tile)
+        {
+            ForceGenerateNewPawn = true,
+            AllowDead = false,
+            AllowDowned = false,
+        };
+        Pawn scrap;
+        try
+        {
+            scrap = PawnGenerator.GeneratePawn(request);
+        }
+        catch (System.Exception ex)
+        {
+            Log.Warning($"[MiliraVolunteers] scrap escort generation failed: {ex.Message}");
+            return;
+        }
+        IntVec3 cell = LocalToWorld(anchor, ScrapSpot);
+        if (!cell.InBounds(map) || !cell.Standable(map))
+        {
+            cell = CellFinder.RandomClosewalkCellNear(LocalToWorld(anchor, ResearcherSpot), map, 4);
+        }
+        GenSpawn.Spawn(scrap, cell, map);
+        // 收入奥托的控制组（建立 Overseer 关系；带宽 2/6）
+        researcher.mechanitor.AssignPawnControlGroup(scrap);
     }
 
     /// <summary>阵亡者叙事：缺口处两名义勇军士兵遗体（生成后即 Kill，尸体与随身装备留在原地）。</summary>

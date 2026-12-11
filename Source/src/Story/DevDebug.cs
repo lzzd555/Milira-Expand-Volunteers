@@ -119,4 +119,53 @@ public static class DevDebug
         story.SetFlag(StoryFlags.Q1Closed, 0);
         Messages.Message("[MiliraVolunteers] Q1 flags reset — 注意：已生成的任务/营地/已入队小人不会回滚，建议配合新档测试", MessageTypeDefOf.SilentInput, false);
     }
+
+    [DebugAction("MiliraVolunteers", "Scrap: unlock Volun_Tech_Scrap1 (dev)", actionType = DebugActionType.Action)]
+    private static void DevUnlockScrap1()
+    {
+        ResearchProjectDef scrap1 = VolunDefOf.Volun_Tech_Scrap1;
+        if (scrap1 == null)
+        {
+            return;
+        }
+        ResearchGate.UnlockBaseResearch();
+        ResearchGate.UnlockResearch(scrap1);
+        Find.ResearchManager.FinishProject(scrap1, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
+        Messages.Message("[DEV] Volun_Tech_Scrap1 unlocked & finished", MessageTypeDefOf.SilentInput, false);
+    }
+
+    [DebugAction("MiliraVolunteers", "Scrap: spawn Scrap-I & Scrap-II at mouse", actionType = DebugActionType.ToolMap)]
+    private static void DevSpawnScrapPair()
+    {
+        Map map = Find.CurrentMap;
+        if (map == null)
+        {
+            return;
+        }
+        IntVec3 root = UI.MouseCell();
+        SpawnScrapUnit(VolunDefOf.Volun_Scrap_I, CellFinder.RandomClosewalkCellNear(root, map, 3), map);
+        SpawnScrapUnit(VolunDefOf.Volun_Scrap_II, CellFinder.RandomClosewalkCellNear(root, map, 3), map);
+        Messages.Message("[DEV] Spawned Scrap-I & Scrap-II (player faction)", MessageTypeDefOf.SilentInput, false);
+    }
+
+    private static void SpawnScrapUnit(PawnKindDef kind, IntVec3 cell, Map map)
+    {
+        if (kind == null || !cell.IsValid)
+        {
+            return;
+        }
+        var request = new PawnGenerationRequest(
+            kind,
+            Faction.OfPlayer,
+            PawnGenerationContext.NonPlayer,
+            tile: map.Tile,
+            forceGenerateNewPawn: true,
+            allowDead: false,
+            allowDowned: false,
+            canGeneratePawnRelations: false,
+            mustBeCapableOfViolence: true,
+            colonistRelationChanceFactor: 0f);
+        Pawn pawn = PawnGenerator.GeneratePawn(request);
+        GenSpawn.Spawn(pawn, cell, map);
+    }
 }

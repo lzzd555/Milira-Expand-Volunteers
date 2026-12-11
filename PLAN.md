@@ -153,8 +153,8 @@
 
 | 单位 | 科技 | 阶位 | 带宽 | 护甲 | 定位与技能 |
 |---|---|---|---|---|---|
-| 废品 1（Scrap-I） | 破旧废品 | 低阶 | **2**（本体士兵 I 为 3） | 低于士兵 I | 廉价炮灰；**仅远程** |
-| 废品 2（Scrap-II） | 破旧废品 | 低阶 | **2** | 低于士兵 II | 强化炮灰；**仅远程** |
+| 废品 1（Scrap-I） | 破旧废品 | 低阶 | **2**（本体士兵 I 为 3） | 低于士兵 I（自然防 5%/5%/60%，血量 0.85，移速 3.85） | 极廉价基础远程炮灰；配 `Volun_Scrap_LightArmor`（仅躯干/肩，24%/14%）、`Volun_Weapon_ScrapRifle`（实弹 8×3）；无背翼架；**仅远程**（`Volun_ScrapRanged`） |
+| 废品 2（Scrap-II） | 破旧废品 | 低阶 | **2** | 低于士兵 II（自然防 8%/8%/85%，血量 1.05，移速 4.10） | **思路 2 强化+支援炮灰**（对应封面右侧废品米莉安剪影）：配工业黄对称 `Volun_Scrap_PlateArmor`（含颈部防护 36%/22%）、`Volun_Scrap_Goggle`（精准+1）、封面同款双侧机械背翼架 `ScrapWings`、`Volun_Weapon_ScrapArcCarbine`（7×2 + EMP 16 干扰，专克米莉安）；**仅远程**（`Volun_ScrapRanged`） |
 | 钩索（Grappler） | 猎手废品 | 中阶 | **3** | 更低 | **30 格内敌人勾拽至身边**，冷却快；**仅远程** |
 | 捕网（Netcaster） | 猎手废品 | 中阶 | **3** | 更低 | 掷出**范围 7 的网**，范围内移动能力 **0%** 持续 **5 秒**；**仅远程** |
 | 保镖（Bodyguard） | 米莉安护卫 | 中阶 | **3** | **属性 = 劣化版骑士 II**（本体 KnightII 降参：护甲×0.5、市值×0.4 量级） | 技能**劫持冲撞**：选中 5 格内一个敌人，携带其前进 7 格，在终点造成爆炸伤害；**仅近战** |
@@ -505,7 +505,7 @@ DoD：
 
 ## 7. 风险与依赖注意事项
 
-1. **本体米莉安着装/部署机制未核实**（P6 前置）：需先读本体 `Apparel_Milian`、`Buildings_Deploy`、`Hediffs_PawnPromotion` 与 Milira.dll 反编译，确认 apparel 白名单与制造路径，再定废品接入方式
+1. **本体米莉安着装/部署机制已核实**（2026-12，Milira 1.7 `Milira.dll`）：`MilianUtility.IsMilian` 仅判 `body == Milian_Body && IsMechanoid`；护甲权限由 `Milira.CompTargetable_Milian.targetableMilianPawnkinds` 控制（须通过 patch 将废品追加到 `Milian_Lining`）；武器装备由 `Milira.CompTargetableWeapon.Available`（右键与 `PawnColumnWorker_EquipmentMilian` 共用）控制，通过 `ScrapMilianExtension` + Harmony Postfix 限定 `Volun_ScrapRanged`；头部渲染由 `PawnRenderNode_MilianHead` 硬编码，需继承覆写 `PawnRenderNode_ScrapMilianHead`；`Building_MechGestator.Notify_FormingCompleted` 后处理强穿羽线内衬，需低优先级 Postfix 替换为普通布内衬；废品培育配方双挂 `MechGestator` 与 `Milian_Gestator`。
 2. **1.7 API 变动**：涉及窗口/研究/带宽的 API 以本机 1.7 反编译为准；RKU 1.7 源码作同行参照
 3. **修女禁社交**：trait 无法原生禁互动，P3 的 Harmony patch 需覆盖发起与接收两侧，并处理"被安慰"等边缘交互
 4. **派系宣战 patch 的卸载安全**：permanentEnemy 直接改本体 def，卸载模组后已生成的存档里敌对关系残留——P7 设置项用 goodwill 修正兜底

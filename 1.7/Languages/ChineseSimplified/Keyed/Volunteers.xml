@@ -71,4 +71,12 @@
 	<Volunteers.HQ.Tech.Header>废品科技蓝图</Volunteers.HQ.Tech.Header>
 	<Volunteers.HQ.Tech.Placeholder>科技兑换将在后续阶段实装：以义勇军点数向奥托兑换废品米莉安蓝图。</Volunteers.HQ.Tech.Placeholder>
 	<Volunteers.HQ.Tech.State>已解锁蓝图：{COUNT} 份</Volunteers.HQ.Tech.State>
+	<Volunteers.HQ.Tech.Scrap1Title>破旧废品（废品 1 型 / 废品 2 型） — {COST} 点</Volunteers.HQ.Tech.Scrap1Title>
+	<Volunteers.HQ.Tech.Scrap1Desc>解锁废品 1 型与 2 型拼装配方、废品轻甲/防护板/护目镜及两款废品远程枪械（不耗日凌晶）。</Volunteers.HQ.Tech.Scrap1Desc>
+	<Volunteers.HQ.Tech.Exchange>兑换蓝图（{COST}）</Volunteers.HQ.Tech.Exchange>
+	<Volunteers.HQ.Tech.Mastered>已掌握</Volunteers.HQ.Tech.Mastered>
+	<Volunteers.HQ.Tech.NeedBase>需完成指挥基础</Volunteers.HQ.Tech.NeedBase>
+	<Volunteers.HQ.Tech.NeedPoints>点数不足（{COST}）</Volunteers.HQ.Tech.NeedPoints>
+	<Volunteers.HQ.Tech.UnlockedMsg>已从奥托处兑换并掌握蓝图：{0}</Volunteers.HQ.Tech.UnlockedMsg>
+	<Volunteers.HQ.Tech.FuturePlaceholder>后续蓝图（猎手废品 / 米莉安护卫 / 爆破手 / 甲胄骑兵）将在后续阶段陆续实装。</Volunteers.HQ.Tech.FuturePlaceholder>
 </LanguageData>

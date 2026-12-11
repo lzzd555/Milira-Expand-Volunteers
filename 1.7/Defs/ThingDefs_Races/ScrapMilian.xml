@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 废品米莉安 II（Scrap-II，PLAN §2.3 最小战斗版；P6 补制作配方/科技线/装备白名单）：
+	     本体 PawnI 降参——MarketValue*0.4、护甲*0.5、带宽 2（低阶档）、combatPower 减半；
+	     Q1 开局由奥托（mechlink 机械师）携带一只，随他入队。 -->
+	<ThingDef ParentName="Milira_BaseMilianWalkerA">
+		<defName>Volun_Scrap_II</defName>
+		<label>scrap Milian II</label>
+		<description>A Milian rebuilt from battlefield salvage by Wrench's half manual. Cheap, fragile — and endlessly replaceable.</description>
+		<statBases>
+			<MoveSpeed>4.0</MoveSpeed>
+			<MarketValue>320</MarketValue>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>0.8</baseHealthScale>
+		</race>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_II</defName>
+		<label>scrap Milian II</label>
+		<race>Volun_Scrap_II</race>
+		<combatPower>80</combatPower>
+		<weaponMoney>500~800</weaponMoney>
+		<weaponTags>
+			<li>GunLight</li>
+		</weaponTags>
+	</PawnKindDef>
+
+</Defs>

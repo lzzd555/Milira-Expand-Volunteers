@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 废品轻甲（Scrap-I 标配；Scrap-I/II 可穿） -->
+	<ThingDef ParentName="Milian_MiddleBase">
+		<defName>Volun_Scrap_LightArmor</defName>
+		<label>scrap light armor</label>
+		<description>Crude chest plating hammered from salvaged sheet steel and fastened with leather utility straps. Offers basic torso protection for Scrap-class Milians at minimal cost.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Apparel/ScrapLightArmor/ScrapLightArmor</texPath>
+		</graphicData>
+		<costList>
+			<Steel>45</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MarketValue>140</MarketValue>
+			<MaxHitPoints>100</MaxHitPoints>
+			<WorkToMake>3600</WorkToMake>
+			<Mass>3.5</Mass>
+			<ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<apparel>
+			<useWornGraphicMask>false</useWornGraphicMask>
+			<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Volun/Scrap/Apparel/ScrapLightArmor/ScrapLightArmor</wornGraphicPath>
+			<tags>
+				<li>Volun_Scrap_LightArmor</li>
+				<li>Volun_Scrap_I</li>
+				<li>Volun_Scrap_II</li>
+			</tags>
+		</apparel>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisites Inherit="false">
+				<li>Volun_Tech_Scrap1</li>
+			</researchPrerequisites>
+		</recipeMaker>
+		<comps>
+			<li Class="Milira.CompProperties_TargetableMilian">
+				<compClass>Milira.CompTargetable_Milian</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<targetableMilianPawnkinds>
+					<li>Volun_Scrap_I</li>
+					<li>Volun_Scrap_II</li>
+				</targetableMilianPawnkinds>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 废品防护板（Scrap-II 专属强化甲） -->
+	<ThingDef ParentName="Milian_MiddleBase">
+		<defName>Volun_Scrap_PlateArmor</defName>
+		<label>scrap plate armor</label>
+		<description>Reinforced salvaged armor fitted with symmetrical industrial-yellow shoulder guards, an abdominal bridge plate, and riveted hip tassets. Built for Scrap-II units to endure sustained firefights.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Apparel/ScrapPlateArmor/ScrapPlateArmor</texPath>
+		</graphicData>
+		<costList>
+			<Steel>75</Steel>
+			<Plasteel>8</Plasteel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MarketValue>240</MarketValue>
+			<MaxHitPoints>140</MaxHitPoints>
+			<WorkToMake>5400</WorkToMake>
+			<Mass>4.8</Mass>
+			<ArmorRating_Sharp>0.36</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.22</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.18</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<equippedStatOffsets>
+			<RangedCooldownFactor>-0.03</RangedCooldownFactor>
+		</equippedStatOffsets>
+		<apparel>
+			<useWornGraphicMask>false</useWornGraphicMask>
+			<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+			<bodyPartGroups>
+				<li>Neck</li>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Volun/Scrap/Apparel/ScrapPlateArmor/ScrapPlateArmor</wornGraphicPath>
+			<tags>
+				<li>Volun_Scrap_PlateArmor</li>
+				<li>Volun_Scrap_II</li>
+			</tags>
+		</apparel>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisites Inherit="false">
+				<li>Volun_Tech_Scrap1</li>
+			</researchPrerequisites>
+		</recipeMaker>
+		<comps>
+			<li Class="Milira.CompProperties_TargetableMilian">
+				<compClass>Milira.CompTargetable_Milian</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<targetableMilianPawnkinds>
+					<li>Volun_Scrap_II</li>
+				</targetableMilianPawnkinds>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 废品护目镜（Scrap-I/II 通用） -->
+	<ThingDef ParentName="Milian_OverheadBase">
+		<defName>Volun_Scrap_Goggle</defName>
+		<label>scrap visor goggles</label>
+		<description>Salvaged welder-style goggles combining a cracked ballistic plate with a jury-rigged cyan optical sensor. Shields a scrap Milian's visual array while slightly improving targeting.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Apparel/ScrapGoggle/ScrapGoggle</texPath>
+		</graphicData>
+		<costList>
+			<Steel>20</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MarketValue>95</MarketValue>
+			<MaxHitPoints>80</MaxHitPoints>
+			<WorkToMake>2400</WorkToMake>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<equippedStatOffsets>
+			<ShootingAccuracyPawn>1.0</ShootingAccuracyPawn>
+		</equippedStatOffsets>
+		<apparel>
+			<useWornGraphicMask>false</useWornGraphicMask>
+			<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+			<bodyPartGroups>
+				<li>FullHead</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Volun/Scrap/Apparel/ScrapGoggle/ScrapGoggle</wornGraphicPath>
+			<tags>
+				<li>Volun_Scrap_Goggle</li>
+				<li>Volun_Scrap_I</li>
+				<li>Volun_Scrap_II</li>
+			</tags>
+		</apparel>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+			<researchPrerequisites Inherit="false">
+				<li>Volun_Tech_Scrap1</li>
+			</researchPrerequisites>
+		</recipeMaker>
+		<comps>
+			<li Class="Milira.CompProperties_TargetableMilian">
+				<compClass>Milira.CompTargetable_Milian</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<targetableMilianPawnkinds>
+					<li>Volun_Scrap_I</li>
+					<li>Volun_Scrap_II</li>
+				</targetableMilianPawnkinds>
+			</li>
+		</comps>
+	</ThingDef>
+
+</Defs>

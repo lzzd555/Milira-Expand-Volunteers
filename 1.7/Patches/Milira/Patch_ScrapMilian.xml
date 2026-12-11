@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- 1. 本体米莉安尸体拆解产出 1 个标准次生核心（打完仗捡残骸→拆核心→拼废品循环） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="Milira_BaseMilian"]/butcherProducts</xpath>
+		<value>
+			<Volun_SecondaryCore>1</Volun_SecondaryCore>
+		</value>
+	</Operation>
+
+	<!-- 2. 基础米莉安内衬允许废品 1 / 废品 2 穿戴（正规护甲保持隔离） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Milian_Lining"]/apparel/tags</xpath>
+		<value>
+			<li>Volun_Scrap_I</li>
+			<li>Volun_Scrap_II</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Milian_Lining"]/comps/li[compClass="Milira.CompTargetable_Milian"]/targetableMilianPawnkinds</xpath>
+		<value>
+			<li>Volun_Scrap_I</li>
+			<li>Volun_Scrap_II</li>
+		</value>
+	</Operation>
+
+	<!-- 3. 废品 1/2 培育与复活配方：同时挂接原版 MechGestator 与本体 Milian_Gestator -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="MechGestator"]/recipes</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="MechGestator"]/recipes</xpath>
+			<value>
+				<li>Volun_Gestate_ScrapI</li>
+				<li>Volun_Gestate_ScrapII</li>
+				<li>Volun_Resurrect_Scrap</li>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Milian_Gestator"]/recipes</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Milian_Gestator"]/recipes</xpath>
+			<value>
+				<li>Volun_Gestate_ScrapI</li>
+				<li>Volun_Gestate_ScrapII</li>
+				<li>Volun_Resurrect_Scrap</li>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

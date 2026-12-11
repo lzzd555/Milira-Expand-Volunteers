@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 标准次生核心：废品米莉安驱动核心（由米莉安尸体拆解/据点产出） -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>Volun_SecondaryCore</defName>
+		<label>standard secondary core</label>
+		<description>A rugged, non-Caledo secondary processor salvaged or rewired from wrecked Milian chassis. Lacking true solar-crystal resonance, it operates at sharply reduced bandwidth—just enough to drive improvised volunteer scrap Milians.</description>
+		<graphicData>
+			<texPath>Volun/Scrap/Item/SecondaryCore</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<soundInteract>Metal_Drop</soundInteract>
+		<soundDrop>Metal_Drop</soundDrop>
+		<stackLimit>25</stackLimit>
+		<useHitPoints>true</useHitPoints>
+		<alwaysHaulable>true</alwaysHaulable>
+		<statBases>
+			<MarketValue>120</MarketValue>
+			<MaxHitPoints>80</MaxHitPoints>
+			<Mass>0.5</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<techLevel>Industrial</techLevel>
+	</ThingDef>
+
+</Defs>

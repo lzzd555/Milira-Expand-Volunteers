@@ -121,6 +121,17 @@ public static class Q1Finale
         {
             return;
         }
+        // 机械师入队：其控制的废品米莉安一并转玩家派系（overseer 关系随派系保持）
+        if (pawn.mechanitor != null)
+        {
+            foreach (Pawn mech in pawn.mechanitor.ControlledPawns.ToList())
+            {
+                if (mech != null && !mech.Dead && mech.Faction != Faction.OfPlayer)
+                {
+                    mech.SetFaction(Faction.OfPlayer);
+                }
+            }
+        }
         pawn.SetFaction(Faction.OfPlayer);
     }
 

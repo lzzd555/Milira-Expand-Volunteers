@@ -71,4 +71,12 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 	<Volunteers.HQ.Tech.Header>Scrap-tech blueprints</Volunteers.HQ.Tech.Header>
 	<Volunteers.HQ.Tech.Placeholder>Blueprint exchange lands in a later phase: spend points on scrap-Milian blueprints from Wrench.</Volunteers.HQ.Tech.Placeholder>
 	<Volunteers.HQ.Tech.State>Blueprints unlocked: {COUNT}</Volunteers.HQ.Tech.State>
+	<Volunteers.HQ.Tech.Scrap1Title>Scrapheap Milians (Scrap-I &amp; Scrap-II) — {COST} pts</Volunteers.HQ.Tech.Scrap1Title>
+	<Volunteers.HQ.Tech.Scrap1Desc>Unlocks Scrap-I and Scrap-II assembly recipes, scrap armor/visor sets, and two scrap ranged firearms (no solar crystals required).</Volunteers.HQ.Tech.Scrap1Desc>
+	<Volunteers.HQ.Tech.Exchange>Exchange ({COST})</Volunteers.HQ.Tech.Exchange>
+	<Volunteers.HQ.Tech.Mastered>Mastered</Volunteers.HQ.Tech.Mastered>
+	<Volunteers.HQ.Tech.NeedBase>Needs Command Basics</Volunteers.HQ.Tech.NeedBase>
+	<Volunteers.HQ.Tech.NeedPoints>Need {COST} pts</Volunteers.HQ.Tech.NeedPoints>
+	<Volunteers.HQ.Tech.UnlockedMsg>Exchanged and mastered blueprint from Wrench: {0}</Volunteers.HQ.Tech.UnlockedMsg>
+	<Volunteers.HQ.Tech.FuturePlaceholder>Further blueprints (Huntsman, Guards, Sapper, Cuirassier) will arrive in subsequent phases.</Volunteers.HQ.Tech.FuturePlaceholder>
 </LanguageData>

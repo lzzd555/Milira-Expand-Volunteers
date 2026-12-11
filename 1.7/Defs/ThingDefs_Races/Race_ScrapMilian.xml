@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 废品米莉安抽象基底：继承 Milira_BaseMilianWalkerA（自动融入 IsMilian 体系、换发型与自动穿装），
+	     不继承 Milira_MilianBase_Pawn（无卡利多职阶芯片与谐振加成） -->
+	<ThingDef Name="Volun_BaseScrapMilian" ParentName="Milira_BaseMilianWalkerA" Abstract="True">
+		<tools Inherit="false">
+			<li>
+				<label>left fist</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>4.5</power>
+				<cooldownTime>1.8</cooldownTime>
+				<linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+			</li>
+			<li>
+				<label>right fist</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>4.5</power>
+				<cooldownTime>1.8</cooldownTime>
+				<linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+			</li>
+		</tools>
+		<statBases>
+			<MeleeDamageFactor>0.8</MeleeDamageFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.35</WorkSpeedGlobal>
+			<WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">0</WastepacksPerRecharge>
+		</statBases>
+		<race>
+			<body>Milian_Body</body>
+			<mechWeightClass>Milian_Medium</mechWeightClass>
+			<soundMeleeHitPawn>Pawn_Melee_MechanoidBash_HitPawn</soundMeleeHitPawn>
+			<soundMeleeHitBuilding>Pawn_Melee_MechanoidBash_HitBuilding</soundMeleeHitBuilding>
+			<soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+			<mechEnabledWorkTypes Inherit="false">
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Firefighter</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+		</race>
+		<comps>
+			<li Class="Milira.CompProperties_TargetableWeapon">
+				<compClass>Milira.CompTargetableWeapon</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+			</li>
+		</comps>
+		<butcherProducts Inherit="false">
+			<Steel>20</Steel>
+		</butcherProducts>
+		<modExtensions>
+			<li Class="MiliraVolunteers.ScrapMilianExtension">
+				<isScrapMilian>true</isScrapMilian>
+				<requiredWeaponTag>Volun_ScrapRanged</requiredWeaponTag>
+				<headTexPath>Volun/Scrap/Head/ScrapHead</headTexPath>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- ══ 废品 1（Scrap-I）：廉价远程炮灰，带宽 2 ══════════════════════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian">
+		<defName>Volun_Scrap_I</defName>
+		<label>Scrap-I</label>
+		<description>A bare-bones volunteer Milian cobbled together from salvaged chassis parts, exposed wiring, and a standard secondary core. Fragile, slow-aiming, and restricted to scrap ranged weapons, yet extraordinarily cheap at only 2 bandwidth.</description>
+		<statBases>
+			<MoveSpeed>3.85</MoveSpeed>
+			<MaxHitPoints>220</MaxHitPoints>
+			<MarketValue>300</MarketValue>
+			<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.60</ArmorRating_Heat>
+			<EMPResistance>0.50</EMPResistance>
+			<AimingDelayFactor>1.10</AimingDelayFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.35</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>0.85</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_I</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapI</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_I</defName>
+		<label>Scrap-I</label>
+		<race>Volun_Scrap_I</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<combatPower>85</combatPower>
+		<lifeStages>
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_LightArmor</li>
+		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_I</li>
+		</weaponTags>
+	</PawnKindDef>
+
+	<!-- ══ 废品 2（Scrap-II）：强化与 EMP 支援型炮灰，带宽 2 ═════════════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian">
+		<defName>Volun_Scrap_II</defName>
+		<label>Scrap-II</label>
+		<description>A reinforced volunteer Milian fitted with dual salvaged back wing-struts, yellow-plated scrap armor, and a modified optical visor. Armed with an arc-pulse carbine capable of disrupting Caledo mechanoids, it trades high-tech drone bays for affordable durability at 2 bandwidth.</description>
+		<statBases>
+			<MoveSpeed>4.10</MoveSpeed>
+			<MaxHitPoints>260</MaxHitPoints>
+			<MarketValue>460</MarketValue>
+			<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.85</ArmorRating_Heat>
+			<EMPResistance>0.65</EMPResistance>
+			<AimingDelayFactor>1.00</AimingDelayFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.05</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_II</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapII</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_II</defName>
+		<label>Scrap-II</label>
+		<race>Volun_Scrap_II</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<combatPower>115</combatPower>
+		<lifeStages>
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_PlateArmor</li>
+			<li>Volun_Scrap_Goggle</li>
+		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_II</li>
+		</weaponTags>
+	</PawnKindDef>
+
+</Defs>

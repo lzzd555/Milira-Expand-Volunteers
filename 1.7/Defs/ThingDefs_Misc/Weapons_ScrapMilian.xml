@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 废品拼装步枪（Scrap-I 主武器，实弹 3 连发） -->
+	<ThingDef ParentName="BaseBullet">
+		<defName>Volun_Bullet_ScrapRifle</defName>
+		<label>scrap rifle bullet</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>8</damageAmountBase>
+			<armorPenetrationBase>0.10</armorPenetrationBase>
+			<stoppingPower>0.8</stoppingPower>
+			<speed>70</speed>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseMakeableGun">
+		<defName>Volun_Weapon_ScrapRifle</defName>
+		<label>scrap-welded rifle</label>
+		<description>A rough automatic carbine welded from steel tubing, cloth-wrapped grips, and salvaged Milian trigger groups. Inaccurate at long range, yet cheap enough to arm waves of Scrap Milians.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapRifle</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<soundInteract>Interact_Rifle</soundInteract>
+		<tradeability>Sellable</tradeability>
+		<smeltable>true</smeltable>
+		<statBases>
+			<WorkToMake>7000</WorkToMake>
+			<Mass>2.6</Mass>
+			<AccuracyTouch>0.75</AccuracyTouch>
+			<AccuracyShort>0.70</AccuracyShort>
+			<AccuracyMedium>0.55</AccuracyMedium>
+			<AccuracyLong>0.38</AccuracyLong>
+			<RangedWeapon_Cooldown>1.1</RangedWeapon_Cooldown>
+		</statBases>
+		<costList>
+			<Steel>45</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>4</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapRanged</li>
+			<li>Volun_ScrapRanged_I</li>
+		</weaponTags>
+		<weaponClasses>
+			<li>RangedLight</li>
+		</weaponClasses>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Volun_Bullet_ScrapRifle</defaultProjectile>
+				<warmupTime>1.8</warmupTime>
+				<range>26.9</range>
+				<burstShotCount>3</burstShotCount>
+				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>6</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>stock</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>7</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+			<li>
+				<label>barrel</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>7</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!-- 废品脉冲卡宾枪（Scrap-II 主武器，实弹 + EMP 干扰） -->
+	<ThingDef ParentName="BaseBullet">
+		<defName>Volun_Bullet_ScrapArc</defName>
+		<label>scrap arc pulse</label>
+		<graphicData>
+			<texPath>Things/Projectile/Charge_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>7</damageAmountBase>
+			<armorPenetrationBase>0.12</armorPenetrationBase>
+			<stoppingPower>0.9</stoppingPower>
+			<speed>76</speed>
+			<extraDamages>
+				<li>
+					<def>EMP</def>
+					<amount>16</amount>
+				</li>
+			</extraDamages>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseMakeableGun">
+		<defName>Volun_Weapon_ScrapArcCarbine</defName>
+		<label>scrap arc carbine</label>
+		<description>A jury-rigged support carbine splicing a salvaged Milira accelerator shroud onto copper induction coils and overloaded capacitor cells. Fires bursts laced with disruptive EMP pulses—ideal for bogging down hostile mechanoids.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapArcCarbine</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<soundInteract>Interact_Rifle</soundInteract>
+		<tradeability>Sellable</tradeability>
+		<smeltable>true</smeltable>
+		<statBases>
+			<WorkToMake>9500</WorkToMake>
+			<Mass>3.0</Mass>
+			<AccuracyTouch>0.78</AccuracyTouch>
+			<AccuracyShort>0.72</AccuracyShort>
+			<AccuracyMedium>0.58</AccuracyMedium>
+			<AccuracyLong>0.42</AccuracyLong>
+			<RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
+		</statBases>
+		<costList>
+			<Steel>55</Steel>
+			<Plasteel>10</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapRanged</li>
+			<li>Volun_ScrapRanged_II</li>
+		</weaponTags>
+		<weaponClasses>
+			<li>RangedLight</li>
+		</weaponClasses>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Volun_Bullet_ScrapArc</defaultProjectile>
+				<warmupTime>1.9</warmupTime>
+				<range>25.9</range>
+				<burstShotCount>2</burstShotCount>
+				<ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>7</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>stock</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>7</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+			<li>
+				<label>barrel</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>7</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+</Defs>
