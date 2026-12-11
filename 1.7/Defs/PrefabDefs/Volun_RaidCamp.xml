@@ -10,27 +10,23 @@
 		<defName>Volun_RaidCamp</defName>
 		<size>(24,20)</size>
 		<things>
-			<!-- 北面（z=2）：唯一沙袋面，x 5~18，中间 x 10~11 缺口（被突破处） -->
-			<Barricade>
+			<!-- 北面（z=2）：唯一沙袋面（布沙袋），x 5~18，中间 x 10~11 缺口（被突破处） -->
+			<Sandbags>
 				<rects>
 					<li>(5,2,9,2)</li>
 					<li>(12,2,18,2)</li>
 				</rects>
-				<stuff>Steel</stuff>
-				<hp>100</hp>
-			</Barricade>
+			</Sandbags>
 			<!-- 外围警戒沙袋（两翼，z=3~6） -->
-			<Barricade>
+			<Sandbags>
 				<rects>
 					<li>(3,3,4,3)</li>
 					<li>(19,3,20,3)</li>
 					<li>(2,4,2,6)</li>
 					<li>(21,4,21,6)</li>
 				</rects>
-				<stuff>Steel</stuff>
-				<hp>110</hp>
-			</Barricade>
-			<!-- 核心工事：三面残破石墙（西/东 z=3~7，南 z=8；南墙 x 11~12 留缺口=玩家救援入口） -->
+			</Sandbags>
+			<!-- 核心工事：三面残破石墙（西/东 z=3~7，南 z=8 全封） -->
 			<Wall>
 				<rects>
 					<li>(5,3,5,7)</li>
@@ -49,6 +45,13 @@
 				<stuff>Granite</stuff>
 				<hp>120</hp>
 			</Wall>
+			<!-- 南墙木门（x 11~12，玩家救援入口） -->
+			<Door>
+				<rects>
+					<li>(11,8,12,8)</li>
+				</rects>
+				<stuff>WoodLog</stuff>
+			</Door>
 			<!-- 墙角据守位内：阵亡者遗落的武器（残破） -->
 			<Gun_BoltActionRifle>
 				<position>(6,0,5)</position>
