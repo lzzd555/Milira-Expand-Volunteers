@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_Make_SecondaryCore.label>改装子核为驱动核心</Volun_Make_SecondaryCore.label>
+	<Volun_Make_SecondaryCore.description>把一枚标准子核重接线为回收驱动核心：剥除子人格层、重置基底，把带宽钳制到废品米莉安所需的水平。</Volun_Make_SecondaryCore.description>
+	<Volun_Make_SecondaryCore.jobString>正在改装子核。</Volun_Make_SecondaryCore.jobString>
+</LanguageData>

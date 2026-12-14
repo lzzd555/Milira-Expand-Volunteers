@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 改装标准子核 → 回收驱动核心（用户方案：不打仗的替代来源；
+	     子核市值远高于核心，经济上亏换但摆脱对战场回收的依赖） -->
+	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Make_SecondaryCore</defName>
+		<label>rewire subcore into drive core</label>
+		<description>Rewire a standard subcore into a reclaimed drive core: strip the subpersona layers, reseat the substrate, and clamp its bandwidth down to what a scrap Milian needs.</description>
+		<jobString>Rewiring subcore.</jobString>
+		<workAmount>1600</workAmount>
+		<workSkill>Crafting</workSkill>
+		<skillRequirements>
+			<Crafting>4</Crafting>
+		</skillRequirements>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<recipeUsers>
+			<li>SubcoreEncoder</li>
+			<li>TableMachining</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreRegular</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_SecondaryCore>1</Volun_SecondaryCore>
+		</products>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>SubcoreRegular</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+</Defs>
