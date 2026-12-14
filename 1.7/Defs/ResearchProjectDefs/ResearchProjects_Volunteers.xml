@@ -94,8 +94,8 @@
 
 	<!-- 哑锁定项目：自环前置 → PrerequisitesCompleted 永 false，自身不可研究（只能任务解锁）。
 	     作为六条 Volun 研究的动态前置（ResearchGate 注入可见 prerequisites）：
-	     Q1 研究图移除 Base 的锁定；P6 科技页蓝图移除 Scrap 系锁定；
-	     六条全部解锁后 ResearchGate 运行时摘除 tab（节点功成身退）。 -->
+	     Q1 研究图移除 Base 的锁定；P6 科技页蓝图移除 Scrap 系锁定。
+	     节点常驻研究树，不移除（用户定制）。 -->
 	<ResearchProjectDef>
 		<defName>Volun_Tech_Locked</defName>
 		<label>sealed blueprints</label>
