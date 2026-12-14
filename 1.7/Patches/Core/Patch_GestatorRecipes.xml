@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- 废品配方挂载培养舱：原版通过建筑 def 的 recipes 列表关联配方，
+	     废品为 Milian_Medium 重量级挂大型舱；同时挂标准舱（廉价拼装品不受舱体等级限制，早期可及）。 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MechGestator"]/recipes</xpath>
+		<value>
+			<li>Volun_Gestate_ScrapI</li>
+			<li>Volun_Gestate_ScrapII</li>
+			<li>Volun_Resurrect_Scrap</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="LargeMechGestator"]/recipes</xpath>
+		<value>
+			<li>Volun_Gestate_ScrapI</li>
+			<li>Volun_Gestate_ScrapII</li>
+			<li>Volun_Resurrect_Scrap</li>
+		</value>
+	</Operation>
+
+</Patch>
