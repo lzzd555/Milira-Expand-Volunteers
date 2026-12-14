@@ -25,8 +25,8 @@
 	<Volun_Transcore_Basic.label>基础转译核心</Volun_Transcore_Basic.label>
 	<Volun_Transcore_Basic.description>以奥托的转译法把一枚基础子核重编而成的基础档驱动核心。性能折损严重，但不耗一件卡利多零件——足以驱动任何低阶废品米莉安（废品 1 型 / 废品 2 型）。</Volun_Transcore_Basic.description>
 	<Volun_Transcore_Standard.label>标准转译核心</Volun_Transcore_Standard.label>
-	<Volun_Transcore_Standard.description>以标准子核重编而成的标准档转译核心。转译法用性能换取摆脱卡利多零件禁运的自由——带宽刚好够中阶猎手废品米莉安。</Volun_Transcore_Standard.description>
+	<Volun_Transcore_Standard.description>以标准子核重编而成的标准档转译核心。转译法用性能换取摆脱卡利多零件禁运的自由——带宽刚好够中阶废品米莉安（猎手、保镖与死侍构型）。</Volun_Transcore_Standard.description>
 	<Volun_Transcore_High.label>高级转译核心</Volun_Transcore_High.label>
-	<Volun_Transcore_High.description>以高级子核重编而成的最高档转译核心——奥托家族转译法所能达到的极限，预留给高阶废品米莉安。</Volun_Transcore_High.description>
+	<Volun_Transcore_High.description>以高级子核重编而成的最高档转译核心——奥托家族转译法所能达到的极限，预留给高阶废品米莉安（爆破手与甲胄骑兵）。</Volun_Transcore_High.description>
 
 </LanguageData>
