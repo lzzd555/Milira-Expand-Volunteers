@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 转译三配方（用户设定）：对应档位子核在子核编码器上重编为转译核心。
+	     基础→废品1 / 标准→废品2 / 高级→高阶废品（P6 预留）。 -->
+	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcribe_Basic</defName>
+		<label>transcribe basic subcore</label>
+		<description>Rewrite a basic subcore into a basic transcore with Otto's translation method: strip the subpersona layers, reseat the substrate for a Milian chassis.</description>
+		<jobString>Transcribing subcore.</jobString>
+		<workAmount>1200</workAmount>
+		<workSkill>Crafting</workSkill>
+		<skillRequirements>
+			<Crafting>4</Crafting>
+		</skillRequirements>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<recipeUsers>
+			<li>SubcoreEncoder</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreBasic</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Transcore_Basic>1</Volun_Transcore_Basic>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcribe_Standard</defName>
+		<label>transcribe standard subcore</label>
+		<description>Rewrite a standard subcore into a standard transcore. The translation trades subpersona fidelity for freedom from the Caledo parts embargo.</description>
+		<jobString>Transcribing subcore.</jobString>
+		<workAmount>1600</workAmount>
+		<workSkill>Crafting</workSkill>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<recipeUsers>
+			<li>SubcoreEncoder</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreRegular</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Transcore_Standard>1</Volun_Transcore_Standard>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcribe_High</defName>
+		<label>transcribe high subcore</label>
+		<description>Rewrite a high subcore into a high transcore — the finest translation Otto's family method can produce, reserved for advanced scrap Milians.</description>
+		<jobString>Transcribing subcore.</jobString>
+		<workAmount>2400</workAmount>
+		<workSkill>Crafting</workSkill>
+		<skillRequirements>
+			<Crafting>7</Crafting>
+		</skillRequirements>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+		<recipeUsers>
+			<li>SubcoreEncoder</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreHigh</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>30</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Transcore_High>1</Volun_Transcore_High>
+		</products>
+	</RecipeDef>
+
+</Defs>

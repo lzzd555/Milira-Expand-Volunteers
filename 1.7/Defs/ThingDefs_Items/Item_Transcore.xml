@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- ══ 转译核心三档（用户设定：奥托家族的转译适配法）════════════════════
+	     米莉安技术基于米莉拉身体结构研发，子核基于智人身体结构研发；
+	     两套体系架构与材料互斥，直连从未成功。奥托发现转译适配法：
+	     把子核重编为米莉安可用的驱动核心——性能折损明显，
+	     但摆脱卡利多材料封锁，可无限制制造。由对应档位子核在子核编码器转译。 -->
+
+	<ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcore_Basic</defName>
+		<label>basic transcore</label>
+		<description>A basic-tier transcribed drive core, rewritten from a basic subcore by Otto's translation method. Performance suffers badly, but it can be made without a single Caledo part — and drives a Scrap-I.</description>
+		<graphicData>
+			<texPath>Volun/Scrap/Item/Transcore_Basic</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<soundInteract>Metal_Drop</soundInteract>
+		<soundDrop>Metal_Drop</soundDrop>
+		<stackLimit>25</stackLimit>
+		<useHitPoints>true</useHitPoints>
+		<alwaysHaulable>true</alwaysHaulable>
+		<statBases>
+			<MarketValue>90</MarketValue>
+			<MaxHitPoints>80</MaxHitPoints>
+			<Mass>0.5</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<techLevel>Industrial</techLevel>
+	</ThingDef>
+
+	<ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcore_Standard</defName>
+		<label>standard transcore</label>
+		<description>A standard-tier transcribed drive core, rewritten from a standard subcore. Otto's translation method trades performance for freedom from the Caledo parts embargo — enough bandwidth for a reinforced Scrap-II.</description>
+		<graphicData>
+			<texPath>Volun/Scrap/Item/Transcore_Standard</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<soundInteract>Metal_Drop</soundInteract>
+		<soundDrop>Metal_Drop</soundDrop>
+		<stackLimit>25</stackLimit>
+		<useHitPoints>true</useHitPoints>
+		<alwaysHaulable>true</alwaysHaulable>
+		<statBases>
+			<MarketValue>140</MarketValue>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Mass>0.6</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<techLevel>Industrial</techLevel>
+	</ThingDef>
+
+	<ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Transcore_High</defName>
+		<label>high transcore</label>
+		<description>A high-tier transcribed drive core, rewritten from a high subcore. The finest translation Otto's family method can produce — reserved for the advanced scrap Milians.</description>
+		<graphicData>
+			<texPath>Volun/Scrap/Item/Transcore_High</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<soundInteract>Metal_Drop</soundInteract>
+		<soundDrop>Metal_Drop</soundDrop>
+		<stackLimit>25</stackLimit>
+		<useHitPoints>true</useHitPoints>
+		<alwaysHaulable>true</alwaysHaulable>
+		<statBases>
+			<MarketValue>240</MarketValue>
+			<MaxHitPoints>120</MaxHitPoints>
+			<Mass>0.7</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<techLevel>Industrial</techLevel>
+	</ThingDef>
+
+</Defs>

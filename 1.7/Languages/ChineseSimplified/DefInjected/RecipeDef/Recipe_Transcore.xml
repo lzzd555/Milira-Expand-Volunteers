@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_Transcribe_Basic.label>转译基础子核</Volun_Transcribe_Basic.label>
+	<Volun_Transcribe_Basic.description>用奥托的转译法把一枚基础子核重编为基础转译核心：剥除子人格层，为米莉安机体重新落座基底。</Volun_Transcribe_Basic.description>
+	<Volun_Transcribe_Basic.jobString>正在转译子核。</Volun_Transcribe_Basic.jobString>
+
+	<Volun_Transcribe_Standard.label>转译标准子核</Volun_Transcribe_Standard.label>
+	<Volun_Transcribe_Standard.description>把一枚标准子核重编为标准转译核心。转译以子人格保真度换取摆脱卡利多零件禁运的自由。</Volun_Transcribe_Standard.description>
+	<Volun_Transcribe_Standard.jobString>正在转译子核。</Volun_Transcribe_Standard.jobString>
+
+	<Volun_Transcribe_High.label>转译高级子核</Volun_Transcribe_High.label>
+	<Volun_Transcribe_High.description>把一枚高级子核重编为高级转译核心——奥托家族转译法的极限之作，预留给高阶废品米莉安。</Volun_Transcribe_High.description>
+	<Volun_Transcribe_High.jobString>正在转译子核。</Volun_Transcribe_High.jobString>
+</LanguageData>

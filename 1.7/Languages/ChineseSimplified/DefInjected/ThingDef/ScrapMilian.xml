@@ -21,8 +21,12 @@
 	<Volun_Scrap_Goggle.label>废品护目镜</Volun_Scrap_Goggle.label>
 	<Volun_Scrap_Goggle.description>回收的焊工式护目镜：龟裂的防弹插片加上拼装的青色光学传感器。保护废品米莉安的视觉阵列，同时略微提升瞄准。</Volun_Scrap_Goggle.description>
 
-	<!-- ══ 物品 ══ -->
-	<Volun_SecondaryCore.label>回收驱动核心</Volun_SecondaryCore.label>
-	<Volun_SecondaryCore.description>从米莉安残骸回收或重接线的非卡利多驱动核心。缺少真正的日凌晶谐振，带宽大幅缩水——刚好够驱动拼装而成的义勇军废品米莉安。</Volun_SecondaryCore.description>
+	<!-- ══ 转译核心（奥托家族的转译适配法：米莉安基于米莉拉身体结构、子核基于智人身体结构，两套体系互斥；转译重编后性能折损，但摆脱卡利多材料封锁可无限制制造）══ -->
+	<Volun_Transcore_Basic.label>基础转译核心</Volun_Transcore_Basic.label>
+	<Volun_Transcore_Basic.description>以奥托的转译法把一枚基础子核重编而成的基础档驱动核心。性能折损严重，但不耗一件卡利多零件——足以驱动一台废品 1 型。</Volun_Transcore_Basic.description>
+	<Volun_Transcore_Standard.label>标准转译核心</Volun_Transcore_Standard.label>
+	<Volun_Transcore_Standard.description>以标准子核重编而成的标准档转译核心。转译法用性能换取摆脱卡利多零件禁运的自由——带宽刚好够一台强化型废品 2 型。</Volun_Transcore_Standard.description>
+	<Volun_Transcore_High.label>高级转译核心</Volun_Transcore_High.label>
+	<Volun_Transcore_High.description>以高级子核重编而成的最高档转译核心——奥托家族转译法所能达到的极限，预留给高阶废品米莉安。</Volun_Transcore_High.description>
 
 </LanguageData>

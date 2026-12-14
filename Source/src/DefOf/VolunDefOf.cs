@@ -19,7 +19,9 @@ public static class VolunDefOf
     // Apparel & Scrap Items/Weapons
     public static ThingDef Volun_Apparel_GunnerCoat;
     public static ThingDef Volun_Apparel_MechanicCoat;
-    public static ThingDef Volun_SecondaryCore;
+    public static ThingDef Volun_Transcore_Basic;
+    public static ThingDef Volun_Transcore_Standard;
+    public static ThingDef Volun_Transcore_High;
     public static ThingDef Volun_Scrap_LightArmor;
     public static ThingDef Volun_Scrap_PlateArmor;
     public static ThingDef Volun_Scrap_Goggle;
