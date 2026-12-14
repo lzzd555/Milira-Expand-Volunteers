@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-	<!-- 义勇军指挥部：系统入口（Gizmo 开窗，P3 实现）
-	     研究 Volun_Tech_Base 由 Q1 剧情解锁为可研究，完成后本建筑可建造
-	     贴图为占位（P7 美术替换） -->
+	<!-- 义勇军指挥部：系统入口（Gizmo 开窗）
+	     研究 Volun_Tech_Base 由 Q1 剧情解锁为可研究，完成后本建筑可建造 -->
 	<ThingDef ParentName="BuildingBase">
 		<defName>Volun_Headquarters</defName>
 		<label>volunteer headquarters</label>
@@ -17,13 +16,17 @@
 			<damageData>
 				<rect>(0.05,0.1,0.9,0.85)</rect>
 			</damageData>
+			<shadowData>
+				<volume>(2.5, 0.5, 2.2)</volume>
+				<offset>(0, 0, -0.1)</offset>
+			</shadowData>
 		</graphicData>
 		<uiIconPath>Volun/HQ</uiIconPath>
 		<size>(3,3)</size>
+		<rotatable>false</rotatable>
 		<passability>Impassable</passability>
-		<castEdgeShadows>true</castEdgeShadows>
-		<fillPercent>1.0</fillPercent>
-		<coversFloor>true</coversFloor>
+		<castEdgeShadows>false</castEdgeShadows>
+		<fillPercent>0.65</fillPercent>
 		<canOverlapZones>false</canOverlapZones>
 		<statBases>
 			<WorkToBuild>3200</WorkToBuild>

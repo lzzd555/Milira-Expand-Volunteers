@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<!-- ══ 种族 ══ -->
+	<Volun_Scrap_I.label>废品米莉安 1 型</Volun_Scrap_I.label>
+	<Volun_Scrap_I.description>由回收的机体残件、裸露的线束和一枚标准次生核心拼凑而成的最简义勇军米莉安。脆弱、瞄准迟缓，只能使用废品远程武器——但仅占 2 点带宽的造价便宜得惊人。</Volun_Scrap_I.description>
+	<Volun_Scrap_II.label>废品米莉安 2 型</Volun_Scrap_II.label>
+	<Volun_Scrap_II.description>经强化的义勇军米莉安：加装双副回收翼骨、工业黄废品装甲板与改装光学护目镜。搭载可干扰卡利多机械体的弧脉冲卡宾枪——舍弃高科技无人机舱，换来 2 点带宽的实惠耐久。</Volun_Scrap_II.description>
+
+	<!-- ══ 武器 ══ -->
+	<Volun_Weapon_ScrapRifle.label>废品拼装步枪</Volun_Weapon_ScrapRifle.label>
+	<Volun_Weapon_ScrapRifle.description>由钢管、布条缠裹的握把和回收的米莉安击发机组焊成的粗糙自动卡宾枪。远距精度堪忧，但便宜到足以武装成群的废品米莉安。</Volun_Weapon_ScrapRifle.description>
+	<Volun_Weapon_ScrapArcCarbine.label>废品弧脉冲卡宾枪</Volun_Weapon_ScrapArcCarbine.label>
+	<Volun_Weapon_ScrapArcCarbine.description>拼凑而成的支援型卡宾枪：回收的米莉拉加速器护罩接上铜感应线圈与过载电容组。射出的弹束夹杂着 EMP 干扰脉冲——最适合迟滞敌方机械体。</Volun_Weapon_ScrapArcCarbine.description>
+
+	<!-- ══ 护甲 ══ -->
+	<Volun_Scrap_LightArmor.label>废品轻甲</Volun_Scrap_LightArmor.label>
+	<Volun_Scrap_LightArmor.description>回收钢板敲成的粗制胸甲，用皮革扣具固定。以最低成本为废品级米莉安提供基础的躯干防护。</Volun_Scrap_LightArmor.description>
+	<Volun_Scrap_PlateArmor.label>废品防护板</Volun_Scrap_PlateArmor.label>
+	<Volun_Scrap_PlateArmor.description>强化型回收装甲：对称的工业黄肩甲、腹部桥板与铆接髋甲。为废品 2 型设计，用以承受持续交火。</Volun_Scrap_PlateArmor.description>
+	<Volun_Scrap_Goggle.label>废品护目镜</Volun_Scrap_Goggle.label>
+	<Volun_Scrap_Goggle.description>回收的焊工式护目镜：龟裂的防弹插片加上拼装的青色光学传感器。保护废品米莉安的视觉阵列，同时略微提升瞄准。</Volun_Scrap_Goggle.description>
+
+	<!-- ══ 物品 ══ -->
+	<Volun_SecondaryCore.label>标准次生核心</Volun_SecondaryCore.label>
+	<Volun_SecondaryCore.description>从米莉安残骸回收或重接线的非卡利多次生处理器。缺少真正的日凌晶谐振，带宽大幅缩水——刚好够驱动拼装而成的义勇军废品米莉安。</Volun_SecondaryCore.description>
+
+</LanguageData>
