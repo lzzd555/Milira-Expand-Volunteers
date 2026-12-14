@@ -22,7 +22,7 @@
 	<Volun_Scrap_Goggle.description>回收的焊工式护目镜：龟裂的防弹插片加上拼装的青色光学传感器。保护废品米莉安的视觉阵列，同时略微提升瞄准。</Volun_Scrap_Goggle.description>
 
 	<!-- ══ 物品 ══ -->
-	<Volun_SecondaryCore.label>标准次生核心</Volun_SecondaryCore.label>
-	<Volun_SecondaryCore.description>从米莉安残骸回收或重接线的非卡利多次生处理器。缺少真正的日凌晶谐振，带宽大幅缩水——刚好够驱动拼装而成的义勇军废品米莉安。</Volun_SecondaryCore.description>
+	<Volun_SecondaryCore.label>回收驱动核心</Volun_SecondaryCore.label>
+	<Volun_SecondaryCore.description>从米莉安残骸回收或重接线的非卡利多驱动核心。缺少真正的日凌晶谐振，带宽大幅缩水——刚好够驱动拼装而成的义勇军废品米莉安。</Volun_SecondaryCore.description>
 
 </LanguageData>

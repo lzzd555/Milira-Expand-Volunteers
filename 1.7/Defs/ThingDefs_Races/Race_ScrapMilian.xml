@@ -67,7 +67,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian">
 		<defName>Volun_Scrap_I</defName>
 		<label>Scrap-I</label>
-		<description>A bare-bones volunteer Milian cobbled together from salvaged chassis parts, exposed wiring, and a standard secondary core. Fragile, slow-aiming, and restricted to scrap ranged weapons, yet extraordinarily cheap at only 2 bandwidth.</description>
+		<description>A bare-bones volunteer Milian cobbled together from salvaged chassis parts, exposed wiring, and a reclaimed drive core. Fragile, slow-aiming, and restricted to scrap ranged weapons, yet extraordinarily cheap at only 2 bandwidth.</description>
 		<statBases>
 			<MoveSpeed>3.85</MoveSpeed>
 			<MaxHitPoints>220</MaxHitPoints>
