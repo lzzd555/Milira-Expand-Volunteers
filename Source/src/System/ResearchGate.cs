@@ -42,10 +42,10 @@ public static class ResearchGate
             {
                 continue;
             }
-            def.hiddenPrerequisites ??= new List<ResearchProjectDef>();
-            if (!def.hiddenPrerequisites.Contains(lockDef))
+            def.prerequisites ??= new List<ResearchProjectDef>();
+            if (!def.prerequisites.Contains(lockDef))
             {
-                def.hiddenPrerequisites.Add(lockDef);
+                def.prerequisites.Add(lockDef);
             }
         }
     }
@@ -53,6 +53,18 @@ public static class ResearchGate
     public static bool IsUnlocked(string defName)
     {
         return unlocked.Contains(defName);
+    }
+
+    private static bool AllUnlocked()
+    {
+        foreach (string defName in GatedDefs)
+        {
+            if (!unlocked.Contains(defName))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     /// <summary>移除指定研究的锁定（Q1 研究图 / P6 蓝图兑换调用）。持久化到系统组件，读档自动重放。</summary>
@@ -65,9 +77,15 @@ public static class ResearchGate
         ResearchProjectDef lockDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(LockDefName);
         if (lockDef != null)
         {
-            def.hiddenPrerequisites?.Remove(lockDef);
+            def.prerequisites?.Remove(lockDef);
+            def.hiddenPrerequisites?.Remove(lockDef); // 兼容 hidden 时期存档
         }
         unlocked.Add(def.defName);
+        // 全部解锁后蓝图节点功成身退：运行时摘除 tab，研究树上不再显示孤立灰节点
+        if (AllUnlocked())
+        {
+            lockDef.tab = null;
+        }
         if (persist)
         {
             var system = VolunteerSystemComponent.GetOrCreate();
