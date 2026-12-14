@@ -90,8 +90,9 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
-        // 敌人在阵地北面（缺口方向）外围集结待机，AssaultDelayTicks 后总攻
-        IntVec3 staging = anchor + new IntVec3(0, 0, -12);
+        // 敌人在阵地北面（缺口方向）80 格外集结待机，AssaultDelayTicks 后远程压境——
+        // 刷太近则总攻瞬间接火，待机窗口失去布防意义（用户定制）
+        IntVec3 staging = anchor + new IntVec3(0, 0, -80);
         foreach (Pawn enemy in enemies)
         {
             IntVec3 cell = FindEnemyCell(map, staging);
@@ -148,12 +149,12 @@ public class GenStep_VolunRaidSite : GenStep
         return false;
     }
 
-    /// <summary>敌人生成格：集结点周边（±5 格），可站立。</summary>
+    /// <summary>敌人生成格：集结点周边（±6 格），可站立。</summary>
     private static IntVec3 FindEnemyCell(Map map, IntVec3 staging)
     {
         for (int attempt = 0; attempt < 60; attempt++)
         {
-            IntVec3 candidate = staging + new IntVec3(Rand.RangeInclusive(-5, 5), 0, Rand.RangeInclusive(-5, 5));
+            IntVec3 candidate = staging + new IntVec3(Rand.RangeInclusive(-6, 6), 0, Rand.RangeInclusive(-6, 6));
             if (candidate.InBounds(map) && candidate.Standable(map))
             {
                 return candidate;
