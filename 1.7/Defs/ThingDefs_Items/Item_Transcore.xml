@@ -10,7 +10,7 @@
 	<ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Transcore_Basic</defName>
 		<label>basic transcore</label>
-		<description>A basic-tier transcribed drive core, rewritten from a basic subcore by Otto's translation method. Performance suffers badly, but it can be made without a single Caledo part — and drives a Scrap-I.</description>
+		<description>A basic-tier transcribed drive core, rewritten from a basic subcore by Otto's translation method. Performance suffers badly, but it can be made without a single Caledo part — and drives any low-tier scrap Milian (Scrap-I / Scrap-II).</description>
 		<graphicData>
 			<texPath>Volun/Scrap/Item/Transcore_Basic</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -38,7 +38,7 @@
 	<ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Transcore_Standard</defName>
 		<label>standard transcore</label>
-		<description>A standard-tier transcribed drive core, rewritten from a standard subcore. Otto's translation method trades performance for freedom from the Caledo parts embargo — enough bandwidth for a reinforced Scrap-II.</description>
+		<description>A standard-tier transcribed drive core, rewritten from a standard subcore. Otto's translation method trades performance for freedom from the Caledo parts embargo — enough bandwidth for mid-tier huntsman scrap Milians.</description>
 		<graphicData>
 			<texPath>Volun/Scrap/Item/Transcore_Standard</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

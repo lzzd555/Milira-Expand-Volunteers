@@ -5,10 +5,10 @@
 	<Volun_Gestate_ScrapI.jobString>正在拼装废品 1 型。</Volun_Gestate_ScrapI.jobString>
 
 	<Volun_Gestate_ScrapII.label>拼装废品 2 型</Volun_Gestate_ScrapII.label>
-	<Volun_Gestate_ScrapII.description>使用标准转译核心、钢铁、玻璃钢与零部件拼装一台强化型废品 2 型米莉安。</Volun_Gestate_ScrapII.description>
+	<Volun_Gestate_ScrapII.description>使用基础转译核心、钢铁、玻璃钢与零部件拼装一台强化型废品 2 型米莉安。</Volun_Gestate_ScrapII.description>
 	<Volun_Gestate_ScrapII.jobString>正在拼装废品 2 型。</Volun_Gestate_ScrapII.jobString>
 
 	<Volun_Resurrect_Scrap.label>修复废品米莉安</Volun_Resurrect_Scrap.label>
-	<Volun_Resurrect_Scrap.description>用一枚备用转译核心与钢铁修复被击毁的废品 1 型或废品 2 型米莉安。</Volun_Resurrect_Scrap.description>
+	<Volun_Resurrect_Scrap.description>用一枚备用基础转译核心与钢铁修复被击毁的废品 1 型或废品 2 型米莉安。</Volun_Resurrect_Scrap.description>
 	<Volun_Resurrect_Scrap.jobString>正在修复废品米莉安。</Volun_Resurrect_Scrap.jobString>
 </LanguageData>

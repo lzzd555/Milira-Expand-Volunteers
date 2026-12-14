@@ -55,7 +55,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>Volun_Transcore_Standard</li>
+						<li>Volun_Transcore_Basic</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -114,7 +114,7 @@
 				<filter>
 					<thingDefs>
 						<li>Volun_Transcore_Basic</li>
-						<li>Volun_Transcore_Standard</li>
+						
 					</thingDefs>
 				</filter>
 				<count>1</count>
