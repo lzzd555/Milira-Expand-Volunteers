@@ -7,10 +7,12 @@ namespace MiliraVolunteers;
 
 /// <summary>
 /// 研究锁（PLAN P4/P6 的前置部分提前实装）：
-/// 六条 Volun 研究开局注入哑前置 Volun_Tech_Locked（自环永不可完成）→ 研究屏不可开始。
+/// 六条 Volun 研究开局注入哑隐藏前置 Volun_Tech_Locked（自环永不可完成）→ 研究屏不可开始。
+/// 用 hiddenPrerequisites 而非 prerequisites：同样参与 PrerequisitesCompleted 判定，
+/// 但不显示在研究树上——蓝图节点不可见（无剧透），解锁后也无孤立灰节点残留（用户反馈的混淆源）。
 /// - Q1 完成时 UnlockBaseResearch()：移除 Base 的锁定（奥托交付研究图）
 /// - P6 科技页兑换时 UnlockResearch(def)：移除对应 Scrap 研究的锁定
-/// 幂等，存读档安全（锁定在 def 层，每次启动重建；解锁 flag 存 StoryComponent）。
+/// 幂等，存读档安全（锁定在 def 层，每次启动重建；解锁 flag 存系统组件）。
 /// </summary>
 [StaticConstructorOnStartup]
 public static class ResearchGate
@@ -40,10 +42,10 @@ public static class ResearchGate
             {
                 continue;
             }
-            def.prerequisites ??= new List<ResearchProjectDef>();
-            if (!def.prerequisites.Contains(lockDef))
+            def.hiddenPrerequisites ??= new List<ResearchProjectDef>();
+            if (!def.hiddenPrerequisites.Contains(lockDef))
             {
-                def.prerequisites.Add(lockDef);
+                def.hiddenPrerequisites.Add(lockDef);
             }
         }
     }
@@ -63,7 +65,7 @@ public static class ResearchGate
         ResearchProjectDef lockDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(LockDefName);
         if (lockDef != null)
         {
-            def.prerequisites?.Remove(lockDef);
+            def.hiddenPrerequisites?.Remove(lockDef);
         }
         unlocked.Add(def.defName);
         if (persist)
