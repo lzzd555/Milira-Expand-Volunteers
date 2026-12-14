@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 using Verse.AI.Group;
 
@@ -118,7 +119,11 @@ public class GenStep_VolunRaidSite : GenStep
         return anchor + (local - half);
     }
 
-    /// <summary>中心锚点 + 螺旋偏移重试，要求 prefab 区域可放置且锚点邻域可站人。</summary>
+    /// <summary>
+    /// 放置营地 prefab：①中心区域随机采样 100 次（十字螺旋对山地/湖泊地形覆盖差）；
+    /// ②仍失败则在地图中心清障（DeSpawn 天然岩石）后强放——岩石山地形的主要失败因是
+    /// CollapsedRocks 占位，而非地形本身；③水域等无法放置时返回 false（战斗照常，无建筑）。
+    /// </summary>
     private static bool TryPlaceCampPrefab(Map map, out IntVec3 anchor)
     {
         PrefabDef prefab = VolunDefOf.Volun_RaidCamp;
@@ -127,17 +132,11 @@ public class GenStep_VolunRaidSite : GenStep
             anchor = IntVec3.Invalid;
             return false;
         }
-        IntVec3 center = map.Center;
-        var candidates = new List<IntVec3> { center };
-        for (int ring = 6; ring <= 30; ring += 6)
+        int minX = Mathf.Min(25, map.Size.x / 4);
+        int minZ = Mathf.Min(25, map.Size.z / 4);
+        for (int attempt = 0; attempt < 100; attempt++)
         {
-            candidates.Add(center + new IntVec3(ring, 0, 0));
-            candidates.Add(center + new IntVec3(-ring, 0, 0));
-            candidates.Add(center + new IntVec3(0, 0, ring));
-            candidates.Add(center + new IntVec3(0, 0, -ring));
-        }
-        foreach (IntVec3 pos in candidates)
-        {
+            IntVec3 pos = new(Rand.RangeInclusive(minX, map.Size.x - minX), 0, Rand.RangeInclusive(minZ, map.Size.z - minZ));
             if (PrefabUtility.CanSpawnPrefab(prefab, map, pos, Rot4.North))
             {
                 PrefabUtility.SpawnPrefab(prefab, map, pos, Rot4.North);
@@ -145,7 +144,25 @@ public class GenStep_VolunRaidSite : GenStep
                 return true;
             }
         }
-        anchor = IntVec3.Invalid;
+        // 清障兜底：中心区域 DeSpawn 天然岩石后强放（Wall 生成自带地基亲和检查会跳过极少数水格）
+        IntVec3 best = map.Center;
+        CellRect rect = CellRect.CenteredOn(best, prefab.size.x, prefab.size.z);
+        foreach (IntVec3 cell in rect)
+        {
+            Building rock = cell.GetFirstBuilding(map);
+            if (rock != null && !rock.Destroyed)
+            {
+                rock.Destroy();
+            }
+        }
+        if (PrefabUtility.CanSpawnPrefab(prefab, map, best, Rot4.North))
+        {
+            PrefabUtility.SpawnPrefab(prefab, map, best, Rot4.North);
+            anchor = best;
+            return true;
+        }
+        // 水域/极端地形：无建筑开战（战斗生成不受影响）
+        anchor = map.Center;
         return false;
     }
 

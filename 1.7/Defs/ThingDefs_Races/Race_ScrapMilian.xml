@@ -92,6 +92,8 @@
 		<label>Scrap-I</label>
 		<race>Volun_Scrap_I</race>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<!-- 废品可剥取（本体基类 canStrip=false 禁了原版 strip；废品为可弃资产，允许回收装备） -->
+		<canStrip>true</canStrip>
 		<combatPower>85</combatPower>
 		<lifeStages Inherit="False">
 			<li Inherit="false">
@@ -145,6 +147,7 @@
 		<label>Scrap-II</label>
 		<race>Volun_Scrap_II</race>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
 		<combatPower>115</combatPower>
 		<lifeStages Inherit="False">
 			<li Inherit="false">
