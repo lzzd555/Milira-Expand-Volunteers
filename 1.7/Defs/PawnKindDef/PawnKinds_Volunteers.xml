@@ -114,12 +114,15 @@
 		</fixedAdultBackstories>
 	</PawnKindDef>
 
-	<!-- 义勇军士兵：招募/增援兵源（正式殖民者） -->
+	<!-- 义勇军士兵：招募/增援兵源（正式殖民者）；
+	     factionLeader=true：义勇军领袖从资深士兵中产生（群众组织无世袭首脑），
+	     否则 FactionTick 因派系无领袖持续报错（TryGenerateNewLeader 按此标记挑候选） -->
 	<PawnKindDef ParentName="Volun_HumanBase">
 		<defName>Volun_Soldier</defName>
 		<label>volunteer soldier</label>
 		<combatPower>70</combatPower>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<factionLeader>true</factionLeader>
 		<!-- 人类士兵用原版 Outlander 背景池（Volun_Backstory 为空类别会导致生成报错） -->
 		<weaponMoney>200~400</weaponMoney>
 		<weaponTags>

@@ -62,6 +62,7 @@ public class VolunteersStoryComponent : WorldComponent
             ProtectRegisteredStoryNpcsFromGc();
             PinVolunteerFactionGoodwill();
             SetMiliraFactionPermanentEnemy();
+            EnsureVolunFactionLeader();
         }
     }
 
@@ -256,6 +257,20 @@ public class VolunteersStoryComponent : WorldComponent
         if (miliraDef != null && !miliraDef.permanentEnemy)
         {
             miliraDef.permanentEnemy = true;
+        }
+    }
+
+    /// <summary>
+    /// 义勇军领袖自愈：人类派系无领袖时 FactionTick 持续报错；
+    /// 候选来自 pawnGroupMakers 中 factionLeader=true 的 kind（Volun_Soldier）。
+    /// 旧档（kind 修复前生成）与领袖死亡后均可由此补齐。
+    /// </summary>
+    private static void EnsureVolunFactionLeader()
+    {
+        Faction volun = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
+        if (volun != null && volun.leader == null)
+        {
+            volun.TryGenerateNewLeader();
         }
     }
 

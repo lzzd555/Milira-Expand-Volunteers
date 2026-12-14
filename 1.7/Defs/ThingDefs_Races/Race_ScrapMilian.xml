@@ -93,7 +93,7 @@
 		<race>Volun_Scrap_I</race>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
 		<combatPower>85</combatPower>
-		<lifeStages>
+		<lifeStages Inherit="False">
 			<li Inherit="false">
 				<bodyGraphicData>
 					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
@@ -146,7 +146,7 @@
 		<race>Volun_Scrap_II</race>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
 		<combatPower>115</combatPower>
-		<lifeStages>
+		<lifeStages Inherit="False">
 			<li Inherit="false">
 				<bodyGraphicData>
 					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
