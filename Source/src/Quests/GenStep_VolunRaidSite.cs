@@ -91,7 +91,7 @@ public class GenStep_VolunRaidSite : GenStep
         }
 
         // 敌人在阵地北面（缺口方向）外围集结待机，AssaultDelayTicks 后总攻
-        IntVec3 staging = anchor + new IntVec3(0, 0, -22);
+        IntVec3 staging = anchor + new IntVec3(0, 0, -12);
         foreach (Pawn enemy in enemies)
         {
             IntVec3 cell = FindEnemyCell(map, staging);
@@ -148,12 +148,12 @@ public class GenStep_VolunRaidSite : GenStep
         return false;
     }
 
-    /// <summary>敌人生成格：集结点周边（±8 格），可站立。</summary>
+    /// <summary>敌人生成格：集结点周边（±5 格），可站立。</summary>
     private static IntVec3 FindEnemyCell(Map map, IntVec3 staging)
     {
         for (int attempt = 0; attempt < 60; attempt++)
         {
-            IntVec3 candidate = staging + new IntVec3(Rand.RangeInclusive(-8, 8), 0, Rand.RangeInclusive(-8, 8));
+            IntVec3 candidate = staging + new IntVec3(Rand.RangeInclusive(-5, 5), 0, Rand.RangeInclusive(-5, 5));
             if (candidate.InBounds(map) && candidate.Standable(map))
             {
                 return candidate;
@@ -221,6 +221,9 @@ public class GenStep_VolunRaidSite : GenStep
             BodyPartRecord brain = brainDef == null ? null : researcher.RaceProps.body.GetPartsWithDef(brainDef).FirstOrFallback();
             researcher.health.AddHediff(HediffDefOf.MechlinkImplant, brain);
         }
+        // 原版 ShouldBeMechanitor 要求玩家派系才建 tracker（义勇军时期的奥托不满足），
+        // 手动补建；入队后 ShouldBeMechanitor 转 true，动态组件检查幂等无缝衔接
+        researcher.mechanitor ??= new Pawn_MechanitorTracker(researcher);
         if (researcher.mechanitor == null || VolunDefOf.Volun_Scrap_II == null)
         {
             Log.Warning("[MiliraVolunteers] Otto mechanitor/scrap kind unavailable — scrap escort skipped");
