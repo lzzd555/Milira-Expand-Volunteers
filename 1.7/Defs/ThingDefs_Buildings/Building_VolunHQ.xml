@@ -26,7 +26,7 @@
 		<rotatable>false</rotatable>
 		<passability>Impassable</passability>
 		<castEdgeShadows>false</castEdgeShadows>
-		<fillPercent>0.65</fillPercent>
+		<fillPercent>1.0</fillPercent>
 		<canOverlapZones>false</canOverlapZones>
 		<statBases>
 			<WorkToBuild>3200</WorkToBuild>
