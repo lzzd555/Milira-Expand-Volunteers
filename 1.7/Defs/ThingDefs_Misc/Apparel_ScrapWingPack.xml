@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="Milian_UtilityBase">
+		<defName>Volun_ScrapWingPack</defName>
+		<label>scrap jump wing rack</label>
+		<description>A removable propulsion frame for Milians. A full tank provides three jumps of up to 28 tiles. Refilling one jump costs 50 chemfuel.</description>
+		<techLevel>Industrial</techLevel>
+		<tickerType>Normal</tickerType>
+		<generateAllowChance>0</generateAllowChance>
+		<graphicData>
+			<texPath>Volun/Scrap/Addon/ScrapWings_north</texPath>
+		</graphicData>
+		<statBases>
+			<Mass>3</Mass>
+			<WorkToMake>14000</WorkToMake>
+		</statBases>
+		<costList>
+			<Steel>40</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<Chemfuel>150</Chemfuel>
+		</costList>
+		<recipeMaker Inherit="false">
+			<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+			<recipeUsers>
+				<li>TableMachining</li>
+			</recipeUsers>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Machining</soundWorking>
+		</recipeMaker>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+			</bodyPartGroups>
+			<tags Inherit="false">
+				<li>Volun_ScrapWingPack</li>
+			</tags>
+			<wornGraphicPath>Volun/Scrap/Addon/ScrapWings</wornGraphicPath>
+			<wornGraphicData>
+				<renderUtilityAsPack>true</renderUtilityAsPack>
+			</wornGraphicData>
+			<drawData>
+				<dataSouth><layer>-5</layer></dataSouth>
+				<dataEast><layer>-5</layer></dataEast>
+				<dataWest><layer>-5</layer></dataWest>
+				<dataNorth><layer>45</layer></dataNorth>
+			</drawData>
+		</apparel>
+		<comps Inherit="false">
+			<li Class="CompProperties_ApparelReloadable">
+				<compClass>MiliraVolunteers.CompScrapWingPack</compClass>
+				<maxCharges>3</maxCharges>
+				<ammoDef>Chemfuel</ammoDef>
+				<ammoCountPerCharge>50</ammoCountPerCharge>
+				<baseReloadTicks>60</baseReloadTicks>
+				<soundReload>Standard_Reload</soundReload>
+				<hotKey>Misc4</hotKey>
+				<chargeNoun>jump</chargeNoun>
+				<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+			</li>
+		</comps>
+		<verbs>
+			<li>
+				<verbClass>MiliraVolunteers.Verb_ScrapWingJump</verbClass>
+				<label>jump</label>
+				<range>28</range>
+				<violent>false</violent>
+				<hasStandardCommand>true</hasStandardCommand>
+				<onlyManualCast>true</onlyManualCast>
+				<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+				<warmupTime>0.5</warmupTime>
+				<requireLineOfSight>true</requireLineOfSight>
+				<flightEffecterDef>Milian_TurboBurst</flightEffecterDef>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+					<canTargetPawns>false</canTargetPawns>
+					<canTargetBuildings>false</canTargetBuildings>
+				</targetParams>
+			</li>
+		</verbs>
+	</ThingDef>
+</Defs>

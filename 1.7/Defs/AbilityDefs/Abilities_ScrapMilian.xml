@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 1. 钩索：30 格内敌人勾拽至身边，冷却快 -->
+	<AbilityDef>
+		<defName>Volun_Ability_Grapple</defName>
+		<label>scrap grapple</label>
+		<description>Fire a heavy tethered grappling hook to yank an enemy within 30 cells straight to your side, briefly stunning them on arrival.</description>
+		<iconPath>Volun/Scrap/UI/Ability_Grapple</iconPath>
+		<cooldownTicksRange>480</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.35</warmupTime>
+			<range>29.9</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunGrapple">
+				<stunTicks>60</stunTicks>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 2. 捕网：掷出范围 7 的网，范围内移动能力 0% 持续 5 秒 -->
+	<AbilityDef>
+		<defName>Volun_Ability_Netcast</defName>
+		<label>tether net</label>
+		<description>Launch a weighted scrap-mesh net onto the target zone, binding all enemies within 7 cells to 0% movement for 5 seconds.</description>
+		<iconPath>Volun/Scrap/UI/Ability_Netcast</iconPath>
+		<cooldownTicksRange>900</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.5</warmupTime>
+			<range>24.9</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunNetcast">
+				<radius>7</radius>
+				<durationTicks>300</durationTicks>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 3. 劫持冲撞（保镖）：5 格内选敌携带前进 7 格并在终点引爆 -->
+	<AbilityDef>
+		<defName>Volun_Ability_HijackCharge</defName>
+		<label>hijack charge</label>
+		<description>Grab a hostile unit within 5 cells and bull-rush forward up to 7 cells, detonating a directional blast upon impact while shielding yourself from the explosion.</description>
+		<iconPath>Volun/Scrap/UI/Ability_HijackCharge</iconPath>
+		<cooldownTicksRange>1200</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.25</warmupTime>
+			<range>5.9</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunHijackCharge">
+				<carryDistance>7</carryDistance>
+				<explosionRadius>2.9</explosionRadius>
+				<explosionDamage>28</explosionDamage>
+				<explosionArmorPen>0.25</explosionArmorPen>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 4. 跃击环形壁（死侍）：15 格内选单位跃击造成伤害 + 半径 5 空心石壁持续 25 秒 -->
+	<AbilityDef>
+		<defName>Volun_Ability_LeapWall</defName>
+		<label>ringwall leap</label>
+		<description>Leap onto a unit within 15 cells, striking them on landing and raising a hollow ring of temporary stone walls (radius 5) around them for 25 seconds.</description>
+		<iconPath>Volun/Scrap/UI/Ability_LeapWall</iconPath>
+		<cooldownTicksRange>1800</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.3</warmupTime>
+			<range>15.9</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunLeapWall">
+				<ringRadius>5</ringRadius>
+				<wallDurationTicks>1500</wallDurationTicks>
+				<fallbackDamage>26</fallbackDamage>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 5. 集群布雷（爆破手）：35 格内选点，半径 7 间隔 3 布设临时地雷（30 秒后消失） -->
+	<AbilityDef>
+		<defName>Volun_Ability_ClusterMines</defName>
+		<label>cluster minefield</label>
+		<description>Deploy a grid of volatile scrap mines across a 7-cell radius (3-cell spacing) up to 35 cells away. Mines detonate on hostile contact and self-inert after 30 seconds.</description>
+		<iconPath>Volun/Scrap/UI/Ability_ClusterMines</iconPath>
+		<cooldownTicksRange>1800</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.6</warmupTime>
+			<range>35.9</range>
+			<requireLineOfSight>false</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunClusterMines">
+				<radius>7</radius>
+				<spacing>3</spacing>
+				<mineDurationTicks>1800</mineDurationTicks>
+				<explosionRadius>2.4</explosionRadius>
+				<explosionDamage>24</explosionDamage>
+				<explosionArmorPen>0.25</explosionArmorPen>
+			</li>
+		</comps>
+	</AbilityDef>
+
+</Defs>

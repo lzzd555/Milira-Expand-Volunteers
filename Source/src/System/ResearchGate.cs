@@ -7,9 +7,8 @@ namespace MiliraVolunteers;
 
 /// <summary>
 /// 研究锁（PLAN P4/P6 的前置部分提前实装）：
-/// 六条 Volun 研究开局注入哑隐藏前置 Volun_Tech_Locked（自环永不可完成）→ 研究屏不可开始。
-/// 用 hiddenPrerequisites 而非 prerequisites：同样参与 PrerequisitesCompleted 判定，
-/// 但不显示在研究树上——蓝图节点不可见（无剧透），解锁后也无孤立灰节点残留（用户反馈的混淆源）。
+/// 六条 Volun 研究注入可见前置 Volun_Tech_Locked（天文成本，实际不可完成）→ 研究屏不可开始。
+/// 节点常驻研究树（用户方案），解锁只移除锁定前置。
 /// - Q1 完成时 UnlockBaseResearch()：移除 Base 的锁定（奥托交付研究图）
 /// - P6 科技页兑换时 UnlockResearch(def)：移除对应 Scrap 研究的锁定
 /// 幂等，存读档安全（锁定在 def 层，每次启动重建；解锁 flag 存系统组件）。
@@ -29,10 +28,24 @@ public static class ResearchGate
 
     static ResearchGate()
     {
+        if (DefDatabase<ResearchProjectDef>.GetNamedSilentFail(LockDefName) == null)
+        {
+            Log.Error("[MiliraVolunteers] Volun_Tech_Locked def missing — research gate disabled");
+            return;
+        }
+        ResetLocks();
+    }
+
+    /// <summary>
+    /// 锁定状态挂在 def 层且为静态：同一进程内回主菜单再开新档/读另一个档时，
+    /// 上一局的解锁会残留。每局开始（VolunteerSystemComponent 构造，早于读档重放）重新上锁。
+    /// </summary>
+    public static void ResetLocks()
+    {
+        unlocked.Clear();
         ResearchProjectDef lockDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(LockDefName);
         if (lockDef == null)
         {
-            Log.Error("[MiliraVolunteers] Volun_Tech_Locked def missing — research gate disabled");
             return;
         }
         foreach (string defName in GatedDefs)

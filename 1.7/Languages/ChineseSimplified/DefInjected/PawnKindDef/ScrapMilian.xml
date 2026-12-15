@@ -2,4 +2,10 @@
 <LanguageData>
 	<Volun_Scrap_I.label>废品 1 型</Volun_Scrap_I.label>
 	<Volun_Scrap_II.label>废品 2 型</Volun_Scrap_II.label>
+	<Volun_Scrap_Grappler.label>废品钩索</Volun_Scrap_Grappler.label>
+	<Volun_Scrap_Netcaster.label>废品捕网</Volun_Scrap_Netcaster.label>
+	<Volun_Scrap_Bodyguard.label>废品保镖</Volun_Scrap_Bodyguard.label>
+	<Volun_Scrap_Deathstroke.label>废品死侍</Volun_Scrap_Deathstroke.label>
+	<Volun_Scrap_Sapper.label>废品爆破手</Volun_Scrap_Sapper.label>
+	<Volun_Scrap_Cuirassier.label>废品甲胄骑兵</Volun_Scrap_Cuirassier.label>
 </LanguageData>

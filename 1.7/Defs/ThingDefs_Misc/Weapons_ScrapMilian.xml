@@ -189,4 +189,361 @@
 		</tools>
 	</ThingDef>
 
+	<!-- ══ 猎手钉射枪（钩索 / 捕网主武器，猎手废品 Tech2） ══════════════════════════════ -->
+	<ThingDef ParentName="BaseBullet">
+		<defName>Volun_Bullet_ScrapHarpoon</defName>
+		<label>scrap steel dart</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Big</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>12</damageAmountBase>
+			<armorPenetrationBase>0.22</armorPenetrationBase>
+			<stoppingPower>1.4</stoppingPower>
+			<speed>78</speed>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseMakeableGun">
+		<defName>Volun_Weapon_ScrapHarpoonGun</defName>
+		<label>scrap harpoon gun</label>
+		<description>A magnetic guide-rail dart rifle assembled by volunteer gunsmiths for Hunter-class Scrap Milians. Fires heavy steel flechettes with strong stopping power.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapHarpoonGun</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<soundInteract>Interact_Rifle</soundInteract>
+		<tradeability>Sellable</tradeability>
+		<smeltable>true</smeltable>
+		<statBases>
+			<WorkToMake>10500</WorkToMake>
+			<Mass>3.2</Mass>
+			<AccuracyTouch>0.78</AccuracyTouch>
+			<AccuracyShort>0.76</AccuracyShort>
+			<AccuracyMedium>0.68</AccuracyMedium>
+			<AccuracyLong>0.52</AccuracyLong>
+			<RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
+		</statBases>
+		<costList>
+			<Steel>65</Steel>
+			<Plasteel>10</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapRanged</li>
+			<li>Volun_ScrapRanged_Hunter</li>
+		</weaponTags>
+		<weaponClasses>
+			<li>RangedHeavy</li>
+		</weaponClasses>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Volun_Bullet_ScrapHarpoon</defaultProjectile>
+				<warmupTime>1.6</warmupTime>
+				<range>29.9</range>
+				<burstShotCount>2</burstShotCount>
+				<ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+				<soundCast>Shot_BoltActionRifle</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>7</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>stock</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>8</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+			<li>
+				<label>rail</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>9</power>
+				<cooldownTime>1.9</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!-- ══ 爆破手布雷发射枪（爆破手主武器，Tech4；正式贴图） ══════════════════════════════ -->
+	<ThingDef ParentName="BaseGrenadeProjectile">
+		<defName>Volun_Bullet_ScrapGrenade</defName>
+		<label>scrap cluster shell</label>
+		<graphicData>
+			<texPath>Things/Projectile/LauncherShot</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>22</damageAmountBase>
+			<armorPenetrationBase>0.25</armorPenetrationBase>
+			<explosionRadius>2.1</explosionRadius>
+			<speed>34</speed>
+			<arcHeightFactor>1.2</arcHeightFactor>
+			<soundExplode>Explosion_Bomb</soundExplode>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseMakeableGun">
+		<defName>Volun_Weapon_ScrapGrenadeLauncher</defName>
+		<label>scrap drum launcher</label>
+		<description>A heavy rotary drum launcher welded from salvaged mortar tubes and steel plating. Lobs improvised explosive shells across cover at medium-long range.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapGrenadeLauncher</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.1</drawSize>
+		</graphicData>
+		<soundInteract>Interact_Rifle</soundInteract>
+		<tradeability>Sellable</tradeability>
+		<smeltable>true</smeltable>
+		<statBases>
+			<WorkToMake>14500</WorkToMake>
+			<Mass>4.5</Mass>
+			<RangedWeapon_Cooldown>2.6</RangedWeapon_Cooldown>
+		</statBases>
+		<costList>
+			<Steel>85</Steel>
+			<Plasteel>15</Plasteel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>Volun_Tech_Scrap4</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapRanged</li>
+			<li>Volun_ScrapRanged_Sapper</li>
+		</weaponTags>
+		<weaponClasses>
+			<li>RangedHeavy</li>
+		</weaponClasses>
+		<verbs>
+			<li>
+				<verbClass>Verb_LaunchProjectile</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Volun_Bullet_ScrapGrenade</defaultProjectile>
+				<warmupTime>2.1</warmupTime>
+				<range>27.9</range>
+				<forcedMissRadius>1.5</forcedMissRadius>
+				<burstShotCount>1</burstShotCount>
+				<ai_AvoidFriendlyFireRadius>2.5</ai_AvoidFriendlyFireRadius>
+				<soundCast>Shot_IncendiaryLauncher</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>drum</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>9</power>
+				<cooldownTime>2.0</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!-- ══ 保镖重型电击战棍（中阶近战，Tech3） ══════════════════════════════════════════ -->
+	<ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+		<defName>Volun_Weapon_ScrapGuardBaton</defName>
+		<label>scrap shock baton</label>
+		<description>A reinforced riot maul fitted with a crude shock-capacitor head and heavy handguard. Designed for Bodyguard Scrap Milians to batter enemies down.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapGuardBaton</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<WorkToMake>9500</WorkToMake>
+			<Mass>3.4</Mass>
+			<MarketValue>360</MarketValue>
+		</statBases>
+		<equippedStatOffsets>
+			<MeleeHitChance>2</MeleeHitChance>
+		</equippedStatOffsets>
+		<equippedAngleOffset>-45</equippedAngleOffset>
+		<costList>
+			<Steel>70</Steel>
+			<Plasteel>10</Plasteel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapMelee</li>
+			<li>Volun_ScrapMelee_Guard</li>
+		</weaponTags>
+		<tools>
+			<li>
+				<label>handle</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>10</power>
+				<cooldownTime>1.8</cooldownTime>
+			</li>
+			<li>
+				<label>shock head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>21</power>
+				<armorPenetration>0.30</armorPenetration>
+				<cooldownTime>2.1</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!-- ══ 死侍高频残刃（高阶近战，Tech3） ══════════════════════════════════════════════ -->
+	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+		<defName>Volun_Weapon_ScrapDeathBlade</defName>
+		<label>scrap vibro-blade</label>
+		<description>A salvaged single-edged heavy blade welded to a brass-braced spine and high-frequency oscillator. Wielded by Deathstroke Scrap Milians for lethal strikes.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapDeathBlade</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<WorkToMake>14000</WorkToMake>
+			<Mass>3.2</Mass>
+			<MarketValue>520</MarketValue>
+		</statBases>
+		<equippedStatOffsets>
+			<MeleeHitChance>4</MeleeHitChance>
+		</equippedStatOffsets>
+		<equippedAngleOffset>-45</equippedAngleOffset>
+		<costList>
+			<Steel>80</Steel>
+			<Plasteel>20</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapMelee</li>
+			<li>Volun_ScrapMelee_Deathstroke</li>
+		</weaponTags>
+		<tools>
+			<li>
+				<label>point</label>
+				<capacities>
+					<li>Stab</li>
+				</capacities>
+				<power>22</power>
+				<armorPenetration>0.38</armorPenetration>
+				<cooldownTime>2.0</cooldownTime>
+			</li>
+			<li>
+				<label>edge</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>27</power>
+				<armorPenetration>0.35</armorPenetration>
+				<cooldownTime>2.1</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!-- ══ 甲胄骑兵冲锋骑枪（高阶近战，Tech5；正式贴图） ══════════════════════════════════ -->
+	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+		<defName>Volun_Weapon_ScrapChargeLance</defName>
+		<label>scrap charge lance</label>
+		<description>A massive riveted mechanical jousting lance with a conical blast-guard and kinetic vents. Paired with a Cuirassier's momentum drive to shatter enemy formations.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Volun/Scrap/Weapon/ScrapChargeLance</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.35</drawSize>
+		</graphicData>
+		<statBases>
+			<WorkToMake>15500</WorkToMake>
+			<Mass>5.5</Mass>
+			<MarketValue>580</MarketValue>
+		</statBases>
+		<equippedStatOffsets>
+			<MeleeHitChance>4</MeleeHitChance>
+		</equippedStatOffsets>
+		<equippedAngleOffset>-45</equippedAngleOffset>
+		<costList>
+			<Steel>100</Steel>
+			<Plasteel>25</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisite>Volun_Tech_Scrap5</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<weaponTags>
+			<li>Volun_ScrapMelee</li>
+			<li>Volun_ScrapMelee_Cuirassier</li>
+		</weaponTags>
+		<tools>
+			<li>
+				<label>shaft</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>14</power>
+				<cooldownTime>2.0</cooldownTime>
+			</li>
+			<li>
+				<label>lance point</label>
+				<capacities>
+					<li>Stab</li>
+				</capacities>
+				<power>31</power>
+				<armorPenetration>0.46</armorPenetration>
+				<cooldownTime>2.4</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
 </Defs>

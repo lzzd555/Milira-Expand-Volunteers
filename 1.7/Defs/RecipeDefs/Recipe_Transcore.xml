@@ -2,7 +2,7 @@
 <Defs>
 
 	<!-- 转译三配方（用户设定）：对应档位子核在子核编码器上重编为转译核心。
-	     基础→废品1 / 标准→废品2 / 高级→高阶废品（P6 预留）。 -->
+	     基础→低阶(Scrap1) / 标准→中阶(Scrap2/3) / 高级→高阶(Scrap3/4/5，共同前置 Scrap2)。 -->
 	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Transcribe_Basic</defName>
 		<label>transcribe basic subcore</label>
@@ -50,7 +50,7 @@
 		<skillRequirements>
 			<Crafting>5</Crafting>
 		</skillRequirements>
-		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
 		<recipeUsers>
 			<li>SubcoreEncoder</li>
 		</recipeUsers>

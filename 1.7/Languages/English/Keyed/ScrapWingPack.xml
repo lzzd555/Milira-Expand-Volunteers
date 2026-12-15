@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_RemoveWingPack>Remove wing rack</Volun_RemoveWingPack>
+	<Volun_WingPackLocked>The wing rack is locked and cannot be removed.</Volun_WingPackLocked>
+	<Volun_WingPackMilianOnly>Only Milians can equip this.</Volun_WingPackMilianOnly>
+</LanguageData>

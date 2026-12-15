@@ -85,4 +85,21 @@
 		</comps>
 	</HediffDef>
 
+	<!-- 甲胄骑兵动能状态显示（实际移速加成由 StatPart_VolunMomentum 驱动） -->
+	<HediffDef>
+		<defName>Volun_Momentum</defName>
+		<label>kinetic momentum</label>
+		<description>Kinetic charge built up while charging continuously. Boosts movement speed up to +5.0 c/s and powers ramming impacts against enemies in front.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<maxSeverity>1.0</maxSeverity>
+		<initialSeverity>0.02</initialSeverity>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(88, 200, 235)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+	</HediffDef>
+
 </Defs>

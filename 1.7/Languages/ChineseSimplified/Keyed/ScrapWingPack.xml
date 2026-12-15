@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_RemoveWingPack>卸下翼架</Volun_RemoveWingPack>
+	<Volun_WingPackLocked>翼架当前被锁定，无法卸下。</Volun_WingPackLocked>
+	<Volun_WingPackMilianOnly>仅米莉安可装备。</Volun_WingPackMilianOnly>
+</LanguageData>

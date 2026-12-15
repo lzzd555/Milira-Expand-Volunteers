@@ -73,10 +73,51 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 	<Volunteers.HQ.Tech.State>Blueprints unlocked: {COUNT}</Volunteers.HQ.Tech.State>
 	<Volunteers.HQ.Tech.Scrap1Title>Scrapheap Milians (Scrap-I &amp; Scrap-II) — {COST} pts</Volunteers.HQ.Tech.Scrap1Title>
 	<Volunteers.HQ.Tech.Scrap1Desc>Unlocks Scrap-I and Scrap-II assembly recipes, scrap armor/visor sets, and two scrap ranged firearms (no solar crystals required).</Volunteers.HQ.Tech.Scrap1Desc>
+	<Volunteers.HQ.Tech.Scrap2Title>Huntsman Scraps (Grappler &amp; Netcaster) — {COST} pts</Volunteers.HQ.Tech.Scrap2Title>
+	<Volunteers.HQ.Tech.Scrap2Desc>Unlocks Grappler (30-cell pull) and Netcaster (7-cell 5s root), hunter harness, rangefinder visor, and scrap harpoon gun (uses standard transcores).</Volunteers.HQ.Tech.Scrap2Desc>
+	<Volunteers.HQ.Tech.Scrap3Title>Milian Guards (Bodyguard &amp; Deathstroke) — {COST} pts</Volunteers.HQ.Tech.Scrap3Title>
+	<Volunteers.HQ.Tech.Scrap3Desc>Unlocks melee shock units: Bodyguard (hijack charge + blast) and Deathstroke (15-cell leap + 25s ringwall), plus guard plate, helm, shock baton, and vibro-blade.</Volunteers.HQ.Tech.Scrap3Desc>
+	<Volunteers.HQ.Tech.Scrap4Title>Milian Sapper — {COST} pts</Volunteers.HQ.Tech.Scrap4Title>
+	<Volunteers.HQ.Tech.Scrap4Desc>Unlocks Sapper (35-cell cluster minefield: radius 7, spacing 3, 30s lifetime), EOD flak armor, blast helm, and drum launcher.</Volunteers.HQ.Tech.Scrap4Desc>
+	<Volunteers.HQ.Tech.Scrap5Title>Milian Cuirassier — {COST} pts</Volunteers.HQ.Tech.Scrap5Title>
+	<Volunteers.HQ.Tech.Scrap5Desc>Unlocks high-tier kinetic charger: builds momentum over 5s (up to +5.0 c/s) and rams foes in a 135-deg front arc with body-size knockback, plus cuirass plate, helm, and charge lance.</Volunteers.HQ.Tech.Scrap5Desc>
 	<Volunteers.HQ.Tech.Exchange>Exchange ({COST})</Volunteers.HQ.Tech.Exchange>
 	<Volunteers.HQ.Tech.Mastered>Mastered</Volunteers.HQ.Tech.Mastered>
 	<Volunteers.HQ.Tech.NeedBase>Needs Command Basics</Volunteers.HQ.Tech.NeedBase>
+	<Volunteers.HQ.Tech.NeedPrereq>Needs {PREREQ}</Volunteers.HQ.Tech.NeedPrereq>
 	<Volunteers.HQ.Tech.NeedPoints>Need {COST} pts</Volunteers.HQ.Tech.NeedPoints>
 	<Volunteers.HQ.Tech.UnlockedMsg>Exchanged and mastered blueprint from Wrench: {0}</Volunteers.HQ.Tech.UnlockedMsg>
 	<Volunteers.HQ.Tech.FuturePlaceholder>Further blueprints (Huntsman, Guards, Sapper, Cuirassier) will arrive in subsequent phases.</Volunteers.HQ.Tech.FuturePlaceholder>
+	<Volunteers.HQ.Tech.TreeNote>Once exchanged, the corresponding Scrap Milian assembly recipes and gear unlock immediately at mech gestators and workbenches.</Volunteers.HQ.Tech.TreeNote>
+	<Volunteers.HQ.ChannelOnline>LINK: ONLINE</Volunteers.HQ.ChannelOnline>
+	<Volunteers.HQ.Panel.Status>HQ STATUS</Volunteers.HQ.Panel.Status>
+	<Volunteers.HQ.Panel.Resources>VOLUNTEER POINTS</Volunteers.HQ.Panel.Resources>
+	<Volunteers.HQ.Panel.Overview>FRONT OVERVIEW</Volunteers.HQ.Panel.Overview>
+	<Volunteers.HQ.Status.SignalLabel>Link</Volunteers.HQ.Status.SignalLabel>
+	<Volunteers.HQ.Status.SignalOnline>Online</Volunteers.HQ.Status.SignalOnline>
+	<Volunteers.HQ.Status.GeneralLabel>General</Volunteers.HQ.Status.GeneralLabel>
+	<Volunteers.HQ.Status.NoGeneral>Unassigned</Volunteers.HQ.Status.NoGeneral>
+	<Volunteers.HQ.Status.TileLabel>Sector</Volunteers.HQ.Status.TileLabel>
+	<Volunteers.HQ.Status.CurrentPoints>Available</Volunteers.HQ.Status.CurrentPoints>
+	<Volunteers.HQ.Status.TotalPoints>Total earned</Volunteers.HQ.Status.TotalPoints>
+	<Volunteers.HQ.Status.GeneralTier>General tier</Volunteers.HQ.Status.GeneralTier>
+	<Volunteers.HQ.Status.TierMax>MAX TIER</Volunteers.HQ.Status.TierMax>
+	<Volunteers.HQ.Overview.Missions>Missions</Volunteers.HQ.Overview.Missions>
+	<Volunteers.HQ.Overview.Outposts>Outposts</Volunteers.HQ.Overview.Outposts>
+	<Volunteers.HQ.Overview.Blueprints>Blueprints</Volunteers.HQ.Overview.Blueprints>
+	<Volunteers.HQ.Badge.ComingSoon>Upcoming</Volunteers.HQ.Badge.ComingSoon>
+	<Volunteers.HQ.Badge.Ready>Available</Volunteers.HQ.Badge.Ready>
+	<Volunteers.HQ.Badge.Cost>{COST} pts</Volunteers.HQ.Badge.Cost>
+	<Volunteers.HQ.Tech.UpcomingHeader>Upcoming scrap-tech tree</Volunteers.HQ.Tech.UpcomingHeader>
+	<Volunteers.HQ.Tech.TipNeedBase>Complete Volunteer Command Basics research first.</Volunteers.HQ.Tech.TipNeedBase>
+	<Volunteers.HQ.Tech.TipNeedPrereq>Exchange prerequisite blueprint first: {PREREQ}.</Volunteers.HQ.Tech.TipNeedPrereq>
+	<Volunteers.HQ.Tech.TipNeedPoints>Requires {NEED} volunteer points (current: {CUR}).</Volunteers.HQ.Tech.TipNeedPoints>
+	<Volunteers.HQ.Missions.EmptyNotice>No active operations available yet.</Volunteers.HQ.Missions.EmptyNotice>
+	<Volunteers.HQ.Recruit.SoldierTitle>Volunteer soldier recruitment</Volunteers.HQ.Recruit.SoldierTitle>
+	<Volunteers.HQ.Recruit.ExiledTitle>Exiled Milira contact</Volunteers.HQ.Recruit.ExiledTitle>
+	<Volunteers.HQ.Recruit.ExiledProgress>Q4 milestone: {TOTAL} / {TARGET}</Volunteers.HQ.Recruit.ExiledProgress>
+	<Volunteers.Scrap.WallRemaining>Wall collapses in: {0}</Volunteers.Scrap.WallRemaining>
+	<Volunteers.Scrap.MineRemaining>Mine self-inert in: {0}</Volunteers.Scrap.MineRemaining>
+	<Volunteers.Scrap.MomentumInspect>Kinetic momentum: {PCT}% (MoveSpeed +{BONUS} c/s)</Volunteers.Scrap.MomentumInspect>
+	<Volunteers.Scrap.MomentumStatPart>Kinetic momentum: {0} c/s</Volunteers.Scrap.MomentumStatPart>
 </LanguageData>

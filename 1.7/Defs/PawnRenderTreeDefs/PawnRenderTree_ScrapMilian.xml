@@ -82,7 +82,7 @@
 		</root>
 	</PawnRenderTreeDef>
 
-	<!-- 废品 2 渲染树：在废品 1 基础上新增 ScrapWings（基类 PawnRenderNode 以读取 texPath；南/侧在身后，北面在体表前） -->
+	<!-- 保留废品 2 渲染树的 Def 名；翼架由已穿戴的配件绘制。 -->
 	<PawnRenderTreeDef>
 		<defName>Volun_ScrapMilian_II</defName>
 		<root Class="PawnRenderNodeProperties_Parent">
@@ -95,17 +95,6 @@
 					<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
 					<useRottenColor>true</useRottenColor>
 					<children>
-						<li>
-							<debugLabel>ScrapWings</debugLabel>
-							<texPath>Volun/Scrap/Addon/ScrapWings</texPath>
-							<baseLayer>-5</baseLayer>
-							<overrideMeshSize>(1.5,1.5)</overrideMeshSize>
-							<drawData>
-								<dataNorth>
-									<layer>45</layer>
-								</dataNorth>
-							</drawData>
-						</li>
 						<li>
 							<debugLabel>Wounds</debugLabel>
 							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>

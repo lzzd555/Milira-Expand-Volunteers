@@ -8,7 +8,15 @@
 		<value>
 			<li>Volun_Gestate_ScrapI</li>
 			<li>Volun_Gestate_ScrapII</li>
+			<li>Volun_Gestate_ScrapGrappler</li>
+			<li>Volun_Gestate_ScrapNetcaster</li>
+			<li>Volun_Gestate_ScrapBodyguard</li>
+			<li>Volun_Gestate_ScrapDeathstroke</li>
+			<li>Volun_Gestate_ScrapSapper</li>
+			<li>Volun_Gestate_ScrapCuirassier</li>
 			<li>Volun_Resurrect_Scrap</li>
+			<li>Volun_Resurrect_ScrapStandard</li>
+			<li>Volun_Resurrect_ScrapHigh</li>
 		</value>
 	</Operation>
 
@@ -17,7 +25,15 @@
 		<value>
 			<li>Volun_Gestate_ScrapI</li>
 			<li>Volun_Gestate_ScrapII</li>
+			<li>Volun_Gestate_ScrapGrappler</li>
+			<li>Volun_Gestate_ScrapNetcaster</li>
+			<li>Volun_Gestate_ScrapBodyguard</li>
+			<li>Volun_Gestate_ScrapDeathstroke</li>
+			<li>Volun_Gestate_ScrapSapper</li>
+			<li>Volun_Gestate_ScrapCuirassier</li>
 			<li>Volun_Resurrect_Scrap</li>
+			<li>Volun_Resurrect_ScrapStandard</li>
+			<li>Volun_Resurrect_ScrapHigh</li>
 		</value>
 	</Operation>
 

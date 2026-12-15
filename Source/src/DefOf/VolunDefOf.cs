@@ -15,6 +15,12 @@ public static class VolunDefOf
     public static PawnKindDef Volun_ExiledMilira;
     public static PawnKindDef Volun_Scrap_I;
     public static PawnKindDef Volun_Scrap_II;
+    public static PawnKindDef Volun_Scrap_Grappler;
+    public static PawnKindDef Volun_Scrap_Netcaster;
+    public static PawnKindDef Volun_Scrap_Bodyguard;
+    public static PawnKindDef Volun_Scrap_Deathstroke;
+    public static PawnKindDef Volun_Scrap_Sapper;
+    public static PawnKindDef Volun_Scrap_Cuirassier;
 
     // Apparel & Scrap Items/Weapons
     public static ThingDef Volun_Apparel_GunnerCoat;
@@ -25,8 +31,28 @@ public static class VolunDefOf
     public static ThingDef Volun_Scrap_LightArmor;
     public static ThingDef Volun_Scrap_PlateArmor;
     public static ThingDef Volun_Scrap_Goggle;
+    public static ThingDef Volun_Scrap_HunterArmor;
+    public static ThingDef Volun_Scrap_GuardArmor;
+    public static ThingDef Volun_Scrap_SapperArmor;
+    public static ThingDef Volun_Scrap_CuirassierArmor;
+    public static ThingDef Volun_Scrap_HunterVisor;
+    public static ThingDef Volun_Scrap_GuardHelm;
+    public static ThingDef Volun_Scrap_SapperHelm;
+    public static ThingDef Volun_Scrap_CuirassierHelm;
+    public static ThingDef Volun_ScrapWingPack;
     public static ThingDef Volun_Weapon_ScrapRifle;
     public static ThingDef Volun_Weapon_ScrapArcCarbine;
+    public static ThingDef Volun_Weapon_ScrapHarpoonGun;
+    public static ThingDef Volun_Weapon_ScrapGrenadeLauncher;
+    public static ThingDef Volun_Weapon_ScrapGuardBaton;
+    public static ThingDef Volun_Weapon_ScrapDeathBlade;
+    public static ThingDef Volun_Weapon_ScrapChargeLance;
+
+    // Scrap Ability Buildings / Flyers
+    public static ThingDef Volun_ScrapRingWall;
+    public static ThingDef Volun_ScrapClusterMine;
+    public static ThingDef Volun_HijackFlyer;
+    public static ThingDef Volun_LeapWallFlyer;
 
     // Hediffs
     public static HediffDef Volun_Marker_Sister;
@@ -34,6 +60,14 @@ public static class VolunDefOf
     public static HediffDef Volun_BrightFuture;
     public static HediffDef Volun_NetBound;
     public static HediffDef Volun_GeneralRank;
+    public static HediffDef Volun_Momentum;
+
+    // Abilities
+    public static AbilityDef Volun_Ability_Grapple;
+    public static AbilityDef Volun_Ability_Netcast;
+    public static AbilityDef Volun_Ability_HijackCharge;
+    public static AbilityDef Volun_Ability_LeapWall;
+    public static AbilityDef Volun_Ability_ClusterMines;
 
     // MentalStates
     public static MentalStateDef Volun_PanicBreakdown;

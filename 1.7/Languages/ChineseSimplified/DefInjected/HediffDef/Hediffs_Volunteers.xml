@@ -10,4 +10,6 @@
 	<Volun_NetBound.description>被废品捕网缠住，无法移动。</Volun_NetBound.description>
 	<Volun_GeneralRank.label>义勇军将军</Volun_GeneralRank.label>
 	<Volun_GeneralRank.description>义勇军任命的将军。随累计义勇军点数达到里程碑，逐步解锁支援能力。</Volun_GeneralRank.description>
+	<Volun_Momentum.label>冲锋动能</Volun_Momentum.label>
+	<Volun_Momentum.description>持续移动积蓄的冲锋动能。随蓄能线性提高移速（满动能 +5.0 c/s），并在冲撞前方敌人时转化为近战冲击与击退。</Volun_Momentum.description>
 </LanguageData>

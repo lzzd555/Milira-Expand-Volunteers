@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Volun_ScrapWingPack.label>废品跳跃翼架</Volun_ScrapWingPack.label>
+	<Volun_ScrapWingPack.description>米莉安专用的可拆卸推进翼架。充满时可跳跃三次，每次最远 28 格。每补充一次跳跃消耗 50 单位化合燃料。</Volun_ScrapWingPack.description>
+	<Volun_ScrapWingPack.comps.CompScrapWingPack.chargeNoun>跳跃</Volun_ScrapWingPack.comps.CompScrapWingPack.chargeNoun>
+	<Volun_ScrapWingPack.verbs.jump.label>跳跃</Volun_ScrapWingPack.verbs.jump.label>
+</LanguageData>

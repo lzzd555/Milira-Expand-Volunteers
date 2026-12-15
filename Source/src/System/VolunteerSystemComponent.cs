@@ -43,6 +43,7 @@ public class VolunteerSystemComponent : GameComponent
 
     public VolunteerSystemComponent(Game game)
     {
+        ResearchGate.ResetLocks();
     }
 
     public static VolunteerSystemComponent GetOrCreate()
@@ -62,7 +63,8 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Collections.Look(ref unlockedResearches, "unlockedResearches", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            // 静态锁在每次启动时重新注入，读档后重放已解锁项（PLAN §3.1 剧情调度）
+            unlockedResearches ??= new List<string>();
+            // 每局重新上锁，只重放本档已解锁项。
             ResearchGate.ReplayUnlocked(unlockedResearches);
         }
     }

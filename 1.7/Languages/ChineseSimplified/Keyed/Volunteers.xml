@@ -73,10 +73,51 @@
 	<Volunteers.HQ.Tech.State>已解锁蓝图：{COUNT} 份</Volunteers.HQ.Tech.State>
 	<Volunteers.HQ.Tech.Scrap1Title>破旧废品（废品 1 型 / 废品 2 型） — {COST} 点</Volunteers.HQ.Tech.Scrap1Title>
 	<Volunteers.HQ.Tech.Scrap1Desc>解锁废品 1 型与 2 型拼装配方、废品轻甲/防护板/护目镜及两款废品远程枪械（不耗日凌晶）。</Volunteers.HQ.Tech.Scrap1Desc>
+	<Volunteers.HQ.Tech.Scrap2Title>猎手废品（钩索 / 捕网） — {COST} 点</Volunteers.HQ.Tech.Scrap2Title>
+	<Volunteers.HQ.Tech.Scrap2Desc>解锁钩索（30 格勾拽）与捕网（7 格定身 5 秒）、猎手挂载甲、测距护目镜及猎手钉射枪（耗标准转译核心）。</Volunteers.HQ.Tech.Scrap2Desc>
+	<Volunteers.HQ.Tech.Scrap3Title>米莉安护卫（保镖 / 死侍） — {COST} 点</Volunteers.HQ.Tech.Scrap3Title>
+	<Volunteers.HQ.Tech.Scrap3Desc>解锁近战突击组：保镖（劫持冲撞+爆破）与死侍（跃击环形石壁 25 秒），含护卫板甲/重面盔及两款近战武器。</Volunteers.HQ.Tech.Scrap3Desc>
+	<Volunteers.HQ.Tech.Scrap4Title>米莉安爆破手 — {COST} 点</Volunteers.HQ.Tech.Scrap4Title>
+	<Volunteers.HQ.Tech.Scrap4Desc>解锁爆破手（35 格投射半径 7 间隔 3 临时雷区，持续 30 秒）、工兵防爆甲/面罩盔与圆筒布雷发射枪。</Volunteers.HQ.Tech.Scrap4Desc>
+	<Volunteers.HQ.Tech.Scrap5Title>米莉安甲胄骑兵 — {COST} 点</Volunteers.HQ.Tech.Scrap5Title>
+	<Volunteers.HQ.Tech.Scrap5Desc>解锁高阶甲胄骑兵：移动蓄能（5 秒满 100%，+5.0 移速），冲撞前方 135° 敌人造成近战伤害与体型曲线击退。另解锁冲锋重甲与骑枪的制作配方。</Volunteers.HQ.Tech.Scrap5Desc>
 	<Volunteers.HQ.Tech.Exchange>兑换蓝图（{COST}）</Volunteers.HQ.Tech.Exchange>
 	<Volunteers.HQ.Tech.Mastered>已掌握</Volunteers.HQ.Tech.Mastered>
 	<Volunteers.HQ.Tech.NeedBase>需完成指挥基础</Volunteers.HQ.Tech.NeedBase>
+	<Volunteers.HQ.Tech.NeedPrereq>需前置：{PREREQ}</Volunteers.HQ.Tech.NeedPrereq>
 	<Volunteers.HQ.Tech.NeedPoints>点数不足（{COST}）</Volunteers.HQ.Tech.NeedPoints>
 	<Volunteers.HQ.Tech.UnlockedMsg>已从奥托处兑换并掌握蓝图：{0}</Volunteers.HQ.Tech.UnlockedMsg>
 	<Volunteers.HQ.Tech.FuturePlaceholder>后续蓝图（猎手废品 / 米莉安护卫 / 爆破手 / 甲胄骑兵）将在后续阶段陆续实装。</Volunteers.HQ.Tech.FuturePlaceholder>
+	<Volunteers.HQ.Tech.TreeNote>兑换蓝图后，对应的废品米莉安拼装配方与专属装备制作将立即在机械培养舱及制作台解锁。</Volunteers.HQ.Tech.TreeNote>
+	<Volunteers.HQ.ChannelOnline>通讯链路：在线</Volunteers.HQ.ChannelOnline>
+	<Volunteers.HQ.Panel.Status>指挥部状态</Volunteers.HQ.Panel.Status>
+	<Volunteers.HQ.Panel.Resources>义勇军点数</Volunteers.HQ.Panel.Resources>
+	<Volunteers.HQ.Panel.Overview>战线概览</Volunteers.HQ.Panel.Overview>
+	<Volunteers.HQ.Status.SignalLabel>链路</Volunteers.HQ.Status.SignalLabel>
+	<Volunteers.HQ.Status.SignalOnline>在线</Volunteers.HQ.Status.SignalOnline>
+	<Volunteers.HQ.Status.GeneralLabel>将军</Volunteers.HQ.Status.GeneralLabel>
+	<Volunteers.HQ.Status.NoGeneral>未就任</Volunteers.HQ.Status.NoGeneral>
+	<Volunteers.HQ.Status.TileLabel>坐标</Volunteers.HQ.Status.TileLabel>
+	<Volunteers.HQ.Status.CurrentPoints>当前可用</Volunteers.HQ.Status.CurrentPoints>
+	<Volunteers.HQ.Status.TotalPoints>累计获得</Volunteers.HQ.Status.TotalPoints>
+	<Volunteers.HQ.Status.GeneralTier>将军档位</Volunteers.HQ.Status.GeneralTier>
+	<Volunteers.HQ.Status.TierMax>已达最高档位</Volunteers.HQ.Status.TierMax>
+	<Volunteers.HQ.Overview.Missions>待命任务</Volunteers.HQ.Overview.Missions>
+	<Volunteers.HQ.Overview.Outposts>已建据点</Volunteers.HQ.Overview.Outposts>
+	<Volunteers.HQ.Overview.Blueprints>废品蓝图</Volunteers.HQ.Overview.Blueprints>
+	<Volunteers.HQ.Badge.ComingSoon>后续实装</Volunteers.HQ.Badge.ComingSoon>
+	<Volunteers.HQ.Badge.Ready>可兑换</Volunteers.HQ.Badge.Ready>
+	<Volunteers.HQ.Badge.Cost>{COST} 点</Volunteers.HQ.Badge.Cost>
+	<Volunteers.HQ.Tech.UpcomingHeader>后续废品科技路线</Volunteers.HQ.Tech.UpcomingHeader>
+	<Volunteers.HQ.Tech.TipNeedBase>需先在研究台完成《义勇军指挥基础》研究。</Volunteers.HQ.Tech.TipNeedBase>
+	<Volunteers.HQ.Tech.TipNeedPrereq>需先兑换前置蓝图：《{PREREQ}》。</Volunteers.HQ.Tech.TipNeedPrereq>
+	<Volunteers.HQ.Tech.TipNeedPoints>需要 {NEED} 义勇军点数（当前 {CUR}）。</Volunteers.HQ.Tech.TipNeedPoints>
+	<Volunteers.HQ.Missions.EmptyNotice>当前暂无可接取的行动任务。</Volunteers.HQ.Missions.EmptyNotice>
+	<Volunteers.HQ.Recruit.SoldierTitle>义勇军士兵招募</Volunteers.HQ.Recruit.SoldierTitle>
+	<Volunteers.HQ.Recruit.ExiledTitle>流放米莉拉联络</Volunteers.HQ.Recruit.ExiledTitle>
+	<Volunteers.HQ.Recruit.ExiledProgress>Q4 解锁里程碑：{TOTAL} / {TARGET}</Volunteers.HQ.Recruit.ExiledProgress>
+	<Volunteers.Scrap.WallRemaining>石壁剩余持续：{0}</Volunteers.Scrap.WallRemaining>
+	<Volunteers.Scrap.MineRemaining>地雷引信剩余：{0}</Volunteers.Scrap.MineRemaining>
+	<Volunteers.Scrap.MomentumInspect>冲锋动能：{PCT}%（移速 +{BONUS} c/s）</Volunteers.Scrap.MomentumInspect>
+	<Volunteers.Scrap.MomentumStatPart>冲锋动能：{0} c/s</Volunteers.Scrap.MomentumStatPart>
 </LanguageData>

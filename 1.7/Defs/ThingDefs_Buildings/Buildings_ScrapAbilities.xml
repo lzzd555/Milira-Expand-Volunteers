@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 死侍技能生成的临时石壁：无 Royalty 硬依赖，由 Comp_VolunTimedDespawn 25 秒后自然坍塌消失 -->
+	<ThingDef ParentName="RaisedRocks">
+		<defName>Volun_ScrapRingWall</defName>
+		<label>raised rubble wall</label>
+		<description>A temporary ring of fractured rock raised by a Deathstroke's kinetic impact. Collapses shortly after deployment.</description>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>240</MaxHitPoints>
+		</statBases>
+		<comps Inherit="false">
+			<li Class="MiliraVolunteers.CompProperties_VolunTimedDespawn">
+				<lifespanTicks>1500</lifespanTicks>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 爆破手集群临时地雷：正式贴图 Volun/Scrap/Prop/ScrapMine，30 秒后消失 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>Volun_ScrapClusterMine</defName>
+		<label>scrap cluster mine</label>
+		<description>An improvised proximity mine scattered by a Sapper. Detonates when stepped on by hostile forces and disarms after 30 seconds.</description>
+		<thingClass>MiliraVolunteers.Building_VolunClusterMine</thingClass>
+		<category>Building</category>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>FloorEmplacement</altitudeLayer>
+		<passability>Standable</passability>
+		<selectable>true</selectable>
+		<useHitPoints>true</useHitPoints>
+		<destroyable>true</destroyable>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<fillPercent>0.1</fillPercent>
+		<rotatable>false</rotatable>
+		<graphicData>
+			<texPath>Volun/Scrap/Prop/ScrapMine</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(0.8, 0.8)</drawSize>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>40</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Beauty>0</Beauty>
+		</statBases>
+		<building>
+			<isInert>true</isInert>
+			<ai_chillDestination>false</ai_chillDestination>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+		</building>
+	</ThingDef>
+
+	<!-- 保镖劫持冲撞飞行体 -->
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_HijackFlyer</defName>
+		<thingClass>MiliraVolunteers.PawnFlyer_VolunHijackCharge</thingClass>
+		<pawnFlyer>
+			<flightDurationMin>0.35</flightDurationMin>
+			<flightSpeed>16</flightSpeed>
+			<heightFactor>0.6</heightFactor>
+		</pawnFlyer>
+	</ThingDef>
+
+	<!-- 死侍跃击环形壁飞行体 -->
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_LeapWallFlyer</defName>
+		<thingClass>MiliraVolunteers.PawnFlyer_VolunLeapWall</thingClass>
+		<pawnFlyer>
+			<flightDurationMin>0.4</flightDurationMin>
+			<flightSpeed>15</flightSpeed>
+			<heightFactor>2.2</heightFactor>
+		</pawnFlyer>
+	</ThingDef>
+
+</Defs>

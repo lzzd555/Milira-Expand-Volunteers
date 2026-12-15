@@ -3,23 +3,69 @@
 
 	<!-- ══ 种族 ══ -->
 	<Volun_Scrap_I.label>废品米莉安 1 型</Volun_Scrap_I.label>
-	<Volun_Scrap_I.description>由回收的机体残件、裸露的线束和一枚标准次生核心拼凑而成的最简义勇军米莉安。脆弱、瞄准迟缓，只能使用废品远程武器——但仅占 2 点带宽的造价便宜得惊人。</Volun_Scrap_I.description>
+	<Volun_Scrap_I.description>由回收的机体残件、裸露的线束和一枚基础转译核心拼凑而成的最简义勇军米莉安。机体脆弱、瞄准迟缓，但仅占 2 点带宽。出舱时不带武器，可另行配装废品远程武器。</Volun_Scrap_I.description>
 	<Volun_Scrap_II.label>废品米莉安 2 型</Volun_Scrap_II.label>
-	<Volun_Scrap_II.description>经强化的义勇军米莉安：加装双副回收翼骨、工业黄废品装甲板与改装光学护目镜。搭载可干扰卡利多机械体的弧脉冲卡宾枪——舍弃高科技无人机舱，换来 2 点带宽的实惠耐久。</Volun_Scrap_II.description>
+	<Volun_Scrap_II.description>用回收零件强化的义勇军米莉安。舍弃了高科技无人机舱，换取低成本的耐用机体，仅占 2 点带宽。可另行装配弧脉冲卡宾枪干扰卡利多机械体。</Volun_Scrap_II.description>
+	<Volun_Scrap_Grappler.label>废品米莉安·钩索</Volun_Scrap_Grappler.label>
+	<Volun_Scrap_Grappler.description>搭载双侧绞盘钢索的中阶猎手废品米莉安。可将 30 格内的敌方目标直接勾拽至身旁并触发短暂硬直，冷却极快。</Volun_Scrap_Grappler.description>
+	<Volun_Scrap_Netcaster.label>废品米莉安·捕网</Volun_Scrap_Netcaster.label>
+	<Volun_Scrap_Netcaster.description>搭载双筒气压网弹发射器の中阶猎手废品米莉安。可向目标区域掷出范围 7 格的加重电磁捕网，使范围内敌人移动能力降至 0% 持续 5 秒。</Volun_Scrap_Netcaster.description>
+	<Volun_Scrap_Bodyguard.label>废品米莉安·保镖</Volun_Scrap_Bodyguard.label>
+	<Volun_Scrap_Bodyguard.description>按劣化版骑士 II 构型拼装的中阶近战废品护卫。可施展劫持冲撞：擒住 5 格内一名敌人携带突进 7 格，并在终点触发定向爆破。</Volun_Scrap_Bodyguard.description>
+	<Volun_Scrap_Deathstroke.label>废品米莉安·死侍</Volun_Scrap_Deathstroke.label>
+	<Volun_Scrap_Deathstroke.description>以高级转译核心驱动的高阶近战废品米莉安。可跃击 15 格内一名敌方单位并造成重击，同时以其为中心升起半径 5 格的空心环形石壁（持续 25 秒）。</Volun_Scrap_Deathstroke.description>
+	<Volun_Scrap_Sapper.label>废品米莉安·爆破手</Volun_Scrap_Sapper.label>
+	<Volun_Scrap_Sapper.description>身着工兵防爆甲的高阶远程废品米莉安。可在 35 格内选定区域，于半径 7 范围内以间隔 3 布设只对敌触发的临时地雷集群（持续 30 秒）。</Volun_Scrap_Sapper.description>
+	<Volun_Scrap_Cuirassier.label>废品米莉安·甲胄骑兵</Volun_Scrap_Cuirassier.label>
+	<Volun_Scrap_Cuirassier.description>搭载助推背架的高阶近战废品米莉安。持续移动 5 秒可蓄满 100% 动能，最高提供 +5.0 移速，并在冲撞前方 135° 扇面敌人时造成近战伤害与按体型曲线缩放的击退。</Volun_Scrap_Cuirassier.description>
 
 	<!-- ══ 武器 ══ -->
 	<Volun_Weapon_ScrapRifle.label>废品拼装步枪</Volun_Weapon_ScrapRifle.label>
 	<Volun_Weapon_ScrapRifle.description>由钢管、布条缠裹的握把和回收的米莉安击发机组焊成的粗糙自动卡宾枪。远距精度堪忧，但便宜到足以武装成群的废品米莉安。</Volun_Weapon_ScrapRifle.description>
 	<Volun_Weapon_ScrapArcCarbine.label>废品弧脉冲卡宾枪</Volun_Weapon_ScrapArcCarbine.label>
 	<Volun_Weapon_ScrapArcCarbine.description>拼凑而成的支援型卡宾枪：回收的米莉拉加速器护罩接上铜感应线圈与过载电容组。射出的弹束夹杂着 EMP 干扰脉冲——最适合迟滞敌方机械体。</Volun_Weapon_ScrapArcCarbine.description>
+	<Volun_Weapon_ScrapHarpoonGun.label>废品猎手钉射枪</Volun_Weapon_ScrapHarpoonGun.label>
+	<Volun_Weapon_ScrapHarpoonGun.description>为猎手系列废品米莉安装配的磁轨钢钉步枪，弹道稳定、破甲与制止力俱佳。</Volun_Weapon_ScrapHarpoonGun.description>
+	<Volun_Bullet_ScrapHarpoon.label>废品钢钉</Volun_Bullet_ScrapHarpoon.label>
+	<Volun_Weapon_ScrapGrenadeLauncher.label>废品圆筒布雷发射枪</Volun_Weapon_ScrapGrenadeLauncher.label>
+	<Volun_Weapon_ScrapGrenadeLauncher.description>由废旧迫击炮管与转轮弹鼓焊制的重型榴弹发射器，可越过掩体向敌阵倾泻自制爆破弹。</Volun_Weapon_ScrapGrenadeLauncher.description>
+	<Volun_Bullet_ScrapGrenade.label>废品爆破弹</Volun_Bullet_ScrapGrenade.label>
+	<Volun_Weapon_ScrapGuardBaton.label>废品电击镇暴棍</Volun_Weapon_ScrapGuardBaton.label>
+	<Volun_Weapon_ScrapGuardBaton.description>加装粗糙电击电容头与重型护手的拼装战棍，供保镖废品米莉安用于近身压制敌人。</Volun_Weapon_ScrapGuardBaton.description>
+	<Volun_Weapon_ScrapDeathBlade.label>废品高频残刃</Volun_Weapon_ScrapDeathBlade.label>
+	<Volun_Weapon_ScrapDeathBlade.description>焊有黄铜加强刀背与高频震荡器的单刃重斩刀，专供死侍废品米莉安近战突袭使用。</Volun_Weapon_ScrapDeathBlade.description>
+	<Volun_Weapon_ScrapChargeLance.label>废品冲锋骑枪</Volun_Weapon_ScrapChargeLance.label>
+	<Volun_Weapon_ScrapChargeLance.description>配备大型锥形防撞护手与破甲枪尖的重型机械骑枪，配合甲胄骑兵的高速动能冲撞撕开敌军阵线。</Volun_Weapon_ScrapChargeLance.description>
 
-	<!-- ══ 护甲 ══ -->
+	<!-- ══ 护甲与头饰 ══ -->
 	<Volun_Scrap_LightArmor.label>废品轻甲</Volun_Scrap_LightArmor.label>
 	<Volun_Scrap_LightArmor.description>回收钢板敲成的粗制胸甲，用皮革扣具固定。以最低成本为废品级米莉安提供基础的躯干防护。</Volun_Scrap_LightArmor.description>
 	<Volun_Scrap_PlateArmor.label>废品防护板</Volun_Scrap_PlateArmor.label>
 	<Volun_Scrap_PlateArmor.description>强化型回收装甲：对称的工业黄肩甲、腹部桥板与铆接髋甲。为废品 2 型设计，用以承受持续交火。</Volun_Scrap_PlateArmor.description>
 	<Volun_Scrap_Goggle.label>废品护目镜</Volun_Scrap_Goggle.label>
 	<Volun_Scrap_Goggle.description>回收的焊工式护目镜：龟裂的防弹插片加上拼装的青色光学传感器。保护废品米莉安的视觉阵列，同时略微提升瞄准。</Volun_Scrap_Goggle.description>
+	<Volun_Scrap_HunterArmor.label>废品猎手挂载甲</Volun_Scrap_HunterArmor.label>
+	<Volun_Scrap_HunterArmor.description>附带斜跨绑带与战术挂袋的轻量回收胸甲，在提供基础防护的同时保持猎手单位的机动性。</Volun_Scrap_HunterArmor.description>
+	<Volun_Scrap_HunterVisor.label>废品测距护目镜</Volun_Scrap_HunterVisor.label>
+	<Volun_Scrap_HunterVisor.description>装配不对称激光测距模块的拼装战术护目镜，提升钩索与捕网的远距索敌精度。</Volun_Scrap_HunterVisor.description>
+	<Volun_Scrap_GuardArmor.label>废品护卫重板甲</Volun_Scrap_GuardArmor.label>
+	<Volun_Scrap_GuardArmor.description>以回收舱门锻打的厚重铆接护肩与多层胸甲，虽仅有正规骑士甲约半数防护力，但足以支撑前线近战肉搏。</Volun_Scrap_GuardArmor.description>
+	<Volun_Scrap_GuardHelm.label>废品护卫重面盔</Volun_Scrap_GuardHelm.label>
+	<Volun_Scrap_GuardHelm.description>半覆面铆接重钢突击头盔，带有黄铜额饰与窄缝目镜，保护近战废品米莉安免受破片伤害。</Volun_Scrap_GuardHelm.description>
+	<Volun_Scrap_SapperArmor.label>废品工兵防爆甲</Volun_Scrap_SapperArmor.label>
+	<Volun_Scrap_SapperArmor.description>配有高领防爆护板与警戒涂装的工兵重甲，为爆破手提供可靠的爆炸与热能防护。</Volun_Scrap_SapperArmor.description>
+	<Volun_Scrap_SapperHelm.label>废品防爆面罩盔</Volun_Scrap_SapperHelm.label>
+	<Volun_Scrap_SapperHelm.description>圆顶钢制排爆头盔，配加厚防爆护面罩与工业黄黑警戒边条。</Volun_Scrap_SapperHelm.description>
+	<Volun_Scrap_CuirassierArmor.label>废品骑兵冲锋甲</Volun_Scrap_CuirassierArmor.label>
+	<Volun_Scrap_CuirassierArmor.description>楔形前突防撞胸甲搭配斜角重肩甲与助推充能管线，专为甲胄骑兵高速冲锋打造。</Volun_Scrap_CuirassierArmor.description>
+	<Volun_Scrap_CuirassierHelm.label>废品骑兵冲锋盔</Volun_Scrap_CuirassierHelm.label>
+	<Volun_Scrap_CuirassierHelm.description>流线型楔面骑兵尖盔，带护颊板与黄铜加强顶脊，适合高速接敌冲击。</Volun_Scrap_CuirassierHelm.description>
+
+	<!-- ══ 技能召唤物件 ══ -->
+	<Volun_ScrapRingWall.label>震荡环形石壁</Volun_ScrapRingWall.label>
+	<Volun_ScrapRingWall.description>死侍跃击冲击地面升起的临时碎石环形墙体，25 秒后自然坍塌。</Volun_ScrapRingWall.description>
+	<Volun_ScrapClusterMine.label>废品集群地雷</Volun_ScrapClusterMine.label>
+	<Volun_ScrapClusterMine.description>爆破手布设的临时感应地雷，敌方踩中即引爆，30 秒后失效消散。</Volun_ScrapClusterMine.description>
 
 	<!-- ══ 转译核心（奥托家族的转译适配法：米莉安基于米莉拉身体结构、子核基于智人身体结构，两套体系互斥；转译重编后性能折损，但摆脱卡利多材料封锁可无限制制造）══ -->
 	<Volun_Transcore_Basic.label>基础转译核心</Volun_Transcore_Basic.label>

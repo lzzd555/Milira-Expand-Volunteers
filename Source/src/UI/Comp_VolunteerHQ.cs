@@ -23,7 +23,7 @@ public class Comp_VolunteerHQ : ThingComp
         {
             defaultLabel = "Volunteers.OpenHQ".Translate(),
             defaultDesc = "Volunteers.OpenHQDesc".Translate(),
-            icon = TexCommand.Attack,
+            icon = VolunTextures.OpenHQ,
             action = OpenWindow,
         };
 
@@ -54,6 +54,6 @@ public class Comp_VolunteerHQ : ThingComp
             return;
         }
         system.TryConsumeStoryTriggersOnOpen();
-        Find.WindowStack.Add(new Dialog_VolunteerHQ());
+        Find.WindowStack.Add(new Dialog_VolunteerHQ(parent));
     }
 }

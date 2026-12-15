@@ -2,7 +2,8 @@
 <Defs>
 
 	<!-- 废品米莉安抽象基底：继承 Milira_BaseMilianWalkerA（自动融入 IsMilian 体系、换发型与自动穿装），
-	     不继承 Milira_MilianBase_Pawn（无卡利多职阶芯片与谐振加成） -->
+	     不继承 Milira_MilianBase_Pawn（无卡利多职阶芯片与谐振加成）。
+	     武器另造并手动装备：PawnKindDef 不设置生成武器的标签，手动配装仍由远程/近战子基底限制。 -->
 	<ThingDef Name="Volun_BaseScrapMilian" ParentName="Milira_BaseMilianWalkerA" Abstract="True">
 		<tools Inherit="false">
 			<li>
@@ -29,7 +30,7 @@
 		<statBases>
 			<MeleeDamageFactor>0.8</MeleeDamageFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.35</WorkSpeedGlobal>
-			<WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">0</WastepacksPerRecharge>
+			<WastepacksPerRecharge MayRequire="Ludeon.Rimworld.Biotech">0</WastepacksPerRecharge>
 		</statBases>
 		<race>
 			<body>Milian_Body</body>
@@ -45,15 +46,20 @@
 				<li>Mining</li>
 			</mechEnabledWorkTypes>
 		</race>
+		<butcherProducts Inherit="false">
+			<Steel>20</Steel>
+		</butcherProducts>
+	</ThingDef>
+
+	<!-- 远程废品子基底：限 Volun_ScrapRanged -->
+	<ThingDef Name="Volun_BaseScrapMilian_Ranged" ParentName="Volun_BaseScrapMilian" Abstract="True">
 		<comps>
 			<li Class="Milira.CompProperties_TargetableWeapon">
 				<compClass>Milira.CompTargetableWeapon</compClass>
 				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<shouldBeRangeWeapon>true</shouldBeRangeWeapon>
 			</li>
 		</comps>
-		<butcherProducts Inherit="false">
-			<Steel>20</Steel>
-		</butcherProducts>
 		<modExtensions>
 			<li Class="MiliraVolunteers.ScrapMilianExtension">
 				<isScrapMilian>true</isScrapMilian>
@@ -63,8 +69,29 @@
 		</modExtensions>
 	</ThingDef>
 
+	<!-- 近战废品子基底：限 Volun_ScrapMelee -->
+	<ThingDef Name="Volun_BaseScrapMilian_Melee" ParentName="Volun_BaseScrapMilian" Abstract="True">
+		<statBases>
+			<MeleeDamageFactor>1.0</MeleeDamageFactor>
+		</statBases>
+		<comps>
+			<li Class="Milira.CompProperties_TargetableWeapon">
+				<compClass>Milira.CompTargetableWeapon</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<shouldBeRangeWeapon>false</shouldBeRangeWeapon>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="MiliraVolunteers.ScrapMilianExtension">
+				<isScrapMilian>true</isScrapMilian>
+				<requiredWeaponTag>Volun_ScrapMelee</requiredWeaponTag>
+				<headTexPath>Volun/Scrap/Head/ScrapHead</headTexPath>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
 	<!-- ══ 废品 1（Scrap-I）：廉价远程炮灰，带宽 2 ══════════════════════════════════════════ -->
-	<ThingDef ParentName="Volun_BaseScrapMilian">
+	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_I</defName>
 		<label>Scrap-I</label>
 		<description>A bare-bones volunteer Milian cobbled together from salvaged chassis parts, exposed wiring, and a reclaimed drive core. Fragile, slow-aiming, and restricted to scrap ranged weapons, yet extraordinarily cheap at only 2 bandwidth.</description>
@@ -92,7 +119,6 @@
 		<label>Scrap-I</label>
 		<race>Volun_Scrap_I</race>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
-		<!-- 废品可剥取（本体基类 canStrip=false 禁了原版 strip；废品为可弃资产，允许回收装备） -->
 		<canStrip>true</canStrip>
 		<combatPower>85</combatPower>
 		<lifeStages Inherit="False">
@@ -112,17 +138,13 @@
 			<li>Milian_Lining</li>
 			<li>Volun_Scrap_LightArmor</li>
 		</apparelRequired>
-		<weaponMoney>9999~9999</weaponMoney>
-		<weaponTags>
-			<li>Volun_ScrapRanged_I</li>
-		</weaponTags>
 	</PawnKindDef>
 
 	<!-- ══ 废品 2（Scrap-II）：强化与 EMP 支援型炮灰，带宽 2 ═════════════════════════════════ -->
-	<ThingDef ParentName="Volun_BaseScrapMilian">
+	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_II</defName>
 		<label>Scrap-II</label>
-		<description>A reinforced volunteer Milian fitted with dual salvaged back wing-struts, yellow-plated scrap armor, and a modified optical visor. Armed with an arc-pulse carbine capable of disrupting Caledo mechanoids, it trades high-tech drone bays for affordable durability at 2 bandwidth.</description>
+		<description>A reinforced volunteer Milian built from salvaged components. It trades high-tech drone bays for affordable durability at 2 bandwidth. It can be issued a separately crafted arc-pulse carbine to disrupt Caledo mechanoids.</description>
 		<statBases>
 			<MoveSpeed>4.10</MoveSpeed>
 			<MaxHitPoints>260</MaxHitPoints>
@@ -167,10 +189,341 @@
 			<li>Volun_Scrap_PlateArmor</li>
 			<li>Volun_Scrap_Goggle</li>
 		</apparelRequired>
-		<weaponMoney>9999~9999</weaponMoney>
-		<weaponTags>
-			<li>Volun_ScrapRanged_II</li>
-		</weaponTags>
+	</PawnKindDef>
+
+	<!-- ══ 钩索（Grappler）：中阶远程控场，带宽 3，Tech2 ═════════════════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
+		<defName>Volun_Scrap_Grappler</defName>
+		<label>Grappler</label>
+		<description>A mid-tier Hunter-class Scrap Milian rigged with twin winch spools. Uses a fast-cycling tether grapple to yank high-value enemies up to 30 cells away straight into friendly fire.</description>
+		<statBases>
+			<MoveSpeed>4.25</MoveSpeed>
+			<MaxHitPoints>270</MaxHitPoints>
+			<MarketValue>680</MarketValue>
+			<ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.90</ArmorRating_Heat>
+			<EMPResistance>0.70</EMPResistance>
+			<AimingDelayFactor>0.95</AimingDelayFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.10</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_II</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapGrappler</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Grappler</defName>
+		<label>Grappler</label>
+		<race>Volun_Scrap_Grappler</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>145</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_HunterArmor</li>
+			<li>Volun_Scrap_HunterVisor</li>
+		</apparelRequired>
+		<abilities>
+			<li>Volun_Ability_Grapple</li>
+		</abilities>
+	</PawnKindDef>
+
+	<!-- ══ 捕网（Netcaster）：中阶远程区域定身，带宽 3，Tech2 ══════════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
+		<defName>Volun_Scrap_Netcaster</defName>
+		<label>Netcaster</label>
+		<description>A mid-tier Hunter-class Scrap Milian carrying twin pneumatic net mortars. Fires weighted tether nets that pin enemies across a 7-cell radius at 0% movement for 5 seconds.</description>
+		<statBases>
+			<MoveSpeed>4.20</MoveSpeed>
+			<MaxHitPoints>270</MaxHitPoints>
+			<MarketValue>680</MarketValue>
+			<ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.90</ArmorRating_Heat>
+			<EMPResistance>0.70</EMPResistance>
+			<AimingDelayFactor>0.95</AimingDelayFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.10</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_II</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapNetcaster</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Netcaster</defName>
+		<label>Netcaster</label>
+		<race>Volun_Scrap_Netcaster</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>145</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_HunterArmor</li>
+			<li>Volun_Scrap_HunterVisor</li>
+		</apparelRequired>
+		<abilities>
+			<li>Volun_Ability_Netcast</li>
+		</abilities>
+	</PawnKindDef>
+
+	<!-- ══ 保镖（Bodyguard）：中阶近战护卫，带宽 3，劣化骑士 II，Tech3 ══════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
+		<defName>Volun_Scrap_Bodyguard</defName>
+		<label>Bodyguard</label>
+		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Seizes an enemy within 5 cells and bull-rushes them 7 cells forward before triggering a point-blank shaped blast.</description>
+		<statBases>
+			<MoveSpeed>4.00</MoveSpeed>
+			<MaxHitPoints>280</MaxHitPoints>
+			<MarketValue>480</MarketValue>
+			<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.80</ArmorRating_Heat>
+			<EMPResistance>0.70</EMPResistance>
+			<MeleeDamageFactor>1.05</MeleeDamageFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.35</baseHealthScale>
+			<bulletStaggerDelayTicks>15</bulletStaggerDelayTicks>
+			<renderTree>Volun_ScrapMilian_I</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapBodyguard</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Bodyguard</defName>
+		<label>Bodyguard</label>
+		<race>Volun_Scrap_Bodyguard</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>165</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_GuardArmor</li>
+			<li>Volun_Scrap_GuardHelm</li>
+		</apparelRequired>
+		<abilities>
+			<li>Volun_Ability_HijackCharge</li>
+		</abilities>
+	</PawnKindDef>
+
+	<!-- ══ 死侍（Deathstroke）：高阶近战突袭与阵地隔离，带宽 5，Tech3 ════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
+		<defName>Volun_Scrap_Deathstroke</defName>
+		<label>Deathstroke</label>
+		<description>A high-tier shock-melee Scrap Milian driven by a high transcore. Leaps up to 15 cells onto a target, deals heavy melee damage, and raises a temporary 5-cell ring of rubble walls around the duel.</description>
+		<statBases>
+			<MoveSpeed>4.55</MoveSpeed>
+			<MaxHitPoints>300</MaxHitPoints>
+			<MarketValue>900</MarketValue>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.09</ArmorRating_Blunt>
+			<ArmorRating_Heat>1.00</ArmorRating_Heat>
+			<EMPResistance>0.80</EMPResistance>
+			<MeleeDamageFactor>1.20</MeleeDamageFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.50</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.45</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_I</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapDeathstroke</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Deathstroke</defName>
+		<label>Deathstroke</label>
+		<race>Volun_Scrap_Deathstroke</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>215</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_GuardArmor</li>
+			<li>Volun_Scrap_GuardHelm</li>
+		</apparelRequired>
+		<abilities>
+			<li>Volun_Ability_LeapWall</li>
+		</abilities>
+	</PawnKindDef>
+
+	<!-- ══ 爆破手（Sapper）：高阶远程集群布雷，带宽 5，Tech4 ════════════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
+		<defName>Volun_Scrap_Sapper</defName>
+		<label>Sapper</label>
+		<description>A high-tier demolition Scrap Milian designed for an EOD suit. Its mine-dispersal rig deploys volatile 30-second minefields up to 35 cells away, even without a handheld weapon.</description>
+		<statBases>
+			<MoveSpeed>4.00</MoveSpeed>
+			<MaxHitPoints>270</MaxHitPoints>
+			<MarketValue>880</MarketValue>
+			<ArmorRating_Sharp>0.11</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.11</ArmorRating_Blunt>
+			<ArmorRating_Heat>1.10</ArmorRating_Heat>
+			<EMPResistance>0.80</EMPResistance>
+			<AimingDelayFactor>0.95</AimingDelayFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.50</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.30</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_II</renderTree>
+		</race>
+		<uiIconPath>Volun/Scrap/Icon/ScrapSapper</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Sapper</defName>
+		<label>Sapper</label>
+		<race>Volun_Scrap_Sapper</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>205</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_SapperArmor</li>
+			<li>Volun_Scrap_SapperHelm</li>
+		</apparelRequired>
+		<abilities>
+			<li>Volun_Ability_ClusterMines</li>
+		</abilities>
+	</PawnKindDef>
+
+	<!-- ══ 甲胄骑兵（Cuirassier）：高阶近战动能冲撞，带宽 5，Tech5 ═══════════════════════════ -->
+	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
+		<defName>Volun_Scrap_Cuirassier</defName>
+		<label>Cuirassier</label>
+		<description>A high-tier kinetic charger Scrap Milian driven by twin thrusters. Builds momentum up to +5.0 c/s over 5 seconds of movement, ramming foes in a 135-degree forward arc for melee damage and body-size-scaled knockback.</description>
+		<statBases>
+			<MoveSpeed>4.10</MoveSpeed>
+			<MaxHitPoints>320</MaxHitPoints>
+			<MarketValue>950</MarketValue>
+			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>1.00</ArmorRating_Heat>
+			<EMPResistance>0.85</EMPResistance>
+			<MeleeDamageFactor>1.15</MeleeDamageFactor>
+			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>
+		</statBases>
+		<race>
+			<baseHealthScale>1.55</baseHealthScale>
+			<renderTree>Volun_ScrapMilian_II</renderTree>
+		</race>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_VolunMomentum">
+				<fullChargeSeconds>5</fullChargeSeconds>
+				<decaySeconds>2</decaySeconds>
+				<maxMoveSpeedBonus>5.0</maxMoveSpeedBonus>
+				<ramRange>1.5</ramRange>
+				<ramConeDegrees>135</ramConeDegrees>
+				<ramMinMomentum>0.20</ramMinMomentum>
+				<ramMomentumLoss>0.20</ramMomentumLoss>
+				<knockbackExponent>-0.9</knockbackExponent>
+				<perTargetCooldownTicks>25</perTargetCooldownTicks>
+			</li>
+		</comps>
+		<uiIconPath>Volun/Scrap/Icon/ScrapCuirassier</uiIconPath>
+	</ThingDef>
+
+	<PawnKindDef ParentName="BaseMilianKind_Mechanoid">
+		<defName>Volun_Scrap_Cuirassier</defName>
+		<label>Cuirassier</label>
+		<race>Volun_Scrap_Cuirassier</race>
+		<defaultFactionType>Volun_Faction</defaultFactionType>
+		<canStrip>true</canStrip>
+		<combatPower>225</combatPower>
+		<lifeStages Inherit="False">
+			<li Inherit="false">
+				<bodyGraphicData>
+					<texPath>Volun/Scrap/Body/ScrapBody</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>1.5</drawSize>
+					<shadowData>
+						<volume>(0.3, 0.5, 0.3)</volume>
+						<offset>(0, 0, -0.3)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<apparelRequired>
+			<li>Milian_Lining</li>
+			<li>Volun_Scrap_CuirassierArmor</li>
+			<li>Volun_Scrap_CuirassierHelm</li>
+		</apparelRequired>
 	</PawnKindDef>
 
 </Defs>

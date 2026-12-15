@@ -11,4 +11,36 @@
 	<Volun_Resurrect_Scrap.label>修复废品米莉安</Volun_Resurrect_Scrap.label>
 	<Volun_Resurrect_Scrap.description>用一枚备用基础转译核心与钢铁修复被击毁的废品 1 型或废品 2 型米莉安。</Volun_Resurrect_Scrap.description>
 	<Volun_Resurrect_Scrap.jobString>正在修复废品米莉安。</Volun_Resurrect_Scrap.jobString>
+
+	<Volun_Gestate_ScrapGrappler.label>拼装废品钩索</Volun_Gestate_ScrapGrappler.label>
+	<Volun_Gestate_ScrapGrappler.description>使用标准转译核心、钢铁、玻璃钢与零部件拼装一台废品钩索米莉安。</Volun_Gestate_ScrapGrappler.description>
+	<Volun_Gestate_ScrapGrappler.jobString>正在拼装废品钩索。</Volun_Gestate_ScrapGrappler.jobString>
+
+	<Volun_Gestate_ScrapNetcaster.label>拼装废品捕网</Volun_Gestate_ScrapNetcaster.label>
+	<Volun_Gestate_ScrapNetcaster.description>使用标准转译核心、钢铁、玻璃钢与零部件拼装一台废品捕网米莉安。</Volun_Gestate_ScrapNetcaster.description>
+	<Volun_Gestate_ScrapNetcaster.jobString>正在拼装废品捕网。</Volun_Gestate_ScrapNetcaster.jobString>
+
+	<Volun_Gestate_ScrapBodyguard.label>拼装废品保镖</Volun_Gestate_ScrapBodyguard.label>
+	<Volun_Gestate_ScrapBodyguard.description>使用标准转译核心、钢铁、玻璃钢与零部件拼装一台废品保镖米莉安。</Volun_Gestate_ScrapBodyguard.description>
+	<Volun_Gestate_ScrapBodyguard.jobString>正在拼装废品保镖。</Volun_Gestate_ScrapBodyguard.jobString>
+
+	<Volun_Gestate_ScrapDeathstroke.label>拼装废品死侍</Volun_Gestate_ScrapDeathstroke.label>
+	<Volun_Gestate_ScrapDeathstroke.description>使用高级转译核心、钢铁、玻璃钢与零部件拼装一台高阶废品死侍米莉安。</Volun_Gestate_ScrapDeathstroke.description>
+	<Volun_Gestate_ScrapDeathstroke.jobString>正在拼装废品死侍。</Volun_Gestate_ScrapDeathstroke.jobString>
+
+	<Volun_Gestate_ScrapSapper.label>拼装废品爆破手</Volun_Gestate_ScrapSapper.label>
+	<Volun_Gestate_ScrapSapper.description>使用高级转译核心、钢铁、玻璃钢与零部件拼装一台高阶废品爆破手米莉安。</Volun_Gestate_ScrapSapper.description>
+	<Volun_Gestate_ScrapSapper.jobString>正在拼装废品爆破手。</Volun_Gestate_ScrapSapper.jobString>
+
+	<Volun_Gestate_ScrapCuirassier.label>拼装废品甲胄骑兵</Volun_Gestate_ScrapCuirassier.label>
+	<Volun_Gestate_ScrapCuirassier.description>使用高级转译核心、钢铁、玻璃钢与零部件拼装一台高阶废品甲胄骑兵米莉安。</Volun_Gestate_ScrapCuirassier.description>
+	<Volun_Gestate_ScrapCuirassier.jobString>正在拼装废品甲胄骑兵。</Volun_Gestate_ScrapCuirassier.jobString>
+
+	<Volun_Resurrect_ScrapStandard.label>修复中阶废品米莉安</Volun_Resurrect_ScrapStandard.label>
+	<Volun_Resurrect_ScrapStandard.description>用一枚标准转译核心与钢铁修复被击毁的钩索、捕网或保镖废品米莉安。</Volun_Resurrect_ScrapStandard.description>
+	<Volun_Resurrect_ScrapStandard.jobString>正在修复中阶废品米莉安。</Volun_Resurrect_ScrapStandard.jobString>
+
+	<Volun_Resurrect_ScrapHigh.label>修复高阶废品米莉安</Volun_Resurrect_ScrapHigh.label>
+	<Volun_Resurrect_ScrapHigh.description>用一枚高级转译核心与钢铁修复被击毁的死侍、爆破手或甲胄骑兵废品米莉安。</Volun_Resurrect_ScrapHigh.description>
+	<Volun_Resurrect_ScrapHigh.jobString>正在修复高阶废品米莉安。</Volun_Resurrect_ScrapHigh.jobString>
 </LanguageData>

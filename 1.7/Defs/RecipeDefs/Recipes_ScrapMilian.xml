@@ -136,4 +136,385 @@
 		</fixedIngredientFilter>
 	</RecipeDef>
 
+	<!-- ══ 中阶废品（标准转译核心）：钩索 / 捕网 / 保镖 ══════════════════════════════════════ -->
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapGrappler</defName>
+		<label>gestate Grappler</label>
+		<description>Assemble a Grappler Hunter-class Scrap Milian equipped with twin tether winches using a standard transcore.</description>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+		<gestationCycles>2</gestationCycles>
+		<formingTicks>90000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_Standard</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>110</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Grappler>1</Volun_Scrap_Grappler>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Grappler</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapNetcaster</defName>
+		<label>gestate Netcaster</label>
+		<description>Assemble a Netcaster Hunter-class Scrap Milian equipped with twin capture-net launchers using a standard transcore.</description>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+		<gestationCycles>2</gestationCycles>
+		<formingTicks>90000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_Standard</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>110</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Netcaster>1</Volun_Scrap_Netcaster>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Netcaster</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapBodyguard</defName>
+		<label>gestate Bodyguard</label>
+		<description>Assemble a Bodyguard melee Scrap Milian with heavy guard armor and a standard transcore.</description>
+		<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
+		<gestationCycles>2</gestationCycles>
+		<formingTicks>90000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_Standard</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>130</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Bodyguard>1</Volun_Scrap_Bodyguard>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Bodyguard</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!-- ══ 高阶废品（高级转译核心）：死侍 / 爆破手 / 甲胄骑兵 ══════════════════════════════ -->
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapDeathstroke</defName>
+		<label>gestate Deathstroke</label>
+		<description>Assemble a high-tier Deathstroke Scrap Milian using a high transcore, reinforced plate, and leap-impact actuators.</description>
+		<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
+		<gestationCycles>3</gestationCycles>
+		<formingTicks>120000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_High</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>150</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>30</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Deathstroke>1</Volun_Scrap_Deathstroke>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Deathstroke</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapSapper</defName>
+		<label>gestate Sapper</label>
+		<description>Assemble a high-tier Sapper Scrap Milian using a high transcore, blast armor, and cluster mine-rack modules.</description>
+		<researchPrerequisite>Volun_Tech_Scrap4</researchPrerequisite>
+		<gestationCycles>3</gestationCycles>
+		<formingTicks>120000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_High</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>145</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>28</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Sapper>1</Volun_Scrap_Sapper>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Sapper</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Gestate_ScrapCuirassier</defName>
+		<label>gestate Cuirassier</label>
+		<description>Assemble a high-tier Cuirassier Scrap Milian using a high transcore, kinetic charger chassis, and heavy cuirass plating.</description>
+		<researchPrerequisite>Volun_Tech_Scrap5</researchPrerequisite>
+		<gestationCycles>3</gestationCycles>
+		<formingTicks>120000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_High</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>160</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>35</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+		</ingredients>
+		<products>
+			<Volun_Scrap_Cuirassier>1</Volun_Scrap_Cuirassier>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>Volun_Scrap_Cuirassier</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!-- ══ 修复中阶 / 高阶废品 ═════════════════════════════════════════════════════════════ -->
+	<RecipeDef ParentName="BaseMechanoidResurrectionRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Resurrect_ScrapStandard</defName>
+		<label>resurrect mid-tier scrap Milian</label>
+		<description>Resurrect a destroyed Grappler, Netcaster, or Bodyguard Scrap Milian using a standard transcore and steel.</description>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+		<gestationCycles>1</gestationCycles>
+		<formingTicks>60000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Corpses</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_Standard</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Corpse_Volun_Scrap_Grappler</li>
+				<li>Corpse_Volun_Scrap_Netcaster</li>
+				<li>Corpse_Volun_Scrap_Bodyguard</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef ParentName="BaseMechanoidResurrectionRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>Volun_Resurrect_ScrapHigh</defName>
+		<label>resurrect high-tier scrap Milian</label>
+		<description>Resurrect a destroyed Deathstroke, Sapper, or Cuirassier Scrap Milian using a high transcore and steel.</description>
+		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
+		<gestationCycles>2</gestationCycles>
+		<formingTicks>90000</formingTicks>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Corpses</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Volun_Transcore_High</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>75</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Corpse_Volun_Scrap_Deathstroke</li>
+				<li>Corpse_Volun_Scrap_Sapper</li>
+				<li>Corpse_Volun_Scrap_Cuirassier</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
 </Defs>

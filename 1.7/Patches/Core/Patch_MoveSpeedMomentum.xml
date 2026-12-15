@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- 甲胄骑兵动能系统移速 StatPart（满动能 +5.0 c/s） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+		<value>
+			<li Class="MiliraVolunteers.StatPart_VolunMomentum" />
+		</value>
+	</Operation>
+
+</Patch>

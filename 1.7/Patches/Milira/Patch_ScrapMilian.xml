@@ -7,6 +7,12 @@
 		<value>
 			<li>Volun_Scrap_I</li>
 			<li>Volun_Scrap_II</li>
+			<li>Volun_Scrap_Grappler</li>
+			<li>Volun_Scrap_Netcaster</li>
+			<li>Volun_Scrap_Bodyguard</li>
+			<li>Volun_Scrap_Deathstroke</li>
+			<li>Volun_Scrap_Sapper</li>
+			<li>Volun_Scrap_Cuirassier</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
@@ -14,6 +20,12 @@
 		<value>
 			<li>Volun_Scrap_I</li>
 			<li>Volun_Scrap_II</li>
+			<li>Volun_Scrap_Grappler</li>
+			<li>Volun_Scrap_Netcaster</li>
+			<li>Volun_Scrap_Bodyguard</li>
+			<li>Volun_Scrap_Deathstroke</li>
+			<li>Volun_Scrap_Sapper</li>
+			<li>Volun_Scrap_Cuirassier</li>
 		</value>
 	</Operation>
 
