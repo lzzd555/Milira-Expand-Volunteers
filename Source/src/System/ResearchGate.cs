@@ -101,4 +101,14 @@ public static class ResearchGate
         UnlockBaseResearch();
         Messages.Message("[DEV] Volun_Tech_Base unlocked", MessageTypeDefOf.SilentInput, false);
     }
+
+    [DebugAction("MiliraVolunteers", "Research: unlock ALL Volun research (dev)", actionType = DebugActionType.Action)]
+    private static void DevUnlockAll()
+    {
+        foreach (string defName in GatedDefs)
+        {
+            UnlockResearch(DefDatabase<ResearchProjectDef>.GetNamedSilentFail(defName));
+        }
+        Messages.Message("[DEV] all Volun research unlocked", MessageTypeDefOf.SilentInput, false);
+    }
 }
