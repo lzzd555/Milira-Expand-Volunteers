@@ -28,14 +28,24 @@ public class SitePartWorker_VolunRaidSite : SitePartWorker
         {
             return;
         }
-        // 已入玩家派系：由玩家派系持有（随队/随殖民地存档），无需世界层接管
-        if (pawn.Faction == Faction.OfPlayer)
-        {
-            return;
-        }
         if (pawn.Destroyed || pawn.Dead)
         {
             return;
+        }
+        // 玩家派系且不在本地图上（已随远征队离开/已接回殖民地）：由玩家侧持有，无需世界层接管
+        if (pawn.Faction == Faction.OfPlayer && pawn.MapHeld != map)
+        {
+            return;
+        }
+        // 战斗中临时入队但被留在这张将销毁的地图上（弃守）：降回义勇军派系，
+        // 交还世界层持有；任务地点仍在，再次进入会重新围攻并重新临时入队
+        if (pawn.Faction == Faction.OfPlayer && pawn.MapHeld == map && pawn.Spawned)
+        {
+            Faction volun = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
+            if (volun != null)
+            {
+                pawn.SetFaction(volun);
+            }
         }
         if (pawn.MapHeld == map && pawn.Spawned)
         {

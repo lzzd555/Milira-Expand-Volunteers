@@ -32,6 +32,7 @@ Otto: "Not me, I only fix things. Pick someone you trust. That general will lead
 	<Volunteers.Q1.OptTakeBlueprint>Take the blueprints</Volunteers.Q1.OptTakeBlueprint>
 	<Volunteers.Q1.OptChooseGeneral>Choose a colonist as general</Volunteers.Q1.OptChooseGeneral>
 	<Volunteers.Q1.BlueprintUnlocked>Wrench delivered the blueprints: Volunteer Command Basics can now be researched.</Volunteers.Q1.BlueprintUnlocked>
+	<Volunteers.Q1.TempRecruited>"Grey Sparrow" and "Wrench" now follow your orders — hold the line!</Volunteers.Q1.TempRecruited>
 	<Volunteers.Q1.GuideTitle>Volunteer command</Volunteers.Q1.GuideTitle>
 	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general. Vera and Otto have joined your colony.
 

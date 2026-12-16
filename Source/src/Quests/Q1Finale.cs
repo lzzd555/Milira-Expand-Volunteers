@@ -98,11 +98,11 @@ public static class Q1Finale
         VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.LeaderPawnId, pawn.thingIDNumber);
     }
 
-    /// <summary>收尾公共段：幸存者入队 + 指引信 + flags。</summary>
+    /// <summary>收尾公共段：幸存者入队（战斗开始时已临时入队则幂等跳过）+ 指引信 + flags。</summary>
     private static void Complete(VolunteersStoryComponent story, Pawn gunner, Pawn researcher, Pawn leader)
     {
-        RecruitSurvivor(gunner);
-        RecruitSurvivor(researcher);
+        RecruitToPlayer(gunner);
+        RecruitToPlayer(researcher);
         story.SetFlag(StoryFlags.Q1Closed, 1);
 
         TaggedString title = "Volunteers.Q1.GuideTitle".Translate();
@@ -115,18 +115,21 @@ public static class Q1Finale
     /// <summary>无候选殖民者兜底（极端场景）：研究图照付，将军留空可后补。</summary>
     private static void CompleteWithoutLeader(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
     {
-        RecruitSurvivor(gunner);
-        RecruitSurvivor(researcher);
+        RecruitToPlayer(gunner);
+        RecruitToPlayer(researcher);
         story.SetFlag(StoryFlags.Q1Closed, 1);
     }
 
-    private static void RecruitSurvivor(Pawn pawn)
+    /// <summary>
+    /// 转玩家派系（幂等）：Q1 收尾正式入队与 GenStep 进图临时入队共用。
+    /// 机械师入队：其控制的废品米莉安一并转玩家派系（overseer 关系随派系保持）。
+    /// </summary>
+    public static void RecruitToPlayer(Pawn pawn)
     {
         if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.Faction == Faction.OfPlayer)
         {
             return;
         }
-        // 机械师入队：其控制的废品米莉安一并转玩家派系（overseer 关系随派系保持）
         if (pawn.mechanitor != null)
         {
             foreach (Pawn mech in pawn.mechanitor.ControlledPawns.ToList())

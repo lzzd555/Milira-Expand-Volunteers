@@ -12,7 +12,8 @@ namespace MiliraVolunteers;
 /// Q1 遇袭营地内容生成（PLAN §2.1 + 用户定制：PrefabDef 固定布局）：
 /// 放置 Volun_RaidCamp 预制阵地（沙袋弧形防线+战斗痕迹）→ 薇拉+奥托落图（规范4）+ 武装
 /// → 阵亡者尸体（叙事：缺口处两名义勇军士兵）→ 米莉拉 Combat 组从北面缺口外涌入围攻。
-/// 幂等：战斗已结束/二人已入队则只放空营地（不放敌人）。
+/// 进图即临时入队（用户定制）：灰雀/扳手（含废品护卫）生成后立刻转玩家派系，玩家直接指挥。
+/// 幂等：战斗已结束只放空营地；二人已随玩家（战斗中离图再进）不重复定点重生。
 /// </summary>
 public class GenStep_VolunRaidSite : GenStep
 {
@@ -57,17 +58,30 @@ public class GenStep_VolunRaidSite : GenStep
             Log.Error("[MiliraVolunteers] Q1 story npcs unavailable — raid site generated empty");
             return;
         }
-        // 双亡或已入玩家派系（救完再进图）→ 不生成战斗
-        if (gunner.Dead || researcher.Dead || gunner.Faction == Faction.OfPlayer || researcher.Faction == Faction.OfPlayer)
+        // 双亡 → 不生成战斗
+        if (gunner.Dead || researcher.Dead)
         {
             return;
         }
 
-        SpawnStoryNpc(map, gunner, LocalToWorld(anchor, GunnerSpot));
-        SpawnStoryNpc(map, researcher, LocalToWorld(anchor, ResearcherSpot));
+        // 二人已随玩家（战斗未结束离图后再进：随远征队进场，或已被接回殖民地）
+        // → 不再定点重生，只重建敌军围攻；否则落图后立即临时入队
+        if (gunner.Faction != Faction.OfPlayer)
+        {
+            SpawnStoryNpc(map, gunner, LocalToWorld(anchor, GunnerSpot));
+        }
+        if (researcher.Faction != Faction.OfPlayer)
+        {
+            SpawnStoryNpc(map, researcher, LocalToWorld(anchor, ResearcherSpot));
+        }
         GiveBattleLoadout(gunner, researcher);
         SpawnFallenSoldiers(map, anchor);
         SpawnOttoScrapUnit(map, anchor, researcher);
+
+        // 临时入队（用户定制）：进图即可指挥。RecruitToPlayer 幂等，奥托的废品护卫随行转派系
+        Q1Finale.RecruitToPlayer(gunner);
+        Q1Finale.RecruitToPlayer(researcher);
+        Messages.Message("Volunteers.Q1.TempRecruited".Translate(), MessageTypeDefOf.PositiveEvent, false);
 
         Faction milira = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction"));
         if (milira == null)
@@ -227,10 +241,15 @@ public class GenStep_VolunRaidSite : GenStep
     /// <summary>
     /// 奥托的机械中枢与废品护卫（用户定制）：奥托自带 Mechlink（机械师），
     /// 控制一只 Volun_Scrap_II 废品米莉安，随他守在据守角内。
-    /// 入队时废品随奥托一并转玩家派系（Q1Finale.RecruiSurvivor）。
+    /// 入队时废品随奥托一并转玩家派系（Q1Finale.RecruitToPlayer）。
+    /// 幂等：已有存活废品护卫（战斗中随队离图再进）不重复生成。
     /// </summary>
     private static void SpawnOttoScrapUnit(Map map, IntVec3 anchor, Pawn researcher)
     {
+        if (researcher.mechanitor != null && researcher.mechanitor.ControlledPawns.Any())
+        {
+            return;
+        }
         if (ModsConfig.BiotechActive
             && !researcher.health.hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
         {
