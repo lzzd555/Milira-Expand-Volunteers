@@ -288,7 +288,13 @@ public class GenStep_VolunRaidSite : GenStep
             cell = CellFinder.RandomClosewalkCellNear(LocalToWorld(anchor, ResearcherSpot), map, 4);
         }
         GenSpawn.Spawn(scrap, cell, map);
-        // 收入奥托的控制组（建立 Overseer 关系；带宽 2/6）
+        // 建立控制关系（本体规范：QuestPart_AssignMechToMechanitor 同款，Overseer 关系 reflexive 双向可查；
+        // removeOnDeath=true，废品阵亡自动清理）。只 AssignPawnControlGroup 不建关系 = 无主人废品，不可指挥
+        if (scrap.GetOverseer() == null)
+        {
+            researcher.relations.AddDirectRelation(PawnRelationDefOf.Overseer, scrap);
+        }
+        // 收入控制组（工作模式分组；内部 Notify_BandwidthChanged 同步 controlledPawns，带宽 2/6）
         researcher.mechanitor.AssignPawnControlGroup(scrap);
     }
 
