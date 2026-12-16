@@ -135,7 +135,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_LightArmor</li>
 		</apparelRequired>
 	</PawnKindDef>
@@ -185,7 +184,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_PlateArmor</li>
 			<li>Volun_Scrap_Goggle</li>
 		</apparelRequired>
@@ -236,7 +234,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_HunterArmor</li>
 			<li>Volun_Scrap_HunterVisor</li>
 		</apparelRequired>
@@ -290,7 +287,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_HunterArmor</li>
 			<li>Volun_Scrap_HunterVisor</li>
 		</apparelRequired>
@@ -345,7 +341,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_GuardArmor</li>
 			<li>Volun_Scrap_GuardHelm</li>
 		</apparelRequired>
@@ -399,7 +394,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_GuardArmor</li>
 			<li>Volun_Scrap_GuardHelm</li>
 		</apparelRequired>
@@ -453,7 +447,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_SapperArmor</li>
 			<li>Volun_Scrap_SapperHelm</li>
 		</apparelRequired>
@@ -520,7 +513,6 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Milian_Lining</li>
 			<li>Volun_Scrap_CuirassierArmor</li>
 			<li>Volun_Scrap_CuirassierHelm</li>
 		</apparelRequired>

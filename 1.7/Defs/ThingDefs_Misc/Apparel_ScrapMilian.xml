@@ -507,11 +507,11 @@
 		</comps>
 	</ThingDef>
 
-	<!-- ══ 爆破手防爆面罩盔（Tech4） ════════════════════════════════════════════════════ -->
+	<!-- 爆破手防爆护目镜（Tech4） -->
 	<ThingDef ParentName="Milian_OverheadBase">
 		<defName>Volun_Scrap_SapperHelm</defName>
-		<label>scrap blast visor helm</label>
-		<description>A domed steel ordnance helmet equipped with a thick polycarbonate blast shield and yellow hazard trim.</description>
+		<label>scrap blast goggles</label>
+		<description>Low-profile ordnance goggles with a thick amber polycarbonate lens, yellow-and-black hazard markings, and an adjustable rear strap.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Apparel/ScrapSapperHelm/ScrapSapperHelm</texPath>
@@ -538,9 +538,6 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<renderSkipFlags>
-				<li>Hair</li>
-			</renderSkipFlags>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapSapperHelm/ScrapSapperHelm</wornGraphicPath>
 			<tags>
 				<li>Volun_Scrap_SapperHelm</li>

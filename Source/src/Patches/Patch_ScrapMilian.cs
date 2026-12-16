@@ -11,13 +11,12 @@ namespace MiliraVolunteers;
 /// 1) 限制 CompTargetableWeapon.Available：废品单位仅允许装备带指定 weaponTag（Volun_ScrapRanged）的武器，
 ///    同时覆盖右键菜单与米莉安配置表。
 /// 2) 抵消本体 Building_MechGestator.Notify_FormingCompleted 对刚出舱米莉安强穿羽线内衬的逻辑，
-///    对废品单位改为普通布料内衬，防止低成本配方刷取羽线。
+///    对废品单位直接移除并销毁该内衬（保留 Milian_GestateRobe 培育袍），使废品米莉安出舱时不自带内衬。
 /// </summary>
 [HarmonyPatch]
 public static class Patch_ScrapMilian
 {
     private static ThingDef MilianLiningDef => DefDatabase<ThingDef>.GetNamedSilentFail("Milian_Lining");
-    private static ThingDef FeatherThreadDef => DefDatabase<ThingDef>.GetNamedSilentFail("Milira_FeatherThread");
 
     [HarmonyPatch(typeof(CompTargetableWeapon), nameof(CompTargetableWeapon.Available))]
     [HarmonyPostfix]
@@ -50,23 +49,14 @@ public static class Patch_ScrapMilian
             return;
         }
         ThingDef liningDef = MilianLiningDef;
-        ThingDef featherDef = FeatherThreadDef;
-        if (liningDef == null || featherDef == null)
+        if (liningDef == null)
         {
             return;
         }
-        Apparel featherLining = pawn.apparel.WornApparel
-            .FirstOrDefault(a => a.def == liningDef && a.Stuff == featherDef);
-        if (featherLining == null)
+        foreach (Apparel lining in pawn.apparel.WornApparel.Where(a => a.def == liningDef).ToList())
         {
-            return;
-        }
-        pawn.apparel.Remove(featherLining);
-        featherLining.Destroy();
-
-        if (ThingMaker.MakeThing(liningDef, ThingDefOf.Cloth) is Apparel clothLining)
-        {
-            pawn.apparel.Wear(clothLining, dropReplacedApparel: false, locked: false);
+            pawn.apparel.Remove(lining);
+            lining.Destroy();
         }
     }
 }
