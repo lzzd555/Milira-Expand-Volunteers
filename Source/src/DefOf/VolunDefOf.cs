@@ -73,6 +73,7 @@ public static class VolunDefOf
     public static MentalStateDef Volun_PanicBreakdown;
 
     // Research
+    public static ResearchProjectDef Volun_Tech_Locked;
     public static ResearchProjectDef Volun_Tech_Base;
     public static ResearchProjectDef Volun_Tech_Scrap1;
     public static ResearchProjectDef Volun_Tech_Scrap2;

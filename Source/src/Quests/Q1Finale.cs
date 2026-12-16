@@ -9,7 +9,7 @@ namespace MiliraVolunteers;
 /// <summary>
 /// Q1 收尾演出（PLAN §2.1/§2.5）：战斗胜利 → 答谢对话树（Dialog_NodeTree，不落存档）
 /// → 选领袖（Dialog_ChooseLeader，动态列殖民者）→ 将军 hediff + LeaderPawnId flag
-/// → 奥托交付研究图（ResearchGate 解锁 Volun_Tech_Base）→ 幸存者入队 → 指引信。
+/// → 奥托交付研究图（FinishProject 完成 Volun_Tech_Locked，连带解锁 Base 可研究）→ 幸存者入队 → 指引信。
 /// 进度一律走 storyFlags（Q1Stage/Q1Closed/LeaderPawnId），对话中途存读档安全。
 /// 死亡分支：双亡 → 失败信 + 任务 Fail（简化处理，注释见 OnAllDead）。
 /// </summary>
@@ -43,12 +43,17 @@ public static class Q1Finale
             options = { new DiaOption("Volunteers.Q1.OptContinue".Translate()) },
         };
 
-        // N2 研究图交付（action 内解锁，幂等；对话不落存档，解锁状态在 ResearchGate 持久化）
+        // N2 研究图交付（action 内完成封存的蓝图，幂等；研究进度由 ResearchManager 自行持久化）。
+        // FinishProject 会递归完成前置——Locked 无前置，安全；Base 以其为 XML 前置，完成后即解锁为可研究。
         var deliver = new DiaOption("Volunteers.Q1.OptTakeBlueprint".Translate())
         {
             action = () =>
             {
-                ResearchGate.UnlockBaseResearch();
+                ResearchProjectDef lockedDef = VolunDefOf.Volun_Tech_Locked;
+                if (lockedDef != null && !lockedDef.IsFinished)
+                {
+                    Find.ResearchManager.FinishProject(lockedDef, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
+                }
                 Messages.Message("Volunteers.Q1.BlueprintUnlocked".Translate(), MessageTypeDefOf.PositiveEvent, false);
             },
         };

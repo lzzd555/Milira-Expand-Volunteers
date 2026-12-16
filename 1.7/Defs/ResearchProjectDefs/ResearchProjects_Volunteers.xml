@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-	<!-- 说明：1.7 原版"隐藏研究"机制走 Anomaly EntityCodex（不适用）。
-	     锁定/解锁由 C# 控制：Q1 研究图（P4）、科技页点数蓝图（P6）——届时在
-	     StaticConstructorOnStartup 注入哑前置或动态完成，本文件仅定义数据链。
+	<!-- 说明：锁定全部走静态 def，无 C# 注入：
+	     · Volun_Tech_Locked（封存的蓝图）= 剧情闸门，Q1 交付研究图时 FinishProject 完成
+	       （无前置，不会触发 FinishProject 递归完成前置的栈溢出）。
+	     · Volun_Tech_Base 前置 = 封存的蓝图 → Q1 前被卡，Q1 完成后研究桌正常研究（1000 点）。
+	     · Scrap1~5 天文成本 99999999 = 研究屏可见但实际不可达，只能指挥部科技页点数兑换
+	       （兑换 = FinishProject 直接完成；防完成不可用自环前置——自环=无限递归栈溢出，2026-12-15 实测）。
 
 	     标签页/坐标：挂本体 Milira_ResearchTab（本体在 1.7 下实际加载 1.6 目录）。
 	     该页现有占用——本体 X∈[0,7]、Biotech 子目录米莉安线 X∈[3,10]、Kiiro (1,0)，
 	     全部位于 Y∈[0,5.4]；本文件整行放 Y≥5.4 的顶部空白带，不与任何子模组冲突。 -->
 
-	<!-- 指挥部基础：Q1 完成时由奥托的研究图解锁为可研究 -->
+	<!-- 指挥部基础：前置=封存的蓝图（Q1 完成即解锁），研究桌正常研究 -->
 	<ResearchProjectDef>
 		<defName>Volun_Tech_Base</defName>
 		<label>volunteer command basics</label>
@@ -19,15 +22,18 @@
 		<researchViewX>6</researchViewX>
 		<researchViewY>6.0</researchViewY>
 		<tab>Milira_ResearchTab</tab>
+		<prerequisites>
+			<li>Volun_Tech_Locked</li>
+		</prerequisites>
 	</ResearchProjectDef>
 
-	<!-- 废品科技线：前置链 1→2→{3,4,5}，P6 点数蓝图完成 -->
+	<!-- 废品科技线：前置链 1→2→{3,4,5}，全部天文成本，只能指挥部科技页点数兑换完成 -->
 	<ResearchProjectDef>
 		<defName>Volun_Tech_Scrap1</defName>
 		<label>scrapheap Milians</label>
 		<description>Wrench's half manual, applied to battlefield salvage. Scrap-I and Scrap-II: cheap, fragile, and infinitely replaceable.</description>
 		<techLevel>Industrial</techLevel>
-		<baseCost>1500</baseCost>
+		<baseCost>99999999</baseCost>
 		<researchViewX>7</researchViewX>
 		<researchViewY>6.0</researchViewY>
 		<tab>Milira_ResearchTab</tab>
@@ -41,7 +47,7 @@
 		<label>huntsman scraps</label>
 		<description>Utility platforms from salvage: the Grappler drags distant foes in, the Netcaster pins an area in place.</description>
 		<techLevel>Industrial</techLevel>
-		<baseCost>2500</baseCost>
+		<baseCost>99999999</baseCost>
 		<researchViewX>8</researchViewX>
 		<researchViewY>6.0</researchViewY>
 		<tab>Milira_ResearchTab</tab>
@@ -55,7 +61,7 @@
 		<label>Milian guards</label>
 		<description>The Bodyguard carries foes away and drops them somewhere loud; the Deathstroke leaps and rings the target in stone.</description>
 		<techLevel>Industrial</techLevel>
-		<baseCost>3500</baseCost>
+		<baseCost>99999999</baseCost>
 		<researchViewX>9</researchViewX>
 		<researchViewY>5.4</researchViewY>
 		<tab>Milira_ResearchTab</tab>
@@ -69,7 +75,7 @@
 		<label>Milian sapper</label>
 		<description>Field saturation mining: seed a circle with volatile scrap mines that vanish before anyone friendly steps in.</description>
 		<techLevel>Industrial</techLevel>
-		<baseCost>3500</baseCost>
+		<baseCost>99999999</baseCost>
 		<researchViewX>9</researchViewX>
 		<researchViewY>6.0</researchViewY>
 		<tab>Milira_ResearchTab</tab>
@@ -83,7 +89,7 @@
 		<label>Milian cuirassier</label>
 		<description>Kinetic charge systems: the Cuirassier builds momentum as it moves and returns it as blunt force.</description>
 		<techLevel>Industrial</techLevel>
-		<baseCost>3500</baseCost>
+		<baseCost>99999999</baseCost>
 		<researchViewX>9</researchViewX>
 		<researchViewY>6.6</researchViewY>
 		<tab>Milira_ResearchTab</tab>
@@ -92,10 +98,10 @@
 		</prerequisites>
 	</ResearchProjectDef>
 
-	<!-- 哑锁定项目：只能任务解锁。防完成机制 = 天文成本（研究屏可见但不可达）。
+	<!-- 哑锁定项目（剧情闸门）：Q1 交付研究图时由 Q1Finale FinishProject 完成，无其它完成途径。
+	     防完成机制 = 天文成本（研究屏可见但不可达）。
 	     ⚠ 不可用自环前置防完成：FinishProject 会递归完成前置，自环 = 无限递归栈溢出闪退（2026-12-15 DEV 强制完成即触发）。
-	     作为六条 Volun 研究的动态前置（ResearchGate 注入可见 prerequisites）：
-	     Q1 研究图移除 Base 的锁定；P6 科技页蓝图移除 Scrap 系锁定。节点常驻研究树，不移除（用户定制）。 -->
+	     Volun_Tech_Base 的 XML 前置 → Q1 前卡住指挥部研究线。节点常驻研究树，不移除（用户定制）。 -->
 	<ResearchProjectDef>
 		<defName>Volun_Tech_Locked</defName>
 		<label>sealed blueprints</label>

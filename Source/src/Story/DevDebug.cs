@@ -120,18 +120,51 @@ public static class DevDebug
         Messages.Message("[MiliraVolunteers] Q1 flags reset — 注意：已生成的任务/营地/已入队小人不会回滚，建议配合新档测试", MessageTypeDefOf.SilentInput, false);
     }
 
-    [DebugAction("MiliraVolunteers", "Scrap: unlock Volun_Tech_Scrap1 (dev)", actionType = DebugActionType.Action)]
-    private static void DevUnlockScrap1()
+    [DebugAction("MiliraVolunteers", "Research: unseal blueprints (dev)", actionType = DebugActionType.Action)]
+    private static void DevUnsealBlueprints()
     {
-        ResearchProjectDef scrap1 = VolunDefOf.Volun_Tech_Scrap1;
-        if (scrap1 == null)
+        ResearchProjectDef lockedDef = VolunDefOf.Volun_Tech_Locked;
+        if (lockedDef == null || lockedDef.IsFinished)
         {
             return;
         }
-        ResearchGate.UnlockBaseResearch();
-        ResearchGate.UnlockResearch(scrap1);
+        Find.ResearchManager.FinishProject(lockedDef, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
+        Messages.Message("[DEV] Volun_Tech_Locked finished — Base researchable", MessageTypeDefOf.SilentInput, false);
+    }
+
+    [DebugAction("MiliraVolunteers", "Research: finish Volun_Tech_Scrap1 (dev)", actionType = DebugActionType.Action)]
+    private static void DevUnlockScrap1()
+    {
+        ResearchProjectDef scrap1 = VolunDefOf.Volun_Tech_Scrap1;
+        if (scrap1 == null || scrap1.IsFinished)
+        {
+            return;
+        }
+        // FinishProject 递归完成前置：Scrap1 → Base → Locked 一并完成
         Find.ResearchManager.FinishProject(scrap1, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
-        Messages.Message("[DEV] Volun_Tech_Scrap1 unlocked & finished", MessageTypeDefOf.SilentInput, false);
+        Messages.Message("[DEV] Volun_Tech_Scrap1 finished", MessageTypeDefOf.SilentInput, false);
+    }
+
+    [DebugAction("MiliraVolunteers", "Research: finish ALL Volun research (dev)", actionType = DebugActionType.Action)]
+    private static void DevFinishAllResearch()
+    {
+        ResearchProjectDef[] defs =
+        {
+            VolunDefOf.Volun_Tech_Locked, VolunDefOf.Volun_Tech_Base,
+            VolunDefOf.Volun_Tech_Scrap1, VolunDefOf.Volun_Tech_Scrap2,
+            VolunDefOf.Volun_Tech_Scrap3, VolunDefOf.Volun_Tech_Scrap4,
+            VolunDefOf.Volun_Tech_Scrap5,
+        };
+        int done = 0;
+        foreach (ResearchProjectDef def in defs)
+        {
+            if (def != null && !def.IsFinished)
+            {
+                Find.ResearchManager.FinishProject(def, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
+                done++;
+            }
+        }
+        Messages.Message($"[DEV] all Volun research finished ({done} newly done)", MessageTypeDefOf.SilentInput, false);
     }
 
     [DebugAction("MiliraVolunteers", "Scrap: spawn Scrap-I & Scrap-II at mouse", actionType = DebugActionType.ToolMap)]

@@ -22,7 +22,7 @@ public class VolunteerOutpost : IExposable
 /// - points / totalPointsEarned（里程碑驱动将军能力，§2.1）
 /// - Q1 落地定时器：殖民者落地满 1 天（60000 tick）自动发求救信（flag 防重，存读档安全）
 /// - Q3/Q4 开窗触发消费 flags（指挥部开窗时查询，§2.1 触发节点）
-/// - outposts / unlockedResearches 占位（P5/P6 实装）
+/// - outposts 占位（P5 实装）；unlockedResearches 为旧版研究锁遗留字段，仅兼容旧档读取
 /// </summary>
 public class VolunteerSystemComponent : GameComponent
 {
@@ -43,7 +43,6 @@ public class VolunteerSystemComponent : GameComponent
 
     public VolunteerSystemComponent(Game game)
     {
-        ResearchGate.ResetLocks();
     }
 
     public static VolunteerSystemComponent GetOrCreate()
@@ -64,8 +63,8 @@ public class VolunteerSystemComponent : GameComponent
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             unlockedResearches ??= new List<string>();
-            // 每局重新上锁，只重放本档已解锁项。
-            ResearchGate.ReplayUnlocked(unlockedResearches);
+            // unlockedResearches 为旧版 ResearchGate 解锁记录，仅兼容读取，不再使用：
+            // 研究锁定已改为静态 def（Base 前置 Volun_Tech_Locked + Scrap 系天文成本）。
         }
     }
 

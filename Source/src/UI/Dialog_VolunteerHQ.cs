@@ -693,7 +693,7 @@ public class Dialog_VolunteerHQ : Window
                 {
                     system.points -= entry.Cost;
                     currentPoints = system.points;
-                    ResearchGate.UnlockResearch(project);
+                    // 买蓝图 = 直接完成该研究（Scrap 系为天文成本，研究桌不可达，唯一完成途径）
                     Find.ResearchManager.FinishProject(project, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
                     SoundDefOf.ResearchStart.PlayOneShotOnCamera();
                     Messages.Message("Volunteers.HQ.Tech.UnlockedMsg".Translate(project.LabelCap), MessageTypeDefOf.PositiveEvent, false);
