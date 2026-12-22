@@ -16,6 +16,8 @@ public class CompProperties_VolunMomentum : CompProperties
     public float ramMomentumLoss = 0.20f;
     public float knockbackExponent = -0.9f;
     public int perTargetCooldownTicks = 25;
+    public ThingDef requiredArmor;
+    public ThingDef requiredRamWeapon;
 
     public CompProperties_VolunMomentum()
     {
@@ -25,10 +27,9 @@ public class CompProperties_VolunMomentum : CompProperties
 
 /// <summary>
 /// 甲胄骑兵动能系统（PLAN §2.3）：
-/// - 持续移动 5 秒积满 100% 动能，停下后快速衰减；
-/// - 移速随动能线性提高，满动能 +5.0；
-/// - 冲撞前进方向 135°、范围 1.5 内敌人造成一次当前武器近战伤害 + 体型曲线击退（round(bodySize^-0.9)），
-///   每次命中削减 20% 动能，不额外结算撞墙伤害。
+/// - 仅当穿戴指定冲锋甲（无需头盔）时积累与维持动能，提供最高 +5.0 移速；脱下护甲立即清零；
+/// - 拥有动能期间，仅当装备指定冲锋骑枪时被动对前方 135°、范围 1.5 内敌人造成近战伤害与体型曲线击退（非攻击动作），每次命中消耗 20% 动能；
+/// - 满动能且装备冲锋骑枪时可主动施放快速直线冲锋，对路径上全部敌人造成伤害与击退。
 /// </summary>
 public class Comp_VolunMomentum : ThingComp
 {
@@ -39,9 +40,26 @@ public class Comp_VolunMomentum : ThingComp
 
     public CompProperties_VolunMomentum Props => (CompProperties_VolunMomentum)props;
 
+    public ThingDef RequiredArmorDef => Props.requiredArmor ?? VolunDefOf.Volun_Scrap_CuirassierArmor;
+
+    public ThingDef RequiredLanceDef => Props.requiredRamWeapon ?? VolunDefOf.Volun_Weapon_ScrapChargeLance;
+
     public float Momentum => momentum;
 
-    public float CurrentMoveSpeedBonus => momentum * Props.maxMoveSpeedBonus;
+    public bool IsFullMomentum => momentum >= 0.99f;
+
+    public bool HasRequiredArmor(Pawn pawn) => ScrapMilianUtility.IsWearingApparel(pawn, RequiredArmorDef);
+
+    public bool HasRequiredLance(Pawn pawn) => ScrapMilianUtility.HasEquippedWeapon(pawn, RequiredLanceDef);
+
+    public float CurrentMoveSpeedBonus =>
+        parent is Pawn pawn && HasRequiredArmor(pawn) ? momentum * Props.maxMoveSpeedBonus : 0f;
+
+    public void ConsumeAllMomentum(Pawn pawn)
+    {
+        momentum = 0f;
+        SyncMomentumHediff(pawn);
+    }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -49,6 +67,11 @@ public class Comp_VolunMomentum : ThingComp
         if (parent != null)
         {
             lastCell = parent.Position;
+        }
+        if (parent is Pawn pawn && pawn.abilities != null && VolunDefOf.Volun_Ability_CuirassierCharge != null
+            && pawn.abilities.GetAbility(VolunDefOf.Volun_Ability_CuirassierCharge) == null)
+        {
+            pawn.abilities.GainAbility(VolunDefOf.Volun_Ability_CuirassierCharge);
         }
     }
 
@@ -74,6 +97,17 @@ public class Comp_VolunMomentum : ThingComp
             return;
         }
 
+        if (!HasRequiredArmor(pawn))
+        {
+            if (momentum > 0f)
+            {
+                momentum = 0f;
+            }
+            SyncMomentumHediff(pawn);
+            lastCell = pawn.Position;
+            return;
+        }
+
         IntVec3 currentCell = pawn.Position;
         if (lastCell.IsValid && currentCell != lastCell)
         {
@@ -87,18 +121,26 @@ public class Comp_VolunMomentum : ThingComp
         lastCell = currentCell;
 
         bool isMoving = pawn.pather != null && pawn.pather.MovingNow;
+        bool isCastingAbility = pawn.CurJobDef == JobDefOf.CastAbilityOnThing
+            || pawn.CurJobDef == JobDefOf.CastAbilityOnWorldTile
+            || pawn.stances?.curStance is Stance_Warmup;
+
         if (isMoving)
         {
             float gainPerTick = 1f / Mathf.Max(1f, Props.fullChargeSeconds * 60f);
             momentum = Mathf.Clamp01(momentum + gainPerTick);
+            if (momentum >= 0.995f)
+            {
+                momentum = 1f;
+            }
         }
-        else
+        else if (!isCastingAbility)
         {
             float decayPerTick = 1f / Mathf.Max(1f, Props.decaySeconds * 60f);
             momentum = Mathf.Clamp01(momentum - decayPerTick);
         }
 
-        if (isMoving && momentum >= Props.ramMinMomentum && pawn.IsHashIntervalTick(3))
+        if (isMoving && momentum >= Props.ramMinMomentum && HasRequiredLance(pawn) && pawn.IsHashIntervalTick(3))
         {
             TryPerformRam(pawn);
         }
@@ -112,7 +154,7 @@ public class Comp_VolunMomentum : ThingComp
     private void TryPerformRam(Pawn caster)
     {
         Map map = caster.Map;
-        if (map == null || lastMoveDir.sqrMagnitude < 0.001f)
+        if (map == null || lastMoveDir.sqrMagnitude < 0.001f || !HasRequiredArmor(caster) || !HasRequiredLance(caster))
         {
             return;
         }
@@ -220,11 +262,22 @@ public class Comp_VolunMomentum : ThingComp
 
     public override string CompInspectStringExtra()
     {
-        if (parent is not Pawn)
+        if (parent is not Pawn pawn)
         {
             return null;
         }
+        if (!HasRequiredArmor(pawn))
+        {
+            return "Volunteers.Scrap.MomentumNeedArmor".Translate(RequiredArmorDef?.LabelCap ?? string.Empty);
+        }
         int pct = Mathf.RoundToInt(momentum * 100f);
+        if (!HasRequiredLance(pawn))
+        {
+            return "Volunteers.Scrap.MomentumInspectNoLance".Translate(
+                pct.Named("PCT"),
+                CurrentMoveSpeedBonus.ToString("0.0").Named("BONUS"),
+                (RequiredLanceDef?.LabelCap ?? TaggedString.Empty).Named("WEAPON"));
+        }
         return "Volunteers.Scrap.MomentumInspect".Translate(pct.Named("PCT"), CurrentMoveSpeedBonus.ToString("0.0").Named("BONUS"));
     }
 }

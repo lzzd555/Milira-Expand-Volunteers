@@ -7,7 +7,7 @@
 	<SitePartDef ParentName="Outpost">
 		<defName>Volun_RaidSite</defName>
 		<label>ambushed camp</label>
-		<description>A volunteer squad is pinned down under Milira fire.</description>
+		<description>A volunteer squad pinned down by roughly 1,000 raid points of Milian forces (1 Captain, 3 Pawn I, and 2 Pawn II). No time limit — assess your strength before entering.</description>
 		<workerClass>MiliraVolunteers.SitePartWorker_VolunRaidSite</workerClass>
 		<arrivedLetter>Volunteer positions, still under fire. Two of them are still moving.</arrivedLetter>
 		<arrivedLetterDef>NegativeEvent</arrivedLetterDef>

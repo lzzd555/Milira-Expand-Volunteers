@@ -153,20 +153,23 @@
 
 | 单位 | 科技 | 阶位 | 带宽 | 护甲 | 定位与技能 |
 |---|---|---|---|---|---|
-| 废品 1（Scrap-I） | 破旧废品 | 低阶 | **2**（本体士兵 I 为 3） | 低于士兵 I（自然防 5%/5%/60%，血量 0.85，移速 3.85） | 极廉价基础远程炮灰；配 `Volun_Scrap_LightArmor`（仅躯干/肩，24%/14%）、`Volun_Weapon_ScrapRifle`（实弹 8×3）；无背翼架；**仅远程**（`Volun_ScrapRanged`） |
-| 废品 2（Scrap-II） | 破旧废品 | 低阶 | **2** | 低于士兵 II（自然防 8%/8%/85%，血量 1.05，移速 4.10） | **强化+支援炮灰**：配工业黄对称 `Volun_Scrap_PlateArmor`（含颈部防护 36%/22%）、`Volun_Scrap_Goggle`（精准+1），可另配 `Volun_Weapon_ScrapArcCarbine`（7×2 + EMP 16 干扰，专克米莉安）；翼架不随单位生成；**仅远程**（`Volun_ScrapRanged`） |
-| 钩索（Grappler） | 猎手废品 | 中阶 | **3** | 更低 | **30 格内敌人勾拽至身边**，冷却快；**仅远程** |
-| 捕网（Netcaster） | 猎手废品 | 中阶 | **3** | 更低 | 掷出**范围 7 的网**，范围内移动能力 **0%** 持续 **5 秒**；**仅远程** |
-| 保镖（Bodyguard） | 米莉安护卫 | 中阶 | **3** | **属性 = 劣化版骑士 II**（本体 KnightII 降参：护甲×0.5、市值×0.4 量级） | 技能**劫持冲撞**：选中 5 格内一个敌人，携带其前进 7 格，在终点造成爆炸伤害；**仅近战** |
-| 死侍（Deathstroke） | 米莉安护卫 | 高阶 | **5** | 更低 | 技能**跃击环形壁**：选中 15 格内一个单位，跳跃至目标造成一次伤害，并以该单位为圆心、**半径 5 升起空心圆石壁**（参照原版 Royalty 升壁；墙持续时长参数化，默认 25s）；**仅近战** |
-| 爆破手（Sapper） | 米莉安爆破手 | 高阶 | **5** | 更低 | 技能**集群布雷**：35 格内选择一点，在其半径 7 区域内**以间隔 3 布设地雷集群**；地雷被敌人踩中触发爆炸，**仅持续 30s** 后自动消失；**仅远程** |
-| 甲胄骑兵（Cuirassier） | 米莉安甲胄骑兵 | 高阶 | **5** | 更低 | **动能系统**：移动积累动能，持续移动 5s 达 100%；移速随动能线性提高，满动能 **+5.0** 移速；冲撞对前进方向 **135° 夹角、范围 1.5** 内敌人造成一次当前武器近战伤害 + **按体型曲线击退**，每次命中削减 **20%** 动能；**仅近战**。击退曲线：`格数 = round(bodySize^-0.9)` 下限 0（锚点：0.1 体型 8 格 / 1 体型 1 格 / 4 体型 0 格；指数 -0.9 为可调常量）；击退沿冲撞方向位移，落点取可站立格，不额外结算伤害 |
+| 废品 1（Scrap-I） | 破旧废品 | 低阶 | **2**（本体士兵 I 为 3） | 低于士兵 I（自然防 5%/5%/60%，血量 0.85，移速 3.85） | 极廉价基础远程炮灰；配 `Volun_Scrap_LightArmor`（仅躯干/肩，24%/14%）、`Volun_Weapon_ScrapRifle`（实弹 8×3）；无背翼架；**任意远程武器** |
+| 废品 2（Scrap-II） | 破旧废品 | 低阶 | **2** | 低于士兵 II（自然防 8%/8%/85%，血量 1.05，移速 4.10） | **强化+支援炮灰**：配工业黄对称 `Volun_Scrap_PlateArmor`（含颈部防护 36%/22%）、`Volun_Scrap_Goggle`（精准+1），可另配 `Volun_Weapon_ScrapArcCarbine`（7×2 + EMP 16 干扰，专克米莉安）；翼架不随单位生成；**任意远程武器** |
+| 钩索（Grappler） | 猎手废品 | 中阶 | **3** | 更低 | **30 格内敌人勾拽至身边**，冷却快（需持 `Volun_Weapon_ScrapHarpoonGun`）；**任意远程武器** |
+| 捕网（Netcaster） | 猎手废品 | 中阶 | **3** | 更低 | 掷出**范围 7 的网**，范围内移动能力 **0%** 持续 **5 秒**（需持 `Volun_Weapon_ScrapHarpoonGun`）；**任意远程武器** |
+| 保镖（Bodyguard） | 米莉安护卫 | 中阶 | **3** | **属性 = 劣化版骑士 II**（本体 KnightII 降参：护甲×0.5、市值×0.4 量级） | 技能**劫持冲撞**：选中 5 格内一个敌人，携带其前进 7 格，在终点造成爆炸伤害（需持 `Volun_Weapon_ScrapGuardBaton`）；**任意近战武器** |
+| 死侍（Deathstroke） | 米莉安护卫 | 高阶 | **5** | 更低 | 技能**跃击环形壁**：选中 15 格内一个单位，跳跃至目标造成一次伤害，并以该单位为圆心、**半径 5 升起空心圆石壁**（参照原版 Royalty 升壁；墙持续时长参数化，默认 25s；需持 `Volun_Weapon_ScrapDeathBlade`）；**任意近战武器** |
+| 爆破手（Sapper） | 米莉安爆破手 | 高阶 | **5** | 更低 | 技能**集群布雷**：35 格内选择一点，在其半径 7 区域内**以间隔 3 布设地雷集群**；地雷被敌人踩中触发爆炸，**仅持续 30s** 后自动消失（需持 `Volun_Weapon_ScrapGrenadeLauncher`）；**任意远程武器** |
+| 甲胄骑兵（Cuirassier） | 米莉安甲胄骑兵 | 高阶 | **5** | 更低 | **动能系统**：穿戴 `Volun_Scrap_CuirassierArmor`（无需头盔）方可蓄能，持续移动 5s 达 100%，移速最高 **+5.0**；拥有动能期间持 `Volun_Weapon_ScrapChargeLance` 对前方 **135°、范围 1.5** 敌人直接施加近战伤害 + **按体型曲线击退**并每次削减 **20%** 动能；满动能且持枪可施展**动能冲锋**（沿直线高速突进并对路径全敌造成伤害与击退，消耗全部动能）；**任意近战武器**。击退曲线：`格数 = round(bodySize^-0.9)` 下限 0（锚点：0.1 体型 8 格 / 1 体型 1 格 / 4 体型 0 格；指数 -0.9 为可调常量）；击退沿冲撞方向位移，落点取可站立格，不额外结算伤害 |
 
 装备限制：
 - 护甲：只能穿**基础米莉安内衬 + 废品系列专属低防护护甲**（apparel 白名单）
 - 躯干配件：`Volun_ScrapWingPack` 是米莉安专用的可卸跳跃翼架，占 `Belt` 层，不替代护甲；完成 `Volun_Tech_Scrap1` 后在机械加工台制作。满载 3 次，每次最远 28 格，每 50 化合燃料补 1 次。选中己方米莉安后右键翼架穿戴、右键化合燃料补充；征召后跳跃，可用单位命令卸下。
-- 武器：八型都不自动配发手持武器，武器由玩家另造、手动配装。**保镖、死侍、甲胄骑兵仅近战**；废品 1/2、钩索、捕网、爆破手**仅远程**；`Volun_ScrapMelee` / `Volun_ScrapRanged` 标记武器 Def，配装时校验，不写入 PawnKind 的武器生成池。
+- 武器与装备联动：培养舱出舱单位由本体 `Milian_Building_MechGestator_Notify_FormingCompleted_Patch` 清空随机生成的装备（只留培育袍），武器需玩家另造、手动配装；通过 Dev 或 `PawnKindDef` 直接生成时则自带对应护甲、头饰与武器，方便测试。沿用本体 `CompTargetableWeapon` 的远程/近战划分——**保镖、死侍、甲胄骑兵可装备任意近战武器**；废品 1/2、钩索、捕网、爆破手**可装备任意远程武器**。
+  - **武器门控技能（非甲胄骑兵）**：技能图标常驻在操作栏，仅在装备对应废品武器时可用，未装备时置灰并提示所需武器：钩索（`Volun_Ability_Grapple`）/捕网（`Volun_Ability_Netcast`）→ `Volun_Weapon_ScrapHarpoonGun`；保镖（`Volun_Ability_HijackCharge`）→ `Volun_Weapon_ScrapGuardBaton`；死侍（`Volun_Ability_LeapWall`）→ `Volun_Weapon_ScrapDeathBlade`；爆破手（`Volun_Ability_ClusterMines`）→ `Volun_Weapon_ScrapGrenadeLauncher`。
+  - **甲胄骑兵三层联动**：① 穿戴 `Volun_Scrap_CuirassierArmor`（无需头盔）激活 `Comp_VolunMomentum` 动能蓄力与最高 `+5.0` 移速加成（脱下护甲立即清零）；② 拥有动能期间仅在装备 `Volun_Weapon_ScrapChargeLance` 时直接对前方 135°、1.5 格内敌人施加近战伤害与击退（非攻击动作）并每次消耗 20% 动能；③ 满动能（100%）且穿甲持枪时解锁主动技能 `Volun_Ability_CuirassierCharge`（快速直线冲锋至多 16 格，对路径全敌造成 1.35× 近战伤害与击退，消耗全部动能；条件未满足时置灰并提示具体缺失项）。
 - 外观：全系共用废品米莉安基础机体和站姿；单位图标不画手持武器，只用护甲、头饰和背部配件区分型号。
+  - 米莉安护卫科技下，保镖穿护卫重板甲和钢盔，死侍穿专属叠片甲（`Volun_Scrap_DeathstrokeArmor`）和弦月盔（`Volun_Scrap_DeathstrokeHelm`）。两套分别限制穿戴对象，沿用同档材料、工时和防护数值。
 
 解锁方式：指挥部科技页用**义勇军点数**买蓝图，前置树逐步解锁：
 
@@ -458,20 +461,21 @@ DoD：
 
 任务清单：
 1. 转译核心三档（`Volun_Transcore_Basic/Standard/High`）+ 图标；**设定（用户定稿）**：奥托家族发现米莉安技术（基于米莉拉身体结构）与标准机械科技（基于智人身体结构）并非不可互通，只是架构与材料互斥、米莉安材料金贵致直连从未成功；奥托的转译适配法把子核重编为米莉安可用驱动核心——性能折损明显，但摆脱卡利多材料封锁、**可无限制制造**。三档由对应子核（基础/标准/高级）在子核编码器转译；低阶（废品1/2，Scrap1）←基础、中阶（钩索/捕网/保镖，Scrap2/3，带宽3）←标准、高阶（死侍/爆破手/甲胄骑兵，Scrap3/4/5，带宽5）←高级（与 §2.3 分阶表一致）；据点产出作为补充途径（P6）
-2. `ThingDefs_Races/ScrapMilian.xml`：八单位，复制本体 PawnI/II 结构降参：`BandwidthCost` 2/2/3/3/3/5/5/5（低/中/高三档，全线低于本体同位）、`ArmorRating_*` 士兵系列 *0.5、MarketValue *0.4、寿命/维护成本降低；武器按 `Volun_ScrapMelee`/`Volun_ScrapRanged` 两池限定（见 §2.3 装备限制）；**先读本体 `Apparel_Milian` 与 `Buildings_Deploy` 源码确认着装限制与部署机制再动手**（P6 风险项）
-3. `ApparelDefs/ScrapArmor.xml`：废品护甲 2 件（轻甲/防护板）+ 白名单（废品系列仅可穿：基础米莉安内衬 + 本系列）；实现按本体 apparel 过滤机制（若本体用 HAR/comp 过滤则同样式接入）
-4. 钩索 `Volun_Scrap_Grappler`：AbilityDef + `Projectile_Grapple.cs`（30 格射程参数化 `grappleRange=30`；命中 → 目标 `Draw`/位移至施放者邻格 `CellFinder.RandomClosewalkCellNear`；冷却 60 tick 档）
-5. 捕网 `Volun_Scrap_Netcaster`：`Projectile_Net.cs`（落点 `GenRadial.RadialCellsAround(pos, netRadius:7)` → 范围内所有 pawn `AddHediff(Volun_NetBound)` 300 tick；**netRadius 参数化，默认半径 7，待用户确认半径/直径**）
+2. `ThingDefs_Races/Race_ScrapMilian.xml`：八单位，复制本体 PawnI/II 结构降参：`BandwidthCost` 2/2/3/3/3/5/5/5（低/中/高三档，全线低于本体同位）、`ArmorRating_*` 士兵系列 *0.5、MarketValue *0.4、寿命/维护成本降低；沿用本体 `CompTargetableWeapon` 远程/近战通用配装（不限制废品专属武器池），对应技能通过 `CompAbilityEffect_RequireWeapon` 门控（未持对应武器时置灰）；**先读本体 `Apparel_Milian` 与 `Buildings_Deploy` 源码确认着装限制与部署机制再动手**（P6 风险项）
+3. `ApparelDefs/ScrapArmor.xml`：废品护甲 2 件（轻甲/防护板）+ 白名单（废品系列仅可穿：基础米莉安内衬 + 本系列）；实现按本体 apparel 过滤机制（若本体用 HAR/comp 过滤则同样式接入）。**2026-12-16 定稿（用户确认）：全套 11 件护甲改为 Metallic 可选材料**（`costStuffCount` 沿用原钢耗，塑钢/零件保留固定成本）；系数梯度拉开：甲胄骑兵胸甲 0.60 > 尖盔 0.45 > 护卫板甲 0.40 > 重面盔 0.30 > 爆破甲 0.25（远程线最高）> 防爆镜 0.18 > 防护板/猎手 0.15 > 轻甲/测距镜 0.12 > 护目镜 0.10；基础值 = 原固定值 − 系数×钢 0.9（钢制成品≈原值；骑兵/尖盔热防护因系数×钢热 0.60 超原值而小幅上调）；曜钢成品骑兵胸甲锐防 75% 仍低于本体守卫者曜钢 77.5%
+4. 钩索 `Volun_Scrap_Grappler`：`Volun_Ability_Grapple` + `CompAbilityEffect_VolunGrapple` + `CompAbilityEffect_RequireWeapon`（需持 `Volun_Weapon_ScrapHarpoonGun`，30 格射程，命中后将目标牵引至邻格并施加 60 tick 硬直）
+5. 捕网 `Volun_Scrap_Netcaster`：`Volun_Ability_Netcast` + `CompAbilityEffect_VolunNetcast` + `CompAbilityEffect_RequireWeapon`（需持 `Volun_Weapon_ScrapHarpoonGun`，半径 7 格施加 `Volun_NetBound` 300 tick 禁移）
 6. 科技页：点数买蓝图（前置树 Scrap1→Scrap2）→ `Find.ResearchManager` 完成对应 project；已拥有/前置未满 UI 置灰
 7. 制作配方：八单位制作台（本体米莉安制造建筑，P6 开工时确认）costList：次生核心 + 废钢 + 零部件（**不含日凌晶/职阶芯片**）
-8. 保镖 `Volun_Scrap_Bodyguard`：属性按本体 KnightII 降参（P6 开工时读本体 `Race_Milian_Knight` 提取基准）；技能"劫持冲撞"= AbilityDef + 自定义 `CompAbilityEffect_BodySlam`（选 5 格内敌人 → 施放者与目标一同位移 7 格（沿施放者朝向/目标方向，路径可通行为准）→ 终点 `GenExplosion.DoExplosion` 对目标及落点范围结算）
-9. 死侍 `Volun_Scrap_Deathstroke`：技能"跃击环形壁"= AbilityDef + `CompAbilityEffect_LeapRingWall`（15 格选目标 → 施放者 Leap 位移至目标邻格 + 近战伤害一次 → `GenRadial.RadialCellsAround(target, 5)` 外沿生成环形石墙 ThingDef `Volun_ScrapStoneWall`（临时，`CompDespawnDuration` 参数化默认 25s，参照原版升壁；空心圆=仅外沿一圈，内部不铺）
-10. 爆破手 `Volun_Scrap_Sapper`：技能"集群布雷"= AbilityDef（35 格选点）→ 半径 7 圆域内按**间隔 3 的网格**布设 `Volun_ScrapMine`（Comp：敌人进入所在格 → 触发 `CompExplosive` 爆炸；`CompDespawnDuration` 30s 到期自毁，不引爆）
-11. 甲胄骑兵 `Volun_Scrap_Cuirassier`：`CompKinetic`（动能核心）——CompTick 检测 `pather.Moving` 持续时间线性积累（5s 满 100%，中断不清零但停止积累/缓慢衰减可选）；动能→移速：挂 `Volun_KineticCharge` hediff，severity=动能%，stage 线性 MoveSpeed offset（0→+5.0）；冲撞：移动中周期扫描（60 tick）前方 135° 扇形、范围 1.5 内敌对 pawn → 结算一次**当前近战武器伤害** + **体型击退**（`格数 = round(pawn.BodySize^-0.9)`，常量 `knockbackExponent=-0.9` 可调；沿冲撞方向 `CellFinder` 取可站立落格位移，参照钩索反向实现，不额外结算伤害）+ 每次命中动能 -20%；命中目标加短暂防重复窗口
+8. 保镖 `Volun_Scrap_Bodyguard`：属性按本体 KnightII 降参（P6 开工时读本体 `Race_Milian_Knight` 提取基准）；技能"劫持冲撞"= `Volun_Ability_HijackCharge` + `CompAbilityEffect_VolunHijackCharge` + `CompAbilityEffect_RequireWeapon`（需持 `Volun_Weapon_ScrapGuardBaton`；选 5 格内敌人 → 施放者与目标一同突进 7 格 → 终点 `GenExplosion.DoExplosion` 爆炸结算，施放者豁免）
+9. 死侍 `Volun_Scrap_Deathstroke`：技能"跃击环形壁"= `Volun_Ability_LeapWall` + `CompAbilityEffect_VolunLeapWall` + `CompAbilityEffect_RequireWeapon`（需持 `Volun_Weapon_ScrapDeathBlade`；15 格选目标 → 跃击命中一次近战伤害 → 目标周围半径 5 升起临时环形石壁 `Volun_ScrapRingWall`，`Comp_VolunTimedDespawn` 默认 25s 后坍塌）
+10. 爆破手 `Volun_Scrap_Sapper`：技能"集群布雷"= `Volun_Ability_ClusterMines` + `CompAbilityEffect_VolunClusterMines` + `CompAbilityEffect_RequireWeapon`（需持 `Volun_Weapon_ScrapGrenadeLauncher`；35 格选点 → 半径 7 圆域内间隔 3 布设 `Volun_ScrapClusterMine`，敌方触发爆炸、30s 到期自毁）
+11. 甲胄骑兵 `Volun_Scrap_Cuirassier`：`Comp_VolunMomentum` + `StatPart_VolunMomentum` + `Volun_Momentum` hediff——仅当穿戴 `Volun_Scrap_CuirassierArmor`（无需头盔）时检测 `pather.MovingNow` 积累动能（5s 满 100%，脱甲清零，线性映射 `MoveSpeed` 0→+5.0）；拥有动能期间仅当装备 `Volun_Weapon_ScrapChargeLance` 时自动扫描前方 135°、范围 1.5 内敌对 pawn 直接施加一次近战伤害 + 体型击退（`格数 = round(pawn.BodySize^-0.9)`，非攻击动作）并每次削减 20% 动能；满动能且穿甲持枪时解锁主动技能 `Volun_Ability_CuirassierCharge` / `PawnFlyer_VolunCuirassierCharge`（直线高速冲锋至多 16 格，对路径全敌造成 1.35× 近战伤害与击退，消耗全部动能；条件缺失时置灰提示；`PostSpawnSetup` 自动为旧存档单位补授技能）
 
 DoD：
 - [ ] 科技页买蓝图→研究完成→配方出现，无研究桌参与
-- [ ] 八单位可制造、带宽占用 2/2/3/3/3/5/5/5 正确（`GetBandwidthCost` 验证）；近战系（保镖/死侍/甲胄骑兵）与远程系武器池互斥正确
+- [ ] 八单位可制造、带宽占用 2/2/3/3/3/5/5/5 正确（`GetBandwidthCost` 验证）；近战系可任意装备近战武器、远程系可任意装备远程武器，未持对应废品武器时技能按钮置灰
+- [ ] 甲胄骑兵三层联动：脱下冲锋甲动能归零；无骑枪时不触发被动冲撞且冲锋技能置灰；满动能+穿甲+持骑枪时可施放直线冲锋并横扫路径敌人
 - [ ] 钩索 30 格勾人、冷却短；捕网范围 7 禁移 5 秒后自动恢复
 - [ ] 废品仅能穿限定护甲；本体正规米莉安不受影响
 - [ ] 次生核心两条产出途径可用
@@ -507,7 +511,7 @@ DoD：
 
 ## 7. 风险与依赖注意事项
 
-1. **本体米莉安着装/部署机制已核实**（2026-12，Milira 1.7 `Milira.dll`）：`MilianUtility.IsMilian` 仅判 `body == Milian_Body && IsMechanoid`；护甲权限由 `Milira.CompTargetable_Milian.targetableMilianPawnkinds` 控制（须通过 patch 将废品追加到 `Milian_Lining`）；武器装备由 `Milira.CompTargetableWeapon.Available`（右键与 `PawnColumnWorker_EquipmentMilian` 共用）控制，通过 `ScrapMilianExtension` + Harmony Postfix 限定 `Volun_ScrapRanged`；头部渲染由 `PawnRenderNode_MilianHead` 硬编码，需继承覆写 `PawnRenderNode_ScrapMilianHead`；`Building_MechGestator.Notify_FormingCompleted` 后处理强穿羽线内衬，需低优先级 Postfix 替换为普通布内衬；废品培育配方双挂 `MechGestator` 与 `Milian_Gestator`。
+1. **本体米莉安着装/部署机制已核实**（2026-12，Milira 1.7 `Milira.dll`）：`MilianUtility.IsMilian` 仅判 `body == Milian_Body && IsMechanoid`；护甲权限由 `Milira.CompTargetable_Milian.targetableMilianPawnkinds` 控制（须通过 patch 将废品追加到 `Milian_Lining`）；武器装备由 `Milira.CompTargetableWeapon.Available`（右键与 `PawnColumnWorker_EquipmentMilian` 共用）按远程/近战通用判定，不再额外锁废品标签，转而通过 `CompAbilityEffect_RequireWeapon` 与 `Comp_VolunMomentum` 做技能/机制的装备门控；头部渲染由 `PawnRenderNode_MilianHead` 硬编码，需继承覆写 `PawnRenderNode_ScrapMilianHead`；`Building_MechGestator.Notify_FormingCompleted` 后处理强穿羽线内衬，由低优先级 Postfix 剥离；废品培育配方双挂 `MechGestator` 与 `Milian_Gestator`。
 2. **1.7 API 变动**：涉及窗口/研究/带宽的 API 以本机 1.7 反编译为准；RKU 1.7 源码作同行参照
 3. **修女禁社交**：trait 无法原生禁互动，P3 的 Harmony patch 需覆盖发起与接收两侧，并处理"被安慰"等边缘交互
 4. **派系宣战 patch 的卸载安全**：permanentEnemy 直接改本体 def，卸载模组后已生成的存档里敌对关系残留——P7 设置项用 goodwill 修正兜底

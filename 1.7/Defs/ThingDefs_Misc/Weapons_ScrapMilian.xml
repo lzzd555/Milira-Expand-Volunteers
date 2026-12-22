@@ -118,7 +118,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>Volun_Weapon_ScrapArcCarbine</defName>
 		<label>scrap arc carbine</label>
-		<description>A jury-rigged support carbine splicing a salvaged Milira accelerator shroud onto copper induction coils and overloaded capacitor cells. Fires bursts laced with disruptive EMP pulses—ideal for bogging down hostile mechanoids.</description>
+		<description>A jury-rigged support carbine splicing a salvaged Milira accelerator shroud onto copper induction coils and overloaded capacitor cells. Fires bursts laced with disruptive EMP pulses, ideal for bogging down hostile mechanoids.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapArcCarbine</texPath>
@@ -209,7 +209,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>Volun_Weapon_ScrapHarpoonGun</defName>
 		<label>scrap harpoon gun</label>
-		<description>A magnetic guide-rail dart rifle assembled by volunteer gunsmiths for Hunter-class Scrap Milians. Fires heavy steel flechettes with strong stopping power.</description>
+		<description>A magnetic guide-rail dart rifle assembled by volunteer gunsmiths for Hunter-class Scrap Milians. Fires heavy steel flechettes with strong stopping power, and enables Grappler and Netcaster units to use Scrap Grapple and Tether Net.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapHarpoonGun</texPath>
@@ -301,7 +301,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>Volun_Weapon_ScrapGrenadeLauncher</defName>
 		<label>scrap drum launcher</label>
-		<description>A heavy rotary drum launcher welded from salvaged mortar tubes and steel plating. Lobs improvised explosive shells across cover at medium-long range.</description>
+		<description>A heavy rotary drum launcher welded from salvaged mortar tubes and steel plating. Lobs improvised explosive shells across cover at medium-long range, and enables Sapper units to deploy Blast Minefield.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapGrenadeLauncher</texPath>
@@ -367,8 +367,8 @@
 	<!-- ══ 保镖重型电击战棍（中阶近战，Tech3） ══════════════════════════════════════════ -->
 	<ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
 		<defName>Volun_Weapon_ScrapGuardBaton</defName>
-		<label>scrap shock baton</label>
-		<description>A reinforced riot maul fitted with a crude shock-capacitor head and heavy handguard. Designed for Bodyguard Scrap Milians to batter enemies down.</description>
+		<label>scrap riot baton</label>
+		<description>A reinforced riot maul fitted with a weighted steel striking head and heavy handguard. Designed for Bodyguard Scrap Milians to batter enemies down and enable Hijack Charge.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapGuardBaton</texPath>
@@ -413,7 +413,7 @@
 				<cooldownTime>1.8</cooldownTime>
 			</li>
 			<li>
-				<label>shock head</label>
+				<label>head</label>
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
@@ -428,7 +428,7 @@
 	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
 		<defName>Volun_Weapon_ScrapDeathBlade</defName>
 		<label>scrap vibro-blade</label>
-		<description>A salvaged single-edged heavy blade welded to a brass-braced spine and high-frequency oscillator. Wielded by Deathstroke Scrap Milians for lethal strikes.</description>
+		<description>A salvaged single-edged heavy blade welded to a brass-braced spine and high-frequency oscillator. Wielded by Deathstroke Scrap Milians for lethal strikes and to unleash Cataclysm.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapDeathBlade</texPath>
@@ -489,7 +489,7 @@
 	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
 		<defName>Volun_Weapon_ScrapChargeLance</defName>
 		<label>scrap charge lance</label>
-		<description>A massive riveted mechanical jousting lance with a conical blast-guard and kinetic vents. Paired with a Cuirassier's momentum drive to shatter enemy formations.</description>
+		<description>A massive riveted mechanical jousting lance with a conical blast-guard and kinetic vents. Enables a Cuirassier with active momentum to passively trample and knock back enemies in its path, and at full momentum to unleash Kinetic Charge.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Weapon/ScrapChargeLance</texPath>
@@ -535,7 +535,7 @@
 				<cooldownTime>2.0</cooldownTime>
 			</li>
 			<li>
-				<label>lance point</label>
+				<label>point</label>
 				<capacities>
 					<li>Stab</li>
 				</capacities>

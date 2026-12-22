@@ -17,8 +17,13 @@ namespace MiliraVolunteers;
 /// </summary>
 public class GenStep_VolunRaidSite : GenStep
 {
-    // 固定围攻强度（Q1 为开局第 2 天剧情，不随威胁点膨胀）
-    private const float AssaultPoints = 450f;
+    // 固定围攻编队（约 1000 袭击点：1 百夫长 288 + 3 士兵 I 型 432 + 2 士兵 II 型 288 = 1008 点）
+    private static readonly (string defName, int count)[] FixedAssaultSquad =
+    {
+        ("Milian_Mechanoid_PawnIV", 1), // 百夫长
+        ("Milian_Mechanoid_PawnI", 3),  // 士兵 I 型
+        ("Milian_Mechanoid_PawnII", 2), // 士兵 II 型
+    };
 
     // 敌军待机时长（进图后多少 tick 才总攻；7200=120 秒，给玩家布阵先手的窗口）
     private const int AssaultDelayTicks = 7200;
@@ -90,16 +95,8 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
-        var groupParms = new PawnGroupMakerParms
-        {
-            groupKind = PawnGroupKindDefOf.Combat,
-            tile = map.Tile,
-            points = AssaultPoints,
-            faction = milira,
-            generateFightersOnly = true,
-        };
-        List<Pawn> enemies = PawnGroupMakerUtility.GeneratePawns(groupParms)?.ToList();
-        if (enemies == null || enemies.Count == 0)
+        List<Pawn> enemies = GenerateFixedAssaultSquad(map, milira);
+        if (enemies.Count == 0)
         {
             Log.Warning("[MiliraVolunteers] Q1 assault group generated empty");
             return;
@@ -123,6 +120,46 @@ public class GenStep_VolunRaidSite : GenStep
         LordMaker.MakeNewLord(milira, lordJob, map, enemies);
 
         story.SetFlag(StoryFlags.Q1Stage, 2);
+    }
+
+    /// <summary>按固定编队生成 Q1 围攻米莉安（1 百夫长 + 3 士兵 I + 2 士兵 II）。</summary>
+    private static List<Pawn> GenerateFixedAssaultSquad(Map map, Faction milira)
+    {
+        var enemies = new List<Pawn>();
+        foreach ((string defName, int count) in FixedAssaultSquad)
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(defName);
+            if (kind == null)
+            {
+                Log.Warning($"[MiliraVolunteers] Q1 enemy kind {defName} missing — skipped");
+                continue;
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var request = new PawnGenerationRequest(
+                    kind,
+                    milira,
+                    PawnGenerationContext.NonPlayer,
+                    map.Tile,
+                    forceGenerateNewPawn: true,
+                    allowDead: false,
+                    allowDowned: false,
+                    mustBeCapableOfViolence: true);
+                try
+                {
+                    Pawn enemy = PawnGenerator.GeneratePawn(request);
+                    if (enemy != null)
+                    {
+                        enemies.Add(enemy);
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    Log.Warning($"[MiliraVolunteers] Q1 enemy {defName} generation failed: {ex.Message}");
+                }
+            }
+        }
+        return enemies;
     }
 
     /// <summary>prefab 局部坐标 → 世界坐标（SpawnPrefab 的 pos 为中心，root=左下角=中心-size/2）。</summary>
@@ -240,7 +277,7 @@ public class GenStep_VolunRaidSite : GenStep
 
     /// <summary>
     /// 奥托的机械中枢与废品护卫（用户定制）：奥托自带 Mechlink（机械师），
-    /// 控制一只 Volun_Scrap_II 废品米莉安，随他守在据守角内。
+    /// 控制一只手持废品弧脉冲卡宾枪的 Volun_Scrap_II 废品米莉安，随他守在据守角内。
     /// 入队时废品随奥托一并转玩家派系（Q1Finale.RecruitToPlayer）。
     /// 幂等：已有存活废品护卫（战斗中随队离图再进）不重复生成。
     /// </summary>
@@ -288,6 +325,7 @@ public class GenStep_VolunRaidSite : GenStep
             cell = CellFinder.RandomClosewalkCellNear(LocalToWorld(anchor, ResearcherSpot), map, 4);
         }
         GenSpawn.Spawn(scrap, cell, map);
+        Equip(scrap, "Volun_Weapon_ScrapArcCarbine");
         // 建立控制关系（本体规范：QuestPart_AssignMechToMechanitor 同款，Overseer 关系 reflexive 双向可查；
         // removeOnDeath=true，废品阵亡自动清理）。只 AssignPawnControlGroup 不建关系 = 无主人废品，不可指挥
         if (scrap.GetOverseer() == null)

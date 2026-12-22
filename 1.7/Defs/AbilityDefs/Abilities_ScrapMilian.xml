@@ -5,7 +5,7 @@
 	<AbilityDef>
 		<defName>Volun_Ability_Grapple</defName>
 		<label>scrap grapple</label>
-		<description>Fire a heavy tethered grappling hook to yank an enemy within 30 cells straight to your side, briefly stunning them on arrival.</description>
+		<description>Fire a heavy tethered grappling hook to yank an enemy within 30 cells straight to your side, briefly stunning them on arrival. Requires an equipped scrap harpoon gun.</description>
 		<iconPath>Volun/Scrap/UI/Ability_Grapple</iconPath>
 		<cooldownTicksRange>480</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -26,6 +26,9 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityRequireWeapon">
+				<requiredWeapon>Volun_Weapon_ScrapHarpoonGun</requiredWeapon>
+			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunGrapple">
 				<stunTicks>60</stunTicks>
 			</li>
@@ -36,7 +39,7 @@
 	<AbilityDef>
 		<defName>Volun_Ability_Netcast</defName>
 		<label>tether net</label>
-		<description>Launch a weighted scrap-mesh net onto the target zone, binding all enemies within 7 cells to 0% movement for 5 seconds.</description>
+		<description>Launch a weighted scrap-mesh net onto the target zone, binding all enemies within 7 cells to 0% movement for 5 seconds. Requires an equipped scrap harpoon gun.</description>
 		<iconPath>Volun/Scrap/UI/Ability_Netcast</iconPath>
 		<cooldownTicksRange>900</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -57,6 +60,9 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityRequireWeapon">
+				<requiredWeapon>Volun_Weapon_ScrapHarpoonGun</requiredWeapon>
+			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunNetcast">
 				<radius>7</radius>
 				<durationTicks>300</durationTicks>
@@ -68,7 +74,7 @@
 	<AbilityDef>
 		<defName>Volun_Ability_HijackCharge</defName>
 		<label>hijack charge</label>
-		<description>Grab a hostile unit within 5 cells and bull-rush forward up to 7 cells, detonating a directional blast upon impact while shielding yourself from the explosion.</description>
+		<description>Grab a hostile unit within 5 cells and bull-rush forward up to 7 cells, detonating a directional blast upon impact while shielding yourself from the explosion. Requires an equipped scrap riot baton.</description>
 		<iconPath>Volun/Scrap/UI/Ability_HijackCharge</iconPath>
 		<cooldownTicksRange>1200</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -89,6 +95,9 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityRequireWeapon">
+				<requiredWeapon>Volun_Weapon_ScrapGuardBaton</requiredWeapon>
+			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunHijackCharge">
 				<carryDistance>7</carryDistance>
 				<explosionRadius>2.9</explosionRadius>
@@ -101,8 +110,8 @@
 	<!-- 4. 跃击环形壁（死侍）：15 格内选单位跃击造成伤害 + 半径 5 空心石壁持续 25 秒 -->
 	<AbilityDef>
 		<defName>Volun_Ability_LeapWall</defName>
-		<label>ringwall leap</label>
-		<description>Leap onto a unit within 15 cells, striking them on landing and raising a hollow ring of temporary stone walls (radius 5) around them for 25 seconds.</description>
+		<label>cataclysm</label>
+		<description>Leap onto a unit within 15 cells, striking them on landing and raising a hollow ring of temporary stone walls (radius 5) around them for 25 seconds. Requires an equipped scrap vibro-blade.</description>
 		<iconPath>Volun/Scrap/UI/Ability_LeapWall</iconPath>
 		<cooldownTicksRange>1800</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -123,6 +132,9 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityRequireWeapon">
+				<requiredWeapon>Volun_Weapon_ScrapDeathBlade</requiredWeapon>
+			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunLeapWall">
 				<ringRadius>5</ringRadius>
 				<wallDurationTicks>1500</wallDurationTicks>
@@ -134,8 +146,8 @@
 	<!-- 5. 集群布雷（爆破手）：35 格内选点，半径 7 间隔 3 布设临时地雷（30 秒后消失） -->
 	<AbilityDef>
 		<defName>Volun_Ability_ClusterMines</defName>
-		<label>cluster minefield</label>
-		<description>Deploy a grid of volatile scrap mines across a 7-cell radius (3-cell spacing) up to 35 cells away. Mines detonate on hostile contact and self-inert after 30 seconds.</description>
+		<label>blast minefield</label>
+		<description>Deploy a grid of volatile scrap mines across a 7-cell radius (3-cell spacing) up to 35 cells away. Mines detonate on hostile contact and self-inert after 30 seconds. Requires an equipped scrap drum launcher.</description>
 		<iconPath>Volun/Scrap/UI/Ability_ClusterMines</iconPath>
 		<cooldownTicksRange>1800</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -156,6 +168,9 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityRequireWeapon">
+				<requiredWeapon>Volun_Weapon_ScrapGrenadeLauncher</requiredWeapon>
+			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunClusterMines">
 				<radius>7</radius>
 				<spacing>3</spacing>
@@ -163,6 +178,40 @@
 				<explosionRadius>2.4</explosionRadius>
 				<explosionDamage>24</explosionDamage>
 				<explosionArmorPen>0.25</explosionArmorPen>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 6. 动能冲锋（甲胄骑兵）：满动能且装备冲锋甲与冲锋骑枪时发起快速直线冲锋 -->
+	<AbilityDef>
+		<defName>Volun_Ability_CuirassierCharge</defName>
+		<label>kinetic charge</label>
+		<description>Burst forward in a high-speed linear charge up to 16 cells, trampling and knocking back every hostile unit along your path while expending all kinetic momentum. Requires scrap cuirassier plate, scrap charge lance, and 100% momentum.</description>
+		<iconPath>Volun/Scrap/Weapon/ScrapChargeLance</iconPath>
+		<cooldownTicksRange>300</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0</warmupTime>
+			<range>15.9</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilityVolunCuirassierCharge">
+				<hitRadius>1.35</hitRadius>
+				<damageMultiplier>1.35</damageMultiplier>
+				<minMomentum>0.99</minMomentum>
+				<knockbackExponent>-0.9</knockbackExponent>
 			</li>
 		</comps>
 	</AbilityDef>

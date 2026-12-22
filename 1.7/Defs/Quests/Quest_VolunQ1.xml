@@ -18,7 +18,7 @@
 		</questNameRules>
 		<questDescriptionRules>
 			<rulesStrings>
-				<li>questDescription->A volunteer squad is pinned down by Milira combat units nearby. Reach the camp and save the survivors.</li>
+				<li>questDescription->A volunteer squad is pinned down by roughly 1,000 raid points of Milian units (1 Captain, 3 Pawn I, and 2 Pawn II). The camp has no time limit — evaluate your strength before entering.</li>
 			</rulesStrings>
 		</questDescriptionRules>
 		<root Class="MiliraVolunteers.QuestNode_Root_VolunRescue" />

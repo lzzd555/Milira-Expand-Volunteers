@@ -5,7 +5,7 @@
 	<ThingDef ParentName="RaisedRocks">
 		<defName>Volun_ScrapRingWall</defName>
 		<label>raised rubble wall</label>
-		<description>A temporary ring of fractured rock raised by a Deathstroke's kinetic impact. Collapses shortly after deployment.</description>
+		<description>A temporary ring of fractured rock raised by a Deathstroke's Cataclysm impact. Collapses shortly after deployment.</description>
 		<tickerType>Normal</tickerType>
 		<statBases>
 			<MaxHitPoints>240</MaxHitPoints>
@@ -21,7 +21,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>Volun_ScrapClusterMine</defName>
 		<label>scrap cluster mine</label>
-		<description>An improvised proximity mine scattered by a Sapper. Detonates when stepped on by hostile forces and disarms after 30 seconds.</description>
+		<description>An improvised proximity mine scattered by a Sapper's Blast Minefield. Detonates when stepped on by hostile forces and disarms after 30 seconds.</description>
 		<thingClass>MiliraVolunteers.Building_VolunClusterMine</thingClass>
 		<category>Building</category>
 		<tickerType>Normal</tickerType>
@@ -70,6 +70,17 @@
 			<flightDurationMin>0.4</flightDurationMin>
 			<flightSpeed>15</flightSpeed>
 			<heightFactor>2.2</heightFactor>
+		</pawnFlyer>
+	</ThingDef>
+
+	<!-- 甲胄骑兵动能冲锋飞行体 -->
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_CuirassierChargeFlyer</defName>
+		<thingClass>MiliraVolunteers.PawnFlyer_VolunCuirassierCharge</thingClass>
+		<pawnFlyer>
+			<flightDurationMin>0.15</flightDurationMin>
+			<flightSpeed>28</flightSpeed>
+			<heightFactor>0.05</heightFactor>
 		</pawnFlyer>
 	</ThingDef>
 

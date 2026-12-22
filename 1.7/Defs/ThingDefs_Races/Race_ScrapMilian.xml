@@ -3,7 +3,7 @@
 
 	<!-- 废品米莉安抽象基底：继承 Milira_BaseMilianWalkerA（自动融入 IsMilian 体系、换发型与自动穿装），
 	     不继承 Milira_MilianBase_Pawn（无卡利多职阶芯片与谐振加成）。
-	     武器另造并手动装备：PawnKindDef 不设置生成武器的标签，手动配装仍由远程/近战子基底限制。 -->
+	     武器按远程/近战子基底沿用本体 CompTargetableWeapon 规则自由配装；特定技能/机制需装备对应废品武器或护甲激活。 -->
 	<ThingDef Name="Volun_BaseScrapMilian" ParentName="Milira_BaseMilianWalkerA" Abstract="True">
 		<tools Inherit="false">
 			<li>
@@ -51,7 +51,7 @@
 		</butcherProducts>
 	</ThingDef>
 
-	<!-- 远程废品子基底：限 Volun_ScrapRanged -->
+	<!-- 远程废品子基底：允许装备任意远程武器 -->
 	<ThingDef Name="Volun_BaseScrapMilian_Ranged" ParentName="Volun_BaseScrapMilian" Abstract="True">
 		<comps>
 			<li Class="Milira.CompProperties_TargetableWeapon">
@@ -63,13 +63,12 @@
 		<modExtensions>
 			<li Class="MiliraVolunteers.ScrapMilianExtension">
 				<isScrapMilian>true</isScrapMilian>
-				<requiredWeaponTag>Volun_ScrapRanged</requiredWeaponTag>
 				<headTexPath>Volun/Scrap/Head/ScrapHead</headTexPath>
 			</li>
 		</modExtensions>
 	</ThingDef>
 
-	<!-- 近战废品子基底：限 Volun_ScrapMelee -->
+	<!-- 近战废品子基底：允许装备任意近战武器 -->
 	<ThingDef Name="Volun_BaseScrapMilian_Melee" ParentName="Volun_BaseScrapMilian" Abstract="True">
 		<statBases>
 			<MeleeDamageFactor>1.0</MeleeDamageFactor>
@@ -84,7 +83,6 @@
 		<modExtensions>
 			<li Class="MiliraVolunteers.ScrapMilianExtension">
 				<isScrapMilian>true</isScrapMilian>
-				<requiredWeaponTag>Volun_ScrapMelee</requiredWeaponTag>
 				<headTexPath>Volun/Scrap/Head/ScrapHead</headTexPath>
 			</li>
 		</modExtensions>
@@ -94,7 +92,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_I</defName>
 		<label>Scrap-I</label>
-		<description>A bare-bones volunteer Milian cobbled together from salvaged chassis parts, exposed wiring, and a reclaimed drive core. Fragile, slow-aiming, and restricted to scrap ranged weapons, yet extraordinarily cheap at only 2 bandwidth.</description>
+		<description>An early experimental prototype modeled after the Milian Pawn-I, developed from prior research and driven by a basic transcore. Limited by rough manufacturing and core translation loss, it is fragile and slow-aiming, yet cheap to produce at only 2 bandwidth and compatible with any ranged weapon.</description>
 		<statBases>
 			<MoveSpeed>3.85</MoveSpeed>
 			<MaxHitPoints>220</MaxHitPoints>
@@ -137,13 +135,17 @@
 		<apparelRequired>
 			<li>Volun_Scrap_LightArmor</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_I</li>
+		</weaponTags>
 	</PawnKindDef>
 
 	<!-- ══ 废品 2（Scrap-II）：强化与 EMP 支援型炮灰，带宽 2 ═════════════════════════════════ -->
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_II</defName>
 		<label>Scrap-II</label>
-		<description>A reinforced volunteer Milian built from salvaged components. It trades high-tech drone bays for affordable durability at 2 bandwidth. It can be issued a separately crafted arc-pulse carbine to disrupt Caledo mechanoids.</description>
+		<description>An improved experimental prototype modeled after the Milian Pawn-II, developed from prior research. It omits the hard-to-replicate drone bays in favor of a reinforced frame, trading high-tech bells and whistles for affordable durability at 2 bandwidth, and pairs well with an arc carbine to disrupt Caledo mechanoids.</description>
 		<statBases>
 			<MoveSpeed>4.10</MoveSpeed>
 			<MaxHitPoints>260</MaxHitPoints>
@@ -187,13 +189,17 @@
 			<li>Volun_Scrap_PlateArmor</li>
 			<li>Volun_Scrap_Goggle</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_II</li>
+		</weaponTags>
 	</PawnKindDef>
 
 	<!-- ══ 钩索（Grappler）：中阶远程控场，带宽 3，Tech2 ═════════════════════════════════════ -->
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Grappler</defName>
 		<label>Grappler</label>
-		<description>A mid-tier Hunter-class Scrap Milian rigged with twin winch spools. Uses a fast-cycling tether grapple to yank high-value enemies up to 30 cells away straight into friendly fire.</description>
+		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can fire a fast-cycling tether grapple to yank high-value enemies up to 30 cells away straight into friendly fire.</description>
 		<statBases>
 			<MoveSpeed>4.25</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -237,6 +243,10 @@
 			<li>Volun_Scrap_HunterArmor</li>
 			<li>Volun_Scrap_HunterVisor</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_Hunter</li>
+		</weaponTags>
 		<abilities>
 			<li>Volun_Ability_Grapple</li>
 		</abilities>
@@ -246,7 +256,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Netcaster</defName>
 		<label>Netcaster</label>
-		<description>A mid-tier Hunter-class Scrap Milian carrying twin pneumatic net mortars. Fires weighted tether nets that pin enemies across a 7-cell radius at 0% movement for 5 seconds.</description>
+		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can fire weighted tether nets that pin enemies across a 7-cell radius at 0% movement for 5 seconds.</description>
 		<statBases>
 			<MoveSpeed>4.20</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -290,6 +300,10 @@
 			<li>Volun_Scrap_HunterArmor</li>
 			<li>Volun_Scrap_HunterVisor</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_Hunter</li>
+		</weaponTags>
 		<abilities>
 			<li>Volun_Ability_Netcast</li>
 		</abilities>
@@ -299,7 +313,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Bodyguard</defName>
 		<label>Bodyguard</label>
-		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Seizes an enemy within 5 cells and bull-rushes them 7 cells forward before triggering a point-blank shaped blast.</description>
+		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Can wield any melee weapon, and when armed with a scrap riot baton, can use Hijack Charge to seize an enemy within 5 cells and bull-rush them 7 cells forward before triggering a point-blank shaped blast.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>280</MaxHitPoints>
@@ -344,6 +358,10 @@
 			<li>Volun_Scrap_GuardArmor</li>
 			<li>Volun_Scrap_GuardHelm</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapMelee_Guard</li>
+		</weaponTags>
 		<abilities>
 			<li>Volun_Ability_HijackCharge</li>
 		</abilities>
@@ -353,7 +371,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Deathstroke</defName>
 		<label>Deathstroke</label>
-		<description>A high-tier shock-melee Scrap Milian driven by a high transcore. Leaps up to 15 cells onto a target, deals heavy melee damage, and raises a temporary 5-cell ring of rubble walls around the duel.</description>
+		<description>A high-tier shock-melee Scrap Milian driven by a high transcore. Can wield any melee weapon, and when armed with a scrap vibro-blade, can use Cataclysm to leap up to 15 cells onto a target, deal heavy melee damage, and raise a temporary 5-cell ring of rubble walls for 25 seconds.</description>
 		<statBases>
 			<MoveSpeed>4.55</MoveSpeed>
 			<MaxHitPoints>300</MaxHitPoints>
@@ -394,9 +412,13 @@
 			</li>
 		</lifeStages>
 		<apparelRequired>
-			<li>Volun_Scrap_GuardArmor</li>
-			<li>Volun_Scrap_GuardHelm</li>
+			<li>Volun_Scrap_DeathstrokeArmor</li>
+			<li>Volun_Scrap_DeathstrokeHelm</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapMelee_Deathstroke</li>
+		</weaponTags>
 		<abilities>
 			<li>Volun_Ability_LeapWall</li>
 		</abilities>
@@ -406,7 +428,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Sapper</defName>
 		<label>Sapper</label>
-		<description>A high-tier demolition Scrap Milian designed for an EOD suit. Its mine-dispersal rig deploys volatile 30-second minefields up to 35 cells away, even without a handheld weapon.</description>
+		<description>A high-tier demolition Scrap Milian driven by a high transcore. Can wield any ranged weapon, and when armed with a scrap drum launcher, can use Blast Minefield to deploy volatile 30-second minefields up to 35 cells away.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -450,6 +472,10 @@
 			<li>Volun_Scrap_SapperArmor</li>
 			<li>Volun_Scrap_SapperHelm</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapRanged_Sapper</li>
+		</weaponTags>
 		<abilities>
 			<li>Volun_Ability_ClusterMines</li>
 		</abilities>
@@ -459,7 +485,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Cuirassier</defName>
 		<label>Cuirassier</label>
-		<description>A high-tier kinetic charger Scrap Milian driven by twin thrusters. Builds momentum up to +5.0 c/s over 5 seconds of movement, ramming foes in a 135-degree forward arc for melee damage and body-size-scaled knockback.</description>
+		<description>A high-tier kinetic charger Scrap Milian. Can wield any melee weapon; wearing scrap cuirassier plate activates its momentum drive (up to +5.0 c/s over 5 seconds of movement). While carrying momentum and armed with a scrap charge lance, it passively damages and knocks back enemies in a 135-degree forward arc, and at full momentum can unleash a high-speed linear Kinetic Charge through enemy lines.</description>
 		<statBases>
 			<MoveSpeed>4.10</MoveSpeed>
 			<MaxHitPoints>320</MaxHitPoints>
@@ -487,6 +513,8 @@
 				<ramMomentumLoss>0.20</ramMomentumLoss>
 				<knockbackExponent>-0.9</knockbackExponent>
 				<perTargetCooldownTicks>25</perTargetCooldownTicks>
+				<requiredArmor>Volun_Scrap_CuirassierArmor</requiredArmor>
+				<requiredRamWeapon>Volun_Weapon_ScrapChargeLance</requiredRamWeapon>
 			</li>
 		</comps>
 		<uiIconPath>Volun/Scrap/Icon/ScrapCuirassier</uiIconPath>
@@ -516,6 +544,13 @@
 			<li>Volun_Scrap_CuirassierArmor</li>
 			<li>Volun_Scrap_CuirassierHelm</li>
 		</apparelRequired>
+		<weaponMoney>9999~9999</weaponMoney>
+		<weaponTags>
+			<li>Volun_ScrapMelee_Cuirassier</li>
+		</weaponTags>
+		<abilities>
+			<li>Volun_Ability_CuirassierCharge</li>
+		</abilities>
 	</PawnKindDef>
 
 </Defs>

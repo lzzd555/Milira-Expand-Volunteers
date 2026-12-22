@@ -5,9 +5,13 @@
 	<Volunteers.Q1.LetterTitle>义勇军求救信号</Volunteers.Q1.LetterTitle>
 	<Volunteers.Q1.LetterText>一段微弱的加密信号切入你们的频道："……这里是灰雀，还有扳手——我们被米莉拉的猎杀队咬住了，弹药撑不了多久。附近任何人，听到请回答……"
 
-信号源定位在一处遇袭营地。这两个人携带的情报，也许比他们的性命更重要。</Volunteers.Q1.LetterText>
+信号源定位在一处遇袭营地。这两个人携带的情报，也许比他们的性命更重要。
+
+威胁评估：营地周边侦测到约 1000 袭击点规模的米莉安部队（1 名百夫长、3 名士兵 I 型、2 名士兵 II 型）。营地无时限，建议先评估自身战力再决定何时入场救援。</Volunteers.Q1.LetterText>
 	<Volunteers.Q1.QuestName>火线救援</Volunteers.Q1.QuestName>
-	<Volunteers.Q1.QuestDesc>两名义勇军成员——"灰雀"与"扳手"——被米莉拉战斗单元围困在附近的一处营地。他们请求任何愿意伸出援手的人前往救援。营地无时限，但他们的弹药撑不了太久。</Volunteers.Q1.QuestDesc>
+	<Volunteers.Q1.QuestDesc>两名义勇军成员——"灰雀"与"扳手"——被米莉拉战斗单元围困在附近的一处营地。他们请求任何愿意伸出援手的人前往救援。
+
+侦测到营地外围集结了约 1000 袭击点规模的米莉安部队（1 名百夫长、3 名士兵 I 型、2 名士兵 II 型）。营地无时限，请务必评估自身战力与装备后再派队入场。</Volunteers.Q1.QuestDesc>
 	<Volunteers.Q1.JumpToSite>标记遇袭地点</Volunteers.Q1.JumpToSite>
 	<Volunteers.Q1.Postpone>稍后处理</Volunteers.Q1.Postpone>
 	<Volunteers.Q1.WonTitle>营地夺回</Volunteers.Q1.WonTitle>
@@ -72,16 +76,16 @@
 	<Volunteers.HQ.Tech.Header>废品科技蓝图</Volunteers.HQ.Tech.Header>
 	<Volunteers.HQ.Tech.Placeholder>科技兑换将在后续阶段实装：以义勇军点数向奥托兑换废品米莉安蓝图。</Volunteers.HQ.Tech.Placeholder>
 	<Volunteers.HQ.Tech.State>已解锁蓝图：{COUNT} 份</Volunteers.HQ.Tech.State>
-	<Volunteers.HQ.Tech.Scrap1Title>破旧废品（废品 1 型 / 废品 2 型） — {COST} 点</Volunteers.HQ.Tech.Scrap1Title>
-	<Volunteers.HQ.Tech.Scrap1Desc>解锁废品 1 型与 2 型拼装配方、废品轻甲/防护板/护目镜及两款废品远程枪械（不耗日凌晶）。</Volunteers.HQ.Tech.Scrap1Desc>
+	<Volunteers.HQ.Tech.Scrap1Title>破旧废品（废品 I 型 / 废品 II 型） — {COST} 点</Volunteers.HQ.Tech.Scrap1Title>
+	<Volunteers.HQ.Tech.Scrap1Desc>解锁废品 I 型与 II 型拼装配方、废品轻甲/防护板/护目镜及两款废品远程枪械（不耗日凌晶）。</Volunteers.HQ.Tech.Scrap1Desc>
 	<Volunteers.HQ.Tech.Scrap2Title>猎手废品（钩索 / 捕网） — {COST} 点</Volunteers.HQ.Tech.Scrap2Title>
 	<Volunteers.HQ.Tech.Scrap2Desc>解锁钩索（30 格勾拽）与捕网（7 格定身 5 秒）、猎手挂载甲、测距护目镜及猎手钉射枪（耗标准转译核心）。</Volunteers.HQ.Tech.Scrap2Desc>
 	<Volunteers.HQ.Tech.Scrap3Title>米莉安护卫（保镖 / 死侍） — {COST} 点</Volunteers.HQ.Tech.Scrap3Title>
-	<Volunteers.HQ.Tech.Scrap3Desc>解锁近战突击组：保镖（劫持冲撞+爆破）与死侍（跃击环形石壁 25 秒），含护卫板甲/重面盔及两款近战武器。</Volunteers.HQ.Tech.Scrap3Desc>
+	<Volunteers.HQ.Tech.Scrap3Desc>解锁保镖和死侍。保镖发动劫持冲撞，在终点引发爆炸。死侍发动天崩地裂，跃击后升起持续 25 秒的环形石壁。同时解锁护卫重板甲与钢盔、死侍叠片甲与弦月盔，以及两款近战武器。</Volunteers.HQ.Tech.Scrap3Desc>
 	<Volunteers.HQ.Tech.Scrap4Title>米莉安爆破手 — {COST} 点</Volunteers.HQ.Tech.Scrap4Title>
-	<Volunteers.HQ.Tech.Scrap4Desc>解锁爆破手（35 格投射半径 7 间隔 3 临时雷区，持续 30 秒）、工兵防爆甲/面罩盔与圆筒布雷发射枪。</Volunteers.HQ.Tech.Scrap4Desc>
+	<Volunteers.HQ.Tech.Scrap4Desc>解锁爆破手（爆破雷区：35 格投射半径 7 间隔 3 临时雷区，持续 30 秒）、工兵防爆甲/防爆护目镜与转轮榴弹枪。</Volunteers.HQ.Tech.Scrap4Desc>
 	<Volunteers.HQ.Tech.Scrap5Title>米莉安甲胄骑兵 — {COST} 点</Volunteers.HQ.Tech.Scrap5Title>
-	<Volunteers.HQ.Tech.Scrap5Desc>解锁高阶甲胄骑兵：移动蓄能（5 秒满 100%，+5.0 移速），冲撞前方 135° 敌人造成近战伤害与体型曲线击退。另解锁冲锋重甲与骑枪的制作配方。</Volunteers.HQ.Tech.Scrap5Desc>
+	<Volunteers.HQ.Tech.Scrap5Desc>解锁高阶甲胄骑兵：穿戴骑兵冲锋甲时移动蓄能（5 秒满 100%，最高 +5.0 移速）；携冲锋骑枪时，在动能期间自动对前方 135° 敌人造成伤害与击退，满动能可发起快速直线冲锋。另解锁冲锋甲、盔与骑枪制作配方。</Volunteers.HQ.Tech.Scrap5Desc>
 	<Volunteers.HQ.Tech.Exchange>兑换蓝图（{COST}）</Volunteers.HQ.Tech.Exchange>
 	<Volunteers.HQ.Tech.Mastered>已掌握</Volunteers.HQ.Tech.Mastered>
 	<Volunteers.HQ.Tech.NeedBase>需完成指挥基础</Volunteers.HQ.Tech.NeedBase>
@@ -120,5 +124,13 @@
 	<Volunteers.Scrap.WallRemaining>石壁剩余持续：{0}</Volunteers.Scrap.WallRemaining>
 	<Volunteers.Scrap.MineRemaining>地雷引信剩余：{0}</Volunteers.Scrap.MineRemaining>
 	<Volunteers.Scrap.MomentumInspect>冲锋动能：{PCT}%（移速 +{BONUS} c/s）</Volunteers.Scrap.MomentumInspect>
+	<Volunteers.Scrap.MomentumInspectNoLance>冲锋动能：{PCT}%（移速 +{BONUS} c/s；未装备 {WEAPON}，无法触发冲撞）</Volunteers.Scrap.MomentumInspectNoLance>
+	<Volunteers.Scrap.MomentumNeedArmor>动能驱动未激活（需穿戴 {0}）</Volunteers.Scrap.MomentumNeedArmor>
 	<Volunteers.Scrap.MomentumStatPart>冲锋动能：{0} c/s</Volunteers.Scrap.MomentumStatPart>
+	<Volunteers.Scrap.NeedWeapon>需要装备 {0}</Volunteers.Scrap.NeedWeapon>
+	<Volunteers.Scrap.NeedArmor>需要穿戴 {0}</Volunteers.Scrap.NeedArmor>
+	<Volunteers.Scrap.NeedFullMomentum>需要 100% 冲锋动能（当前 {PCT}%）</Volunteers.Scrap.NeedFullMomentum>
+	<Volunteers.Scrap.RequireWeaponTooltip>激活条件：需装备 {0}</Volunteers.Scrap.RequireWeaponTooltip>
+	<Volunteers.Scrap.CuirassierChargeTooltip>激活条件：需穿戴 {ARMOR}、装备 {WEAPON}，且冲锋动能达到 100%</Volunteers.Scrap.CuirassierChargeTooltip>
+	<Volunteers.Scrap.ChargePathBlocked>前方冲锋路径受阻。</Volunteers.Scrap.ChargePathBlocked>
 </LanguageData>

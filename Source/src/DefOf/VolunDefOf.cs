@@ -53,6 +53,7 @@ public static class VolunDefOf
     public static ThingDef Volun_ScrapClusterMine;
     public static ThingDef Volun_HijackFlyer;
     public static ThingDef Volun_LeapWallFlyer;
+    public static ThingDef Volun_CuirassierChargeFlyer;
 
     // Hediffs
     public static HediffDef Volun_Marker_Sister;
@@ -68,6 +69,7 @@ public static class VolunDefOf
     public static AbilityDef Volun_Ability_HijackCharge;
     public static AbilityDef Volun_Ability_LeapWall;
     public static AbilityDef Volun_Ability_ClusterMines;
+    public static AbilityDef Volun_Ability_CuirassierCharge;
 
     // MentalStates
     public static MentalStateDef Volun_PanicBreakdown;

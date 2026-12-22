@@ -43,7 +43,7 @@
 	<RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Transcribe_Standard</defName>
 		<label>transcribe standard subcore</label>
-		<description>Rewrite a standard subcore into a standard transcore. The translation trades subpersona fidelity for freedom from the Caledo parts embargo.</description>
+		<description>Rewrite a standard subcore into a standard transcore. The translation trades subpersona fidelity for freedom from the Caledo materials embargo.</description>
 		<jobString>Transcribing subcore.</jobString>
 		<workAmount>1600</workAmount>
 		<workSkill>Crafting</workSkill>

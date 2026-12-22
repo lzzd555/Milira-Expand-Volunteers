@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<Volun_Ability_Grapple.label>钩索勾拽</Volun_Ability_Grapple.label>
-	<Volun_Ability_Grapple.description>射出钢制飞爪将 30 格内的敌方目标直接勾拽至身旁，并施加短暂硬直。</Volun_Ability_Grapple.description>
+	<Volun_Ability_Grapple.description>射出钢制飞爪将 30 格内的敌方目标直接勾拽至身旁，并施加短暂硬直。需装备废品猎手钉射枪方可使用。</Volun_Ability_Grapple.description>
 
 	<Volun_Ability_Netcast.label>电磁捕网</Volun_Ability_Netcast.label>
-	<Volun_Ability_Netcast.description>向目标点投掷加重捕网，使半径 7 格内的敌方单位移动能力降至 0%，持续 5 秒。</Volun_Ability_Netcast.description>
+	<Volun_Ability_Netcast.description>向目标点投掷加重捕网，使半径 7 格内的敌方单位移动能力降至 0%，持续 5 秒。需装备废品猎手钉射枪方可使用。</Volun_Ability_Netcast.description>
 
 	<Volun_Ability_HijackCharge.label>劫持冲撞</Volun_Ability_HijackCharge.label>
-	<Volun_Ability_HijackCharge.description>擒住 5 格内一名敌方单位并携带其向前突进 7 格，在终点触发爆炸冲击波（保镖自身豁免）。</Volun_Ability_HijackCharge.description>
+	<Volun_Ability_HijackCharge.description>擒住 5 格内一名敌方单位并携带其向前突进 7 格，在终点触发爆炸冲击波（保镖自身豁免）。需装备废品重型镇暴棍方可使用。</Volun_Ability_HijackCharge.description>
 
-	<Volun_Ability_LeapWall.label>跃击环形壁</Volun_Ability_LeapWall.label>
-	<Volun_Ability_LeapWall.description>跃向 15 格内一名目标造成一次近战伤害，并以该目标为圆心升起半径 5 格的空心石壁，持续 25 秒。</Volun_Ability_LeapWall.description>
+	<Volun_Ability_LeapWall.label>天崩地裂</Volun_Ability_LeapWall.label>
+	<Volun_Ability_LeapWall.description>跃向 15 格内一名目标造成一次近战重击，并以目标为圆心升起半径 5 格的震荡环形石壁，持续 25 秒。需装备废品高频残刃方可使用。</Volun_Ability_LeapWall.description>
 
-	<Volun_Ability_ClusterMines.label>集群布雷</Volun_Ability_ClusterMines.label>
-	<Volun_Ability_ClusterMines.description>在 35 格内选定中心，于半径 7 区域内以间隔 3 布设只对敌触发的临时地雷集群，30 秒后自动失效。</Volun_Ability_ClusterMines.description>
+	<Volun_Ability_ClusterMines.label>爆破雷区</Volun_Ability_ClusterMines.label>
+	<Volun_Ability_ClusterMines.description>在 35 格内选定中心，于半径 7 区域内以间隔 3 布设只对敌触发的临时地雷集群，30 秒后自动失效。需装备废品转轮榴弹枪方可使用。</Volun_Ability_ClusterMines.description>
+
+	<Volun_Ability_CuirassierCharge.label>动能冲锋</Volun_Ability_CuirassierCharge.label>
+	<Volun_Ability_CuirassierCharge.description>朝指定方向发起至多 16 格的高速直线冲锋，撞击并击退路径上的所有敌方单位并消耗全部冲锋动能。需穿戴废品骑兵冲锋甲、装备废品冲锋骑枪且达到 100% 动能。</Volun_Ability_CuirassierCharge.description>
 </LanguageData>

@@ -5,7 +5,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapI</defName>
 		<label>gestate Scrap-I</label>
-		<description>Assemble a Scrap-I volunteer Milian from salvaged steel, industrial components, and a basic transcore.</description>
+		<description>Assemble a Scrap-I experimental Milian from steel, industrial components, and a basic transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
 		<gestationCycles>1</gestationCycles>
 		<formingTicks>60000</formingTicks>
@@ -47,7 +47,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapII</defName>
 		<label>gestate Scrap-II</label>
-		<description>Assemble a reinforced Scrap-II volunteer Milian with structural wing-struts and a basic transcore.</description>
+		<description>Assemble a reinforced Scrap-II experimental Milian chassis from steel, plasteel, industrial components, and a basic transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap1</researchPrerequisite>
 		<gestationCycles>2</gestationCycles>
 		<formingTicks>90000</formingTicks>
@@ -140,7 +140,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapGrappler</defName>
 		<label>gestate Grappler</label>
-		<description>Assemble a Grappler Hunter-class Scrap Milian equipped with twin tether winches using a standard transcore.</description>
+		<description>Assemble a Grappler Hunter-class Scrap Milian chassis with integrated tether winches using a standard transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
 		<gestationCycles>2</gestationCycles>
 		<formingTicks>90000</formingTicks>
@@ -189,7 +189,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapNetcaster</defName>
 		<label>gestate Netcaster</label>
-		<description>Assemble a Netcaster Hunter-class Scrap Milian equipped with twin capture-net launchers using a standard transcore.</description>
+		<description>Assemble a Netcaster Hunter-class Scrap Milian chassis with integrated capture-net launchers using a standard transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap2</researchPrerequisite>
 		<gestationCycles>2</gestationCycles>
 		<formingTicks>90000</formingTicks>
@@ -238,7 +238,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapBodyguard</defName>
 		<label>gestate Bodyguard</label>
-		<description>Assemble a Bodyguard melee Scrap Milian with heavy guard armor and a standard transcore.</description>
+		<description>Assemble a Bodyguard melee Scrap Milian chassis from steel, plasteel, industrial components, and a standard transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
 		<gestationCycles>2</gestationCycles>
 		<formingTicks>90000</formingTicks>
@@ -288,7 +288,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapDeathstroke</defName>
 		<label>gestate Deathstroke</label>
-		<description>Assemble a high-tier Deathstroke Scrap Milian using a high transcore, reinforced plate, and leap-impact actuators.</description>
+		<description>Assemble a high-tier Deathstroke Scrap Milian chassis from steel, plasteel, industrial components, and a high transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap3</researchPrerequisite>
 		<gestationCycles>3</gestationCycles>
 		<formingTicks>120000</formingTicks>
@@ -337,7 +337,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapSapper</defName>
 		<label>gestate Sapper</label>
-		<description>Assemble a high-tier Sapper Scrap Milian using a high transcore, blast armor, and cluster mine-rack modules.</description>
+		<description>Assemble a high-tier Sapper Scrap Milian chassis with integrated mine-dispersal modules using a high transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap4</researchPrerequisite>
 		<gestationCycles>3</gestationCycles>
 		<formingTicks>120000</formingTicks>
@@ -386,7 +386,7 @@
 	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>Volun_Gestate_ScrapCuirassier</defName>
 		<label>gestate Cuirassier</label>
-		<description>Assemble a high-tier Cuirassier Scrap Milian using a high transcore, kinetic charger chassis, and heavy cuirass plating.</description>
+		<description>Assemble a high-tier Cuirassier Scrap Milian chassis with an integrated kinetic momentum drive using a high transcore.</description>
 		<researchPrerequisite>Volun_Tech_Scrap5</researchPrerequisite>
 		<gestationCycles>3</gestationCycles>
 		<formingTicks>120000</formingTicks>

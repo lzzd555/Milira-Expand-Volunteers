@@ -5,9 +5,13 @@
 	<Volunteers.Q1.LetterTitle>Volunteer distress signal</Volunteers.Q1.LetterTitle>
 	<Volunteers.Q1.LetterText>A faint encrypted signal cuts into your channel: "...Grayfinch here, and Wrench — a Milira kill team has our scent and our ammo won't last. Anyone nearby, please respond..."
 
-The source pins to an ambushed camp. The intel these two carry may matter more than their lives.</Volunteers.Q1.LetterText>
+The source pins to an ambushed camp. The intel these two carry may matter more than their lives.
+
+Threat assessment: roughly 1,000 raid points of Milian units detected around the camp (1 Captain, 3 Pawn I, and 2 Pawn II). The camp has no time limit — assess your strength before sending a rescue party.</Volunteers.Q1.LetterText>
 	<Volunteers.Q1.QuestName>Fireline Rescue</Volunteers.Q1.QuestName>
-	<Volunteers.Q1.QuestDesc>Two volunteers — "Grayfinch" and "Wrench" — are pinned down by Milira combat units in a nearby camp. They ask anyone willing to reach out. The camp does not expire, but their ammunition will not last.</Volunteers.Q1.QuestDesc>
+	<Volunteers.Q1.QuestDesc>Two volunteers — "Grayfinch" and "Wrench" — are pinned down by Milira combat units in a nearby camp. They ask anyone willing to reach out.
+
+Scans detect a Milian assault force worth roughly 1,000 raid points (1 Captain, 3 Pawn I, and 2 Pawn II units). The camp does not expire — evaluate your colony's strength carefully before entering.</Volunteers.Q1.QuestDesc>
 	<Volunteers.Q1.JumpToSite>Mark the ambushed camp</Volunteers.Q1.JumpToSite>
 	<Volunteers.Q1.Postpone>Deal with it later</Volunteers.Q1.Postpone>
 	<Volunteers.Q1.WonTitle>Camp retaken</Volunteers.Q1.WonTitle>
@@ -77,11 +81,11 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 	<Volunteers.HQ.Tech.Scrap2Title>Huntsman Scraps (Grappler &amp; Netcaster) — {COST} pts</Volunteers.HQ.Tech.Scrap2Title>
 	<Volunteers.HQ.Tech.Scrap2Desc>Unlocks Grappler (30-cell pull) and Netcaster (7-cell 5s root), hunter harness, rangefinder visor, and scrap harpoon gun (uses standard transcores).</Volunteers.HQ.Tech.Scrap2Desc>
 	<Volunteers.HQ.Tech.Scrap3Title>Milian Guards (Bodyguard &amp; Deathstroke) — {COST} pts</Volunteers.HQ.Tech.Scrap3Title>
-	<Volunteers.HQ.Tech.Scrap3Desc>Unlocks melee shock units: Bodyguard (hijack charge + blast) and Deathstroke (15-cell leap + 25s ringwall), plus guard plate, helm, shock baton, and vibro-blade.</Volunteers.HQ.Tech.Scrap3Desc>
+	<Volunteers.HQ.Tech.Scrap3Desc>Unlocks the Bodyguard with its explosive hijack charge and the Deathstroke with its 15-cell Cataclysm leap and 25-second ring wall. Also unlocks guard plate and helm, Deathstroke lamellar armor and crescent helm, the riot baton and the vibro-blade.</Volunteers.HQ.Tech.Scrap3Desc>
 	<Volunteers.HQ.Tech.Scrap4Title>Milian Sapper — {COST} pts</Volunteers.HQ.Tech.Scrap4Title>
-	<Volunteers.HQ.Tech.Scrap4Desc>Unlocks Sapper (35-cell cluster minefield: radius 7, spacing 3, 30s lifetime), EOD flak armor, blast helm, and drum launcher.</Volunteers.HQ.Tech.Scrap4Desc>
+	<Volunteers.HQ.Tech.Scrap4Desc>Unlocks Sapper (Blast Minefield: 35-cell minefield, radius 7, spacing 3, 30s lifetime), EOD flak armor, blast goggles, and drum launcher.</Volunteers.HQ.Tech.Scrap4Desc>
 	<Volunteers.HQ.Tech.Scrap5Title>Milian Cuirassier — {COST} pts</Volunteers.HQ.Tech.Scrap5Title>
-	<Volunteers.HQ.Tech.Scrap5Desc>Unlocks high-tier kinetic charger: builds momentum over 5s (up to +5.0 c/s) and rams foes in a 135-deg front arc with body-size knockback, plus cuirass plate, helm, and charge lance.</Volunteers.HQ.Tech.Scrap5Desc>
+	<Volunteers.HQ.Tech.Scrap5Desc>Unlocks high-tier kinetic charger: wearing cuirassier plate builds momentum over 5s (up to +5.0 c/s); wielding a charge lance adds passive front-arc trampling with knockback and unlocks a full-momentum linear charge, plus cuirass plate, helm, and charge lance recipes.</Volunteers.HQ.Tech.Scrap5Desc>
 	<Volunteers.HQ.Tech.Exchange>Exchange ({COST})</Volunteers.HQ.Tech.Exchange>
 	<Volunteers.HQ.Tech.Mastered>Mastered</Volunteers.HQ.Tech.Mastered>
 	<Volunteers.HQ.Tech.NeedBase>Needs Command Basics</Volunteers.HQ.Tech.NeedBase>
@@ -120,5 +124,13 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 	<Volunteers.Scrap.WallRemaining>Wall collapses in: {0}</Volunteers.Scrap.WallRemaining>
 	<Volunteers.Scrap.MineRemaining>Mine self-inert in: {0}</Volunteers.Scrap.MineRemaining>
 	<Volunteers.Scrap.MomentumInspect>Kinetic momentum: {PCT}% (MoveSpeed +{BONUS} c/s)</Volunteers.Scrap.MomentumInspect>
+	<Volunteers.Scrap.MomentumInspectNoLance>Kinetic momentum: {PCT}% (MoveSpeed +{BONUS} c/s; equip {WEAPON} to ram)</Volunteers.Scrap.MomentumInspectNoLance>
+	<Volunteers.Scrap.MomentumNeedArmor>Momentum drive inactive (requires {0})</Volunteers.Scrap.MomentumNeedArmor>
 	<Volunteers.Scrap.MomentumStatPart>Kinetic momentum: {0} c/s</Volunteers.Scrap.MomentumStatPart>
+	<Volunteers.Scrap.NeedWeapon>Requires equipped {0}</Volunteers.Scrap.NeedWeapon>
+	<Volunteers.Scrap.NeedArmor>Requires worn {0}</Volunteers.Scrap.NeedArmor>
+	<Volunteers.Scrap.NeedFullMomentum>Requires 100% momentum (currently {PCT}%)</Volunteers.Scrap.NeedFullMomentum>
+	<Volunteers.Scrap.RequireWeaponTooltip>Requires equipped {0}</Volunteers.Scrap.RequireWeaponTooltip>
+	<Volunteers.Scrap.CuirassierChargeTooltip>Requires {ARMOR}, {WEAPON}, and 100% kinetic momentum</Volunteers.Scrap.CuirassierChargeTooltip>
+	<Volunteers.Scrap.ChargePathBlocked>Charge path is blocked.</Volunteers.Scrap.ChargePathBlocked>
 </LanguageData>
