@@ -93,7 +93,7 @@
 		</fixedAdultBackstories>
 	</PawnKindDef>
 
-	<!-- 薇丝特拉：米莉拉修女（Q3 发现） -->
+	<!-- 薇丝特拉：米莉拉修女（Q2 发现） -->
 	<PawnKindDef ParentName="Volun_MiliraBase">
 		<defName>Volun_Sister</defName>
 		<label>Milira sister</label>
@@ -133,7 +133,7 @@
 		</backstoryCategories>
 	</PawnKindDef>
 
-	<!-- 流放米莉拉：Q4 后解锁招募（背景池 Volun_ExilePool） -->
+	<!-- 流放米莉拉：Q3 后解锁招募（背景池 Volun_ExilePool） -->
 	<PawnKindDef ParentName="Volun_MiliraBase">
 		<defName>Volun_ExiledMilira</defName>
 		<label>exiled Milira</label>

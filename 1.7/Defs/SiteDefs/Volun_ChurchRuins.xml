@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef ParentName="Outpost">
+    <defName>Volun_ChurchRuins</defName>
+    <label>ruined Skyfeathered church</label>
+    <description>Six refugees have taken shelter in a ruined church. Milian patrols are converging on the old infirmary.</description>
+    <workerClass>RimWorld.SitePartWorker</workerClass>
+    <approachOrderString>Approach {0}</approachOrderString>
+    <approachingReportString>Approaching {0}.</approachingReportString>
+    <arrivedLetter>Two injured refugees are in the northwestern infirmary. Four others will defend the nave and western aisle. The southern assault starts in 120 seconds, followed by both flanks 30 seconds later.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <requiresFaction>false</requiresFaction>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minThreatPoints>0</minThreatPoints>
+    <tags Inherit="False" />
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Volun_ChurchRuins</defName>
+    <linkWithSite>Volun_ChurchRuins</linkWithSite>
+    <order>1100</order>
+    <genStep Class="MiliraVolunteers.GenStep_Q2Church" />
+  </GenStepDef>
+</Defs>

@@ -33,6 +33,7 @@ public static class VolunDefOf
     public static ThingDef Volun_Scrap_Goggle;
     public static ThingDef Volun_Scrap_HunterArmor;
     public static ThingDef Volun_Scrap_GuardArmor;
+    public static ThingDef Volun_Scrap_DeathstrokeArmor;
     public static ThingDef Volun_Scrap_SapperArmor;
     public static ThingDef Volun_Scrap_CuirassierArmor;
     public static ThingDef Volun_Scrap_HunterVisor;
@@ -51,6 +52,8 @@ public static class VolunDefOf
     // Scrap Ability Buildings / Flyers
     public static ThingDef Volun_ScrapRingWall;
     public static ThingDef Volun_ScrapClusterMine;
+    public static ThingDef Volun_GrappleFlyer;
+    public static ThingDef Volun_GrapplePullFlyer;
     public static ThingDef Volun_HijackFlyer;
     public static ThingDef Volun_LeapWallFlyer;
     public static ThingDef Volun_CuirassierChargeFlyer;
@@ -64,6 +67,7 @@ public static class VolunDefOf
     public static HediffDef Volun_Momentum;
 
     // Abilities
+    public static AbilityDef Volun_Ability_SignalDisruption;
     public static AbilityDef Volun_Ability_Grapple;
     public static AbilityDef Volun_Ability_Netcast;
     public static AbilityDef Volun_Ability_HijackCharge;
@@ -84,8 +88,12 @@ public static class VolunDefOf
     public static ResearchProjectDef Volun_Tech_Scrap5;
 
     // Quest / Site / Letter / Prefab
+    public static ThingDef Volun_Headquarters;
+    public static QuestScriptDef Volun_SupplyDelivery;
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;
+    public static QuestScriptDef Volun_Q2_Ruins;
+    public static SitePartDef Volun_ChurchRuins;
     public static LetterDef Volun_Q1Letter;
     public static PrefabDef Volun_RaidCamp;
 

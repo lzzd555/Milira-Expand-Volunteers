@@ -308,7 +308,7 @@ public static class StoryNpcGenerator
             return null;
         }
 
-        // 义勇军二人隶属义勇军派系；修女生成时不挂派系（Q3 冷冻仓发现后加入玩家）
+        // 义勇军二人隶属义勇军派系；修女生成时不挂派系（Q2 冷冻仓发现后加入玩家）
         Faction faction = null;
         if (tag != NpcIdentity.SisterTag)
         {

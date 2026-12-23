@@ -17,7 +17,7 @@ public class CompProperties_AbilityVolunNetcast : CompProperties_AbilityEffect
 }
 
 /// <summary>
-/// 捕网技能：在目标点半径 7 格内对敌对单位施加 5 秒禁移状态（MoveSpeed = 0%）。
+/// 捕网使范围内所有单位的移动能力降至 0%，包括施法者。
 /// </summary>
 public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
 {
@@ -52,6 +52,7 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
             return;
         }
 
+        // 移动能力归零可能让单位倒地并掉落物品，先收集目标，避免遍历时修改格内列表。
         HashSet<Pawn> affected = new HashSet<Pawn>();
         foreach (IntVec3 cell in GenRadial.RadialCellsAround(target.Cell, Props.radius, useCenter: true))
         {
@@ -62,30 +63,25 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
             List<Thing> things = cell.GetThingList(map);
             for (int i = 0; i < things.Count; i++)
             {
-                if (things[i] is not Pawn p || p == caster || p.Dead || p.health?.hediffSet == null)
+                if (things[i] is Pawn p && !p.Dead && p.health?.hediffSet != null)
                 {
-                    continue;
+                    affected.Add(p);
                 }
-                if (!p.HostileTo(caster))
-                {
-                    continue;
-                }
-                if (!affected.Add(p))
-                {
-                    continue;
-                }
+            }
+        }
 
-                Hediff existing = p.health.hediffSet.GetFirstHediffOfDef(netDef);
-                if (existing == null)
-                {
-                    existing = HediffMaker.MakeHediff(netDef, p);
-                    p.health.AddHediff(existing);
-                }
-                HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
-                if (disappears != null)
-                {
-                    disappears.ticksToDisappear = Props.durationTicks;
-                }
+        foreach (Pawn p in affected)
+        {
+            Hediff existing = p.health.hediffSet.GetFirstHediffOfDef(netDef);
+            if (existing == null)
+            {
+                existing = HediffMaker.MakeHediff(netDef, p);
+                p.health.AddHediff(existing);
+            }
+            HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
+            if (disappears != null)
+            {
+                disappears.ticksToDisappear = Props.durationTicks;
             }
         }
     }

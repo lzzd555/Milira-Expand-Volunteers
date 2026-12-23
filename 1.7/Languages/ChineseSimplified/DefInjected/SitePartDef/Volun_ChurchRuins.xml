@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_ChurchRuins.label>天羽教会遗址</Volun_ChurchRuins.label>
+  <Volun_ChurchRuins.description>六名难民在教堂废墟中避难。几支米莉安小队正向旧医务室逼近。</Volun_ChurchRuins.description>
+  <Volun_ChurchRuins.approachOrderString>前往{0}</Volun_ChurchRuins.approachOrderString>
+  <Volun_ChurchRuins.approachingReportString>正在前往{0}。</Volun_ChurchRuins.approachingReportString>
+  <Volun_ChurchRuins.arrivedLetter>两名伤员在西北旧医务室卧床，另四名难民会迎战。请掩护中殿和西廊。南队将在 120 秒后进攻，东西两队再过 30 秒跟进。</Volun_ChurchRuins.arrivedLetter>
+</LanguageData>

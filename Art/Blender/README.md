@@ -29,3 +29,13 @@
 - [ScrapII-Gear.blend](Standalone/ScrapII-Gear.blend) 包含板甲和护目镜。
 
 灰模用于检查造型与穿戴比例，预览使用 Blender 4.5.3 渲染。游戏读取的成品贴图在 [1.7/Textures/Volun/Scrap](../../1.7/Textures/Volun/Scrap)，无需 Blender 即可运行模组。
+
+## 保镖圆盾
+
+[可编辑圆盾模型](Standalone/ScrapRoundShield.blend) 由 Blender 5.3.1 独立建模，配色取自项目的护卫重板甲。舱盖和盾脐采用旋转体，外缘分八段铆接，正面有两条黄色识别带，背面装有握把。无需链接其他工程。
+
+第 1–3 帧是举盾，第 4–6 帧是待命，第 7–9 帧是收起，各组按南、东、北排列，西向由游戏镜像。第 10 帧为物品图标。正交相机，穿戴图视野宽 512 模型单位，图标 200。待命时握把朝向身体，盾面朝外。游戏内按 1.5 × 1.5 网格和材料颜色显示。
+
+模型仅供姿势和比例参考。物品图标及九张穿戴图使用 [2D 矢量绘制源文件](Standalone/DrawRoundShield.swift) 重新绘制，以纯色块、统一描边和一层阴影表现盾面。在 macOS 运行 `swift Art/Blender/Standalone/DrawRoundShield.swift <输出目录>` 可重新导出 512 × 512 的透明 PNG。
+
+[离线穿戴预览](Standalone/ScrapRoundShield-preview.png) 使用项目内机体、头部与护卫套装叠加，未模拟材料染色、受击偏移或其他装备。行序为举盾、待命、收起，列序为南、东、北、西。

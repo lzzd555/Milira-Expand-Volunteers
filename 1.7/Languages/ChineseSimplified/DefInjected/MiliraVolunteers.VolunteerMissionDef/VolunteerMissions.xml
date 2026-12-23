@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Mission_Radio.label>恢复联络</Volun_Mission_Radio.label>
+  <Volun_Mission_Medicine.label>补充药箱</Volun_Mission_Medicine.label>
+  <Volun_Mission_Meals.label>食物补给</Volun_Mission_Meals.label>
+  <Volun_Mission_Textiles.label>纺织品补给</Volun_Mission_Textiles.label>
+  <Volun_Mission_Steel.label>加固撤离通道</Volun_Mission_Steel.label>
+  <Volun_Mission_Shelter.label>安置难民</Volun_Mission_Shelter.label>
+  <Volun_Mission_Harvest.label>抢收口粮</Volun_Mission_Harvest.label>
+  <Volun_Mission_Shift.label>救护站换班</Volun_Mission_Shift.label>
+  <Volun_Mission_Repair.label>修复废品米莉安</Volun_Mission_Repair.label>
+  <Volun_Mission_Mine.label>协助开采矿脉</Volun_Mission_Mine.label>
+  <Volun_Mission_Drill.label>训练新兵</Volun_Mission_Drill.label>
+  <Volun_Mission_Fortify.label>维护防御设施</Volun_Mission_Fortify.label>
+  <Volun_Mission_Research.label>整理缴获的技术资料</Volun_Mission_Research.label>
+  <Volun_Mission_Tame.label>驯养运输动物</Volun_Mission_Tame.label>
+  <Volun_Mission_Relay.label>抢修中继站</Volun_Mission_Relay.label>
+  <Volun_Mission_Families.label>失散的家属</Volun_Mission_Families.label>
+  <Volun_Mission_Rescue.label>一个都别落下</Volun_Mission_Rescue.label>
+  <Volun_Mission_Rescue.description>营救被围困的义勇军。</Volun_Mission_Rescue.description>
+  <Volun_Mission_Manifest.label>过境名单</Volun_Mission_Manifest.label>
+  <Volun_Mission_Manifest.description>截击运输队并带走名册。</Volun_Mission_Manifest.description>
+  <Volun_Mission_Transmission.label>最后一段电文</Volun_Mission_Transmission.label>
+  <Volun_Mission_Transmission.description>守卫中继电台，逐段传送情报。</Volun_Mission_Transmission.description>
+  <Volun_Mission_Home.label>把他们引到我这里</Volun_Mission_Home.label>
+  <Volun_Mission_Home.description>在本基地击退一次米莉拉袭击。</Volun_Mission_Home.description>
+  <Volun_Mission_Blackout.label>熄灯行动</Volun_Mission_Blackout.label>
+  <Volun_Mission_Blackout.description>摧毁两座供能塔。</Volun_Mission_Blackout.description>
+</LanguageData>

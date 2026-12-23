@@ -54,7 +54,7 @@
 	<HediffDef>
 		<defName>Volun_NetBound</defName>
 		<label>net-bound</label>
-		<description>Bound by a scrap-net. Cannot move.</description>
+		<description>The net has reduced Moving to 0%. This can cause the unit to collapse.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<comps>
@@ -64,9 +64,12 @@
 		</comps>
 		<stages>
 			<li>
-				<statFactors>
-					<MoveSpeed>0</MoveSpeed>
-				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<setMax>0</setMax>
+					</li>
+				</capMods>
 			</li>
 		</stages>
 	</HediffDef>

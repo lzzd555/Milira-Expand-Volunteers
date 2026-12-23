@@ -6,7 +6,7 @@ namespace MiliraVolunteers.Patches;
 
 /// <summary>
 /// 修女禁社交（PLAN §2.4）：带 Volun_UnforgettablePast 的 pawn 无法发起或接收社交互动；
-/// 摘除 hediff（Q4 治愈）即自动恢复——状态由 hediff 存在性驱动，无需清理代码。
+/// 摘除 hediff（Q3 治愈）即自动恢复——状态由 hediff 存在性驱动，无需清理代码。
 /// </summary>
 [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith))]
 public static class Patch_HediffSocialBlock

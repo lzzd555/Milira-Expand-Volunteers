@@ -31,6 +31,11 @@
       <HintPath>$(WorkshopDir)\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- Milira Race 已依赖的实体盾与架势系统 -->
+    <Reference Include="AncotLibrary">
+      <HintPath>$(WorkshopDir)\2988801276\1.7\Assemblies\AncotLibrary.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <!-- Milira Race 本体 -->
     <Reference Include="Milira">
       <HintPath>$(WorkshopDir)\3256974620\1.7\Assemblies\Milira.dll</HintPath>

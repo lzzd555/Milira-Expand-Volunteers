@@ -7,7 +7,7 @@
 	<Volun_BrightFuture.label>光明美好的未来</Volun_BrightFuture.label>
 	<Volun_BrightFuture.description>真相大白，她不再是独自背负。终于可以谈论过去——也可以展望未来了。</Volun_BrightFuture.description>
 	<Volun_NetBound.label>被网缠住</Volun_NetBound.label>
-	<Volun_NetBound.description>被废品捕网缠住，无法移动。</Volun_NetBound.description>
+	<Volun_NetBound.description>被废品捕网缠住，移动能力降至 0%，可能因此倒地。</Volun_NetBound.description>
 	<Volun_GeneralRank.label>义勇军将军</Volun_GeneralRank.label>
 	<Volun_GeneralRank.description>义勇军任命的将军。随累计义勇军点数达到里程碑，逐步解锁支援能力。</Volun_GeneralRank.description>
 	<Volun_Momentum.label>冲锋动能</Volun_Momentum.label>

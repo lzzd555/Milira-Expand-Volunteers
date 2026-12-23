@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 原版近战冷却没有 parts。保留其他模组已添加的属性修正。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/StatDef[defName="MeleeCooldownFactor"]/parts</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/StatDef[defName="MeleeCooldownFactor"]</xpath>
+			<value>
+				<parts />
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/StatDef[defName="MeleeCooldownFactor"]/parts</xpath>
+		<value>
+			<li Class="MiliraVolunteers.StatPart_DeathstrokeCooldown" />
+		</value>
+	</Operation>
+</Patch>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 浮游单元继承计时器。装备只选带独立炮塔的战斗无人机，排除护盾、机控平台和机体内置武器。 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[@Name="Milian_FloatUnitBase"]/comps</xpath>
+		<value>
+			<li>
+				<compClass>MiliraVolunteers.Comp_DroneSignal</compClass>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[@ParentName="Milira_CombatDrone_Standard" or @ParentName="Milira_CombatDrone_Large"]/comps[li[@Class="AncotLibrary.CompProperties_TurretGun_Custom"]]</xpath>
+		<value>
+			<li>
+				<compClass>MiliraVolunteers.Comp_DroneSignal</compClass>
+			</li>
+		</value>
+	</Operation>
+</Patch>

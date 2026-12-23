@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熄灯行动 · 守军与火力推演</title>
+<style>
+*{box-sizing:border-box}body{background:#10181f;color:#edf4f5;font:15px/1.55 "PingFang SC",system-ui,sans-serif;margin:0}
+main{max-width:1150px;margin:auto;padding:22px 30px}header,.row,.keys,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{border-bottom:1px solid #36434c;padding-bottom:15px;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:1px}h2{font-size:16px}small,.sub{font-size:13px;color:#afc2cd}em{color:#8ddcc2;font-weight:600;font-style:normal}
+section{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:25px}
+canvas{width:100%;display:block;aspect-ratio:1;border:1px solid #3b5159;cursor:crosshair;touch-action:manipulation}
+.keys{gap:14px;font-size:13px;color:#cfdbdd;margin-top:10px}.keys span:before{content:"";display:inline-block;margin-right:6px;width:11px;height:11px;background:var(--c)}
+button,select{font:inherit;background:#1a2833;color:#dae6ea;border:1px solid #42545e;border-radius:5px;padding:7px 13px;cursor:pointer}button:hover{border-color:#cbf3ee}
+button[aria-pressed=true]{border-color:#75cbb4;background:#204540;color:#aff7e4}nav button{flex:1}#reset{font-size:13px;padding:5px 15px}
+article{padding:11px 0;border-bottom:1px solid #30414b}article:first-child{padding-top:0}.stats{font:600 24px/1.2 system-ui;color:#f7d798}p{margin-top:8px;color:#ccdae2;font-size:14px}
+#status{min-height:50px;padding:11px 12px;background:#1b2934;border-left:3px solid #8adac1;font-size:14px;margin-top:12px}
+@media(max-width:860px){section{grid-template-columns:1fr}main{padding:15px}header{margin-bottom:12px}h1{font-size:21px}}
+
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.sums div{background:#1c2b36;border:1px solid #2d414e;border-radius:5px;padding:7px 10px;display:grid}
+.sums strong{font-size:22px;font-variant-numeric:tabular-nums}.sums div:last-child strong{color:#f7d798}
+.units{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;margin:9px 0}
+.units span{font-size:14px}.units span:nth-child(even){color:#c2d1d9;text-align:right}
+#show,.compact{padding:4px 9px;font-size:13px}
+#status{margin-top:9px;min-height:44px}
+#award{padding:8px 10px;background:#253530;color:#a9efd5;border-radius:4px}
+#copy:disabled{opacity:.55;cursor:default}
+.foot{margin:16px 0 0;border-top:1px solid #36434c;padding-top:12px;font-size:13px;color:#afc2cd}
+</style>
+<main>
+<header><div><h1>熄灯行动 <small>／ 守军与火力推演</small></h1><div class="sub"><em>完成 Q3「破晓攻坚」后解锁</em>　　61 × 61 格示意图　　露天守备阵地</div></div><button id="reset">重置战场</button></header>
+<section>
+<div>
+<canvas id="field" width="1220" height="1220" aria-label="点击房门开关，点击墙、沙袋、守军或炮塔模拟战损，点击供能塔模拟断电"></canvas>
+<div class="keys"><span style="--c:#1a2932">无直射</span><span style="--c:#65533a">1 座</span><span style="--c:#a65036">2 座</span><span style="--c:#da4c55">3 座及以上</span><span style="--c:#cad5d8">实墙</span><span style="--c:#c3cf84">沙袋</span><span style="--c:#f4b1ee">门</span></div>
+<div class="row" style="margin-top:12px"><label for="focusGun">查看射界</label><button class="compact" id="sight" aria-pressed="true">重炮掩护线</button><select id="focusGun" style="font-size:14px;min-width:190px"></select></div>
+<div id="guardsCovered" class="sub" style="margin-top:9px"></div>
+<div id="status" aria-live="polite"></div>
+<div class="keys">○ 小型离子炮塔　◇ 重型电磁加农炮塔　<span style="--c:#f4c680">米莉安守军</span></div>
+</div>
+<aside>
+<article><div class="row"><h2>防御配置</h2><small id="inputBand"></small></div>
+<nav style="margin-top:9px"><button>轻型</button><button>标准</button><button>加强</button></nav>
+<div class="sums">
+<div><small>初始总战力</small><strong id="initial"></strong></div>
+<div><small>剩余战力</small><strong id="left"></strong></div>
+<div><small>双塔奖励</small><strong id="base"></strong></div>
+</div>
+<div class="row"><span id="count"></span><em id="power"></em></div>
+<p class="sub" id="mix"></p></article>
+<article><div class="row"><h2 id="guards"></h2><button id="show" aria-pressed="true">隐藏守军</button></div>
+<div id="roster" class="units"></div>
+<div class="row"><span id="alive"></span><em id="guardPower"></em></div>
+<p class="sub" id="behavior"></p></article>
+<article><h2>供能与结算</h2>
+<div class="row" style="margin-top:10px"><button id="A"></button><button id="B"></button></div>
+<div class="row" style="margin-top:10px"><small id="intel"></small><button class="compact" id="copy">复制资料</button></div>
+<p id="award"></p>
+<p class="sub">每座塔只控制同色炮塔。守军断电后仍可作战。双塔摧毁前复制资料可追加 50 点。</p></article>
+<article><div class="row"><h2>三间房均无屋顶</h2><button class="compact" id="doorsToggle">全部开门</button></div>
+<p>点击粉色门切换开闭，点击墙、沙袋、守军或炮塔模拟战损。虚线指向墙外，实线表示重炮对小炮的掩护。可单独查看 A3 或 B3。</p>
+</article>
+</aside></section>
+<div class="foot">小型离子炮塔　射程 44.9 格 · 冷却 1.8 秒 · 战力 90　　　重型电磁加农炮塔　射程 4.9～47.9 格 · 冷却 12.8 秒 · 战力 260<br>按格心估算炮塔直射范围，不计算沙袋对命中率的影响。图标已放大。守军仅标初始位置，未模拟移动、射击、地形和爆炸。供能联动和点数均为设计稿。</div>
+</main>
+<script>
+const N=61,S=20, C=document.querySelector('canvas'),g=C.getContext('2d'),el=id=>document.getElementById(id);
+const wall=new Set(),openings=new Set(),offline=new Set(),broken=new Set(),guns=[],keys=['A','B'],color=['#74f1ce','#84c5ff'];
+let level=1,hover=null,coverage=[],active=[],units=[],show=true,copied=false;
+const doors=new Map(), openedDoors=new Set();
+const lost=new Set(), sandbags=new Map(), removedBags=new Set();
+const focusGun=el('focusGun');
+let visibleGuns=[],support=[],showLines=true;
+const kinds={
+ P:['兵Ⅰ','士兵 I 型',144,'依托沙袋守住通道，不出墙追击'],
+ D:['兵Ⅱ','士兵 II 型',144,'在供能室外侧支援'],
+ G:['禁','禁卫军',216,'守住供能室通道'],
+ C:['百','百夫长',288,'守卫中央终端'],
+ K:['骑Ⅰ','骑士 I 型',216,'在防区内拦截，脱战归位'],
+ S:['骑Ⅱ','骑士 II 型',264,'持盾封堵终端入口']
+};
+function deployment(n){
+ const group=[];
+ function add(k,x,y,role){group.push({k,x,y,id:x+','+y,role})}
+ for(let i=0;i<2;i++){
+   const f=x=>i?60-x:x,role=keys[i]+' 塔守备';
+   const local=(k,x,y)=>add(k,f(x),f(y),role);
+   local('P',9,26);local(n===2?'D':'P',20,13);local('G',25,21);
+   if(n>=1)local('K',18,30);
+   if(n===2)local('G',10,18);
+ }
+ const mid='情报站守备';
+ add(n===0?'K':'S',30,25,mid);if(n!==1)add(n===0?'K':'S',30,35,mid);
+ if(n>=1)add('C',27,30,mid);
+ return group
+}
+const guardAt=(x,y)=>show&&units.find(u=>Math.hypot(x-u.x,y-u.y)<1.35);
+const gunPower=arr=>arr.reduce((s,t)=>s+(t.kind?260:90),0);
+const unitPower=arr=>arr.reduce((s,u)=>s+kinds[u.k][2],0);
+const bounty=cp=>cp<2300?300:cp<3300?400:500;
+
+const key=(x,y)=>y*N+x;
+function line(x,y,u,v){for(let i=x;i<=u;i++)for(let j=y;j<=v;j++)wall.add(key(i,j))}
+function room(x,y,u,v){line(x,y,u,y);line(x,v,u,v);line(x,y,x,v);line(u,y,u,v)}
+for(let i=0;i<2;i++){
+  const f=x=>i?60-x:x;
+  function span(x,y,u,v){line(Math.min(f(x),f(u)),Math.min(f(y),f(v)),Math.max(f(x),f(u)),Math.max(f(y),f(v)))}
+  // 一翼负责一面侧墙和相邻的端墙，另一翼旋转 180°。
+  for(let k=4;k<=56;k++){
+    if(![18,32,46].some(mid=>Math.abs(k-mid)<=3))span(4,k,4,k);
+    if(![16,30,50].some(mid=>Math.abs(k-mid)<=3))span(k,56,k,56);
+  }
+  // A、B 露天供能室各一扇门。房间外的守备点仅使用可穿行的沙袋。
+  span(13,16,23,16);span(13,26,23,26);span(13,16,13,26);span(23,16,23,26);
+  doors.set(key(f(23),f(23)),keys[i]+' 塔门');
+  for(const [x,y,len,vertical,role] of [
+    [8,24,5,true,'侧翼防线'],[18,12,5,false,'外侧守备'],
+    [9,16,4,true,'供能室外侧'],[26,19,4,true,'供能室门侧'],
+    [15,31,5,false,'侧翼守备'],[22,42,5,false,'内场守备'],
+    [28,23,5,false,'情报站外围'],[24,28,5,true,'情报站侧面']
+  ]){
+    for(let j=0;j<len;j++)sandbags.set(key(f(x+(vertical?0:j)),f(y+(vertical?j:0))),{min:0,id:role,vertical});
+  }
+  for(const [x,y,kind,min] of [[10,9,0,0],[14,51,0,0],[13,36,1,1],[28,48,0,2]])
+    guns.push({x:f(x),y:f(y),kind,min,side:i,id:keys[i]+(guns.length%4+1)});
+}
+// 每门小炮紧贴五格沙袋，两翼小炮用 L 形，增设的小炮用朝外的凹形。
+for(const gun of guns.filter(gun=>gun.kind===0)){
+  const sx=gun.id.endsWith("4")?0:Math.sign(gun.x-30),sy=Math.sign(gun.y-30);
+  for(let i=-1;i<=1;i++){
+    sandbags.set(key(gun.x+i,gun.y+sy),gun);
+    if(sx)sandbags.set(key(gun.x+sx,gun.y+i),gun)
+  }
+  if(!sx)for(const dx of [-1,1])sandbags.set(key(gun.x+dx,gun.y),gun);
+}
+// 重炮外圈为 5 × 5，向基地中心留三格宽的通道。
+for(const gun of guns.filter(t=>t.kind===1)){
+  const inward=Math.sign(30-gun.x);
+  for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){
+    if(Math.max(Math.abs(dx),Math.abs(dy))!==2)continue;
+    if(dx===2*inward&&Math.abs(dy)<2)continue;
+    sandbags.set(key(gun.x+dx,gun.y+dy),{id:gun.id+' 重炮',min:gun.min,vertical:Math.abs(dy)<2});
+  }
+}
+const bagAt=k=>sandbags.has(k)&&sandbags.get(k).min<=level;
+room(26,27,34,33);
+doors.set(key(30,27),'情报站北门');
+doors.set(key(30,33),'情报站南门');
+for(const k of doors.keys())wall.delete(k);
+const towers=[{x:18,y:21,id:'A'},{x:42,y:39,id:'B'}];
+function opaque(x,y){
+  const k=key(x,y);
+  return (doors.has(k)&&!openedDoors.has(k))||(wall.has(k)&&!openings.has(k))||towers.some(t=>!offline.has(t.id)&&Math.abs(t.x-x)<=1&&Math.abs(t.y-y)<=1)
+}
+function sees(a,x,y){
+  let dx=x-a.x,dy=y-a.y,r=Math.hypot(dx,dy);
+  if(r>(a.kind?47.9:44.9)||r<(a.kind?4.9:0.1))return false;
+  const n=Math.max(Math.abs(dx),Math.abs(dy));
+  for(let i=1;i<n;i++)if(opaque(a.x+Math.round(dx*i/n),a.y+Math.round(dy*i/n)))return false;
+  return true
+}
+// 四条代表射线，终点均在外墙外。单独核对小炮周围八格是否也都可见。
+function supportFor(gun){
+  const mirror=v=>gun.side?60-v:v;
+  const lanes=[[1,12],[1,31],[1,49],[20,59]].map(pair=>pair.map(mirror))
+    .filter(([x,y])=>sees(gun,x,y));
+  const near=active.filter(t=>!t.kind&&sees(gun,t.x,t.y));
+  const covered=near.filter(t=>{
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)
+      if(opaque(t.x+i,t.y+j)||!sees(gun,t.x+i,t.y+j))return false;
+    return true
+  });
+  return {gun,lanes,covered}
+}
+function update(){
+  let all=guns.filter(t=>t.min<=level);
+  active=all.filter(t=>!broken.has(t.id)&&!offline.has(keys[t.side]));
+  if(focusGun.dataset.level!==String(level)){
+    focusGun.dataset.level=level;
+    focusGun.replaceChildren(new Option('全部运转炮塔',''),...all.map(t=>new Option(t.id+(t.kind?'　重型电磁加农炮塔':'　小型离子炮塔'),t.id)));
+  }
+  support=active.filter(t=>t.kind).map(supportFor);
+  el('doorsToggle').textContent=openedDoors.size===doors.size?'全部关门':'全部开门';
+  el('sight').disabled=level===0;
+  el('sight').setAttribute('aria-pressed',showLines&&level>0);
+  el('guardsCovered').textContent=level===0?'轻型未配重炮。':support.map(({gun,lanes,covered})=>
+    gun.id+' · '+lanes.length+' 处墙口 · '+(covered.length?'掩护 '+covered.map(t=>t.id).join('、'):'无掩护目标')).join('　　　')||'重炮均已停火。';
+  visibleGuns=active.filter(a=>!focusGun.value||a.id===focusGun.value);
+  coverage=Array.from({length:N*N},(_,k)=>visibleGuns.filter(a=>sees(a,k%N,Math.floor(k/N))));
+  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===level));
+  el('count').textContent='炮塔 '+active.length+' / '+all.length+' 座';
+  el('power').textContent=gunPower(active)+' 战力';
+  units=deployment(level);
+  const alive=units.filter(u=>!lost.has(u.id));
+  const initial=gunPower(all)+unitPower(units),base=bounty(initial);
+  el('inputBand').textContent=['任务输入 < 1500','任务输入 1500～2499','任务输入 ≥ 2500'][level];
+  el('initial').textContent=initial;
+  el('left').textContent=unitPower(alive)+gunPower(active);
+  el('base').textContent=base;
+  el('guards').textContent='守军编制 · '+units.length+' 台';
+  el('alive').textContent='在场 '+alive.length+' / '+units.length+' 台';
+  el('guardPower').textContent=unitPower(alive)+' 战力';
+  el('roster').innerHTML=Object.entries(kinds).map(([k,[mark,name,cp]])=>{
+    const n=units.filter(u=>u.k===k).length;
+    return n?'<span>'+name+'</span><span>'+cp+' × '+n+' = '+cp*n+'</span>':''
+  }).join('');
+  el('behavior').textContent=['每塔 3 台，中央 2 台。','每塔 4 台，中央 2 台。','每塔 5 台，中央 3 台。'][level]+'守军坚守沙袋阵地，不出击。';
+  el('show').setAttribute('aria-pressed',show);el('show').textContent=show?'隐藏守军':'显示守军';
+  el('mix').textContent='初始配置　离子 × '+all.filter(t=>!t.kind).length+'　电磁 × '+all.filter(t=>t.kind).length;
+  for(const k of keys){el(k).textContent=k+' 塔 · '+(offline.has(k)?'已摧毁':'供能中');el(k).style.color=offline.has(k)?'#a1aaae':color[keys.indexOf(k)]}
+  el('intel').textContent=copied?'T　资料已复制':offline.size===2?'T　已断电，无法复制':'T　终端在线';
+  el('copy').disabled=copied||offline.size===2;
+  el('award').textContent=offline.size===2?'任务完成　+'+(base+(copied?50:0))+' 义勇军点数':'已毁 '+offline.size+' / 2 塔　完成可得 '+(base+(copied?50:0))+' 点';
+  draw()
+}
+function draw(){
+  g.setTransform(S,0,0,S,0,0);
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++){
+    const k=key(x,y);g.fillStyle=['#1a2932','#65533a','#a65036','#da4c55'][Math.min(3,coverage[k].length)];
+    g.fillRect(x,y,1,1);g.fillStyle='rgba(0,0,0,.11)';g.fillRect(x,y,.045,1);g.fillRect(x,y,1,.045);
+    if(wall.has(k)){g.fillStyle=openings.has(k)?'#91a2a655':'#cad5d8';g.fillRect(x+.035,y+.035,.93,.93)}
+  }
+  // 低掩体不进入 opaque()，移除后对射界本身没有影响。
+  for(const [k,t] of sandbags){
+    if(!bagAt(k))continue;
+    const x=k%N,y=Math.floor(k/N);
+    g.save();g.translate(x+.5,y+.5);
+    if(t.vertical??(y===t.y))g.rotate(Math.PI/2);
+    g.fillStyle=removedBags.has(k)?'#24312e77':'#c3cf84';
+    g.strokeStyle='#1c2b23';g.lineWidth=.10;
+    g.beginPath();g.roundRect(-.48,-.43,.96,.86,.17);g.fill();g.stroke();
+    if(!removedBags.has(k)){g.fillStyle='#819449';g.fillRect(-.4,-.05,.8,.1)}
+    g.restore()
+  }
+  for(const [k] of doors){
+    const x=k%N,y=Math.floor(k/N),opened=openedDoors.has(k);
+    g.save();g.translate(x+.5,y+.5);if(x!==30)g.rotate(Math.PI/2);
+    g.fillStyle='#301e31';g.fillRect(-.71,-.62,1.42,1.24);
+    g.fillStyle='#f4b1ee';
+    if(!opened)g.fillRect(-.45,-.52,.9,1.04);
+    for(const side of [-1,1])g.fillRect(-.65,side*.55-.1,1.3,.2);
+    if(!opened){g.fillStyle='#42223c';g.fillRect(-.16,-.26,.29,.52)}
+    g.restore()
+  }
+  const paintLine=(x,y,u,v)=>{g.beginPath();g.moveTo(x+.5,y+.5);g.lineTo(u+.5,v+.5);g.stroke()};
+  if(showLines)for(const {gun,lanes,covered} of support){
+    if(focusGun.value&&focusGun.value!==gun.id)continue;
+    g.save();g.strokeStyle=g.fillStyle=color[gun.side];g.lineWidth=.16;
+    g.globalAlpha=.92;
+    for(const t of covered)paintLine(gun.x,gun.y,t.x,t.y);
+    g.setLineDash([.61,.38]);g.lineWidth=.125;
+    for(const [x,y] of lanes){
+      paintLine(gun.x,gun.y,x,y);
+      g.beginPath();g.arc(x+.5,y+.5,.26,0,Math.PI*2);g.fill()
+    }
+    g.restore()
+  }
+  if(hover){
+    const {x,y}=hover, k=key(x,y),a=coverage[k];g.strokeStyle='#fff';g.lineWidth=.13;g.strokeRect(x,y,1,1);
+    const unit=guardAt(x,y);
+    if(!unit&&!opaque(x,y))a.forEach(t=>paintLine(x,y,t.x,t.y));
+    el('status').textContent='('+x+', '+y+')　'+(opaque(x,y)?'建筑阻挡视线':a.length?'受到 '+a.length+' 座炮塔覆盖　'+a.map(t=>t.id).join('、'):'无炮塔直射')
+    if(doors.has(k))el('status').textContent=doors.get(k)+(openedDoors.has(k)?' · 已打开，点击关闭':' · 已关闭，点击打开')+' · 露天无顶';
+    if(bagAt(k))el('status').textContent=sandbags.get(k).id+' 沙袋 · '+(removedBags.has(k)?'已拆除，点击恢复':'可穿过，提供低掩护，不截断直射视线');
+    if(unit)el('status').textContent=unit.role+' · '+kinds[unit.k][1]+' · '+kinds[unit.k][2]+' 战力　'+(lost.has(unit.id)?'已击毁':kinds[unit.k][3]);
+  }else el('status').textContent=focusGun.value?focusGun.value+(visibleGuns.length?' 的直射范围 · 点击实墙开口，观察射界变化。':' 已停火 · 恢复炮塔与供能后可查看射界。'):'炮塔颜色代表供能组，重炮可跨组掩护。指向空地查看火力。';
+  function marker(t,col,shape,off){
+    g.save();g.translate(t.x+.5,t.y+.5);g.fillStyle='#0b161e';g.strokeStyle=off?'#909ba1':col;g.lineWidth=.21;
+    if(focusGun.value===t.id){
+      g.beginPath();g.arc(0,0,2.1,0,Math.PI*2);g.strokeStyle='#fff';g.lineWidth=.13;g.stroke();
+      g.strokeStyle=off?'#909ba1':col;g.lineWidth=.21;
+    }
+    if(shape===0){
+      g.beginPath();g.arc(0,0,.52,0,Math.PI*2);g.fill();g.stroke();
+      g.fillStyle=g.strokeStyle;g.beginPath();g.arc(0,0,.21,0,Math.PI*2);g.fill();
+      // 标号放在炮位内侧，避免覆盖相邻的沙袋。
+      g.translate(Math.sign(30-t.x)*1.75,Math.sign(30-t.y)*1.75);
+      g.fillStyle='#0b161e';g.beginPath();g.roundRect(-1.18,-.87,2.36,1.74,.4);g.fill();
+      g.fillStyle=g.strokeStyle;g.textAlign='center';g.textBaseline='middle';g.font='bold 1.16px sans-serif';g.fillText(off?'×':t.id,0,.05);g.restore();return
+    }
+    g.beginPath();
+    if(shape===1){g.moveTo(0,-1.73);g.lineTo(1.73,0);g.lineTo(0,1.73);g.lineTo(-1.73,0);g.closePath()}
+    else g.rect(-1.42,-1.42,2.84,2.84);
+    g.fill();g.stroke();g.fillStyle=g.strokeStyle;g.textAlign='center';g.textBaseline='middle';g.font='bold '+(shape===2?1.85:1.18)+'px sans-serif';g.fillText(off?'×':t.id,0,.08);g.restore()
+  }
+  for(const t of guns)if(t.min<=level)marker(t,color[t.side],t.kind,!active.includes(t));
+  if(show)for(const u of units){
+    const down=lost.has(u.id);
+    g.save();g.translate(u.x+.5,u.y+.5);
+    g.fillStyle=down?'#45545a':'#f4c680';g.strokeStyle='#152129';g.lineWidth=.18;
+    g.beginPath();g.roundRect(-1.15,-.91,2.3,1.82,.32);g.fill();g.stroke();
+    g.fillStyle=down?'#e3ecee':'#201505';g.textAlign='center';g.textBaseline='middle';
+    g.font='bold '+(kinds[u.k][0].length===1?1.25:1.02)+'px "PingFang SC",sans-serif';
+    g.fillText(down?'×':kinds[u.k][0],0,.04);g.restore()
+  }
+  towers.forEach((t,i)=>marker(t,color[i],2,offline.has(t.id)));marker({id:'T',x:30,y:30},'#ffe49b',2,offline.size===2);
+}
+const toggle=(s,k)=>{s.has(k)?s.delete(k):s.add(k);update()};
+function pos(e){let r=C.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left)/r.width*N),y:Math.floor((e.clientY-r.top)/r.height*N)}}
+C.onpointermove=e=>{hover=pos(e);draw()};C.onpointerleave=()=>{hover=null;draw()};
+C.onclick=e=>{
+ const {x,y}=pos(e),k=key(x,y);hover={x,y};
+ if(doors.has(k))return toggle(openedDoors,k);
+ if(wall.has(k))return toggle(openings,k);
+ if(bagAt(k))return toggle(removedBags,k);
+ const u=guardAt(x,y);if(u)return toggle(lost,u.id);
+ const t=towers.find(t=>Math.max(Math.abs(x-t.x),Math.abs(y-t.y))<=1);if(t)return toggle(offline,t.id);
+ const a=guns.find(t=>t.min<=level&&(Math.hypot(x-t.x,y-t.y)<1.6||(!t.kind&&Math.hypot(x-t.x-1.75*Math.sign(30-t.x),y-t.y-1.75*Math.sign(30-t.y))<1.35)));if(a&&!offline.has(keys[a.side]))return toggle(broken,a.id);draw()
+};
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{if(level!==i){level=i;reset()}});
+el('sight').onclick=()=>{showLines=!showLines;update()};
+focusGun.onchange=()=>{hover=null;update()};
+el('copy').onclick=()=>{copied=true;update()};
+el('show').onclick=()=>{show=!show;update()};
+for(const k of keys)el(k).onclick=()=>toggle(offline,k);
+el('doorsToggle').onclick=()=>{
+  if(openedDoors.size===doors.size)openedDoors.clear();
+  else for(const k of doors.keys())openedDoors.add(k);
+  update()
+};
+function reset(){openedDoors.clear();showLines=true;focusGun.value="";removedBags.clear();openings.clear();offline.clear();broken.clear();lost.clear();hover=null;copied=false;show=true;update()}
+el('reset').onclick=reset;
+update()
+</script></html>

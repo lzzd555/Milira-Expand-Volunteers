@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2.InspectRow>Inspect confessionals</Volunteers.Q2.InspectRow>
+  <Volunteers.Q2.InspectRowDesc>Choose someone to find the source of the metallic tapping in the confessional room.</Volunteers.Q2.InspectRowDesc>
+  <Volunteers.Q2.AccessBlocked>The mechanism is out of reach or someone else is inspecting it.</Volunteers.Q2.AccessBlocked>
+  <Volunteers.Q2.PassageFound>Pressing the carved feather lifts the floor of the confessional. A secret passage lies beneath it.</Volunteers.Q2.PassageFound>
+</LanguageData>

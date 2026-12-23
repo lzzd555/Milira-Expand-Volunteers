@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Old self-powered floor lamps. Their glow guides the way even if the generator is destroyed. -->
+  <ThingDef ParentName="AncientSmallWalkableBuildingBase">
+    <defName>Volun_Q2GuideLight</defName>
+    <label>emergency light</label>
+    <description>A faint green light marks a route through the old infirmary.</description>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>0</pathCost>
+    <passability>Standable</passability>
+    <graphicData>
+      <texPath>Things/Building/Ruins/AncientLamp</texPath>
+      <drawSize>(0.65,0.65)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5.5</glowRadius>
+        <glowColor>(44,150,115,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="Volun_Q2ShelterClue" ParentName="AncientSmallWalkableBuildingBase" Abstract="True">
+    <thingClass>MiliraVolunteers.Building_Q2ShelterClue</thingClass>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2ShelterClue">
+    <defName>Volun_Q2CarvedBed</defName>
+    <label>carved bedframe</label>
+    <description>A child scratched a winged figure into the headboard. Underneath, in crooked letters, are the words “Auntie Feather, come back tomorrow.”</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Ruins/AncientBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2ShelterClue">
+    <defName>Volun_Q2ScoreDesk</defName>
+    <label>deacon's desk</label>
+    <description>Someone copied the words of a Milira prayer beneath the notes of a human lullaby. At the corner of the page is a name, Matins.</description>
+    <rotatable>true</rotatable>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Table1x2</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,4)</drawSize>
+      <color>(150,111,83)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2ShelterClue">
+    <defName>Volun_Q2Relay</defName>
+    <label>old relay</label>
+    <description>The gauges have all gone still. A single relay clicks in time with the lights along the northeast passage.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Ruins/AncientGenerator</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+</Defs>

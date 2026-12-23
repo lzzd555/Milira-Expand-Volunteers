@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="Milian_ShieldBase">
+		<defName>Volun_Scrap_RoundShield</defName>
+		<label>scrap round shield</label>
+		<description>A salvaged hatch reinforced with a riveted rim and a steel boss. When raised, it covers a 120° frontal arc. Each melee hit has a 55% chance of a normal block, a 15% chance of a perfect parry and a 30% chance to get through. Ranged hits have a 30% chance of a normal block. A normal block costs 8 stamina. A perfect parry costs no stamina, stuns the enemy attacker for 5 seconds and drains 40% of the opposing physical shield's maximum stamina. A broken shield resets after 12 seconds.</description>
+		<techLevel>Industrial</techLevel>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>Volun/Scrap/Apparel/ScrapRoundShield/ScrapRoundShield</texPath>
+		</graphicData>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>45</costStuffCount>
+		<costList>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MaxHitPoints>110</MaxHitPoints>
+			<Mass>1.8</Mass>
+			<WorkToMake>4200</WorkToMake>
+			<ArmorRating_Sharp>0</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0</ArmorRating_Blunt>
+			<ArmorRating_Heat>0</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+			<Ancot_PhysicalShieldBlockChance_Melee>0.55</Ancot_PhysicalShieldBlockChance_Melee>
+			<Ancot_PhysicalShieldBlockChance_Ranged>0.30</Ancot_PhysicalShieldBlockChance_Ranged>
+			<Ancot_PhysicalShieldMaxStamina>45</Ancot_PhysicalShieldMaxStamina>
+			<Ancot_PhysicalShieldBlockAngle>120</Ancot_PhysicalShieldBlockAngle>
+			<Ancot_PhysicalShieldStaminaRecoverRate>2.4</Ancot_PhysicalShieldStaminaRecoverRate>
+			<Ancot_PhysicalShieldStaminaRecoverRate_Holding>1</Ancot_PhysicalShieldStaminaRecoverRate_Holding>
+			<Ancot_PhysicalShieldBreakStance>1</Ancot_PhysicalShieldBreakStance>
+			<Ancot_PhysicalShieldResetTime>12</Ancot_PhysicalShieldResetTime>
+			<Ancot_PhysicalShieldStuffEffectMultiplier>1</Ancot_PhysicalShieldStuffEffectMultiplier>
+		</statBases>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<researchPrerequisites Inherit="false">
+				<li>Volun_Tech_Scrap3</li>
+			</researchPrerequisites>
+		</recipeMaker>
+		<apparel>
+			<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Arms</li>
+				<li>Hands</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<tags>
+				<li>Volun_Scrap_RoundShield</li>
+				<li>Volun_Scrap_Bodyguard</li>
+			</tags>
+			<renderNodeProperties>
+				<li>
+					<debugLabel>Volun_Scrap_RoundShield</debugLabel>
+					<nodeClass>AncotLibrary.PawnRenderNode_PhysicalShield_Apparel</nodeClass>
+					<workerClass>AncotLibrary.PawnRenderNodeWorker_PhysicalShield_Apparel</workerClass>
+					<baseLayer>-5</baseLayer>
+					<rotDrawMode>Fresh, Rotting</rotDrawMode>
+					<overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+					<parentTagDef>ApparelBody</parentTagDef>
+					<pawnType>Any</pawnType>
+				</li>
+			</renderNodeProperties>
+		</apparel>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_ScrapRoundShield">
+				<gizmoLabel>Volunteers.Scrap.RaiseShield</gizmoLabel>
+				<gizmoDesc>Volunteers.Scrap.RaiseShieldDesc</gizmoDesc>
+				<graphicPath_Holding>Volun/Scrap/Apparel/ScrapRoundShield/ScrapRoundShield_Holding</graphicPath_Holding>
+				<graphicPath_Ready>Volun/Scrap/Apparel/ScrapRoundShield/ScrapRoundShield_Ready</graphicPath_Ready>
+				<graphicPath_Disabled>Volun/Scrap/Apparel/ScrapRoundShield/ScrapRoundShield_Disabled</graphicPath_Disabled>
+				<blocksRangedWeapons>false</blocksRangedWeapons>
+				<size>Small</size>
+				<shieldBarColor>(0.90,0.65,0.22,0.85)</shieldBarColor>
+				<blockCost>8</blockCost>
+				<perfectChance>0.15</perfectChance>
+				<perfectStunTicks>300</perfectStunTicks>
+				<counterFraction>0.40</counterFraction>
+			</li>
+			<li Class="Milira.CompProperties_TargetableMilian">
+				<compClass>Milira.CompTargetable_Milian</compClass>
+				<ignoreQuestLodgerPawns>true</ignoreQuestLodgerPawns>
+				<targetableMilianPawnkinds>
+					<li>Volun_Scrap_Bodyguard</li>
+				</targetableMilianPawnkinds>
+			</li>
+		</comps>
+	</ThingDef>
+</Defs>

@@ -1,0 +1,248 @@
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace MiliraVolunteers;
+
+/// <summary>地表防守与地下救援可并行。完成条件分别持久化，舱本身由原版持有角色。</summary>
+public sealed class QuestPart_VolunQ2 : QuestPartActivable
+{
+    public Site Site;
+    private Q2Surface surface;
+    private int survivors = -1;
+    private bool abandoned;
+    private MapPortal entrance;
+    private Map shelter;
+    private IntVec3 casketCell = IntVec3.Invalid;
+    private Building_CryptosleepCasket casket;
+    private Pawn sister;
+    private bool discovered;
+    private bool readScore;
+    private bool joined;
+    private bool warned;
+
+    public static QuestPart_VolunQ2 For(Map map)
+    {
+        if (map == null) return null;
+        var parent = (map.Parent as PocketMapParent)?.sourceMap ?? map;
+        if (parent.Parent is not Site site) return null;
+        foreach (Quest q in Find.QuestManager.ActiveQuestsListForReading)
+        {
+            if (q?.State != QuestState.Ongoing || q.root != VolunDefOf.Volun_Q2_Ruins) continue;
+            var part = q.GetFirstPartOfType<QuestPart_VolunQ2>();
+            if (part?.Site == site) return part;
+        }
+        return null;
+    }
+
+    public void StartSurface(Map map, IntVec3 origin)
+    {
+        if (surface != null) return;
+        surface = new Q2Surface();
+        surface.Start(map, origin);
+    }
+
+    public void RevealEntrance(MapPortal portal) => entrance = portal;
+
+    public void ReadScore()
+    {
+        if (!joined) readScore = true;
+    }
+
+    public override IEnumerable<GlobalTargetInfo> QuestLookTargets
+    {
+        get
+        {
+            if (Site?.Spawned == true) yield return Site;
+            if (!joined && discovered && casket?.Spawned == true) yield return casket;
+            else if (entrance?.Spawned == true) yield return entrance;
+        }
+    }
+
+    public override string DescriptionPart
+    {
+        get
+        {
+            if (quest?.State == QuestState.EndedFailed) return "Volunteers.Q2.Lost".Translate();
+            string ground = survivors >= 0 ? ResultText() : surface?.Status;
+            string objective = joined ? "Joined" : discovered ? "Open" : shelter != null ? "Explore"
+                : entrance != null ? "Enter" : survivors >= 0 ? "Search" : "Defend";
+            return (ground.NullOrEmpty() ? "" : ground + "\n") + ("Volunteers.Q2." + objective).Translate();
+        }
+    }
+
+    public void PlaceCasket(Map map, IntVec3 cell)
+    {
+        shelter = map;
+        casketCell = cell;
+        InstallSleeper();
+    }
+
+    private void InstallSleeper()
+    {
+        var story = VolunteersStoryComponent.GetOrCreate();
+        sister ??= story?.GetOrCreateNpc(NpcIdentity.SisterTag);
+        if (sister == null || sister.Dead || sister.Destroyed || sister.Spawned || joined) return;
+
+        if (casket?.Spawned != true)
+        {
+            // 原版可建造型，保持无主，使用原版「打开」工作。不生成远古舱的随机内容。
+            var def = DefDatabase<ThingDef>.GetNamed("CryptosleepCasket");
+            casket = (Building_CryptosleepCasket)GenSpawn.Spawn(def, casketCell, shelter, Rot4.North);
+        }
+        if (casket.ContainedThing == sister) return;
+        if (sister.IsWorldPawn()) Find.WorldPawns.RemovePawn(sister);
+        if (sister.ParentHolder == null && !casket.HasAnyContents &&
+            casket.TryAcceptThing(sister, allowSpecialEffects: false) && casket.ContainedThing == sister)
+        {
+            warned = false;
+            return;
+        }
+
+        // 未被容器接管时还给世界层，不能创建第二个剧情角色。
+        story.RegisterStoryNpc(NpcIdentity.SisterTag, sister);
+        if (!warned)
+        {
+            warned = true;
+            Log.Error("[MiliraVolunteers] Q2 could not put the registered sister in her cryptosleep casket.");
+        }
+    }
+
+    public override void QuestPartTick()
+    {
+        var map = Site?.Map;
+        if (map == null || surface == null) return;
+        if (survivors < 0)
+        {
+            surface.Tick(map);
+            if (surface.Cleared) SettleDefense(map);
+        }
+        if (!joined && shelter != null) CheckCasket();
+        if (!joined || survivors < 0) return;
+        var system = VolunteerSystemComponent.GetOrCreate();
+        if (system == null) return;
+        system.MarkQ2Completed();
+        quest.End(QuestEndOutcome.Success);
+    }
+
+    private static bool HasRescuers(Map map)
+    {
+        if (map == null) return false;
+        foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            if (!p.Dead && !p.Downed) return true;
+        return false;
+    }
+
+    private void SettleDefense(Map map)
+    {
+        var system = VolunteerSystemComponent.GetOrCreate();
+        if (system == null) return;
+        // 撤空后仍保留遗址和子图。若余敌被友军自行消灭，不在下次重返时补发守备奖励。
+        abandoned = !HasRescuers(map) && !HasRescuers(shelter);
+        survivors = surface.Survivors;
+        if (!abandoned) system.EarnPoints(Reward(survivors));
+        string text = ResultText();
+        if (entrance == null) text += "\n\n" + "Volunteers.Q2.Search".Translate();
+        Find.LetterStack.ReceiveLetter("Volunteers.Q2.Secured".Translate(), text,
+            LetterDefOf.NeutralEvent, Site, quest: quest);
+    }
+
+    internal static int Reward(int count) => 100 + 50 * count;
+
+    private string ResultText() => abandoned
+        ? "Volunteers.Q2.Abandoned".Translate(survivors.Named("COUNT"))
+        : "Volunteers.Q2.Results".Translate(survivors.Named("COUNT"),
+        (50 * survivors).Named("BONUS"), Reward(survivors).Named("TOTAL"));
+
+    private void CheckCasket()
+    {
+        if (sister == null || sister.Destroyed || sister.Dead)
+        {
+            if (sister != null || VolunteersStoryComponent.GetOrCreate().IsStoryNpcMarkedDead(NpcIdentity.SisterTag))
+            {
+                VolunteersStoryComponent.GetOrCreate().MarkStoryNpcDead(NpcIdentity.SisterTag);
+                Messages.Message("Volunteers.Q2.Lost".Translate(), MessageTypeDefOf.NegativeEvent);
+                quest.End(QuestEndOutcome.Fail);
+            }
+            else if (Find.TickManager.TicksGame % 250 == 0) InstallSleeper();
+            return;
+        }
+        // 正常开舱、弹出和拆毁并非都会发送 openedSignal，统一核对原来的 Pawn。
+        if (sister.Spawned && sister.Map == shelter)
+        {
+            Q1Finale.RecruitToPlayer(sister);
+            joined = true;
+            var story = VolunteersStoryComponent.GetOrCreate();
+            story.SetFlag(Q2Dialogue.Pending, readScore ? 2 : 1);
+            Find.LetterStack.ReceiveLetter("Volunteers.Q2.Welcome".Translate(),
+                "Volunteers.Q2.Joined".Translate(), LetterDefOf.PositiveEvent, sister, quest: quest);
+            return;
+        }
+        if (casket?.Spawned != true || casket.ContainedThing != sister)
+        {
+            if (Find.TickManager.TicksGame % 250 == 0) InstallSleeper();
+            return;
+        }
+        if (discovered || casket.Position.Fogged(shelter)) return;
+        discovered = true;
+        Messages.Message("Volunteers.Q2.Open".Translate(), casket, MessageTypeDefOf.NeutralEvent);
+    }
+
+    public override void Cleanup()
+    {
+        // 旧任务只保留结算数据，避免在销图后的历史记录中继续引用 NPC、建筑和地图。
+        base.Cleanup();
+        Site = null;
+        surface = null;
+        entrance = null;
+        shelter = null;
+        casket = null;
+        sister = null;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref Site, "church");
+        Scribe_Deep.Look(ref surface, "defense");
+        Scribe_Values.Look(ref survivors, "survivors", -1);
+        Scribe_Values.Look(ref abandoned, "abandoned");
+        Scribe_References.Look(ref entrance, "entrance");
+        Scribe_References.Look(ref shelter, "shelter");
+        Scribe_Values.Look(ref casketCell, "casketCell", IntVec3.Invalid);
+        Scribe_References.Look(ref casket, "cryptosleepCasket");
+        Scribe_References.Look(ref sister, "sister");
+        Scribe_Values.Look(ref discovered, "discovered");
+        Scribe_Values.Look(ref readScore, "readScore");
+        Scribe_Values.Look(ref joined, "joined");
+        Scribe_Values.Look(ref warned, "warned");
+    }
+}
+
+internal static class Q2Dialogue
+{
+    internal const string Pending = "Q2_WelcomePending";
+
+    internal static void TryShow()
+    {
+        var story = VolunteersStoryComponent.GetOrCreate();
+        int mode = story?.GetFlag(Pending) ?? 0;
+        if (mode == 0 || Find.WindowStack == null || Find.WindowStack.IsOpen<Dialog_NodeTree>()) return;
+        if (!story.TryGetRegisteredNpc(NpcIdentity.SisterTag, out var sister) || sister.Dead)
+        {
+            story.SetFlag(Pending, 0);
+            return;
+        }
+        if (sister.Downed || !sister.health.capacities.CanBeAwake || sister.InMentalState) return;
+        string text = "Volunteers.Q2.Awake".Translate();
+        if (mode == 2) text += "\n\n" + "Volunteers.Q2.Song".Translate();
+        text += "\n\n" + "Volunteers.Q2.Silence".Translate();
+        var node = new DiaNode(text)
+        {
+            options = { new DiaOption("Volunteers.Q2.Leave".Translate())
+                { resolveTree = true, action = () => story.SetFlag(Pending, 0) } }
+        };
+        Find.WindowStack.Add(new Dialog_NodeTree(node, title: "Volunteers.Q2.Welcome".Translate()));
+    }
+}

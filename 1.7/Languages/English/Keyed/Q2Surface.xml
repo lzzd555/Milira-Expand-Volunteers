@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2Surface.Prepare>Four refugees are taking positions in the nave and west aisle. Two patients remain in the northwest infirmary. Ten Milians will attack from the south in {SECONDS} seconds.</Volunteers.Q2Surface.Prepare>
+  <Volunteers.Q2Surface.Flanks>The southern assault has begun. In {SECONDS} seconds, seven Milians will attack from the east and five from the west. Watch for four knights in the west aisle.</Volunteers.Q2Surface.Flanks>
+  <Volunteers.Q2Surface.Attack>Both flanks are attacking. Repel the remaining Milians from the south, east and west and protect the refugees.</Volunteers.Q2Surface.Attack>
+  <Volunteers.Q2Surface.Remaining>{ENEMIES} Milians still fighting. Refugees alive {ALIVE} / 6.</Volunteers.Q2Surface.Remaining>
+</LanguageData>

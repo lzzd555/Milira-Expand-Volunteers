@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2.InspectRow>检查告解间</Volunteers.Q2.InspectRow>
+  <Volunteers.Q2.InspectRowDesc>派一名队员查找告解间里金属轻响的来源。</Volunteers.Q2.InspectRowDesc>
+  <Volunteers.Q2.AccessBlocked>队员无法靠近机关，或已有其他人正在调查。</Volunteers.Q2.AccessBlocked>
+  <Volunteers.Q2.PassageFound>按下羽毛木雕，告解亭的底板应声翻起。下方有一条秘密通道。</Volunteers.Q2.PassageFound>
+</LanguageData>

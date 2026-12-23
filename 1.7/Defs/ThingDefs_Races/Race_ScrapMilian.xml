@@ -28,6 +28,7 @@
 			</li>
 		</tools>
 		<statBases>
+			<EMPResistance>1.0</EMPResistance>
 			<MeleeDamageFactor>0.8</MeleeDamageFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.35</WorkSpeedGlobal>
 			<WastepacksPerRecharge MayRequire="Ludeon.Rimworld.Biotech">0</WastepacksPerRecharge>
@@ -88,11 +89,11 @@
 		</modExtensions>
 	</ThingDef>
 
-	<!-- ══ 废品 1（Scrap-I）：廉价远程炮灰，带宽 2 ══════════════════════════════════════════ -->
+	<!-- ══ 废品 1（Scrap-I）：廉价远程炮灰，带宽 1 ══════════════════════════════════════════ -->
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_I</defName>
 		<label>Scrap-I</label>
-		<description>An early experimental prototype modeled after the Milian Pawn-I, developed from prior research and driven by a basic transcore. Limited by rough manufacturing and core translation loss, it is fragile and slow-aiming, yet cheap to produce at only 2 bandwidth and compatible with any ranged weapon.</description>
+		<description>An early experimental prototype modeled after the Milian Pawn-I, developed from prior research and driven by a basic transcore. Limited by rough manufacturing and core translation loss, it is fragile and slow-aiming, yet cheap to produce at only 1 bandwidth and compatible with any ranged weapon.</description>
 		<statBases>
 			<MoveSpeed>3.85</MoveSpeed>
 			<MaxHitPoints>220</MaxHitPoints>
@@ -100,10 +101,9 @@
 			<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 			<ArmorRating_Heat>0.60</ArmorRating_Heat>
-			<EMPResistance>0.50</EMPResistance>
 			<AimingDelayFactor>1.10</AimingDelayFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.35</WorkSpeedGlobal>
-			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">1</BandwidthCost>
 		</statBases>
 		<race>
 			<baseHealthScale>0.85</baseHealthScale>
@@ -145,7 +145,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_II</defName>
 		<label>Scrap-II</label>
-		<description>An improved experimental prototype modeled after the Milian Pawn-II, developed from prior research. It omits the hard-to-replicate drone bays in favor of a reinforced frame, trading high-tech bells and whistles for affordable durability at 2 bandwidth, and pairs well with an arc carbine to disrupt Caledo mechanoids.</description>
+		<description>A reinforced prototype based on the Milian Pawn-II. A signal jammer takes the place of its drone bay. Even unarmed, it can stun enemy float units and silence mounted combat drones for 30 seconds. It costs 2 bandwidth and can use any ranged weapon.</description>
 		<statBases>
 			<MoveSpeed>4.10</MoveSpeed>
 			<MaxHitPoints>260</MaxHitPoints>
@@ -153,7 +153,6 @@
 			<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
 			<ArmorRating_Heat>0.85</ArmorRating_Heat>
-			<EMPResistance>0.65</EMPResistance>
 			<AimingDelayFactor>1.00</AimingDelayFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
@@ -162,6 +161,11 @@
 			<baseHealthScale>1.05</baseHealthScale>
 			<renderTree>Volun_ScrapMilian_II</renderTree>
 		</race>
+		<comps>
+			<li>
+				<compClass>MiliraVolunteers.Comp_ScrapSignalJammer</compClass>
+			</li>
+		</comps>
 		<uiIconPath>Volun/Scrap/Icon/ScrapII</uiIconPath>
 	</ThingDef>
 
@@ -193,13 +197,16 @@
 		<weaponTags>
 			<li>Volun_ScrapRanged_II</li>
 		</weaponTags>
+		<abilities>
+			<li>Volun_Ability_SignalDisruption</li>
+		</abilities>
 	</PawnKindDef>
 
 	<!-- ══ 钩索（Grappler）：中阶远程控场，带宽 3，Tech2 ═════════════════════════════════════ -->
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Grappler</defName>
 		<label>Grappler</label>
-		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can fire a fast-cycling tether grapple to yank high-value enemies up to 30 cells away straight into friendly fire.</description>
+		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can pierce and reel in an enemy, rescue an ally, or pull itself to a building up to 30 cells away.</description>
 		<statBases>
 			<MoveSpeed>4.25</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -207,7 +214,6 @@
 			<ArmorRating_Sharp>0.10</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
 			<ArmorRating_Heat>0.90</ArmorRating_Heat>
-			<EMPResistance>0.70</EMPResistance>
 			<AimingDelayFactor>0.95</AimingDelayFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
@@ -256,7 +262,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Netcaster</defName>
 		<label>Netcaster</label>
-		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can fire weighted tether nets that pin enemies across a 7-cell radius at 0% movement for 5 seconds.</description>
+		<description>A mid-tier Hunter-class Scrap Milian. Can wield any ranged weapon, and when armed with a scrap harpoon gun, can fire weighted tether nets. The net caps Moving at 0% for 5 seconds within a 7-cell radius. It can down anyone caught in it, including allies, neutral units and the caster.</description>
 		<statBases>
 			<MoveSpeed>4.20</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -264,7 +270,6 @@
 			<ArmorRating_Sharp>0.10</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
 			<ArmorRating_Heat>0.90</ArmorRating_Heat>
-			<EMPResistance>0.70</EMPResistance>
 			<AimingDelayFactor>0.95</AimingDelayFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
@@ -313,7 +318,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Bodyguard</defName>
 		<label>Bodyguard</label>
-		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Can wield any melee weapon, and when armed with a scrap riot baton, can use Hijack Charge to seize an enemy within 5 cells and bull-rush them 7 cells forward before triggering a point-blank shaped blast.</description>
+		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Can wield any melee weapon, and when armed with a scrap riot baton, can use Hijack Charge to seize an enemy within 5 cells and bull-rush them 7 cells forward before triggering a point-blank shaped blast. Its round shield can block melee and ranged hits. Perfect parries stun the enemy attacker for 5 seconds and drain the opposing shield’s stamina.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>280</MaxHitPoints>
@@ -321,7 +326,6 @@
 			<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 			<ArmorRating_Heat>0.80</ArmorRating_Heat>
-			<EMPResistance>0.70</EMPResistance>
 			<MeleeDamageFactor>1.05</MeleeDamageFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">3</BandwidthCost>
@@ -357,6 +361,7 @@
 		<apparelRequired>
 			<li>Volun_Scrap_GuardArmor</li>
 			<li>Volun_Scrap_GuardHelm</li>
+			<li>Volun_Scrap_RoundShield</li>
 		</apparelRequired>
 		<weaponMoney>9999~9999</weaponMoney>
 		<weaponTags>
@@ -371,7 +376,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Deathstroke</defName>
 		<label>Deathstroke</label>
-		<description>A high-tier shock-melee Scrap Milian driven by a high transcore. Can wield any melee weapon, and when armed with a scrap vibro-blade, can use Cataclysm to leap up to 15 cells onto a target, deal heavy melee damage, and raise a temporary 5-cell ring of rubble walls for 25 seconds.</description>
+		<description>A high-tier shock-melee Scrap Milian driven by a high transcore. Can wield any melee weapon, and when armed with a scrap vibro-blade, can use Cataclysm to leap up to 15 cells onto a target, deal heavy melee damage, and raise a temporary 5-cell ring of rubble walls for 25 seconds. While wearing Deathstroke lamellar armor, its melee cooldown decreases with overall health, reaching 60% of normal at 30% health or less.</description>
 		<statBases>
 			<MoveSpeed>4.55</MoveSpeed>
 			<MaxHitPoints>300</MaxHitPoints>
@@ -379,8 +384,8 @@
 			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.09</ArmorRating_Blunt>
 			<ArmorRating_Heat>1.00</ArmorRating_Heat>
-			<EMPResistance>0.80</EMPResistance>
 			<MeleeDamageFactor>1.20</MeleeDamageFactor>
+			<MeleeCooldownFactor>1</MeleeCooldownFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.50</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>
 		</statBases>
@@ -428,7 +433,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Sapper</defName>
 		<label>Sapper</label>
-		<description>A high-tier demolition Scrap Milian driven by a high transcore. Can wield any ranged weapon, and when armed with a scrap drum launcher, can use Blast Minefield to deploy volatile 30-second minefields up to 35 cells away.</description>
+		<description>A high-tier demolition Scrap Milian driven by a high transcore. Can wield any ranged weapon, and when armed with a scrap drum launcher, can use Blast Minefield to deploy volatile 30-second minefields up to 35 cells away. Wearing scrap EOD flak armor grants immunity to explosive damage.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -436,7 +441,6 @@
 			<ArmorRating_Sharp>0.11</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.11</ArmorRating_Blunt>
 			<ArmorRating_Heat>1.10</ArmorRating_Heat>
-			<EMPResistance>0.80</EMPResistance>
 			<AimingDelayFactor>0.95</AimingDelayFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.50</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>
@@ -445,6 +449,11 @@
 			<baseHealthScale>1.30</baseHealthScale>
 			<renderTree>Volun_ScrapMilian_II</renderTree>
 		</race>
+		<comps>
+			<li>
+				<compClass>MiliraVolunteers.Comp_SapperBlastProtection</compClass>
+			</li>
+		</comps>
 		<uiIconPath>Volun/Scrap/Icon/ScrapSapper</uiIconPath>
 	</ThingDef>
 
@@ -493,7 +502,6 @@
 			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
 			<ArmorRating_Heat>1.00</ArmorRating_Heat>
-			<EMPResistance>0.85</EMPResistance>
 			<MeleeDamageFactor>1.15</MeleeDamageFactor>
 			<WorkSpeedGlobal MayRequire="Ludeon.Rimworld.Biotech">0.45</WorkSpeedGlobal>
 			<BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">5</BandwidthCost>

@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-	<!-- 1. 钩索：30 格内敌人勾拽至身边，冷却快 -->
+	<!-- 废品 II 型机体内置干扰器，无武器或护甲要求。 -->
+	<AbilityDef>
+		<defName>Volun_Ability_SignalDisruption</defName>
+		<label>signal disruption</label>
+		<description>Disrupt enemy drones within 5 cells of the target for 30 seconds. Independent float units are stunned. Mounted combat drones stop firing while their carriers can move and attack normally. Affected drones resist further disruption until 10 seconds after recovery. No equipment required.</description>
+		<iconPath>Milira/UI/EnergyPulseA</iconPath>
+		<cooldownTicksRange>7200</cooldownTicksRange>
+		<hostile>true</hostile>
+		<aiCanUse>true</aiCanUse>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0.5</warmupTime>
+			<range>25</range>
+			<requireLineOfSight>true</requireLineOfSight>
+			<drawAimPie>true</drawAimPie>
+			<targetParams>
+				<canTargetSelf>false</canTargetSelf>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetPawns>true</canTargetPawns>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="MiliraVolunteers.CompProperties_AbilitySignalDisruption">
+				<radius>5</radius>
+				<durationTicks>1800</durationTicks>
+				<immunityTicks>600</immunityTicks>
+			</li>
+		</comps>
+	</AbilityDef>
+
+	<!-- 1. 钩索：刺击并拉回敌人，安全拉回友军，或借建筑牵引自身。 -->
 	<AbilityDef>
 		<defName>Volun_Ability_Grapple</defName>
 		<label>scrap grapple</label>
-		<description>Fire a heavy tethered grappling hook to yank an enemy within 30 cells straight to your side, briefly stunning them on arrival. Requires an equipped scrap harpoon gun.</description>
+		<description>Hook an enemy for 8 stab damage, pull them close and stun them for 1 second. Pull an ally to safety, even if downed, without injury or stun. Target a building to reel yourself rapidly to an open cell beside it without damaging it. Requires a scrap harpoon gun.</description>
 		<iconPath>Volun/Scrap/UI/Ability_Grapple</iconPath>
 		<cooldownTicksRange>480</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -15,13 +48,14 @@
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<warmupTime>0.35</warmupTime>
-			<range>29.9</range>
+			<range>30</range>
 			<requireLineOfSight>true</requireLineOfSight>
 			<drawAimPie>true</drawAimPie>
 			<targetParams>
 				<canTargetSelf>false</canTargetSelf>
 				<canTargetLocations>false</canTargetLocations>
-				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetBuildings>true</canTargetBuildings>
+				<mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
 				<canTargetPawns>true</canTargetPawns>
 			</targetParams>
 		</verbProperties>
@@ -30,18 +64,19 @@
 				<requiredWeapon>Volun_Weapon_ScrapHarpoonGun</requiredWeapon>
 			</li>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunGrapple">
-				<stunTicks>60</stunTicks>
+				<stabDamage>8</stabDamage>
+				<armorPenetration>0.10</armorPenetration>
 			</li>
 		</comps>
 	</AbilityDef>
 
-	<!-- 2. 捕网：掷出范围 7 的网，范围内移动能力 0% 持续 5 秒 -->
+	<!-- 2. 捕网：掷出范围 7 的网，范围内所有单位移动能力 0% 持续 5 秒 -->
 	<AbilityDef>
 		<defName>Volun_Ability_Netcast</defName>
 		<label>tether net</label>
-		<description>Launch a weighted scrap-mesh net onto the target zone, binding all enemies within 7 cells to 0% movement for 5 seconds. Requires an equipped scrap harpoon gun.</description>
+		<description>The net caps Moving at 0% for 5 seconds within a 7-cell radius. It can down anyone caught in it, including allies, neutral units and the caster. Requires an equipped scrap harpoon gun.</description>
 		<iconPath>Volun/Scrap/UI/Ability_Netcast</iconPath>
-		<cooldownTicksRange>900</cooldownTicksRange>
+		<cooldownTicksRange>10800</cooldownTicksRange>
 		<hostile>true</hostile>
 		<aiCanUse>true</aiCanUse>
 		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>

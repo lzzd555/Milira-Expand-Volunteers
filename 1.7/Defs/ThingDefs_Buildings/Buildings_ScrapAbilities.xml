@@ -51,6 +51,23 @@
 		</building>
 	</ThingDef>
 
+	<!-- 勾敌时由原版 PawnFlyer 在落地后施加硬直，飞行时间不占用这 60 tick。 -->
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_GrapplePullFlyer</defName>
+		<pawnFlyer>
+			<stunDurationTicksRange>60</stunDurationTicksRange>
+		</pawnFlyer>
+	</ThingDef>
+
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_GrappleFlyer</defName>
+		<pawnFlyer>
+			<flightDurationMin>0.15</flightDurationMin>
+			<flightSpeed>35</flightSpeed>
+			<heightFactor>0.12</heightFactor>
+		</pawnFlyer>
+	</ThingDef>
+
 	<!-- 保镖劫持冲撞飞行体 -->
 	<ThingDef ParentName="PawnFlyerBase">
 		<defName>Volun_HijackFlyer</defName>

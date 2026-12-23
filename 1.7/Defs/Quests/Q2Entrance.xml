@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MapGeneratorDef>
+    <defName>Volun_Q2Shelter</defName>
+    <label>underground infirmary</label>
+    <isUnderground>true</isUnderground>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>Underground</biome>
+      <temperature>16</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>Volun_Q2Shelter</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>Volun_Q2Shelter</defName>
+    <order>551</order>
+    <genStep Class="MiliraVolunteers.GenStep_Q2Shelter" />
+  </GenStepDef>
+
+  <JobDef>
+    <defName>Volun_Q2InspectRow</defName>
+    <driverClass>MiliraVolunteers.JobDriver_Q2InspectRow</driverClass>
+    <reportString>inspecting the confessionals.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <ThingDef Name="Volun_Q2BoothBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>MiliraVolunteers.Q2Booth</thingClass>
+    <rotatable>false</rotatable>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <size>(1,1)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.85</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <building>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2BoothBase">
+    <defName>Volun_Q2Booth</defName>
+    <label>confessional</label>
+    <description>A narrow wooden confessional. A carved feather decorates the base.</description>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Volun/Q2Entrance/Booth</texPath>
+      <drawSize>(1,2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>115</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <WorkToBuild>900</WorkToBuild>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2BoothBase">
+    <defName>Volun_Q2Hinges</defName>
+    <label>hinged floorboards</label>
+    <description>Iron hinges connect these fragments of timber to an opening in the stone foundation.</description>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Volun/Q2Entrance/Hinges</texPath>
+    </graphicData>
+    <building>
+      <deconstructible>false</deconstructible>
+      <isTargetable>false</isTargetable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2BoothBase">
+    <defName>Volun_Q2Passage</defName>
+    <label>secret passage</label>
+    <description>A concealed passage beneath the eastern confessional. The floor folds shut after each crossing and opens from either side.</description>
+    <thingClass>MiliraVolunteers.Q2Passage</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Volun/Q2Entrance/BoothOpen</texPath>
+      <drawSize>(1,2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+    </graphicData>
+    <building>
+      <deconstructible>false</deconstructible>
+      <isTargetable>false</isTargetable>
+      <isInert>true</isInert>
+    </building>
+    <portal>
+      <pocketMapGenerator>Volun_Q2Shelter</pocketMapGenerator>
+      <pocketMapSize>41</pocketMapSize>
+      <exitDef>Volun_Q2Exit</exitDef>
+    </portal>
+    <inspectorTabs><li>ITab_ContentsMapPortal</li></inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="PocketMapExit">
+    <defName>Volun_Q2Exit</defName>
+    <label>hidden exit</label>
+    <description>A narrow passage leading back to the confessionals on the surface.</description>
+    <thingClass>MiliraVolunteers.Q2ShelterExit</thingClass>
+    <size>(1,1)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Volun/Q2Entrance/Hatch</texPath>
+    </graphicData>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2.NoSite>没有找到可以抵达的教会遗址。下次打开指挥部时会再次尝试。</Volunteers.Q2.NoSite>
+  <Volunteers.Q2.Description>前往天羽教会遗址，保护六名难民。四人会主动迎战，两名伤员留在西北的旧医务室。\n\n抵达后 120 秒，南面 10 台米莉安先行进攻。再过 30 秒，东面 7 台射手和西面 5 台突击部队同时出动，合计战力约 4200。\n\n击退两波敌军可获得 100 点义勇军点数，每名生还者另加 50 点，最多 400 点。倒地仍算生还。</Volunteers.Q2.Description>
+  <Volunteers.Q2.Defend>保护难民，击退两波米莉安。</Volunteers.Q2.Defend>
+  <Volunteers.Q2.Secured>废墟圣歌 · 地表战斗结束</Volunteers.Q2.Secured>
+  <Volunteers.Q2.Results>难民生还 {COUNT}/6。守住遗址 +100，救援 +{BONUS}，共获得 {TOTAL} 点义勇军点数。</Volunteers.Q2.Results>
+  <Volunteers.Q2.Search>交火平息后，教堂东侧传来有规律的金属轻响。派一名队员检查东北告解间里靠墙的告解亭。</Volunteers.Q2.Search>
+  <Volunteers.Q2.Enter>告解亭的底板下藏着一条暗道。派人进去查明声音的来源。</Volunteers.Q2.Enter>
+  <Volunteers.Q2.Explore>沿应急灯探索地下救护所，看看走廊尽头有什么。</Volunteers.Q2.Explore>
+  <Volunteers.Q2.Open>低温休眠舱仍在运转。选中舱体，下达「打开」指令，让队员在舱侧操作。</Volunteers.Q2.Open>
+  <Volunteers.Q2.Welcome>晨祷加入了队伍</Volunteers.Q2.Welcome>
+  <Volunteers.Q2.Joined>薇丝特拉已离开低温休眠舱。请留意低温休眠症和她的精神状态。靠近米莉拉或米莉安时，她可能陷入恐慌。可从西南暗门返回地表。</Volunteers.Q2.Joined>
+  <Volunteers.Q2.Awake>她睁开眼睛，伸手摸了摸身侧，像是在找一只早已不在那里的药箱。\n\n「上面还有人受伤吗？」\n\n「我叫薇丝特拉。这里的人叫我晨祷。」</Volunteers.Q2.Awake>
+  <Volunteers.Q2.Song>看到那张旧谱页，她伸出手指，轻轻打了几下拍子。\n\n「这支曲子……我记得。孩子们睡不着的时候，我就唱这个。」</Volunteers.Q2.Song>
+  <Volunteers.Q2.Silence>听到有人问起教堂，她攥紧了袖口。\n\n「我跟你们走。那天晚上的事……能晚些再问吗？」</Volunteers.Q2.Silence>
+  <Volunteers.Q2.Leave>先休息吧。</Volunteers.Q2.Leave>
+  <Volunteers.Q2.Abandoned>守战结束时，现场已无能行动的救援队员。难民生还 {COUNT}/6，本次未获得义勇军点数。</Volunteers.Q2.Abandoned>
+  <Volunteers.Q2.Lost>休眠舱里的幸存者没能活下来。</Volunteers.Q2.Lost>
+</LanguageData>

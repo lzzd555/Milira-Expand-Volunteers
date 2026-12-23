@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2.NoSite>No reachable church ruins found. Open the headquarters again to retry.</Volunteers.Q2.NoSite>
+  <Volunteers.Q2.Description>Protect six refugees at the ruined Skyfeathered church. Four will fight. Two are bedridden in the old infirmary to the northwest.\n\nThe first 10 Milians advance from the south 120 seconds after arrival. After another 30 seconds, 7 shooters advance from the east and 5 attackers from the west. Total combat power is about 4,200.\n\nDrive off both waves for 100 Volunteer points plus 50 per survivor, up to 400 points. Downed refugees count as survivors.</Volunteers.Q2.Description>
+  <Volunteers.Q2.Defend>Protect the refugees and drive off both waves of Milians.</Volunteers.Q2.Defend>
+  <Volunteers.Q2.Secured>Hymn in the Ruins – Church secured</Volunteers.Q2.Secured>
+  <Volunteers.Q2.Results>Refugees alive: {COUNT}/6. Defense +100, rescue +{BONUS}. You earned {TOTAL} Volunteer points.</Volunteers.Q2.Results>
+  <Volunteers.Q2.Search>As the shooting stops, a metallic click echoes at regular intervals in the east wing. Send someone to inspect the confessionals along the wall in the northeast room.</Volunteers.Q2.Search>
+  <Volunteers.Q2.Enter>A hidden passage runs beneath a confessional. Send someone down to investigate.</Volunteers.Q2.Enter>
+  <Volunteers.Q2.Explore>Follow the emergency lights to the far end of the underground infirmary.</Volunteers.Q2.Explore>
+  <Volunteers.Q2.Open>The cryptosleep casket is running. Select it and designate it to be opened by a colonist.</Volunteers.Q2.Open>
+  <Volunteers.Q2.Welcome>Matins has joined you</Volunteers.Q2.Welcome>
+  <Volunteers.Q2.Joined>Vestra has left the casket. Watch for cryptosleep sickness and panic around Milira or Milians. Return to the surface through the concealed door to the southwest.</Volunteers.Q2.Joined>
+  <Volunteers.Q2.Awake>She opens her eyes and reaches to her side as if searching for a long-lost medicine bag.\n\n“Is anyone hurt up there?”\n\n“My name is Vestra. People here called me Matins.”</Volunteers.Q2.Awake>
+  <Volunteers.Q2.Song>She sees the sheet music and taps out a few beats.\n\n“I remember that tune. I used to sing it when the children couldn’t sleep.”</Volunteers.Q2.Song>
+  <Volunteers.Q2.Silence>At the mention of the church, her hands tighten around her sleeves.\n\n“I’ll come with you. About that night… could we talk about it later?”</Volunteers.Q2.Silence>
+  <Volunteers.Q2.Leave>Rest for now.</Volunteers.Q2.Leave>
+  <Volunteers.Q2.Abandoned>No rescuers could still fight at the site when the attack ended. Refugees alive: {COUNT}/6. No Volunteer points awarded.</Volunteers.Q2.Abandoned>
+  <Volunteers.Q2.Lost>The survivor in the cryptosleep casket did not make it.</Volunteers.Q2.Lost>
+</LanguageData>

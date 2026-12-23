@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Q2Booth.label>告解亭</Volun_Q2Booth.label>
+  <Volun_Q2Booth.description>贴墙而立的木制告解亭。底座上雕着一片羽毛。</Volun_Q2Booth.description>
+  <Volun_Q2Hinges.label>带铰链的残木</Volun_Q2Hinges.label>
+  <Volun_Q2Hinges.description>几块断木仍被铁铰链固定在地基上。下方似乎有个开口。</Volun_Q2Hinges.description>
+  <Volun_Q2Passage.label>秘密通道</Volun_Q2Passage.label>
+  <Volun_Q2Passage.description>藏在最东侧告解亭底座下的通道。有人通过后底板会重新合拢，两侧都能打开。</Volun_Q2Passage.description>
+  <Volun_Q2Exit.label>回程暗门</Volun_Q2Exit.label>
+  <Volun_Q2Exit.description>沿着这条窄道返回地表的告解间。</Volun_Q2Exit.description>
+</LanguageData>

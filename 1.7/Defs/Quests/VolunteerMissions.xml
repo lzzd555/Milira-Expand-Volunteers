@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Radio</defName>
+    <label>Restore contact</label>
+    <kind>Supply</kind>
+    <openingOrder>1</openingOrder>
+    <reward>20</reward>
+    <supplies>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Medicine</defName>
+    <label>Restock the aid station</label>
+    <kind>Supply</kind>
+    <openingOrder>2</openingOrder>
+    <reward>30</reward>
+    <supplies>
+      <MedicineHerbal>60</MedicineHerbal>
+      <MedicineIndustrial>30</MedicineIndustrial>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Meals</defName>
+    <label>Food supplies</label>
+    <kind>Supply</kind>
+    <reward>15</reward>
+    <supplies>
+      <MealSimple>40</MealSimple>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Textiles</defName>
+    <label>Textile supplies</label>
+    <kind>Supply</kind>
+    <reward>15</reward>
+    <supplies>
+      <Cloth>200</Cloth>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Steel</defName>
+    <label>Reinforce the escape route</label>
+    <kind>Supply</kind>
+    <chapter>2</chapter>
+    <reward>30</reward>
+    <supplies>
+      <Steel>400</Steel>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Shelter</defName>
+    <label>Shelter the refugees</label>
+    <kind>Supply</kind>
+    <chapter>2</chapter>
+    <reward>20</reward>
+    <supplies>
+      <Cloth>300</Cloth>
+    </supplies>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Harvest</defName>
+    <label>Bring in the harvest</label>
+    <kind>Dispatch</kind>
+    <openingOrder>3</openingOrder>
+    <skill>Plants</skill>
+    <hours>8</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Shift</defName>
+    <label>Relieve the medics</label>
+    <kind>Dispatch</kind>
+    <openingOrder>4</openingOrder>
+    <skill>Medicine</skill>
+    <hours>12</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Repair</defName>
+    <label>Repair scrap Milians</label>
+    <kind>Dispatch</kind>
+    <skill>Crafting</skill>
+    <hours>10</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Mine</defName>
+    <label>Mine the ore vein</label>
+    <kind>Dispatch</kind>
+    <skill>Mining</skill>
+    <hours>12</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Drill</defName>
+    <label>Train recruits</label>
+    <kind>Dispatch</kind>
+    <skill>Shooting</skill>
+    <hours>8</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Fortify</defName>
+    <label>Maintain the defenses</label>
+    <kind>Dispatch</kind>
+    <skill>Construction</skill>
+    <hours>10</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Research</defName>
+    <label>Review technical documents</label>
+    <kind>Dispatch</kind>
+    <skill>Intellectual</skill>
+    <hours>12</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Tame</defName>
+    <label>Train pack animals</label>
+    <kind>Dispatch</kind>
+    <skill>Animals</skill>
+    <hours>8</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Relay</defName>
+    <label>Repair the relay</label>
+    <kind>Dispatch</kind>
+    <chapter>2</chapter>
+    <skill>Construction</skill>
+    <hours>8</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Families</defName>
+    <label>Reunite families</label>
+    <kind>Dispatch</kind>
+    <chapter>2</chapter>
+    <skill>Social</skill>
+    <hours>12</hours>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Rescue</defName>
+    <label>Leave no one behind</label>
+    <kind>Combat</kind>
+    <chapter>2</chapter>
+    <chapterDebut>true</chapterDebut>
+    <description>Rescue the trapped volunteers.</description>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Manifest</defName>
+    <label>The convoy manifest</label>
+    <kind>Combat</kind>
+    <chapter>2</chapter>
+    <description>Intercept the convoy and recover its manifest.</description>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Transmission</defName>
+    <label>The last transmission</label>
+    <kind>Combat</kind>
+    <chapter>2</chapter>
+    <description>Defend the relay during transmission.</description>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Home</defName>
+    <label>Draw them here</label>
+    <kind>Combat</kind>
+    <chapter>2</chapter>
+    <description>Repel a Milira raid at this base.</description>
+  </MiliraVolunteers.VolunteerMissionDef>
+  <MiliraVolunteers.VolunteerMissionDef>
+    <defName>Volun_Mission_Blackout</defName>
+    <label>Operation Blackout</label>
+    <kind>Combat</kind>
+    <chapter>3</chapter>
+    <chapterDebut>true</chapterDebut>
+    <description>Destroy both power towers.</description>
+  </MiliraVolunteers.VolunteerMissionDef>
+</Defs>

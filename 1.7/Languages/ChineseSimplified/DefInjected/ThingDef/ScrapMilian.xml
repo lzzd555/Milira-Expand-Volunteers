@@ -3,19 +3,19 @@
 
 	<!-- ══ 种族 ══ -->
 	<Volun_Scrap_I.label>废品米莉安 I 型</Volun_Scrap_I.label>
-	<Volun_Scrap_I.description>最初以米莉安士兵 I 为蓝本、结合过往研究成果仿制而成的早期试验型机体，以基础转译核心驱动。受限于工艺与核心转译损耗，机体较为脆弱、瞄准迟缓，但造价低廉且仅占 2 点带宽，可配装任意远程武器。</Volun_Scrap_I.description>
+	<Volun_Scrap_I.description>最初以米莉安士兵 I 为蓝本、结合过往研究成果仿制而成的早期试验型机体，以基础转译核心驱动。受限于工艺与核心转译损耗，机体较为脆弱、瞄准迟缓，但造价低廉且仅占 1 点带宽，可配装任意远程武器。</Volun_Scrap_I.description>
 	<Volun_Scrap_II.label>废品米莉安 II 型</Volun_Scrap_II.label>
-	<Volun_Scrap_II.description>以米莉安士兵 II 为蓝本、结合过往研究成果改良仿制而成的试验型机体。舍弃了难以复现的高科技无人机舱，转而强化基础结构，以 2 点带宽换取低成本的耐用机体，适合搭配弧脉冲卡宾枪干扰卡利多机械体。</Volun_Scrap_II.description>
+	<Volun_Scrap_II.description>以米莉安士兵 II 为蓝本的强化型机体。奥托没能复刻无人机舱，便在原位装上了信号干扰器。即使空手，也能让敌方独立浮游单元眩晕、装备型战斗无人机停火，持续 30 秒。占用 2 点带宽，可配装任意远程武器。</Volun_Scrap_II.description>
 	<Volun_Scrap_Grappler.label>废品米莉安·钩索</Volun_Scrap_Grappler.label>
-	<Volun_Scrap_Grappler.description>中阶猎手废品米莉安，可配装任意远程武器；只有拿起废品猎手钉射枪时，才能施展「钩索勾拽」将 30 格内的敌方目标直接勾拽至身旁并触发短暂硬直。</Volun_Scrap_Grappler.description>
+	<Volun_Scrap_Grappler.description>中阶猎手废品米莉安，可配装任意远程武器；只有拿起废品猎手钉射枪时，才能施展「钩索勾拽」，刺伤并拉回敌人、安全拉回友军，或勾住建筑迅速移动到建筑旁。</Volun_Scrap_Grappler.description>
 	<Volun_Scrap_Netcaster.label>废品米莉安·捕网</Volun_Scrap_Netcaster.label>
-	<Volun_Scrap_Netcaster.description>中阶猎手废品米莉安，可配装任意远程武器；只有拿起废品猎手钉射枪时，才能施展「电磁捕网」向目标区域掷出范围 7 格的加重电磁捕网，使范围内敌人移动能力降至 0% 持续 5 秒。</Volun_Scrap_Netcaster.description>
+	<Volun_Scrap_Netcaster.description>中阶猎手废品米莉安，可配装任意远程武器；只有拿起废品猎手钉射枪时，才能施展「电磁捕网」向目标区域掷出加重电磁捕网。半径 7 格内所有单位的移动能力降至 0%，持续 5 秒。友军、中立单位和施法者也会中网，可能因此倒地。</Volun_Scrap_Netcaster.description>
 	<Volun_Scrap_Bodyguard.label>废品米莉安·保镖</Volun_Scrap_Bodyguard.label>
-	<Volun_Scrap_Bodyguard.description>按劣化版骑士 II 构型拼装的中阶近战废品护卫，可配装任意近战武器；只有拿起废品重型镇暴棍时，才能施展「劫持冲撞」，擒住 5 格内一名敌人携带突进 7 格并在终点触发定向爆破。</Volun_Scrap_Bodyguard.description>
+	<Volun_Scrap_Bodyguard.description>按劣化版骑士 II 构型拼装的中阶近战废品护卫，可配装任意近战武器；只有拿起废品重型镇暴棍时，才能施展「劫持冲撞」，擒住 5 格内一名敌人携带突进 7 格并在终点触发定向爆破。可另配护卫圆盾，格挡近战和远程攻击，完美格挡会使敌人眩晕 5 秒，并削减对方盾牌的架势值。</Volun_Scrap_Bodyguard.description>
 	<Volun_Scrap_Deathstroke.label>废品米莉安·死侍</Volun_Scrap_Deathstroke.label>
-	<Volun_Scrap_Deathstroke.description>以高级转译核心驱动的高阶近战废品米莉安，可配装任意近战武器；只有拿起废品高频残刃时，才能施展「天崩地裂」跃击 15 格内目标并升起半径 5 格的震荡环形石壁（持续 25 秒）。</Volun_Scrap_Deathstroke.description>
+	<Volun_Scrap_Deathstroke.description>以高级转译核心驱动的高阶近战废品米莉安，可配装任意近战武器；只有拿起废品高频残刃时，才能施展「天崩地裂」跃击 15 格内目标并升起半径 5 格的震荡环形石壁（持续 25 秒）。穿戴死侍叠片甲时，整体血量越低，近战攻击冷却越短。血量降至 30% 及以下时，冷却缩短至原来的 60%。</Volun_Scrap_Deathstroke.description>
 	<Volun_Scrap_Sapper.label>废品米莉安·爆破手</Volun_Scrap_Sapper.label>
-	<Volun_Scrap_Sapper.description>以高级转译核心驱动的高阶爆破型废品米莉安，可配装任意远程武器；只有拿起废品转轮榴弹枪时，才能施展「爆破雷区」在 35 格内布设只对敌触发的临时地雷集群（持续 30 秒）。</Volun_Scrap_Sapper.description>
+	<Volun_Scrap_Sapper.description>以高级转译核心驱动的高阶爆破型废品米莉安，可配装任意远程武器；只有拿起废品转轮榴弹枪时，才能施展「爆破雷区」在 35 格内布设只对敌触发的临时地雷集群（持续 30 秒）。穿戴工兵防爆甲时免疫爆炸伤害。</Volun_Scrap_Sapper.description>
 	<Volun_Scrap_Cuirassier.label>废品米莉安·甲胄骑兵</Volun_Scrap_Cuirassier.label>
 	<Volun_Scrap_Cuirassier.description>高阶近战废品米莉安，可配装任意近战武器。穿戴废品骑兵冲锋甲后才可激活移动蓄能（5 秒满 100%，最高 +5.0 移速）；在拥有动能期间只有装备废品冲锋骑枪才能对前方 135° 敌人造成直接冲撞伤害与击退，满动能且持枪时还可主动发起「动能冲锋」。</Volun_Scrap_Cuirassier.description>
 
@@ -62,17 +62,19 @@
 	<Volun_Scrap_HunterArmor.label>废品猎手挂载甲</Volun_Scrap_HunterArmor.label>
 	<Volun_Scrap_HunterArmor.description>附带斜跨绑带与战术挂袋的轻量回收胸甲，在提供基础防护的同时保持猎手单位的机动性。</Volun_Scrap_HunterArmor.description>
 	<Volun_Scrap_HunterVisor.label>废品测距护目镜</Volun_Scrap_HunterVisor.label>
-	<Volun_Scrap_HunterVisor.description>装配不对称激光测距模块的拼装战术护目镜，提升钩索与捕网在中远距离上的索敌精度。</Volun_Scrap_HunterVisor.description>
+	<Volun_Scrap_HunterVisor.description>装有激光测距模块的拼装战术护目镜。钩索和捕网佩戴后，射击精准 +2，远程武器射程提升至原来的 1.2 倍。技能施放距离不变。</Volun_Scrap_HunterVisor.description>
+	<Volun_Scrap_RoundShield.label>废品护卫圆盾</Volun_Scrap_RoundShield.label>
+	<Volun_Scrap_RoundShield.description>用回收舱盖加装铆接包边和钢制盾脐制成的保镖专用圆盾。举盾防御正面 120° 内的攻击。近战命中时有 55% 概率普通格挡、15% 概率完美格挡、30% 概率未挡住。远程命中时有 30% 概率普通格挡。普通格挡消耗 8 点架势，完美格挡不消耗自身架势，使攻击者眩晕 5 秒。若对方持有实体盾，还会削减其最大架势值的 40%。破盾后 12 秒恢复。</Volun_Scrap_RoundShield.description>
 	<Volun_Scrap_GuardArmor.label>废品护卫重板甲</Volun_Scrap_GuardArmor.label>
 	<Volun_Scrap_GuardArmor.description>用回收舱门锻打成的弧形护肩和贴身胸甲。胸前斜铆着一条加强板，腰带顺着机体收窄，两侧各挂一片短护髋。</Volun_Scrap_GuardArmor.description>
 	<Volun_Scrap_GuardHelm.label>废品护卫钢盔</Volun_Scrap_GuardHelm.label>
 	<Volun_Scrap_GuardHelm.description>用回收钢板冲压成的简易战地钢盔。盔檐短而微翘，给护卫留出开阔的视野。</Volun_Scrap_GuardHelm.description>
 	<Volun_Scrap_DeathstrokeArmor.label>废品死侍叠片甲</Volun_Scrap_DeathstrokeArmor.label>
-	<Volun_Scrap_DeathstrokeArmor.description>用回收钢板裁成的灰白甲片，层层铆在肩头和髋侧。编织腰绳束住短裙甲，方便死侍屈膝起跳。胸前黄铜圆扣下的黄色折纹是死侍的标记。</Volun_Scrap_DeathstrokeArmor.description>
+	<Volun_Scrap_DeathstrokeArmor.description>用回收钢板裁成的灰白甲片，层层铆在肩头和髋侧。编织腰绳束住短裙甲，方便死侍屈膝起跳。胸前黄铜圆扣下的黄色折纹是死侍的标记。死侍穿戴后，整体血量越低，近战攻击冷却越短。血量降至 30% 及以下时，冷却缩短至原来的 60%。</Volun_Scrap_DeathstrokeArmor.description>
 	<Volun_Scrap_DeathstrokeHelm.label>废品死侍弦月盔</Volun_Scrap_DeathstrokeHelm.label>
 	<Volun_Scrap_DeathstrokeHelm.description>从磨损的黄铜轴瓦上截下一弯月牙，铆在灰白钢盔的前额。开槽面甲遮住下颌，短护片层层相叠，贴合后颈。</Volun_Scrap_DeathstrokeHelm.description>
 	<Volun_Scrap_SapperArmor.label>废品工兵防爆甲</Volun_Scrap_SapperArmor.label>
-	<Volun_Scrap_SapperArmor.description>配有高领防爆护板、黄黑警戒涂装与缓冲腹部挂袋的工兵重甲，为爆破手在近距离布雷与交火中提供可靠的防爆与防热保护。</Volun_Scrap_SapperArmor.description>
+	<Volun_Scrap_SapperArmor.description>配有高领防爆护板、黄黑警戒涂装与缓冲腹部挂袋的工兵重甲，能抵御高温。爆破手穿戴后免疫爆炸伤害。</Volun_Scrap_SapperArmor.description>
 	<Volun_Scrap_SapperHelm.label>废品防爆护目镜</Volun_Scrap_SapperHelm.label>
 	<Volun_Scrap_SapperHelm.description>贴合面部的排爆护目镜，配有加厚琥珀色聚碳酸酯镜片、黄黑警戒标记和可调后束带。</Volun_Scrap_SapperHelm.description>
 	<Volun_Scrap_CuirassierArmor.label>废品骑兵冲锋甲</Volun_Scrap_CuirassierArmor.label>

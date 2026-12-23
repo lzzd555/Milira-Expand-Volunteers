@@ -12,7 +12,7 @@ namespace MiliraVolunteers;
 /// Q1 遇袭营地内容生成（PLAN §2.1 + 用户定制：PrefabDef 固定布局）：
 /// 放置 Volun_RaidCamp 预制阵地（沙袋弧形防线+战斗痕迹）→ 薇拉+奥托落图（规范4）+ 武装
 /// → 阵亡者尸体（叙事：缺口处两名义勇军士兵）→ 米莉拉 Combat 组从北面缺口外涌入围攻。
-/// 进图即临时入队（用户定制）：灰雀/扳手（含废品护卫）生成后立刻转玩家派系，玩家直接指挥。
+/// 进图即临时入队。灰雀首次入场时负伤倒地，扳手与护卫可直接指挥。
 /// 幂等：战斗已结束只放空营地；二人已随玩家（战斗中离图再进）不重复定点重生。
 /// </summary>
 public class GenStep_VolunRaidSite : GenStep
@@ -50,7 +50,7 @@ public class GenStep_VolunRaidSite : GenStep
             anchor = map.Center;
         }
 
-        // 战斗已胜利（含图重建场景）→ 只留空营地
+        // 清场或撤离已结算，重建地图时只留空营地。
         if (story.GetFlag(StoryFlags.Q1Stage) >= 3)
         {
             return;
@@ -63,7 +63,7 @@ public class GenStep_VolunRaidSite : GenStep
             Log.Error("[MiliraVolunteers] Q1 story npcs unavailable — raid site generated empty");
             return;
         }
-        // 双亡 → 不生成战斗
+        // 不对已死亡的剧情人物重复生成战斗。
         if (gunner.Dead || researcher.Dead)
         {
             return;
@@ -79,13 +79,26 @@ public class GenStep_VolunRaidSite : GenStep
         {
             SpawnStoryNpc(map, researcher, LocalToWorld(anchor, ResearcherSpot));
         }
-        GiveBattleLoadout(gunner, researcher);
+        bool firstRescue = story.GetFlag(StoryFlags.Q1Stage) == 1;
+        if (firstRescue)
+        {
+            Equip(gunner, "Gun_BoltActionRifle");
+            Equip(researcher, "Gun_Revolver");
+        }
         SpawnFallenSoldiers(map, anchor);
-        SpawnOttoScrapUnit(map, anchor, researcher);
+        if (researcher.MapHeld == map)
+        {
+            SpawnOttoScrapUnit(map, anchor, researcher);
+        }
 
         // 临时入队（用户定制）：进图即可指挥。RecruitToPlayer 幂等，奥托的废品护卫随行转派系
         Q1Finale.RecruitToPlayer(gunner);
         Q1Finale.RecruitToPlayer(researcher);
+        if (firstRescue && gunner.MapHeld == map)
+        {
+            WoundGunner(gunner);
+        }
+        story.SetFlag(StoryFlags.Q1Stage, 2);
         Messages.Message("Volunteers.Q1.TempRecruited".Translate(), MessageTypeDefOf.PositiveEvent, false);
 
         Faction milira = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction"));
@@ -118,8 +131,6 @@ public class GenStep_VolunRaidSite : GenStep
             staging,
             AssaultDelayTicks);
         LordMaker.MakeNewLord(milira, lordJob, map, enemies);
-
-        story.SetFlag(StoryFlags.Q1Stage, 2);
     }
 
     /// <summary>按固定编队生成 Q1 围攻米莉安（1 百夫长 + 3 士兵 I + 2 士兵 II）。</summary>
@@ -249,11 +260,55 @@ public class GenStep_VolunRaidSite : GenStep
         GenSpawn.Spawn(pawn, cell, map);
     }
 
-    /// <summary>战斗装束：薇拉栓动步枪、奥托左轮（"扳手"的贴身武器）——P4.2 入队后保留。</summary>
-    private static void GiveBattleLoadout(Pawn gunner, Pawn researcher)
+    /// <summary>双腿受伤，再叠加疼痛与失血造成的意识下降。由原版移动能力判定倒地。</summary>
+    private static void WoundGunner(Pawn gunner)
     {
-        Equip(gunner, "Gun_BoltActionRifle");
-        Equip(researcher, "Gun_Revolver");
+        var health = gunner.health;
+        var parts = health.hediffSet;
+        var legs = parts.GetNotMissingParts()
+            .Where(p => p.def == BodyPartDefOf.Leg && !parts.PartOrAnyAncestorHasDirectlyAddedParts(p))
+            .OrderByDescending(p => parts.GetPartHealth(p))
+            .Take(2).ToList();
+        var bruise = DefDatabase<HediffDef>.GetNamed("Bruise");
+
+        // 原版人腿 30 HP，保留各 9 HP。仅一处割伤流血，其余为自然愈合的挫伤。
+        for (int i = 0; i < legs.Count; i++)
+        {
+            BodyPartRecord leg = legs[i];
+            float targetHp = Mathf.Max(1f, Mathf.Round(leg.def.GetMaxHealth(gunner) * 0.30f));
+            if (i == 0)
+            {
+                AddInjury(HediffDefOf.Cut, leg, Mathf.Min(8f, parts.GetPartHealth(leg) - targetHp));
+            }
+            AddInjury(bruise, leg, parts.GetPartHealth(leg) - targetHp);
+        }
+
+        // 32% 失血使意识降低 20 个百分点。正常人形约为意识 61%、移动 14%。
+        const float initialBloodLoss = 0.32f;
+        float loss = parts.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f;
+        if (loss < initialBloodLoss)
+        {
+            HealthUtility.AdjustSeverity(gunner, HediffDefOf.BloodLoss, initialBloodLoss - loss);
+        }
+
+        if (!gunner.Downed || !health.capacities.CanBeAwake || health.InPainShock
+            || health.capacities.CapableOf(PawnCapacityDefOf.Moving) || parts.BleedRateTotal <= 0f)
+        {
+            Log.Warning($"[MiliraVolunteers] Unexpected Q1 injury state: downed={gunner.Downed}, "
+                + $"consciousness={health.capacities.GetLevel(PawnCapacityDefOf.Consciousness)}, "
+                + $"moving={health.capacities.GetLevel(PawnCapacityDefOf.Moving)}, bleed={parts.BleedRateTotal}");
+        }
+
+        void AddInjury(HediffDef def, BodyPartRecord leg, float severity)
+        {
+            if (severity <= 0f) return;
+            Hediff wound = HediffMaker.MakeHediff(def, gunner, leg);
+            wound.Severity = severity;
+            if (!health.WouldDieAfterAddingHediff(wound))
+            {
+                health.AddHediff(wound);
+            }
+        }
     }
 
     private static void Equip(Pawn pawn, string thingDefName)

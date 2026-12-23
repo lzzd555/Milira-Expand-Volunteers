@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="Volun_HumanBase">
+    <defName>Volun_Q2Refugee</defName>
+    <label>church refugee</label>
+    <defaultFactionDef>Volun_Faction</defaultFactionDef>
+    <combatPower>45</combatPower>
+    <isFighter>true</isFighter>
+    <forceNormalGearQuality>true</forceNormalGearQuality>
+    <apparelTags Inherit="False">
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <apparelMoney>200~400</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <overrideDeathOnDownedChance>0</overrideDeathOnDownedChance>
+  </PawnKindDef>
+
+  <!-- 先穿过各自的外围缺口，途中可以接战。到位或通道被封后改用原版总攻。 -->
+  <DutyDef>
+    <defName>Volun_Q2Advance</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Abilities_Aggressive</treeDef>
+        </li>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>32</targetAcquireRadius>
+          <targetKeepRadius>36</targetKeepRadius>
+          <needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+        </li>
+        <li Class="JobGiver_GotoTravelDestination">
+          <locomotionUrgency>Jog</locomotionUrgency>
+          <maxDanger>Deadly</maxDanger>
+          <exactCell>true</exactCell>
+          <jobMaxDuration>180</jobMaxDuration>
+        </li>
+        <li Class="JobGiver_AIGotoNearestHostile" />
+        <li Class="JobGiver_AISapper" />
+        <li Class="JobGiver_Idle" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

@@ -269,7 +269,7 @@
 	<ThingDef ParentName="Milian_OverheadBase">
 		<defName>Volun_Scrap_HunterVisor</defName>
 		<label>scrap rangefinder visor</label>
-		<description>Asymmetric dual-optic salvage goggles wired with an improvised rangefinder laser. Sharpens medium-to-long-range target lock for Grappler and Netcaster units.</description>
+		<description>These salvaged optics give Grapplers and Netcasters +2 shooting accuracy and extend their ranged weapon's reach by 20%. Ability ranges are unchanged.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Apparel/ScrapHunterVisor/ScrapHunterVisor</texPath>
@@ -464,7 +464,7 @@
 	<ThingDef ParentName="Milian_MiddleBase">
 		<defName>Volun_Scrap_DeathstrokeArmor</defName>
 		<label>Deathstroke lamellar armor</label>
-		<description>Grey-white plates cut from salvaged steel overlap at the shoulders and hips. A braided cord holds the short tassets close to the waist, leaving the legs free for a leap. A brass disc sits above the yellow chevron of the Deathstroke.</description>
+		<description>Grey-white plates cut from salvaged steel overlap at the shoulders and hips. A braided cord holds the short tassets close to the waist, leaving the legs free for a leap. A brass disc sits above the yellow chevron of the Deathstroke. The lower the wearer’s overall health, the shorter its melee cooldown. At 30% health or less, the cooldown is 60% of normal.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Apparel/ScrapDeathstrokeArmor/ScrapDeathstrokeArmor</texPath>
@@ -599,7 +599,7 @@
 	<ThingDef ParentName="Milian_MiddleBase">
 		<defName>Volun_Scrap_SapperArmor</defName>
 		<label>scrap EOD flak armor</label>
-		<description>High-collared blast armor painted with hazard stripes and fitted with padded belly mine pouches. Built to keep Sapper Milians intact around live explosives and intense heat.</description>
+		<description>High-collared blast armor painted with hazard stripes and fitted with padded belly mine pouches. Protects the Sapper from heat and makes it immune to explosive damage.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Apparel/ScrapSapperArmor/ScrapSapperArmor</texPath>

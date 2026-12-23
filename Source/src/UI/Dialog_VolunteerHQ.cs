@@ -107,6 +107,8 @@ public class Dialog_VolunteerHQ : Window
     {
         base.PreOpen();
         cachedGeneralName = ResolveGeneralName();
+        var system = VolunteerSystemComponent.GetOrCreate();
+        system?.MissionPool.Open(Find.TickManager.TicksGame, system.MissionChapter);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -226,8 +228,8 @@ public class Dialog_VolunteerHQ : Window
         // 区块 2：义勇军点数与档位
         DrawSidebarHeader(inner.x, ref y, inner.width, "Volunteers.HQ.Panel.Resources".Translate());
 
-        int currentPts = system?.points ?? 0;
-        int totalPts = system?.totalPointsEarned ?? 0;
+        int currentPts = system?.Points ?? 0;
+        int totalPts = system?.TotalPointsEarned ?? 0;
         int tier = system?.GeneralAbilityTier ?? 0;
 
         Rect ptsBox = new Rect(inner.x, y, inner.width, 54f);
@@ -291,7 +293,7 @@ public class Dialog_VolunteerHQ : Window
             new Rect(inner.x, y, inner.width, 20f),
             VolunUI.TextSecondary,
             "Volunteers.HQ.Overview.Missions".Translate(),
-            "0",
+            (system?.MissionPool.PlayableCount ?? 0).ToString(),
             VolunUI.TextPrimary);
         y += 22f;
 
@@ -421,55 +423,128 @@ public class Dialog_VolunteerHQ : Window
         }
     }
 
-    private static float DrawMissions(float width, VolunteerSystemComponent system)
+    private float DrawMissions(float width, VolunteerSystemComponent system)
     {
+        if (system == null) return 0f;
+        var pool = system.MissionPool;
+        int now = Find.TickManager.TicksGame;
+        bool valid = QuestPart_VolunSupply.ValidHQ(hqBuilding);
         float y = 4f;
-
-        string placeholder = "Volunteers.HQ.Missions.Placeholder".Translate();
-        Text.Font = GameFont.Small;
-        float textH = Text.CalcHeight(placeholder, width - 32f);
-        float cardH = Mathf.Max(82f, 44f + textH);
-        Rect cardRect = new Rect(0f, y, width, cardH);
-
-        VolunUI.DrawPanel(cardRect, VolunUI.CardBg, VolunUI.BorderMuted, 1);
-        Widgets.DrawBoxSolid(new Rect(cardRect.x + 1f, cardRect.y + 1f, 4f, cardRect.height - 2f), VolunUI.AccentCyan);
-
-        Rect inner = new Rect(cardRect.x + 16f, cardRect.y + 10f, cardRect.width - 28f, cardRect.height - 20f);
         Text.Anchor = TextAnchor.UpperLeft;
-        GUI.color = VolunUI.TextPrimary;
-        Widgets.Label(new Rect(inner.x, inner.y, inner.width - 110f, 24f), "Volunteers.HQ.Missions.Header".Translate());
-
-        VolunUI.DrawBadge(
-            new Rect(inner.xMax - 96f, inner.y, 96f, 22f),
-            "Volunteers.HQ.Badge.ComingSoon".Translate(),
-            VolunUI.ViewportBg,
-            VolunUI.BorderMuted,
-            VolunUI.TextSecondary);
-
-        GUI.color = VolunUI.TextSecondary;
-        Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, textH + 4f), placeholder);
-        y += cardH + 12f;
-
-        // 空状态行动池框
-        Rect poolRect = new Rect(0f, y, width, 96f);
-        VolunUI.DrawPanel(poolRect, VolunUI.CardBgMuted, VolunUI.BorderMuted, 1);
-        Text.Anchor = TextAnchor.MiddleCenter;
-        GUI.color = VolunUI.TextSecondary;
-        Widgets.Label(new Rect(poolRect.x + 16f, poolRect.y + 18f, poolRect.width - 32f, 26f), "Volunteers.HQ.Missions.EmptyNotice".Translate());
         Text.Font = GameFont.Tiny;
-        GUI.color = VolunUI.TextMuted;
-        Widgets.Label(new Rect(poolRect.x + 16f, poolRect.y + 48f, poolRect.width - 32f, 22f), "Volunteers.HQ.Missions.PoolState".Translate(0.Named("COUNT")));
-        y += 108f;
+        GUI.color = VolunUI.TextSecondary;
+        string info = "Volunteers.Mission.Guide".Translate();
+        float infoHeight = Text.CalcHeight(info, width);
+        Widgets.Label(new Rect(0, y, width, infoHeight + 2f), info);
+        y += infoHeight + 10f;
 
-        Text.Anchor = TextAnchor.UpperLeft;
+        if (pool.NextRefill > now)
+            DrawNote("Volunteers.Mission.Refill".Translate(TimeLeft(pool.NextRefill, now).Named("TIME")));
+        if (pool.SupplyReadyAt(false) > now)
+            DrawNote("Volunteers.Mission.Small".Translate(TimeLeft(pool.SupplyReadyAt(false), now).Named("TIME")));
+        if (pool.SupplyReadyAt(true) > now)
+            DrawNote("Volunteers.Mission.Large".Translate(TimeLeft(pool.SupplyReadyAt(true), now).Named("TIME")));
+
+        // 优先展示物资。点击接取会弹出确认框，确认时重新核验任务和地图。
+        for (int pass = 0; pass < 2; pass++)
+        {
+            foreach (var offer in pool.Offers)
+            {
+                var def = offer.mission;
+                if (def.Playable != (pass == 0)) continue;
+                var accent = def.Playable ? VolunUI.AccentGreen : VolunUI.TextMuted;
+                string requirements = def.Requirements();
+                float innerWidth = width - 30f;
+                Text.Font = GameFont.Small;
+                float detailsHeight = Text.CalcHeight(requirements, innerWidth - 116f);
+                float titleHeight = Text.CalcHeight(def.LabelCap, innerWidth - 204f);
+                float height = Mathf.Max(86f, titleHeight + detailsHeight + 36f);
+                Rect card = new Rect(0f, y, width, height);
+                VolunUI.DrawPanel(card, def.Playable ? VolunUI.CardBg : VolunUI.CardBgMuted, VolunUI.BorderMuted);
+                Widgets.DrawBoxSolid(new Rect(1f, y + 1f, 3f, height - 2f), accent);
+                VolunUI.DrawBadge(new Rect(13f, y + 10f, 74f, 22f),
+                    ("Volunteers.Mission." + def.kind).Translate(), VolunUI.ViewportBg, accent, accent);
+                GUI.color = def.Playable ? VolunUI.TextPrimary : VolunUI.TextSecondary;
+                Widgets.Label(new Rect(96f, y + 9f, innerWidth - 204f, titleHeight + 2f), def.LabelCap);
+                float detailY = y + 14f + titleHeight;
+                GUI.color = VolunUI.TextSecondary;
+                Widgets.Label(new Rect(14f, detailY, innerWidth - 116f, detailsHeight + 2f), requirements);
+                Text.Font = GameFont.Tiny;
+                GUI.color = offer.expiresAt - now <= 15000 ? VolunUI.AccentWarn : VolunUI.TextMuted;
+                Widgets.Label(new Rect(14f, y + height - 22f, innerWidth - 110f, 20f),
+                    "Volunteers.Mission.Left".Translate(TimeLeft(offer.expiresAt, now).Named("TIME")));
+
+                if (def.Playable)
+                {
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    GUI.color = VolunUI.AccentGold;
+                    Text.Font = GameFont.Small;
+                    Widgets.Label(new Rect(width - 117f, y + 6f, 104f, 24f),
+                        "Volunteers.Mission.Reward".Translate(def.reward.Named("POINTS")));
+                    if (VolunUI.DrawActionButton(new Rect(width - 117f, y + height - 45f, 104f, 32f),
+                        "Volunteers.Mission.Accept".Translate(), VolunUI.ViewportBg, VolunUI.HeaderBg,
+                        accent, accent, valid && offer.expiresAt > now, "Volunteers.Supply.Unavailable".Translate()))
+                    {
+                        ConfirmSupply(system, offer);
+                    }
+                }
+                else
+                {
+                    VolunUI.DrawBadge(new Rect(width - 117f, y + (height - 24f) / 2f, 104f, 24f),
+                        "Volunteers.HQ.Badge.ComingSoon".Translate(), VolunUI.ViewportBg, VolunUI.BorderMuted, accent);
+                }
+                Text.Anchor = TextAnchor.UpperLeft;
+                y += height + 7f;
+            }
+        }
+
+        Text.Font = GameFont.Tiny;
+        GUI.color = VolunUI.TextSecondary;
+        if (pool.Offers.Count == 0)
+            DrawNote("Volunteers.HQ.Missions.EmptyNotice".Translate());
+        DrawNote("Volunteers.HQ.Missions.Milestones".Translate(
+            VolunteerSystemComponent.Tier1Points.Named("RUINS"),
+            VolunteerSystemComponent.Tier2Points.Named("FORTRESS")));
         GUI.color = Color.white;
         return y;
+
+        void DrawNote(string text)
+        {
+            float h = Text.CalcHeight(text, width);
+            Widgets.Label(new Rect(0f, y, width, h + 2f), text);
+            y += h + 6f;
+        }
+    }
+
+    private static string TimeLeft(int end, int now) =>
+        Mathf.Max(0, end - now).ToStringTicksToPeriod(allowSeconds: true, shortForm: true, canUseDecimals: true);
+
+    private void ConfirmSupply(VolunteerSystemComponent system, VolunteerOffer offer)
+    {
+        var map = hqBuilding.Map;
+        var options = offer.mission.supplies.ConvertAll(option =>
+            "Volunteers.Supply.Preview".Translate(VolunteerMissionDef.OptionLabel(option).Named("GOODS"),
+                VolunteerStock.Count(map, option.thingDef).Named("HAVE")).ToString());
+        string text = "Volunteers.Supply.Confirm".Translate(offer.mission.LabelCap.Named("NAME"),
+            map.Parent.LabelCap.Named("BASE"), string.Join("\n", options).Named("GOODS"),
+            offer.mission.reward.Named("POINTS"));
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () =>
+        {
+            if (hqBuilding.Map != map || !system.MissionPool.TryAccept(offer, hqBuilding, Find.TickManager.TicksGame))
+            {
+                Messages.Message("Volunteers.Supply.Unavailable".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Messages.Message("Volunteers.Supply.Accepted".Translate(offer.mission.LabelCap.Named("NAME")),
+                hqBuilding, MessageTypeDefOf.PositiveEvent, false);
+            scrollPosition = Vector2.zero;
+        }));
     }
 
     private static float DrawRecruit(float width, VolunteerSystemComponent system)
     {
         float y = 4f;
-        int totalPts = system?.totalPointsEarned ?? 0;
+        int totalPts = system?.TotalPointsEarned ?? 0;
 
         // 卡片 1：义勇军士兵招募
         string recruitDesc = "Volunteers.HQ.Recruit.Placeholder".Translate();
@@ -496,7 +571,7 @@ public class Dialog_VolunteerHQ : Window
         Widgets.Label(new Rect(rInner.x, rInner.y + 28f, rInner.width, recruitTextH + 4f), recruitDesc);
         y += recruitCardH + 12f;
 
-        // 卡片 2：流放米莉拉联络（含 Q4 里程碑进度条）
+        // 卡片 2：流放米莉拉联络（含 Q3 里程碑进度条）
         string exiledDesc = "Volunteers.HQ.Recruit.ExiledState".Translate(totalPts.Named("TOTAL"));
         float exiledTextH = Text.CalcHeight(exiledDesc, width - 32f);
         float exiledCardH = Mathf.Max(114f, 76f + exiledTextH);
@@ -577,7 +652,7 @@ public class Dialog_VolunteerHQ : Window
     private static float DrawTech(float width, VolunteerSystemComponent system)
     {
         float y = 4f;
-        int currentPoints = system?.points ?? 0;
+        int currentPoints = system?.Points ?? 0;
 
         for (int i = 0; i < BlueprintCatalog.Length; i++)
         {
@@ -689,10 +764,9 @@ public class Dialog_VolunteerHQ : Window
                          new Color(1f, 0.95f, 0.80f, 1f),
                          active: true))
             {
-                if (system != null && project != null)
+                if (system != null && project != null && system.TrySpendPoints(entry.Cost))
                 {
-                    system.points -= entry.Cost;
-                    currentPoints = system.points;
+                    currentPoints = system.Points;
                     // 买蓝图 = 直接完成该研究（Scrap 系为天文成本，研究桌不可达，唯一完成途径）
                     Find.ResearchManager.FinishProject(project, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
                     SoundDefOf.ResearchStart.PlayOneShotOnCamera();
@@ -729,7 +803,7 @@ public class Dialog_VolunteerHQ : Window
 
     private static bool IsAnyBlueprintExchangeReady(VolunteerSystemComponent system)
     {
-        int currentPoints = system?.points ?? 0;
+        int currentPoints = system?.Points ?? 0;
         for (int i = 0; i < BlueprintCatalog.Length; i++)
         {
             BlueprintEntry entry = BlueprintCatalog[i];
@@ -794,10 +868,9 @@ public class Dialog_VolunteerHQ : Window
     {
         return tab switch
         {
-            Tab.Missions => "Volunteers.HQ.Missions.PoolState".Translate(0.Named("COUNT")),
-            Tab.Recruit => (system?.totalPointsEarned ?? 0) >= VolunteerSystemComponent.Tier2Points
-                ? "Volunteers.HQ.Badge.Ready".Translate()
-                : "Volunteers.HQ.Badge.ComingSoon".Translate(),
+            Tab.Missions => "Volunteers.HQ.Missions.PoolState".Translate(
+                (system?.MissionPool.Offers.Count ?? 0).Named("COUNT"), (system?.MissionPool.Capacity ?? 0).Named("CAP")),
+            Tab.Recruit => "Volunteers.HQ.Badge.ComingSoon".Translate(),
             Tab.Outposts => "Volunteers.HQ.Outposts.State".Translate((system?.outposts?.Count ?? 0).Named("COUNT")),
             Tab.Tech => "Volunteers.HQ.Tech.State".Translate(CountMasteredScrapTechs().Named("COUNT")),
             _ => "",

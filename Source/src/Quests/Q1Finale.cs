@@ -7,7 +7,7 @@ using Verse;
 namespace MiliraVolunteers;
 
 /// <summary>
-/// Q1 收尾演出（PLAN §2.1/§2.5）：战斗胜利 → 答谢对话树（Dialog_NodeTree，不落存档）
+/// Q1 收尾演出（PLAN §2.1/§2.5）：击退或撤离 → 答谢对话树（Dialog_NodeTree，不落存档）
 /// → 选领袖（Dialog_ChooseLeader，动态列殖民者）→ 将军 hediff + LeaderPawnId flag
 /// → 奥托交付研究图（FinishProject 完成 Volun_Tech_Locked，连带解锁 Base 可研究）→ 幸存者入队 → 指引信。
 /// 进度一律走 storyFlags（Q1Stage/Q1Closed/LeaderPawnId），对话中途存读档安全。
@@ -15,7 +15,7 @@ namespace MiliraVolunteers;
 /// </summary>
 public static class Q1Finale
 {
-    public static void Start(Pawn gunner, Pawn researcher)
+    public static void Start(Pawn gunner, Pawn researcher, bool evacuated = false)
     {
         VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
         if (story == null || story.GetFlag(StoryFlags.Q1Closed) != 0)
@@ -31,14 +31,19 @@ public static class Q1Finale
             return;
         }
 
-        Find.WindowStack.Add(new Dialog_NodeTree(BuildThanksTree(story, gunner, researcher), title: "Volunteers.Q1.DialogTitle".Translate()));
+        string titleKey = evacuated ? "Volunteers.Q1.EvacuatedTitle" : "Volunteers.Q1.DialogTitle";
+        Find.WindowStack.Add(new Dialog_NodeTree(BuildThanksTree(story, gunner, researcher), title: titleKey.Translate()));
     }
 
     /// <summary>答谢对话树：答谢 → 研究图缘由（交付）→ 选将军入口。</summary>
     private static DiaNode BuildThanksTree(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
     {
-        // N1 答谢（薇拉主导，奥托插话——寡言枪手 × 话痨技师，PLAN §1.2）
-        var n1 = new DiaNode("Volunteers.Q1.N1".Translate())
+        // 腿伤倒地不妨碍交谈。仅失去意识或阵亡时由电台传达简报。
+        bool briefing = gunner == null || gunner.Dead || !gunner.health.capacities.CanBeAwake
+            || researcher == null || researcher.Dead || !researcher.health.capacities.CanBeAwake;
+        string intro = briefing ? "Volunteers.Q1.Briefing1"
+            : gunner.Downed ? "Volunteers.Q1.WoundedThanks" : "Volunteers.Q1.N1";
+        var n1 = new DiaNode(intro.Translate())
         {
             options = { new DiaOption("Volunteers.Q1.OptContinue".Translate()) },
         };
@@ -57,7 +62,7 @@ public static class Q1Finale
                 Messages.Message("Volunteers.Q1.BlueprintUnlocked".Translate(), MessageTypeDefOf.PositiveEvent, false);
             },
         };
-        var n2 = new DiaNode("Volunteers.Q1.N2".Translate()) { options = { deliver } };
+        var n2 = new DiaNode((briefing ? "Volunteers.Q1.Briefing2" : "Volunteers.Q1.N2").Translate()) { options = { deliver } };
 
         // N3 选将军：对话只做引导，实际选择在 Dialog_ChooseLeader（原版对话树无动态列表）
         var choose = new DiaOption("Volunteers.Q1.OptChooseGeneral".Translate())
@@ -65,7 +70,7 @@ public static class Q1Finale
             action = () => OpenChooseLeader(story, gunner, researcher),
             resolveTree = true, // 关闭整树后开列表窗
         };
-        var n3 = new DiaNode("Volunteers.Q1.N3".Translate()) { options = { choose } };
+        var n3 = new DiaNode((briefing ? "Volunteers.Q1.Briefing3" : "Volunteers.Q1.N3").Translate()) { options = { choose } };
 
         n1.options[0].link = n2;
         deliver.link = n3;

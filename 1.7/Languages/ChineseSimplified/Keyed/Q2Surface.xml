@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q2Surface.Prepare>四名难民正前往中殿与西廊迎战，两名伤员仍在西北医务室。南面 10 台米莉安将在 {SECONDS} 秒后进攻。</Volunteers.Q2Surface.Prepare>
+  <Volunteers.Q2Surface.Flanks>南面先遣队已开始进攻。{SECONDS} 秒后，东面 7 台米莉安和西面 5 台米莉安将同时跟进。小心西廊的四台骑士。</Volunteers.Q2Surface.Flanks>
+  <Volunteers.Q2Surface.Attack>两翼已经出击。击退南、东、西三队残余的米莉安，保护难民。</Volunteers.Q2Surface.Attack>
+  <Volunteers.Q2Surface.Remaining>仍在作战的米莉安 {ENEMIES} 台。存活难民 {ALIVE} / 6。</Volunteers.Q2Surface.Remaining>
+</LanguageData>

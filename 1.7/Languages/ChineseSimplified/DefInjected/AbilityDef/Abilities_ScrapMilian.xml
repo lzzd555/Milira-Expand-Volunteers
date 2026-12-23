@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+	<Volun_Ability_SignalDisruption.label>信号干扰</Volun_Ability_SignalDisruption.label>
+	<Volun_Ability_SignalDisruption.description>干扰目标点半径 5 格内的敌方无人机，持续 30 秒。独立浮游单元会陷入眩晕，装备型战斗无人机停止射击，携带者仍能正常移动和攻击。干扰期间无法刷新效果，结束后 10 秒内免疫再次干扰。此技能由机体提供，无需武器或护甲。</Volun_Ability_SignalDisruption.description>
+
 	<Volun_Ability_Grapple.label>钩索勾拽</Volun_Ability_Grapple.label>
-	<Volun_Ability_Grapple.description>射出钢制飞爪将 30 格内的敌方目标直接勾拽至身旁，并施加短暂硬直。需装备废品猎手钉射枪方可使用。</Volun_Ability_Grapple.description>
+	<Volun_Ability_Grapple.description>向 30 格内的目标射出飞爪。勾住敌人时造成 8 点刺伤（穿甲 10%），将其拉回并在落地后眩晕 1 秒。勾住友军时可安全拉回，包括倒地的友军，不造成伤害或眩晕。勾住建筑时则将自己迅速拉至建筑旁的空格。需要废品猎手钉射枪。</Volun_Ability_Grapple.description>
 
 	<Volun_Ability_Netcast.label>电磁捕网</Volun_Ability_Netcast.label>
-	<Volun_Ability_Netcast.description>向目标点投掷加重捕网，使半径 7 格内的敌方单位移动能力降至 0%，持续 5 秒。需装备废品猎手钉射枪方可使用。</Volun_Ability_Netcast.description>
+	<Volun_Ability_Netcast.description>向目标点投掷加重捕网。半径 7 格内所有单位的移动能力降至 0%，持续 5 秒。友军、中立单位和施法者也会中网，可能因此倒地。需装备废品猎手钉射枪方可使用。</Volun_Ability_Netcast.description>
 
 	<Volun_Ability_HijackCharge.label>劫持冲撞</Volun_Ability_HijackCharge.label>
 	<Volun_Ability_HijackCharge.description>擒住 5 格内一名敌方单位并携带其向前突进 7 格，在终点触发爆炸冲击波（保镖自身豁免）。需装备废品重型镇暴棍方可使用。</Volun_Ability_HijackCharge.description>

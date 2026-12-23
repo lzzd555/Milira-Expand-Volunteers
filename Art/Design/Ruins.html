@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>废墟圣歌 · 天羽教会遗址</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191b;color:#efece2;font:15px/1.55 "PingFang SC",system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:22px 34px}
+header,nav,.heading,.key,footer,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.heading,footer{justify-content:space-between}header{padding-bottom:15px;border-bottom:1px solid #354446}
+h1,h2,p{margin:0}h1{letter-spacing:3px;font:700 32px "Songti SC",serif}h1 span{font:600 16px system-ui;letter-spacing:1px;color:#edc48c;vertical-align:middle;margin-right:14px}
+small,.key,footer{color:#afbfbc;font-size:13px}button{background:#1b292b;color:#dde6e5;border:1px solid #3c5053;font:inherit;font-size:14px;border-radius:5px;padding:6px 14px;cursor:pointer}button:hover{border-color:#87cfbf}button[aria-pressed=true]{background:#29473f;border-color:#76bda7;color:#b7f3d7}
+section{display:grid;grid-template-columns:1fr 1fr;gap:26px}.heading{padding:14px 0 10px}
+h2{font-size:19px;letter-spacing:1px}b{font:600 13px system-ui;letter-spacing:1px;color:#f4cd91;margin-right:10px}article+article b{color:#8ce5d0}
+canvas{width:100%;display:block;aspect-ratio:1;outline:1px solid #42504b;cursor:crosshair}
+.key{margin-top:10px;gap:15px}.key span:before{content:'';display:inline-block;margin-right:6px;width:10px;height:10px;background:var(--c);border-radius:2px}
+aside{display:flex;gap:20px;align-items:center;margin:16px 0;padding:15px 19px;border-left:3px solid #eac489;background:#202e2f}
+strong{white-space:nowrap;font-size:17px;color:#f7d59d}p{flex:1;color:#dde6e4}#next{background:#f0cf98;color:#2a251e;border:0;font-weight:600}
+.tools button{padding:4px 12px;font-size:13px}#coords{font-variant-numeric:tabular-nums}
+@media(max-width:900px){main{padding:16px}aside{flex-wrap:wrap;gap:9px}aside p{flex-basis:100%}nav{gap:5px}nav button{padding:5px 9px}section{grid-template-columns:1fr;gap:0}}
+a{color:#a4fadc;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+.fight,.battle .search,.battle #footprint{display:none}
+.battle .fight{display:block}.battle #timeline{display:flex}
+.battle section{grid-template-columns:1.24fr 1fr}
+#brief{display:flex;flex-direction:column;gap:13px}
+#brief h2{margin:16px 0 0}#brief p{font-size:14px;line-height:1.7;flex:0}
+#totals{display:flex;justify-content:space-between;gap:10px}
+#totals div{flex:1;background:#1d2b2b;padding:11px 14px}
+#totals strong{display:block;font-size:25px}
+#forces{border-collapse:collapse;width:100%;font-size:14px}
+#forces td,#forces th{padding:12px 4px;border-bottom:1px solid #374949;text-align:right}
+#forces td:nth-child(-n+2),#forces th:nth-child(-n+2){text-align:left}
+#forces tr[data-unit]{cursor:pointer}
+#forces tr.active{background:#313937;color:#ffda99}
+#forces tr[data-unit]:hover{background:#364647}
+#forces th{font-weight:400;color:#a9bfbc}
+#forces button{padding:3px 7px;font-size:13px}
+#refugees{margin-top:8px;border-top:1px solid #42504b;padding-top:16px}
+#refugees p{margin-top:7px}
+#state{font-size:18px;color:#a4fadc}
+#battleText{min-height:72px}
+@media(max-width:900px){.battle section{grid-template-columns:1fr}#forces td,#forces th{padding:8px 3px;font-size:13px}#totals div{padding:8px}#totals strong{font-size:20px}}
+#overlap{background:#1d2b2b;padding:10px 14px;line-height:1.9}
+#overlap select,#rescue select{font:inherit;color:#fff;background:#263b38;border:1px solid #47736b;border-radius:4px}
+#overlap output{display:block;color:#a4fadc}
+#overlap label{margin-right:10px;white-space:nowrap}
+.payout #totals,.payout #forces,.payout #forces+small,.payout #refugees,.payout #brief>h2{display:none}
+#rewards table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:13px 0}
+#rewards td,#rewards th{text-align:right;padding:10px 6px;border-bottom:1px solid #40514f}
+#rewards th{color:#b1c6c2;font-weight:400}
+#rewards td:first-child,#rewards th:first-child{text-align:left}
+#rewards td:nth-child(2){color:#f7d59d;font-weight:600}
+#rewards tr.chosen td{background:#203c36}
+#before{background:#162629;color:#f7d59d;border:1px solid #55766d;border-radius:4px;padding:5px 8px;width:104px;font:inherit}
+#rewards p{margin:10px 0}
+#rewards label{display:flex;align-items:center;gap:14px}
+.payout #battleText{min-height:0}
+@media(max-width:600px){#rewards table{font-size:13px}#rewards th,#rewards td{padding:10px 2px}}
+#rescue{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+#rescue label{gap:6px}
+#earned{color:#a4fadc;display:block}
+#journey,.below section>article:first-child,.below #footprint{display:none}
+.below #journey{display:flex;flex-direction:column;gap:16px;padding:14px 0}
+.below section{grid-template-columns:1.18fr 1fr}
+#journey h2{font-size:24px;font-family:"Songti SC",serif;letter-spacing:2px}
+#journey p{line-height:1.8;flex:none}
+#journey small{line-height:1.65}
+#course{display:flex;gap:6px}
+#course button{flex:1;padding:7px 4px}
+#finds{border-top:1px solid #41504a;padding-top:12px}
+#finds button{margin:9px 7px 0 0;font-size:14px}
+#finds button:disabled{opacity:.48;cursor:default}
+#fragment{padding:16px;background:#1c2b2c;border-left:2px solid #80cdb5;min-height:100px}
+#fragment strong{color:#a1e2ce;display:block;margin-bottom:6px}
+#journey .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#journey .row button{font-size:13px}
+#sceneNote{color:#afbfbc;font-size:14px}
+#undergroundKey{gap:11px}
+@media(max-width:900px){.below section{grid-template-columns:1fr}#journey h2{font-size:21px}.below #journey{gap:10px}.below aside{margin-top:6px}}
+</style>
+<main>
+<header><h1><span>Q2</span>废墟圣歌</h1><a id="mode" href="#battle">地表战斗 →</a>
+<nav class="fight" id="timeline" aria-label="防守阶段"><button>全局</button><button>布防</button><button>第一波</button><button>跟进预警</button><button>第二波</button><button>战后奖励</button></nav>
+<nav class="search" aria-label="任务阶段"><button>地表初见</button><button>检查告解间</button><button>开启暗道</button><button>地下探索</button><button>苏醒</button><button>返回地表</button></nav></header>
+<section>
+<article><div class="heading"><h2><b>01</b>天羽教会遗址</h2><small>地表核心区　61 × 61 格</small></div>
+<canvas id="upper" width="1220" height="1220" aria-label="教堂平面图，东北角有三座告解亭"></canvas>
+<div class="key"><span style="--c:#ffb383">迎战难民</span><span style="--c:#bdca97">沙袋</span><span style="--c:#b6a28a">石墙</span><span style="--c:#966c46">木制陈设</span><span class="fight" style="--c:#ffcba1">十字为卧床者</span><span class="fight" style="--c:#a4fadc">玩家掩护位</span></div></article>
+<div class="fight"><div id="brief">
+<h2>地表防守　<small>两波固定编队 · 进攻间隔 30 秒</small></h2>
+<div id="totals"></div>
+<table id="forces"><thead><tr><th>进攻方向</th><th>米莉安编队</th><th>台数</th><th>战力</th></tr></thead><tbody id="groups"></tbody></table>
+<small>点击编队查看攻势。箭头表示主要来向，实际路线随交战和破墙改变。</small>
+<strong id="state"></strong><p id="battleText"></p>
+<div id="overlap" hidden><small>推演 · 第二波出发时，第一波还有多少台能战斗？</small>
+<div id="remaining"></div><output id="pressure" aria-live="polite"></output></div>
+<div id="rewards" hidden>
+<label>战前累计义勇军点数 <input type="number" id="before" min="300" value="300" step="1"></label>
+<div id="rescue">
+<label>迎战者生还 <select id="fighters"></select> / 4</label>
+<label>卧床者生还 <select id="patients"></select> / 2</label>
+</div>
+<p id="warning" role="status"></p><output id="earned" aria-live="polite"></output>
+<table aria-label="各档生还奖励与剧情进度"><thead><tr><th>生还</th><th>共获点数</th><th>战后累计</th><th>距 900 点</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p>仅清点最初的 6 名难民，卧床、倒地或被搬运时活着都计入。两波均击退才发奖，开仓和重返遗址不会重复获得点数。</p>
+<p>每少一名生还者，少得 50 点，相当于一次 8 级外派。消费只扣可用余额。达到 900 点后还须完成 Q2，再打开指挥部才能触发 Q3。</p>
+<small>地图显示难民初始位置。表中为各档假设结果。</small>
+</div>
+<div id="refugees"><strong>难民　4 人自主迎战 · 2 人卧床</strong>
+<p>两人持栓动步枪守中殿，另两人持左轮守西廊。四人会主动开火，留在教堂内作战。掩护他们或救治倒地者，每多保住一人可多得 50 点。</p></div>
+</div></div>
+<article class="search"><div class="heading"><h2><b>02</b><span id="scene"></span></h2><small id="scale"></small></div>
+<canvas id="lower" width="1230" height="1230" aria-label="告解间局部及地下通道"></canvas>
+<div class="key" id="undergroundKey"><span style="--c:#ffe0a2">暗门</span><span style="--c:#86d7c1">应急灯</span><span style="--c:#a89372">门</span><span style="--c:#a4fadc">建议路线</span><span style="--c:#647e89">岩层</span></div><div class="key" id="boothKey"></div></article>
+<div id="journey">
+<div class="row"><small>探索推演　/　点地图上的门或下方按钮</small><button id="overview" aria-pressed="false">显示全图</button></div>
+<div id="course" aria-label="推演阶段"><button>暗道</button><button>分诊厅</button><button>最后一扇门</button><button>开舱</button></div>
+<h2 id="roomName"></h2><p id="story"></p><p id="sceneNote"></p>
+<div id="finds"><div class="row"><strong>可选探索</strong><small>随时可以回到主路</small></div>
+<button>西北侧门</button><button>南侧小门</button><button>深处的响声</button></div>
+<div id="fragment" aria-live="polite"><strong id="item"></strong><p id="memory"></p></div>
+<div class="row"><button id="backUp">暂回地表</button><button id="replay">从入口重走</button></div>
+</div>
+</section>
+<aside class="search" aria-live="polite"><strong id="title"></strong><p id="detail"></p><button id="next"></button></aside>
+<footer><div class="tools"><button id="names" aria-pressed="true">地名</button><button id="path" aria-pressed="true">路线</button><button id="grid" aria-pressed="true">格线</button><button id="footprint" aria-pressed="true">告解亭占地</button></div><span id="coords">北向上 · 左上角为 (0, 0) · 移动鼠标查看坐标</span><span>布局草案　/　地表外围地形省略</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), nav=[...document.querySelectorAll('nav.search button')];
+const stages=[
+ ['战后搜查','战斗平息后，东侧告解间传来有规律的金属轻响。点任一座告解亭，派一人检查这排家具。一次工作约 5 秒。','检查告解间'],
+ ['松动的木雕','队员站在东侧告解亭前，发现底座上的羽毛雕饰可以按下。木板下面传来机械声。此处演示一次调查工作的最后一步。','按下木雕'],
+ ['底座下的暗道','底板向内翻起，露出通往地基下的暗道。可只派一名队员进入，地表战斗照常进行。底板随后合拢，知晓机关的人可原路返回。','进入暗道'],
+ ['地下探索','推演时点击地图上的门或下方按钮，操作一名队员探索。','继续'],
+ ['回程','她已经入队。若受低温休眠症影响，请先照顾她，再通过西南暗门返回告解间。如地表仍在交火，可让她先留在地下。','带她返回地表'],
+ ['回到告解间','底板合上后仍可从两侧打开。由西门返回医务室，或走南门经东廊撤出。地表防守已结算且修女入队后，Q2 完成。','回到初见']
+];
+let stage=0,earlyReturn=false,battle=false,phase=0,focus='';
+// 深度仅用于设计推演。实装时按房间是否揭开和开仓结果分别记载。
+const underground=[
+ ['门缝下的一线光','身后的底板合上了。走过几道折角，一线绿光从铁门下透出来。隔几秒，门后便响起一声轻微的金属碰撞。','只有来时的暗门和走廊尽头的铁门可见。铁门从这侧能推开。','穿过夹道','走到北端铁门处。可以随时回头，重新进入时保留探索进度。','推开铁门'],
+ ['一排还亮着的地灯','担架横在分诊厅的墙边，药柜都空了。地上只有一排灯还亮着，从这里一路向北，拐进右手边的走廊。','沿灯光走到底，就能抵达下一扇门。西北和南侧的房间都可跳过。','沿灯光前进','直接推开东北门，或先探索两侧房间。','推开东北门'],
+ ['仍在运转的低温休眠舱','一座自带供能的低温休眠舱仍在工作。应急灯照亮了舱体，里面似乎还有人。','使用原版玩家可建造的低温休眠舱，占地 1 × 2 格。选中舱体，下达「打开」指令。队员会在东侧操作 300 tick，约 5 秒。','打开休眠舱','无需额外供电或解锁建造科技。出舱后留意低温休眠症。','打开'],
+ ['“上面还有人受伤吗？”','她抬起手，似乎在摸索平时放药箱的位置。听到有人问起教堂，她的手指紧紧攥住袖口。','薇丝特拉 · 晨祷 已加入。她暂时不愿谈起过去。身边有米莉拉或米莉安时，她可能陷入恐慌。']
+];
+const finds=[
+ ['旧病房','床头的小画','六张病床都空着。一张床的木板上歪歪扭扭地刻着一个长翅膀的人，旁边还有一行小字。“羽毛阿姨，明天也来。”'],
+ ['执事值房','两种文字，一支曲子','桌上的旧谱页抄着人类的摇篮曲。有人沿着同一行音符，用米莉拉文字填了一遍祷词。页角有个手写的名字，晨祷。'],
+ ['机房','响声的来处','大部分指针都停在零位。只有一只继电器还在开合，每响一声，通往东北的指示灯就闪一次。']
+];
+const explored=new Set();
+const course=[...document.querySelectorAll('#course button')], sideDoors=[...document.querySelectorAll('#finds button')];
+let depth=0,selectedRoom=-1,sawScore=false;
+function navigate(step){
+ depth=Math.min(step,2);selectedRoom=-1;show(step===3?4:3);
+}
+function visit(room){
+ if(depth===0)return;
+ if(room===2&&!explored.has(1))return;
+ selectedRoom=selectedRoom===room?-1:room;explored.add(room);show(stage);
+}
+function restart(){
+ explored.clear();$('overview').setAttribute('aria-pressed',false);navigate(0);
+}
+function journal(){
+ const index=stage===4?3:depth,info=underground[index];
+ course.forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
+ sideDoors.forEach((b,i)=>{
+  b.disabled=!depth||(i===2&&!explored.has(1));
+  b.textContent=explored.has(i)?'✓ '+finds[i][0]:['西北侧门','南侧小门','值房里侧'][i];
+  b.setAttribute('aria-pressed',selectedRoom===i);
+ });
+ $('roomName').textContent=info[0];$('story').textContent=info[1];$('sceneNote').textContent=info[2];
+ const fragment=selectedRoom>=0?finds[selectedRoom].slice(1):index===3?
+ ['晨祷',sawScore?'“这张谱子……我记得。他们睡不着的时候，我就唱这个。别的事，能晚些再问吗？”':'“我叫薇丝特拉。这里的人叫我晨祷。我跟你们走。那天晚上的事……能晚些再问吗？”']:
+ ['推演提示',depth?'点侧门查看房间细节。推演中查看值房即读谱，游戏中请选中执事的书桌。':'可以派一人探路。全员进入地下时，地表时间仍在流逝。'];
+ $('item').textContent=fragment[0];$('memory').textContent=fragment[1];
+ $('backUp').textContent=index===3?'带她回地表':'暂回地表';
+ $('overview').textContent=on('overview')?'恢复探索视野':'显示全图';
+ return index===3?stages[4]:info.slice(3);
+}
+course.forEach((b,i)=>b.onclick=()=>navigate(i));
+sideDoors.forEach((b,i)=>b.onclick=()=>visit(i));
+$('backUp').onclick=()=>show(5,stage===3);
+$('replay').onclick=restart;
+$('overview').onclick=()=>{$('overview').setAttribute('aria-pressed',!on('overview'));show(stage)};
+const forceData=[
+ {id:'S',wave:1,label:'南 · 先遣',color:'#ffd28b',units:[5,2,3,0,0,0],
+  route:[[30,60],[30,27],[13,27],[13,22]],labelAt:[40,57]},
+ {id:'E',wave:2,label:'东 · 主攻',color:'#ff9683',units:[2,1,3,1,0,0],
+  route:[[60,26],[30,26],[30,17],[21,17]],labelAt:[51,33]},
+ {id:'W',wave:2,label:'西 · 突入',color:'#eba6ff',units:[0,0,1,0,2,2],
+  route:[[0,26],[14,26],[14,22]],labelAt:[9,33]}
+];
+const power=[144,144,216,288,216,264], kinds=['士兵 I','士兵 II','禁卫军','百夫长','骑士 I','骑士 II'];
+for(const g of forceData){
+ g.count=g.units.reduce((a,b)=>a+b,0);
+ g.power=g.units.reduce((a,b,i)=>a+b*power[i],0);
+ g.roster=g.units.map((v,i)=>v?kinds[i]+' ×'+v:'').filter(Boolean).join('、');
+}
+const orders=[
+ ['南面开战，30 秒后两翼跟进','按可呼叫 4 名义勇军增援、依托教堂掩体防守来配兵。南队发起进攻 30 秒后，东西两队自动出发，南队残兵继续作战。点击「第二波」可调整首波残兵人数，「战后奖励」可比较不同生还人数的点数。'],
+ ['布防　120 秒 · 7,200 tick','四名难民从医务室出发，自行前往中殿与西廊。两名伤员留在床上。可提前呼叫增援，为难民布置交叉火力。时间均按一倍速计算。'],
+ ['第一波　进图 120 秒 · 南侧推进','南面 10 台射手开始推进。两名难民在中殿沙袋后迎战，及时压制能直射他们的敌人。西廊的手枪手会拦截绕行者。两翼跟进倒计时同时开始。'],
+ ['跟进预警　首波出发后 0～30 秒','南队仍在推进。趁两翼还未到达，给西廊两名手枪手安排近战掩护。倒计时从南队出发时算起，提前清场或持续交战都不改变出发时间。'],
+ ['第二波　进图 150 秒 · 两翼夹击','东面百夫长率 6 台射手压向祭坛。西面 2 台骑士 II 持盾，2 台骑士 I 持剑枪突入，禁卫军提供火力。南面若已清空，步枪手可回援中殿。'],
+ ['守住遗址 +100　每名生还者 +50','两波袭击结束后一次结算，最多 400 点。即使无人幸存，也可以继续搜查东翼告解间。']
+];
+const survivors=[];
+function remainingFirst(){
+ return survivors.reduce((sum,el,i)=>{
+  sum.count+=Number(el.value);sum.power+=Number(el.value)*power[i];return sum;
+ },{count:0,power:0});
+}
+function overlap(){
+ const left=remainingFirst();
+ const total=forceData.filter(g=>g.wave===2).reduce((s,g)=>({count:s.count+g.count,power:s.power+g.power}),left);
+ $('pressure').textContent='合计 '+total.count+' 台 · 编制战力 '+total.power+'（含首波 '+left.power+'）';
+}
+for(const [i,max] of forceData[0].units.entries()){
+ if(!max)continue;
+ const label=document.createElement('label'),select=document.createElement('select');
+ label.textContent=kinds[i]+' ';
+ for(let j=0;j<=max;j++)select.add(new Option(j,j));
+ select.value=max;
+ select.onchange=()=>brief(4);
+ label.append(select);$('remaining').append(label);survivors.push(select);
+}
+for(const [id,max] of [['fighters',4],['patients',2]]){
+ for(let n=0;n<=max;n++)$(id).add(new Option(n,n));
+ $(id).value=max;
+ $(id).onchange=updateRewards;
+}
+function updateRewards(){
+ const saved=Number($('fighters').value)+Number($('patients').value);
+ const before=$('before').valueAsNumber;
+ const valid=Number.isSafeInteger(before)&&before>=300&&Number.isSafeInteger(before+400);
+ $('warning').textContent=valid?'':'请填写至少 300 点的有效整数。';
+ $('outcomes').replaceChildren();
+ for(let n=0;n<=6;n++){
+  const reward=100+50*n,total=before+reward;
+  const values=[n+' 人','+'+reward,valid?total:'—',valid?Math.max(0,900-total):'—'];
+  const row=$('outcomes').insertRow();
+  if(n===saved){
+   row.classList.add('chosen');
+   $('earned').textContent='生还 '+saved+' 人 · 义勇军点数 +'+reward+(valid?' · 距 900 点还差 '+Math.max(0,900-total)+' 点':'');
+  }
+  for(const value of values)row.insertCell().textContent=value;
+ }
+}
+$('before').oninput=updateRewards;
+updateRewards();
+const phaseButtons=[...document.querySelectorAll('#timeline button')];
+function brief(i,id=''){
+ phase=i;focus=id;
+ document.body.classList.toggle('payout',i===5);
+ $('rewards').hidden=i!==5;
+ $('overlap').hidden=i!==4||!!id;
+ if(i===4)overlap();
+ phaseButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ for(const row of $('groups').rows)row.classList.toggle('active',id?row.dataset.unit===id:(i===2||i===4)&&Number(row.dataset.wave)===i/2);
+ const g=forceData.find(v=>v.id===id);
+ $('state').textContent=g?g.label+'　'+g.count+' 台 · 战力 '+g.power:orders[i][0];
+ $('battleText').textContent=orders[i][1];
+ draw(false);
+}
+function changeMode(){
+ const rewards=location.hash==='#rewards';
+ battle=location.hash==='#battle'||rewards;
+ document.body.classList.toggle('battle',battle);
+ $('mode').textContent=battle?'暗道探索 →':'地表战斗 →';
+ $('mode').href=battle?'#explore':'#battle';
+ show(0);
+ if(battle)brief(rewards?5:0);
+ else if(location.hash==='#underground')restart();
+}
+phaseButtons.forEach((b,i)=>b.onclick=()=>brief(i));
+for(const g of forceData){
+ const row=$('groups').insertRow();
+ row.dataset.unit=g.id;row.dataset.wave=g.wave;
+ const button=document.createElement('button');button.textContent=g.label;button.style.color=g.color;
+ row.insertCell().append(button);
+ for(const value of [g.roster,g.count,g.power])row.insertCell().textContent=value;
+ row.onclick=()=>brief(2*g.wave,g.id);
+}
+for(const wave of [1,2,0]){
+ const list=forceData.filter(g=>!wave||g.wave===wave);
+ const box=document.createElement('div');
+ const sum=k=>list.reduce((a,g)=>a+g[k],0);
+ box.innerHTML='<small>'+(wave?'第 '+wave+' 波':'全场累计')+' · '+sum('count')+' 台</small><strong>'+sum('power')+'</strong>';
+ $('totals').append(box);
+}
+window.addEventListener('hashchange',changeMode);
+const positionHint='北向上 · 左上角为 (0, 0) · 移动鼠标查看坐标';
+const on=id=>$(id).getAttribute('aria-pressed')==='true';
+const amber='#ffe0a2',mint='#a4fadc',ivory='#f6edda';
+const boothXs=[43,46,49], boothY=12, secretX=49;
+const zoom={x:40,y:10,size:13};
+function draw(under){
+ const canvas=$(under?'lower':'upper'),c=canvas.getContext('2d'),n=under?41:61,u=canvas.width/n;
+ c.setTransform(u,0,0,u,0,0);
+ let seed=113;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ const pick=a=>a[Math.floor(rand()*a.length)];
+ function rect(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ function line(pts,col,w=.1,dash=[]){c.beginPath();c.setLineDash(dash);c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';for(let [x,y] of pts)c.lineTo(x,y);c.stroke();c.setLineDash([])}
+ function tiles(x,y,X,Y,fn){for(let j=y;j<=Y;j++)for(let i=x;i<=X;i++)fn(i,j)}
+ function floor(x,y,X,Y){tiles(x,y,X,Y,(i,j)=>rect(i,j,.99,.99,pick(under&&stage>=3?['#45545b','#48565d','#425159']:['#8b7960','#82735d','#84755e','#776954'])))}
+ function wall(x,y,X=x,Y=y){
+  tiles(x,y,X,Y,(i,j)=>{rect(i,j,1,1,'#2b3331');rect(i+.035,j+.04,.93,.82,under&&stage>=3?'#86989c':'#baa78a',.07);rect(i+.08,j+.07,.84,.09,under&&stage>=3?'#b6c5c5':'#ded0ac')})}
+ function door(x,y,v=false){floor(x,y,x,y);rect(x+(v?.22:0),y+(v?0:.22),v?.56:1,v?1:.56,'#493e31');rect(x+(v?.31:0),y+(v?0:.31),v?.38:1,v?1:.38,'#d1ad75')}
+ function room(x,y,X,Y){floor(x,y,X,Y);wall(x,y,X,y);wall(x,Y,X,Y);wall(x,y,x,Y);wall(X,y,X,Y)}
+ function bed(x,y){rect(x,y,1,2,'#3d3931',.12);rect(x+.1,y+.08,.8,1.74,'#a7b6a2',.1);rect(x+.17,y+.15,.66,.43,'#e2dec4',.08);rect(x+.1,y+.66,.8,1.1,'#668585')}
+ function box(x,y,w=1,h=1){rect(x,y,w,h,'#41372d',.09);rect(x+.09,y+.09,w-.18,h-.22,'#966c46',.08);rect(x+.15,y+.15,w-.3,.12,'#c69d66')}
+ function bag(x,y,X,Y){tiles(x,y,X,Y,(i,j)=>{rect(i,j,1,1,'#443f2f',.23);rect(i+.07,j+.05,.86,.78,'#bdca97',.21);rect(i+.14,j+.14,.7,.14,'#e0e5b7')})}
+ function glow(x,y,col,r){let g=c.createRadialGradient(x,y,.05,x,y,r);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');rect(x-r,y-r,2*r,2*r,g)}
+ function pawn(x,y,col){dot(x+.5,y+.6,.56,'#292c28');dot(x+.5,y+.6,.41,col);dot(x+.5,y+.28,.32,'#39372c');dot(x+.5,y+.28,.22,'#f8d5ac')}
+ function booths(){
+  // 原点为占地格左上角。负 y 仅用于向北叠画亭顶，点击检测仍使用 boothY。
+  for(const x of boothXs){
+   const open=x===secretX&&stage===2;
+   c.save();c.translate(x,boothY);
+   function panel(points,fill){
+    c.beginPath();for(const [px,py] of points)c.lineTo(px,py);
+    c.closePath();c.fillStyle=fill;c.fill();
+   }
+   // 木制尖顶与拱形背板覆盖背后的墙面。
+   const outline='#2b1d18';
+   rect(.025,-.53,.95,1.49,outline,.045);
+   rect(.103,-.48,.794,1.33,'#502c20');
+   rect(.16,-.28,.68,1.08,'#311d18');
+   for(const left of [.065,.827]){
+    rect(left,-.44,.108,1.26,'#a36c3d');
+    rect(left+.025,-.4,.024,1.12,'#da9e59');
+    rect(left-.026,.695,.16,.17,'#633920');
+    rect(left-.02,.709,.15,.055,'#d39a5a');
+   }
+   // 帘布从墙面自然垂至底座，地板机关只在家具格内变化。
+   for(let i=0;i<6;i++){
+    let a=.19+i*.104;
+    rect(a,-.28,.104,.37,'#67292a');
+    rect(a+.012,-.28,.07,.33,i%2?'#a5463a':'#923c33');
+    rect(a+.018,-.28,.018,.32,'#c46a50');
+    if(!open){
+     rect(a,.04,.104,.6,'#67292a');
+     rect(a+.012,.04,.07,.55,i%2?'#a5463a':'#923c33');
+     rect(a+.018,.04,.018,.51,'#c46a50');
+    }
+   }
+   panel([[.01,-.45],[.01,-.61],[.5,-.985],[.99,-.61],[.99,-.45]],outline);
+   panel([[.07,-.54],[.07,-.59],[.5,-.9],[.93,-.59],[.93,-.54]],'#714126');
+   line([[.045,-.56],[.50,-.90],[.955,-.56]],'#daa569',.058);
+   rect(.015,-.535,.97,.075,'#bf8045');
+   panel([[.15,-.46],[.85,-.46],[.85,-.005],[.70,-.17],[.50,-.27],[.30,-.17],[.15,-.005]],'#7b4829');
+   line([[.15,-.015],[.30,-.18],[.50,-.28],[.70,-.18],[.85,-.015]],'#e0b474',.039);
+   for(const dir of [-1,1]){
+    line([[.5,-.58],[.5+.11*dir,-.61],[.5+.18*dir,-.69]],'#edc68c',.043);
+   }
+   dot(.5,-.67,.047,'#ffe2a2');
+   rect(.06,.82,.88,.08,'#925b35');
+   if(open){
+    rect(.18,.09,.64,.71,'#110f10');
+    line([[.2,.75],[.2,.12],[.8,.12],[.8,.75]],'#6b4b36',.044);
+   }else{
+    rect(.18,.64,.64,.16,'#926039',.02);
+    line([[.38,.72],[.49,.75],[.61,.68]],stage===1&&x===secretX?mint:amber,.045);
+   }
+   c.restore();
+  }
+  if(stage===1||stage===2){
+   c.save();c.translate(secretX+.5,boothY+1.5);c.scale(.78,.78);
+   pawn(-.5,-.5,mint);c.restore();
+  }
+ }
+ function confessionRoom(){
+  room(40,11,52,21);door(40,17,true);door(45,21);
+  booths();box(41,19);box(42,19);box(50,19);
+ }
+ function tag(x,y,t,col=ivory,scale=1){
+  if(!on('names'))return;
+  let f=n*.023*scale;c.font='600 '+f+'px "PingFang SC",sans-serif';c.textAlign='center';c.textBaseline='middle';
+  let w=c.measureText(t).width+f*1.05;rect(x-w/2,y-f*.78,w,f*1.56,'#10191bf0',f*.3);
+  c.fillStyle=col;c.fillText(t,x,y+.03)
+ }
+ function route(pts,col){
+  if(!on('path'))return;
+  let p=pts.map(([x,y])=>[x+.5,y+.5]),w=n/255;
+  line(p,'#152522b0',w*2);line(p,col,w,[w*3,w*1.8]);
+  for(let i=1;i<p.length;i++){
+   let [x,y]=p[i],[a,b]=p[i-1];if(Math.hypot(x-a,y-b)<3)continue;
+   c.save();c.translate((x+a)/2,(y+b)/2);c.rotate(Math.atan2(y-b,x-a));line([[-2*w,-2*w],[w,0],[-2*w,2*w]],col,w*1.3);c.restore()
+  }
+ }
+ function grid(){if(!on('grid'))return;for(let i=0;i<=n;i++){let col=i%5?'#ffffff20':'#ffffff4d';line([[i,0],[i,n]],col,.045);line([[0,i],[n,i]],col,.045)}}
+ if(under&&stage<3){
+  const {x,y,size}=zoom;
+  c.save();c.scale(n/size,n/size);c.translate(-x,-y);
+  rect(x,y,size,size,'#55583e');
+  floor(41,22,51,22);confessionRoom();
+  if(on('grid'))for(let i=0;i<=size;i++){
+   line([[x+i,y],[x+i,y+size]],'#201f1a66',.024);
+   line([[x,y+i],[x+size,y+i]],'#201f1a66',.024);
+  }
+  if(on('footprint')){
+   for(const bx of boothXs){
+    c.strokeStyle=amber;c.lineWidth=.043;
+    c.strokeRect(bx+.02,boothY+.02,.96,.96);
+   }
+   if(stage>0){
+    c.strokeStyle=mint;c.lineWidth=.039;
+    c.strokeRect(secretX+.02,boothY+1.02,.96,.96);
+   }
+  }
+  c.restore();
+  const at=(a,b)=>[(a-x)*n/size,(b-y)*n/size];
+  tag(...at(46.5,10.5),'亭顶覆盖北墙',ivory,1.05);
+  if(stage===0){
+   if(on('footprint')&&on('names'))line([at(46.5,13),at(46.5,14.05)],amber,.1);
+   tag(...at(46.5,14.5),'实际占地 1 × 1 格',amber);
+  }else{
+   if(on('names'))line([at(49.5,14),at(49.5,15),at(47,15)],mint,.1);
+   tag(...at(47,15),'交互格',mint);
+   if(on('names'))line([at(50,12.5),at(51,12.5),at(51,13.6)],amber,.1);
+   tag(...at(51,14),stage===1?'木雕':'暗道',amber);
+  }
+  return;
+ }
+ if(!under){
+  tiles(0,0,60,60,(x,y)=>{
+   let k=Math.sin(x*.43+y*.25)+Math.cos(y*.62-x*.19)+rand();
+   rect(x,y,1,1,k>1.6?'#51583c':k<-.3?'#655a3e':'#5b583c');
+   if(rand()<.18)dot(x+rand(),y+rand(),.15,'#898058')
+  });
+  for(let i=0;i<115;i++){let x=rand()*61,y=rand()*61;if(x>6&&x<55&&y>5&&y<52||Math.abs(x-30)<4||Math.abs(y-26)<3)continue;
+    let r=.45+rand()*.97;dot(x+.18,y+.3,r,'#383f2d');dot(x,y,r,'#485b35');dot(x-.14,y-.17,r*.76,'#677746');dot(x-.28,y-.34,r*.46,'#7b8452')}
+  for(let i=0;i<240;i++){let x=rand()*61,y=rand()*61;if(Math.abs(x-30)<3.5||Math.abs(y-26)<2.8)rect(Math.floor(x),Math.floor(y),.96,.96,'#8a7a58')}
+  for(let [a,b] of [[5,16],[21,31],[36,45],[49,54]])wall(a,3,b,3);
+  for(let [a,b] of [[4,9],[13,20],[31,41],[46,54]]){wall(4,a,4,b);wall(56,a,56,b)}
+  for(let [a,b] of [[5,12],[16,25],[34,44],[49,55]])wall(a,55,b,55);
+  for(let x of [10,13,16,44,47,50])for(let y of [35,39,43]){if(rand()<.18)continue;rect(x,y,1,2,'#4e493a');rect(x,y,.98,1.7,'#918877',.16);rect(x-.06,y,1.1,.48,'#bbb198')}
+  for(let [x,y] of [[9,48],[45,47]]){wall(x,y,x+5,y);wall(x,y+1,x,y+4);wall(x+4,y+4,x+5,y+4);wall(x+5,y+2,x+5,y+3)}
+  floor(20,15,40,46);floor(8,21,52,31);floor(24,9,36,15);floor(26,7,34,9);
+  wall(26,7,34,7);wall(25,7,25,8);wall(35,7,35,8);wall(24,8);wall(36,8);wall(24,9,24,15);wall(36,9,36,15);wall(20,15,24,15);wall(36,15,40,15);
+  room(8,11,20,21);confessionRoom();
+  for(let x of [8,52]){wall(x,22,x,24);wall(x,28,x,31)}
+  wall(8,31,13,31);wall(17,31,20,31);wall(40,31,46,31);wall(50,31,52,31);
+  for(let x of [20,40]){wall(x,32,x,36);wall(x,40,x,46)}
+  wall(20,46,27,46);wall(33,46,40,46);
+  door(20,17,true);door(14,21);
+  for(let x of [10,12,16,18])bed(x,12);
+  for(let x of [10,17])box(x,19,2,1);
+  rect(28,13,5,33,'#704136');for(let x of [28.3,32.55])rect(x,13,.14,33,'#c29461');
+  for(let y of [19,23,29,33,37,41,44])for(let x of [22,38]){if(x===38&&y===37)continue;wall(x,y)}
+  for(let y of [32,35,38,41,44]){box(23,y,y===38?2:5,.85);box(y===35?35:33,y,y===35?3:5,.85)}
+  for(let x of [26,34]){wall(x,11);glow(x+.5,11.5,'#ffd883',2)}
+  box(28,12,5,2);rect(29,12,3,1.8,'#e3ca9d');rect(30,12,.7,1.8,'#ae7748');
+  for(let x of [11,49]){bag(x,23,x,25);bag(x,28,x,29)}
+  bag(24,42,26,42);bag(34,42,36,42);bag(14,29,17,29);bag(42,29,45,29);
+  for(let [x,y] of [[21,7],[17,37],[35,36],[43,40],[25,39],[53,19],[7,32],[15,46],[21,51],[39,50],[14,32],[39,24],[27,6]]){
+   for(let i=0;i<10;i++){let a=x+rand()*3-1,b=y+rand()*2-1;c.save();c.translate(a,b);c.rotate(rand()*3);rect(0,0,.3+rand()*.53,.38,pick(['#665c4b','#ae9b79','#967e5d']));c.restore()}
+  }
+  const deployed=battle&&phase!==5;
+  const rallied=deployed&&phase===4&&remainingFirst().count===0;
+  if(!deployed)for(const [x,y] of [[11,16],[13,15],[15,15],[17,16]])pawn(x,y,'#ffac74');
+  for(let x of [12,16]){
+   dot(x+.5,12.65,.4,'#eaae7d');
+   rect(x+.08,13.08,.84,.78,'#aa513e',.1);
+   rect(x+.42,13.18,.16,.58,ivory);rect(x+.21,13.39,.58,.16,ivory);
+  }
+  if(stage===5&&!earlyReturn){route([[secretX,boothY+1],[49,17],[45,17],[45,26],[60,26]],amber);pawn(secretX,boothY+1,mint)}
+  grid();
+  tag(14.5,9.3,deployed?'卧床伤员 ×2':'旧医务室 · 难民','#ffc29d');tag(46,9.3,'告解间');tag(30.5,9.6,'祭坛');
+  if(battle){
+   if(on('path')){
+    for(const g of forceData){
+     if(focus&&g.id!==focus)continue;
+     if(phase===5||phase<3&&phase!==0&&g.wave===2)continue;
+     const residual=phase===4&&g.wave===1;
+     const count=residual?remainingFirst().count:g.count;
+     if(!count)continue;
+     const preview=phase===1||phase===3&&g.wave===2;
+     const pts=preview?[g.route[0],g.id==='S'?[30,50]:g.id==='W'?[7,26]:[53,26]]:g.route;
+     route(pts,g.color);
+     let [a,b]=pts[pts.length-1];dot(a+.5,b+.5,.48,g.color);
+     tag(...g.labelAt,(residual?'南 · 残兵':g.label)+'  '+count+' 台',g.color,1.08);
+    }
+    const hold=phase===5?[]:phase===0?[[26,41],[34,41],[15,22],[24,18]]:phase<=2?[[26,41],[34,41],[24,28],[15,22]]:[[15,22],[12,22],[24,18],[26,20],...(phase===3||remainingFirst().count?[[26,41],[34,41]]:[])];
+    for(const [x,y] of hold){
+     dot(x+.5,y+.5,.82,'#132b28');dot(x+.5,y+.5,.62,mint);dot(x+.5,y+.5,.32,'#132b28');
+    }
+   }
+   if(deployed){
+    const rifles=rallied?[[26,23],[34,23]]:[[24,41],[36,41]];
+    const sidearms=[[12,25],[12,28]];
+    for(const [x,y] of [...rifles,...sidearms]){
+     dot(x+.5,y+.5,.87,'#38271b');dot(x+.5,y+.5,.75,'#ffb383');
+     pawn(x,y,'#ffac74');
+    }
+    tag(7.8,21.9,'左轮 ×2','#ffcb99',.93);
+    tag(30.5,rallied?21.6:38.8,'步枪 ×2','#ffcb99',.93);
+   }
+   tag(30.5,34,'中殿');tag(13,41.8,'墓园');tag(47,51,'断钟楼');tag(37,48.8,'正门');
+   return;
+  }
+  tag(16.5,23.6,'西廊');tag(44.5,23.6,'东廊');tag(30.5,30,'中殿');tag(13,41.8,'墓园');tag(47,51,'断钟楼');tag(30.5,48.8,'正门');
+ }else{
+  tiles(0,0,40,40,(x,y)=>{let t=rand()*.9+Math.sin(x*.8+y*.7)+Math.cos(y*.72);
+   rect(x,y,1,1,t>1.9?'#354751':t>.5?'#2d3c43':'#263339');
+   if(rand()<.31)line([[x,y+.9],[x+.35,y+.5],[x+.7,y+.5],[x+1,y+.1]],'#455761',.06)});
+  room(3,32,9,38);room(7,28,9,32);room(7,28,13,30);room(11,25,13,30);room(6,25,13,27);room(6,22,8,27);room(3,15,24,23);room(5,4,15,15);
+  room(17,8,27,12);room(17,8,21,15);room(26,3,37,17);room(15,23,24,33);room(24,25,28,29);room(27,21,36,33);
+  floor(7,23,7,26);floor(7,26,12,26);floor(12,26,12,29);floor(8,29,12,29);floor(8,29,8,32);floor(18,12,20,15);floor(21,9,21,11);
+  door(7,23);door(10,15);door(26,10,true);door(19,23);door(24,27,true);door(27,27,true);
+  for(let y of [6,9,12])for(let x of [6,13])bed(x,y);
+  for(let x of [4,6,8,10])box(x,16);bed(22,16);bed(22,20);box(4,21,1,1);
+  box(16,25,1,5);box(22,25,1,4);box(18,30,4,1);box(19,29);
+  for(let x of [29,33])for(let y of [23,29]){rect(x,y,2,3,'#28363d',.21);rect(x+.15,y+.13,1.7,2.48,'#75868b',.17);for(let i=0;i<5;i++)rect(x+.32,y+.4+.4*i,1.36,.24,'#35494d')}
+  for(let x of [28,35]){box(x,5,1,3);bed(x,13)}
+  line([[35,22],[35,18.5],[32,18.5],[32,9]],'#817968',.28);
+  for(let [x,y] of [[7,22],[10,19],[15,19],[18,15],[18,10],[24,9],[28,9]]){glow(x+.5,y+.5,'#90e7ce',1.7);dot(x+.5,y+.5,.14,mint)}
+  rect(5,37,1,1,'#1f2729');rect(5,37.73,1,.25,amber);
+  // 原版 CryptosleepCasket，朝北，锚点 (31,7)，右侧为操作格。
+  glow(31.5,7,mint,3);
+  rect(31,6,1,2,'#172b33',.18);rect(31.08,6.08,.84,1.84,'#a3b8bc',.13);
+  rect(31.18,6.25,.64,1.38,'#224350',.13);
+  if(stage<4||earlyReturn){
+   rect(31.23,6.82,.54,.72,'#7bbeb6',.18);dot(31.5,6.59,.21,'#d6ffde');
+  }else if(stage===4)pawn(33,7,mint);
+  // 关闭的门隔开区域。此处按房间示意揭雾，不替代游戏的 FogGrid。
+  const all=on('overview')&&(stage===3||stage===4),hall=depth>=1||all,vault=depth>=2||all;
+  const visible=i=>all||explored.has(i);
+  const fog='#182326';
+  function hide(x,y,w,h){rect(x,y,w,h,fog)}
+  if(!all){
+   if(!hall){
+    // 入口、折道和第一道门以外均未探索。
+    hide(0,0,41,23);hide(0,23,6,2);hide(9,23,32,2);
+    hide(0,25,6,7);hide(14,25,27,16);hide(0,32,3,9);
+    hide(10,31,4,10);hide(3,39,7,2);
+   }else{
+    if(!visible(0))hide(4,3,12,12);
+    if(!visible(1))hide(15,24,10,11);
+    if(!visible(2)){hide(25,20,13,15);if(visible(1)){room(24,25,27,29);door(24,27,true);door(27,27,true)}}
+    if(!vault){hide(27,2,12,18);hide(26,2,1,6);hide(26,13,1,7)}
+   }
+  }
+  if(visible(0)&&hall){rect(7,6,1,1,'#dcc19c',.08);line([[7.1,6.2],[7.5,6.7],[7.9,6.2]],'#8e6249',.1)}
+  if(visible(1)&&hall){rect(19.2,30.15,1.4,.7,'#ecd9b0',.06);line([[19.9,30.2],[19.9,30.8]],'#886242',.07)}
+  let pts=[[5,36],[5,34],[8,34],[8,29],[12,29],[12,26],[7,26],[7,23]];
+  if(hall)pts.push([7,20],[19,20],[19,10],[26,10]);
+  if(vault)pts.push([32,10],[32,7]);
+  const returned=stage===5&&!earlyReturn;
+  if(selectedRoom>=0&&depth>0&&(stage===3||stage===4)){
+   const detour=[[[10,20],[10,10],[8,10],[8,6]],[[19,20],[19,28]],[[19,20],[19,27],[31,27]]][selectedRoom];
+   route(detour,amber);
+  }
+  route(stage===4||returned?pts.reverse():pts,mint);grid();
+  tag(6,39.3,'回程暗门',amber);
+  if(hall){
+   tag(14,17.7,'分诊厅');
+   if(visible(0))tag(10.5,10,'旧病房',selectedRoom===0?mint:ivory);
+   else tag(10.5,14.1,'侧门',amber);
+   if(visible(1))tag(20,31.7,'执事值房',selectedRoom===1?mint:ivory);
+   else tag(19.5,24.4,'小门',amber);
+   if(visible(2))tag(32,26.1,'机房',selectedRoom===2?mint:ivory);
+   else if(visible(1))tag(25.8,25,'里门',amber);
+   if(vault)tag(32,12.4,stage===4||returned?'晨祷 · 已出舱':'低温休眠舱',mint,1.14);
+   else tag(26.5,8,'东北门',amber);
+  }else tag(7.5,21.6,'铁门',amber);
+  if(stage===3||stage===4){
+   const [x,y]=selectedRoom>=0?[[8,6],[19,28],[31,27]][selectedRoom]:stage===4?[32,7]:[[7,24],[25,10],[32,7]][depth];
+   pawn(x,y,amber);
+   if(stage===3&&on('path')&&selectedRoom<0){
+    const [i,j]=[[7,23],[26,10],[31,6.5]][depth];
+    c.beginPath();c.arc(i+.5,j+.5,depth===2?1.26:.85,0,Math.PI*2);c.strokeStyle=amber;c.lineWidth=.12;c.stroke();
+   }
+  }
+ }
+}
+function show(i,early=false){
+ earlyReturn=early;$('coords').textContent=positionHint;
+ const stageBefore=stage;stage=i;nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const below=i===3||i===4;
+ document.body.classList.toggle('below',below);
+ if(i===4){
+  if(stageBefore!==4)sawScore=explored.has(1);
+  depth=2;
+ }
+ const copy=below?journal():early?['暂时返回告解间','你已知道如何开启底板，可随时从两侧进出。返回后休眠舱尚未开启，救护所内的状态保留。','再入暗道']:stages[i];
+ $('scene').textContent=i<3?'告解间局部':(depth||on('overview'))?'教会地下救护所':'地基下的夹道';
+ $('scale').textContent=i<3?'地表放大　13 × 13 格':'独立地图　41 × 41 格';
+ $('undergroundKey').style.display=i<3?'none':'flex';
+ $('boothKey').textContent=i<3?['亭顶叠画在北墙上，每座告解亭只占下方一格。','队员站在亭前一格，这格仍可正常通行。','暗道与告解亭共用一格，底板收进亭内。'][i]:'';
+ ['title','detail','next'].forEach((id,k)=>$(id).textContent=copy[k]);draw(false);draw(true)
+}
+nav.forEach((b,i)=>b.onclick=()=>{
+ if(i===0){depth=0;selectedRoom=-1;explored.clear();$('overview').setAttribute('aria-pressed',false)}
+ if(i===3){selectedRoom=-1;return show(3)}
+ if(i===4)return navigate(3);
+ if(i===5)depth=2;
+ selectedRoom=-1;
+ show(i);
+});
+$('next').onclick=()=>{
+ if(stage===3)return navigate(depth+1);
+ if(earlyReturn)return show(3);
+ if(stage===5)return nav[0].click();
+ show(stage+1);
+};
+for(let id of ['names','path','grid','footprint'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!on(id));show(stage,earlyReturn)};
+for(let id of ['upper','lower']){
+ const el=$(id),n=id==='upper'?61:41;
+ function cell(e){
+  const r=el.getBoundingClientRect(), view=n===41&&stage<3?zoom:{x:0,y:0,size:n};
+  return [view.x+Math.floor((e.clientX-r.left)*view.size/r.width),view.y+Math.floor((e.clientY-r.top)*view.size/r.height)]
+ }
+ function target(e){
+  if(battle)return;
+  let [x,y]=cell(e);
+  if(n===61||stage<3){
+   if(boothXs.includes(x)&&y===boothY){
+    if(stage===0)return 1;
+    if(x===secretX)return stage===1?2:stage>=4&&!earlyReturn?4:3;
+   }
+  }else{
+   if(x>=4&&x<=6&&y>=36&&y<=38&&stage!==5)return 5;
+   if(stage===3&&depth===0&&x>=6&&x<=8&&y>=21&&y<=24)return 'hall';
+   if(depth>=1&&stage<5){
+    if(x>=9&&x<=11&&y>=13&&y<=16)return 'ward';
+    if(x>=18&&x<=21&&y>=22&&y<=25)return 'desk';
+    if(explored.has(1)&&x>=23&&x<=28&&y>=25&&y<=29)return 'power';
+    if(stage===3&&depth===1&&x>=25&&x<=27&&y>=8&&y<=11)return 'vault';
+    if(x===31&&y>=6&&y<=7&&stage===3&&depth===2)return 4;
+   }
+  }
+ }
+ const actions={hall:['进入分诊厅',()=>navigate(1)],ward:['查看病房',()=>visit(0)],desk:['查看值房',()=>visit(1)],power:['查看机房',()=>visit(2)],vault:['推开东北门',()=>navigate(2)]};
+ el.onmousemove=e=>{let dest=target(e);el.style.cursor=dest?'pointer':'crosshair';$('coords').textContent=(n===61||stage<3?'地表':'地下')+'　('+cell(e).join(', ')+')'+(dest?'　点击 · '+(actions[dest]?.[0]||nav[dest].textContent):'')};
+ el.onmouseleave=()=>$('coords').textContent=positionHint;
+ el.onclick=e=>{let dest=target(e);if(actions[dest])actions[dest][1]();else if(dest){selectedRoom=-1;show(dest,dest===5&&stage===3)}};
+}
+changeMode()
+</script>
+</html>
