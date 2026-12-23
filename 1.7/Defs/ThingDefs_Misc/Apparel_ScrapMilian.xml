@@ -435,6 +435,20 @@
 				<li>FullHead</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapGuardHelm/ScrapGuardHelm</wornGraphicPath>
+			<!-- 正面内衬在头部（50）后，盔壳沿用 Overhead（71）盖住前发（62）。 -->
+			<renderNodeProperties>
+				<li>
+					<debugLabel>Scrap guard helmet lining</debugLabel>
+					<parentTagDef>ApparelHead</parentTagDef>
+					<workerClass>Milira.PawnRenderNodeWorker_MilianApparel_Head</workerClass>
+					<pawnType>Any</pawnType>
+					<texPath>Volun/Scrap/Apparel/ScrapGuardHelm/ScrapGuardHelmLiner</texPath>
+					<baseLayer>49</baseLayer>
+					<visibleFacing>
+						<li>South</li>
+					</visibleFacing>
+				</li>
+			</renderNodeProperties>
 			<tags>
 				<li>Volun_Scrap_GuardHelm</li>
 				<li>Volun_Scrap_Bodyguard</li>
