@@ -2,18 +2,28 @@
 <LanguageData>
 	<Volunteers.OpenHQ>Open volunteer HQ</Volunteers.OpenHQ>
 	<Volunteers.OpenHQDesc>Open the volunteer command system: missions, recruitment, corps, technology and supplies.</Volunteers.OpenHQDesc>
+	<Volunteers.Preview.Contact>Q1 · At the barricade</Volunteers.Preview.Contact>
+	<Volunteers.Preview.Held>Q1 · Camp secured</Volunteers.Preview.Held>
+	<Volunteers.Preview.Evacuated>Q1 · Both volunteers evacuated</Volunteers.Preview.Evacuated>
+	<Volunteers.Preview.Early>Q1 · Enemies defeated before contact</Volunteers.Preview.Early>
+	<Volunteers.Preview.Radio>Q1 · Radio briefing</Volunteers.Preview.Radio>
+	<Volunteers.Preview.Awakening>Q2 · Matins wakes (sheet music unseen)</Volunteers.Preview.Awakening>
+	<Volunteers.Preview.Score>Q2 · Matins wakes (sheet music read)</Volunteers.Preview.Score>
+	<Volunteers.Preview.Title>[Preview] {SCENE} · Esc to exit</Volunteers.Preview.Title>
+	<Volunteers.Preview.NoAppointment>[Preview] Confirm to exit without appointing a general.</Volunteers.Preview.NoAppointment>
+	<Volunteers.Preview.Busy>Finish the current conversation or close the general selection window first.</Volunteers.Preview.Busy>
 	<Volunteers.Q1.LetterTitle>Volunteer distress signal</Volunteers.Q1.LetterTitle>
 	<Volunteers.Q1.LetterText>A broken transmission cuts into your channel.
 
 “This is Wrench! Grayfinch is awake, but both legs are hurt and she can’t stand. She’s bleeding, and I can’t carry her and shoot at the same time. Can anyone hear me?”
 
-You can drive off the hunters or evacuate both volunteers.
+Send a colonist to speak to Wrench and take command of his team. Drive off the hunters or evacuate both volunteers. If the camp is already clear, speaking to Wrench completes the rescue.
 
 The camp is surrounded by 1 Captain, 3 Pawn I and 2 Pawn II units, about 1,000 raid points in total. There is no travel deadline. Bleeding starts when you enter the map.</Volunteers.Q1.LetterText>
 	<Volunteers.Q1.QuestName>Fireline Rescue</Volunteers.Q1.QuestName>
 	<Volunteers.Q1.QuestDesc>Go to the ambushed camp to rescue Grayfinch and Wrench. Grayfinch is conscious but bleeding. Injuries to both legs have left her unable to stand. Bring someone who can tend her wounds.
 
-Drive off the Milian attackers or get both volunteers out alive. If Grayfinch cannot walk, carry her off the map.
+Select a colonist and right-click Wrench to talk to him. Drive off the attackers or evacuate both volunteers alive. Carry Grayfinch if she cannot walk. If the camp is already clear, speaking to Wrench completes the rescue.
 
 The camp is surrounded by 1 Captain, 3 Pawn I and 2 Pawn II units, about 1,000 raid points in total. There is no travel deadline. Bleeding starts when you enter the map.</Volunteers.Q1.QuestDesc>
 	<Volunteers.Q1.JumpToSite>Mark the ambushed camp</Volunteers.Q1.JumpToSite>
@@ -22,36 +32,16 @@ The camp is surrounded by 1 Captain, 3 Pawn I and 2 Pawn II units, about 1,000 r
 	<Volunteers.Q1.WonText>The Milira hunters have been driven off. Check the survivors for injuries.</Volunteers.Q1.WonText>
 	<Volunteers.Q1.DialogTitle>After the fireline</Volunteers.Q1.DialogTitle>
 	<Volunteers.Q1.EvacuatedTitle>Fireline Rescue · Both volunteers evacuated</Volunteers.Q1.EvacuatedTitle>
-	<Volunteers.Q1.WoundedThanks>“Vera. Callsign Grayfinch.” She glances down at her legs. “You’ll have to forgive me for thanking you sitting down.”
-
-Otto sets his toolbox beside her. “Call me Wrench. We’ve been looking for someone to take command on this front. I think we just found them.”</Volunteers.Q1.WoundedThanks>
-	<Volunteers.Q1.Briefing1>A voice comes over the volunteer radio.
-
-“We got your signal. Thank you for coming. See to the wounded first. We have one more favor to ask.”</Volunteers.Q1.Briefing1>
-	<Volunteers.Q1.Briefing2>“There’s an oilcloth bundle in Wrench’s toolbox. His grandfather’s manual, with his own notes. The Milira chased them across three settlements for it. Take the plans and start with Volunteer Command Basics to build a command post.”</Volunteers.Q1.Briefing2>
-	<Volunteers.Q1.Briefing3>“This front needs a general. You risked your lives for our people, and we trust you. Choose one of your own to take command.”</Volunteers.Q1.Briefing3>
-	<Volunteers.Q1.N1>"Grayfinch" lowers her rifle and nods to you. "...We owe you one. I'm Vera. The talkative one is Otto."
-
-Otto is already digging through his toolbox: "Technically we owe you many! You arrived faster than the seventh covering withdrawal ever did—"
-
-Vera: "Point."
-
-Otto: "The point is we have a proposal. The volunteers need a real commander on the ground — and you look like the fighting kind."</Volunteers.Q1.N1>
-	<Volunteers.Q1.N2>Otto pats the oilcloth-wrapped bundle in his coat. "My grandfather's manual, plus my annotations — enough to raise a proper command post. The Milira chased us across three settlements for this."
-
-Vera: "They weren't only after paper." Her eyes darken. "Otto knows too much. And I know why they started. It is a long story."
-
-Otto: "Then it waits! Business first — the blueprints. Find a research bench, start with Volunteer Command Basics."</Volunteers.Q1.N2>
-	<Volunteers.Q1.N3>Vera surveys your people. "The volunteers' code is simple: whoever saves us on the fireline is a friend. But the command post needs a general — one of yours."
-
-Otto: "Not me, I only fix things. Pick someone you trust. That general will lead the local volunteer line — and carry the same weight of responsibility."</Volunteers.Q1.N3>
-	<Volunteers.Q1.OptContinue>Listen on</Volunteers.Q1.OptContinue>
-	<Volunteers.Q1.OptTakeBlueprint>Take the blueprints</Volunteers.Q1.OptTakeBlueprint>
-	<Volunteers.Q1.OptChooseGeneral>Choose a colonist as general</Volunteers.Q1.OptChooseGeneral>
-	<Volunteers.Q1.BlueprintUnlocked>Wrench delivered the blueprints: Volunteer Command Basics can now be researched.</Volunteers.Q1.BlueprintUnlocked>
-	<Volunteers.Q1.TempRecruited>Grayfinch and Wrench have temporarily joined you. Tend Grayfinch, then fight or evacuate them both.</Volunteers.Q1.TempRecruited>
+	<Volunteers.Q1.ContactTitle>Fireline Rescue · At the barricade</Volunteers.Q1.ContactTitle>
+	<Volunteers.Q1.Talk>Talk to Wrench</Volunteers.Q1.Talk>
+	<Volunteers.Q1.Unavailable>Wrench cannot respond right now</Volunteers.Q1.Unavailable>
+	<Volunteers.Q1.ContactHint>The volunteers are holding their position. Select a colonist and right-click Wrench to talk to him.</Volunteers.Q1.ContactHint>
+	<Volunteers.Q1.AwaitContact>The hunters have fallen back. Send a colonist to speak to Wrench to complete the rescue.</Volunteers.Q1.AwaitContact>
+	<Volunteers.Q1.Joined>Grayfinch and Wrench have joined your colony. Drive off the hunters or evacuate both volunteers alive.</Volunteers.Q1.Joined>
+	<Volunteers.Q1.JoinedSolo>Wrench has joined your colony. Drive off the hunters.</Volunteers.Q1.JoinedSolo>
+	<Volunteers.Q1.BlueprintUnlocked>Blueprints received. Volunteer Command Basics can now be researched.</Volunteers.Q1.BlueprintUnlocked>
 	<Volunteers.Q1.GuideTitle>Volunteer command</Volunteers.Q1.GuideTitle>
-	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general. Vera and Otto have joined your colony.
+	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general.
 
 Next: complete the Volunteer Command Basics research at a research bench, then build the Volunteer Command Post to unlock missions, recruitment, corps, technology and supplies.</Volunteers.Q1.GuideText>
 	<Volunteers.Q1.DeadTitle>Too late</Volunteers.Q1.DeadTitle>

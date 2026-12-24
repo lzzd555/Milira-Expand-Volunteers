@@ -97,6 +97,7 @@ public static class VolunDefOf
     public static ThingDef Volun_Headquarters;
     public static QuestScriptDef Volun_SupplyDelivery;
     public static QuestScriptDef Volun_Dispatch;
+    public static JobDef Volun_Q1Contact;
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;
     public static QuestScriptDef Volun_Q2_Ruins;

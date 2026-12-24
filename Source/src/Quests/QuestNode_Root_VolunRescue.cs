@@ -65,7 +65,12 @@ public class QuestNode_Root_VolunRescue : QuestNode
             milira);
         Find.LetterStack.ReceiveLetter(letter);
 
-        VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.Q1Stage, 1);
+        var story = VolunteersStoryComponent.GetOrCreate();
+        story?.SetFlag(StoryFlags.Q1Stage, 1);
+        story?.SetFlag(StoryFlags.Q1Contacted, 0);
+        story?.SetFlag(StoryFlags.Q1Cleared, 0);
+        story?.SetFlag(StoryFlags.Q1SpeakerId, 0);
+        story?.SetFlag(StoryFlags.Q1Outcome, 0);
         Log.Message($"[MiliraVolunteers] Q1 started: site at tile {tile}");
     }
 }

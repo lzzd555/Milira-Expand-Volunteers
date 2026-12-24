@@ -2,18 +2,28 @@
 <LanguageData>
 	<Volunteers.OpenHQ>打开义勇军指挥部</Volunteers.OpenHQ>
 	<Volunteers.OpenHQDesc>打开义勇军指挥系统：任务、招募、军团、科技与军需。</Volunteers.OpenHQDesc>
+	<Volunteers.Preview.Contact>Q1 · 阵地接应</Volunteers.Preview.Contact>
+	<Volunteers.Preview.Held>Q1 · 守住营地</Volunteers.Preview.Held>
+	<Volunteers.Preview.Evacuated>Q1 · 两人撤出</Volunteers.Preview.Evacuated>
+	<Volunteers.Preview.Early>Q1 · 先清敌再接头</Volunteers.Preview.Early>
+	<Volunteers.Preview.Radio>Q1 · 电台简报</Volunteers.Preview.Radio>
+	<Volunteers.Preview.Awakening>Q2 · 晨祷苏醒（未读谱）</Volunteers.Preview.Awakening>
+	<Volunteers.Preview.Score>Q2 · 晨祷苏醒（已读谱）</Volunteers.Preview.Score>
+	<Volunteers.Preview.Title>[预览] {SCENE} · Esc 退出</Volunteers.Preview.Title>
+	<Volunteers.Preview.NoAppointment>[预览] 确认后仅结束预览，不会任命将军。</Volunteers.Preview.NoAppointment>
+	<Volunteers.Preview.Busy>请先结束当前对话或关闭将军任命窗口。</Volunteers.Preview.Busy>
 	<Volunteers.Q1.LetterTitle>义勇军求救信号</Volunteers.Q1.LetterTitle>
 	<Volunteers.Q1.LetterText>一段断断续续的呼叫挤进了频道。
 
 “这里是扳手！灰雀两条腿都伤了，血还没止住。她能听见我说话，可她站不起来。我一个人没法一边背她一边还击。附近有人能听见吗？”
 
-救援队可以击退猎杀队，也可以带着两人直接撤离。
+抵达后，派一名殖民者与扳手交谈，接管他的队伍。可以击退猎杀队，也可以带两人撤离。若先击退了猎杀队，与扳手交谈即可完成救援。
 
 营地外围有 1 名百夫长、3 名士兵 I 型和 2 名士兵 II 型，合计约 1000 袭击点。营地没有抵达期限，进入地图后伤势才开始发展。</Volunteers.Q1.LetterText>
 	<Volunteers.Q1.QuestName>火线救援</Volunteers.Q1.QuestName>
 	<Volunteers.Q1.QuestDesc>赶往遇袭营地，救援灰雀和扳手。灰雀神志清醒，但双腿受伤、流血不止，已经无法站立。请带上能为她包扎的队员。
 
-击退围攻的米莉安，或将灰雀和扳手两人安全撤出营地。灰雀无法行走时，可以背着她撤离。
+选中一名殖民者，右键扳手并选择「与扳手交谈」。接应后，击退米莉安或带两人安全撤离。灰雀无法行走时，可以背着她撤离。若先击退了米莉安，与扳手交谈即可完成救援。
 
 营地外围有 1 名百夫长、3 名士兵 I 型和 2 名士兵 II 型，合计约 1000 袭击点。营地没有抵达期限，进入地图后伤势才开始发展。</Volunteers.Q1.QuestDesc>
 	<Volunteers.Q1.JumpToSite>标记遇袭地点</Volunteers.Q1.JumpToSite>
@@ -22,36 +32,16 @@
 	<Volunteers.Q1.WonText>米莉拉的猎杀队已被击退。请检查幸存者的伤势。</Volunteers.Q1.WonText>
 	<Volunteers.Q1.DialogTitle>火线之后</Volunteers.Q1.DialogTitle>
 	<Volunteers.Q1.EvacuatedTitle>火线救援 · 两人已撤出</Volunteers.Q1.EvacuatedTitle>
-	<Volunteers.Q1.WoundedThanks>“我叫薇拉，代号灰雀。”她看了一眼自己的双腿，“抱歉，得坐着跟你们道谢了。”
-
-奥托把工具箱放在她身边：“叫我扳手就行。我们一直在找能指挥这条防线的人。我想，今天找到了。”</Volunteers.Q1.WoundedThanks>
-	<Volunteers.Q1.Briefing1>义勇军的声音从电台传来。
-
-“我们收到救援队的信号了。谢谢你们赶来。先照顾伤员，我们还有一件事想拜托你们。”</Volunteers.Q1.Briefing1>
-	<Volunteers.Q1.Briefing2>“扳手的工具箱里有个油布包。里面装着他祖父的手札和他自己的批注，米莉拉追了他们三个定居点就是为了这个。拿好研究图，从《义勇军指挥基础》开始，你们就能建起一座指挥部。”</Volunteers.Q1.Briefing2>
-	<Volunteers.Q1.Briefing3>“这条防线需要一位将军。你们愿意冒着炮火来救人，我们信得过你们。请从自己的队伍里选一个人，今后由这位将军来指挥。”</Volunteers.Q1.Briefing3>
-	<Volunteers.Q1.N1>"灰雀"放下枪，朝你们点了点头："……欠你们一次。我叫薇拉。这位话多的，叫奥托。"
-
-奥托已经在翻他的工具箱："准确地说，是欠你们很多次！你们来得比当年第七次掩护撤离还及时——"
-
-薇拉："重点。"
-
-奥托："重点是我们有个提议。义勇军在地面需要一位真正的指挥官——而你们看起来就是能打的那种。"</Volunteers.Q1.N1>
-	<Volunteers.Q1.N2>奥托拍了拍怀里油布包着的东西："祖父的手札，加上我这些年的批注——足够你们把一座真正的指挥部立起来。米莉拉为了这个东西，追了我们三个定居点。"
-
-薇拉："他们追的不只是纸。"她的目光暗了一下，"奥托知道得太多。而我，知道他们为什么动手。这事说来话长。"
-
-奥托："说来话长就以后再说！先办正事——研究图你们拿好。找个研究桌，从《义勇军指挥基础》开始。"</Volunteers.Q1.N2>
-	<Volunteers.Q1.N3>薇拉环视你们的队伍："义勇军的章程很简单：在火线上救过我们的人，就是朋友。但指挥部需要一位将军——由你们中间的人来担任。"
-
-奥托："别选我，我只修东西。挑一个你们信得过的人。这位将军将统领本地的义勇军防线——也承担同样分量的责任。"</Volunteers.Q1.N3>
-	<Volunteers.Q1.OptContinue>听下去</Volunteers.Q1.OptContinue>
-	<Volunteers.Q1.OptTakeBlueprint>收下研究图</Volunteers.Q1.OptTakeBlueprint>
-	<Volunteers.Q1.OptChooseGeneral>选择一位殖民者出任将军</Volunteers.Q1.OptChooseGeneral>
-	<Volunteers.Q1.BlueprintUnlocked>奥托交付了研究图：《义勇军指挥基础》现在可以研究了。</Volunteers.Q1.BlueprintUnlocked>
-	<Volunteers.Q1.TempRecruited>灰雀和扳手暂时加入队伍。先给灰雀止血，再决定迎战还是带两人撤离。</Volunteers.Q1.TempRecruited>
+	<Volunteers.Q1.ContactTitle>火线救援 · 阵地接应</Volunteers.Q1.ContactTitle>
+	<Volunteers.Q1.Talk>与扳手交谈</Volunteers.Q1.Talk>
+	<Volunteers.Q1.Unavailable>扳手暂时无法回应</Volunteers.Q1.Unavailable>
+	<Volunteers.Q1.ContactHint>义勇军正在坚守阵地。选中一名殖民者，右键扳手，派人前去交谈。</Volunteers.Q1.ContactHint>
+	<Volunteers.Q1.AwaitContact>猎杀队已被击退。派一名殖民者与扳手交谈，完成救援。</Volunteers.Q1.AwaitContact>
+	<Volunteers.Q1.Joined>灰雀和扳手已加入殖民地。击退猎杀队，或带两人安全撤出。</Volunteers.Q1.Joined>
+	<Volunteers.Q1.JoinedSolo>扳手已加入殖民地。请击退猎杀队。</Volunteers.Q1.JoinedSolo>
+	<Volunteers.Q1.BlueprintUnlocked>已收下研究图，《义勇军指挥基础》现在可以研究了。</Volunteers.Q1.BlueprintUnlocked>
 	<Volunteers.Q1.GuideTitle>义勇军指挥部</Volunteers.Q1.GuideTitle>
-	<Volunteers.Q1.GuideText>{LEADER} 已就任义勇军将军。薇拉与奥托加入了你的殖民地。
+	<Volunteers.Q1.GuideText>{LEADER} 已就任义勇军将军。
 
 下一步：在研究桌完成《义勇军指挥基础》研究，之后即可建造义勇军指挥部，解锁任务、招募、军团、科技与军需系统。</Volunteers.Q1.GuideText>
 	<Volunteers.Q1.DeadTitle>为时已晚</Volunteers.Q1.DeadTitle>

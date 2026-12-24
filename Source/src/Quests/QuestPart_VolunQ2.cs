@@ -51,6 +51,9 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         if (!joined) readScore = true;
     }
 
+    internal bool IsSleeperCasket(Building_CryptosleepCasket target) =>
+        !joined && target == casket && target.Map == shelter && sister != null && target.ContainedThing == sister;
+
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets
     {
         get
@@ -162,7 +165,9 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         {
             if (sister != null || VolunteersStoryComponent.GetOrCreate().IsStoryNpcMarkedDead(NpcIdentity.SisterTag))
             {
-                VolunteersStoryComponent.GetOrCreate().MarkStoryNpcDead(NpcIdentity.SisterTag);
+                var story = VolunteersStoryComponent.GetOrCreate();
+                story.MarkStoryNpcDead(NpcIdentity.SisterTag);
+                Q2Dialogue.Clear(story);
                 Messages.Message("Volunteers.Q2.Lost".Translate(), MessageTypeDefOf.NegativeEvent);
                 quest.End(QuestEndOutcome.Fail);
             }
@@ -234,26 +239,38 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
 internal static class Q2Dialogue
 {
     internal const string Pending = "Q2_WelcomePending";
+    internal const string OpenerId = "Q2_OpenerId";
+
+    internal static void Clear(VolunteersStoryComponent story)
+    {
+        story.SetFlag(Pending, 0);
+        story.SetFlag(OpenerId, -1);
+    }
 
     internal static void TryShow()
     {
         var story = VolunteersStoryComponent.GetOrCreate();
         int mode = story?.GetFlag(Pending) ?? 0;
-        if (mode == 0 || Find.WindowStack == null || Find.WindowStack.IsOpen<Dialog_NodeTree>()) return;
+        if (mode == 0 || Dialog_VolunteerDialogue.Busy) return;
         if (!story.TryGetRegisteredNpc(NpcIdentity.SisterTag, out var sister) || sister.Dead)
         {
-            story.SetFlag(Pending, 0);
+            Clear(story);
             return;
         }
         if (sister.Downed || !sister.health.capacities.CanBeAwake || sister.InMentalState) return;
-        string text = "Volunteers.Q2.Awake".Translate();
-        if (mode == 2) text += "\n\n" + "Volunteers.Q2.Song".Translate();
-        text += "\n\n" + "Volunteers.Q2.Silence".Translate();
-        var node = new DiaNode(text)
-        {
-            options = { new DiaOption("Volunteers.Q2.Leave".Translate())
-                { resolveTree = true, action = () => story.SetFlag(Pending, 0) } }
-        };
-        Find.WindowStack.Add(new Dialog_NodeTree(node, title: "Volunteers.Q2.Welcome".Translate()));
+
+        // 开舱后任务可能已结算，操作者也可能已离图。只在开窗时按 ID 查找一次。
+        // 拆舱、旧档或操作者失效时留空，由窗口使用玩家称呼，不让其他殖民者代替。
+        int id = story.GetFlag(OpenerId, -1);
+        Pawn opener = id < 0 ? null : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists
+            .Find(p => p.thingIDNumber == id && !p.Destroyed);
+        Find.WindowStack.Add(new Dialog_VolunteerDialogue("Volunteers.Dialogue.Awakening".Translate(),
+            VolunteerConversations.Awakening(mode == 2),
+            voice => voice == DialogueVoice.Player ? opener : sister,
+            window =>
+            {
+                Clear(story);
+                window.Close();
+            }));
     }
 }

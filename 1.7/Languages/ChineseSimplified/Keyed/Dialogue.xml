@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Dialogue.Narrator>旁白</Volunteers.Dialogue.Narrator>
+  <Volunteers.Dialogue.Radio>义勇军电台</Volunteers.Dialogue.Radio>
+  <Volunteers.Dialogue.Vera>薇拉 · 灰雀</Volunteers.Dialogue.Vera>
+  <Volunteers.Dialogue.Otto>奥托 · 扳手</Volunteers.Dialogue.Otto>
+  <Volunteers.Dialogue.Matins>薇丝特拉 · 晨祷</Volunteers.Dialogue.Matins>
+  <Volunteers.Dialogue.Player>你</Volunteers.Dialogue.Player>
+  <Volunteers.Dialogue.History>对话回顾</Volunteers.Dialogue.History>
+  <Volunteers.Dialogue.Return>返回对话</Volunteers.Dialogue.Return>
+  <Volunteers.Dialogue.Skip>跳到选项</Volunteers.Dialogue.Skip>
+  <Volunteers.Dialogue.Reveal>显示整句</Volunteers.Dialogue.Reveal>
+  <Volunteers.Dialogue.Next>继续</Volunteers.Dialogue.Next>
+  <Volunteers.Dialogue.Reply>请选择回应</Volunteers.Dialogue.Reply>
+
+  <Volunteers.Dialogue.Hail>低头！贴着沙袋过来。你们是接到呼救的那队人吧？我是扳手。灰雀就在那边，她两条腿都伤了。</Volunteers.Dialogue.Hail>
+  <Volunteers.Dialogue.HailBrief>低头，贴着沙袋过来！我是扳手，在电台里求救的那个。总算等到你们了。</Volunteers.Dialogue.HailBrief>
+  <Volunteers.Dialogue.CheckWound>先看看灰雀的伤势</Volunteers.Dialogue.CheckWound>
+  <Volunteers.Dialogue.Injury>灰雀，听得见吗？哪条腿伤得重？</Volunteers.Dialogue.Injury>
+  <Volunteers.Dialogue.AnswerWound>两条腿都使不上劲。绷带在我腰包里。快，趁扳手还没把他那块油布撕了。</Volunteers.Dialogue.AnswerWound>
+  <Volunteers.Dialogue.AskMech>这台废品Ⅱ听谁的指挥？</Volunteers.Dialogue.AskMech>
+  <Volunteers.Dialogue.Mech>那台米莉安一直守在沙袋后面，是你在指挥它吗？</Volunteers.Dialogue.Mech>
+  <Volunteers.Dialogue.AnswerMech>听我的。我管它叫废品Ⅱ，从我把它拼起来那天起就跟着我了。灰雀一倒下，我就让它守住这道缺口。</Volunteers.Dialogue.AnswerMech>
+  <Volunteers.Dialogue.TakeCommand>让他们加入救援队，统一指挥</Volunteers.Dialogue.TakeCommand>
+  <Volunteers.Dialogue.Order>扳手，你带着废品Ⅱ跟我们一起行动。我们的人来照应灰雀。</Volunteers.Dialogue.Order>
+  <Volunteers.Dialogue.Agree>行，听你指挥。我让废品Ⅱ守着灰雀，等你发话。</Volunteers.Dialogue.Agree>
+  <Volunteers.Dialogue.OrderAlone>扳手，跟我们一起行动。我们来接应。</Volunteers.Dialogue.OrderAlone>
+  <Volunteers.Dialogue.AgreeAlone>行，听你指挥。</Volunteers.Dialogue.AgreeAlone>
+  <Volunteers.Dialogue.Join>接管队伍</Volunteers.Dialogue.Join>
+
+  <Volunteers.Dialogue.Held>北边没动静了。扳手，你可以把头抬起来了。……{PLAYER}，这个缺口，光靠我们俩守不住。谢了。</Volunteers.Dialogue.Held>
+  <Volunteers.Dialogue.HeldAnswer>幸好我们听见了。扳手，附近其他人也收到求救信号了吗？</Volunteers.Dialogue.HeldAnswer>
+  <Volunteers.Dialogue.Evac>扳手？……听见你喘气了。好，两个人都出来了。{PLAYER}，谢谢你们没把我留在那儿。</Volunteers.Dialogue.Evac>
+  <Volunteers.Dialogue.EvacAnswer>人带出来了，猎杀队还在那边。附近还有谁会往营地去？得设法通知他们。</Volunteers.Dialogue.EvacAnswer>
+  <Volunteers.Dialogue.Early>我是扳手，电台里喊救命的那个。还没来得及给你们指路，你们就把猎杀队打退了。谢了！我和灰雀带着废品Ⅱ，跟你们走。</Volunteers.Dialogue.Early>
+  <Volunteers.Dialogue.EarlyAlone>我是扳手，电台里喊救命的那个。还没来得及给你们指路，你们就把猎杀队打退了。谢了！我和灰雀跟你们走。</Volunteers.Dialogue.EarlyAlone>
+  <Volunteers.Dialogue.EarlyAnswer>我叫{PLAYER}。扳手，除了我们，附近还有谁收到你的求救信号了？</Volunteers.Dialogue.EarlyAnswer>
+  <Volunteers.Dialogue.Problem>这就难说了。附近的义勇军各守一段防线，连电台都各调各的。我刚才一手按着话筒，一手还得不停地拧那个破旋钮。</Volunteers.Dialogue.Problem>
+  <Volunteers.Dialogue.Offer>你看，祖父这本手札里有张信号桅杆的图。旁边这张规划桌是我添的。要是能在你们那儿建座指挥部，哪儿缺人、谁去接应，咱们就能在一张图上说清楚了。</Volunteers.Dialogue.Offer>
+  <Volunteers.Dialogue.AskBook>问起手札上的两种笔迹</Volunteers.Dialogue.AskBook>
+  <Volunteers.Dialogue.Book>手札里这两种笔迹，画的都是些什么？</Volunteers.Dialogue.Book>
+  <Volunteers.Dialogue.Source>细线是祖父画的，粗的是我改的。瞧这儿，祖父用的是一整根新桅杆。我算过了，几截旧钢管也能凑合。</Volunteers.Dialogue.Source>
+  <Volunteers.Dialogue.AskPursuit>米莉拉在找这本手札吗？</Volunteers.Dialogue.AskPursuit>
+  <Volunteers.Dialogue.Pursuit>米莉拉追你们，是冲着这本手札来的？</Volunteers.Dialogue.Pursuit>
+  <Volunteers.Dialogue.Letter>扳手能照着它把一地残骸拼成废品Ⅱ，他们当然想要。可他们追的还有我。……我身上有半页信，等找个稳妥的地方再谈。</Volunteers.Dialogue.Letter>
+  <Volunteers.Dialogue.TakePlans>收下研究图</Volunteers.Dialogue.TakePlans>
+  <Volunteers.Dialogue.Accept>图我收下了。等回到定居点，咱们一起把这两张图摊到研究桌上。</Volunteers.Dialogue.Accept>
+  <Volunteers.Dialogue.Command>还有件事。今天求救的是我和扳手。下次要是两处同时求援，谁带队、谁留守，得有人拿主意。{PLAYER}，你们愿意推举一位将军，接下这条防线吗？</Volunteers.Dialogue.Command>
+  <Volunteers.Dialogue.AskTrust>为什么信任我们？</Volunteers.Dialogue.AskTrust>
+  <Volunteers.Dialogue.Trust>这么大的事，为什么交给我们？</Volunteers.Dialogue.Trust>
+  <Volunteers.Dialogue.Reason>躺在那儿的时候，我一直在想，谁肯为了两个素不相识的人冒这个险？……你们来了。下回有人求救，我希望接起电台的还是你们。</Volunteers.Dialogue.Reason>
+  <Volunteers.Dialogue.AskDuties>还没建指挥部，为什么现在就选将军？</Volunteers.Dialogue.AskDuties>
+  <Volunteers.Dialogue.Duties>指挥部还没建，先选出将军能做什么？</Volunteers.Dialogue.Duties>
+  <Volunteers.Dialogue.Explain>先定下谁牵头。研究图得有人看，指挥部得有人建。等咱们能接到各地的委托，再慢慢把人手攒起来。</Volunteers.Dialogue.Explain>
+  <Volunteers.Dialogue.ChooseGeneral>好，我们来选。</Volunteers.Dialogue.ChooseGeneral>
+  <Volunteers.Dialogue.RadioThanks>这里是义勇军。收到救援队的信号了。谢谢你们赶来。先照看伤员，我们还有一件事想拜托你们。</Volunteers.Dialogue.RadioThanks>
+  <Volunteers.Dialogue.RadioPlans>扳手的工具箱里有个油布包。里面是他祖父的手札和他改过的图纸。拿好研究图，从《义勇军指挥基础》开始，你们就能建起一座指挥部。</Volunteers.Dialogue.RadioPlans>
+  <Volunteers.Dialogue.RadioCommand>我们需要一位将军统筹各处的求援。你们冒着炮火来救人，我们信得过你们。请从自己的队伍里选一个人。</Volunteers.Dialogue.RadioCommand>
+
+  <Volunteers.Dialogue.Awakening>废墟圣歌 · 苏醒</Volunteers.Dialogue.Awakening>
+  <Volunteers.Dialogue.MedicineBag>她睁开眼睛，习惯性地往身侧摸了摸。挂药箱的皮带还在，搭扣底下只剩一截断线。</Volunteers.Dialogue.MedicineBag>
+  <Volunteers.Dialogue.Injured>上面还有人受伤吗？我……我的药箱呢？</Volunteers.Dialogue.Injured>
+  <Volunteers.Dialogue.Introduction>对不起，我还没问你们的名字。我叫薇丝特拉。这里的人叫我晨祷。</Volunteers.Dialogue.Introduction>
+  <Volunteers.Dialogue.ShowScore>这页旧谱上签着「晨祷」。是你写的吗？</Volunteers.Dialogue.ShowScore>
+  <Volunteers.Dialogue.Song>我在执事的桌上见过一张旧谱，页角签着「晨祷」。是你写的吗？</Volunteers.Dialogue.Song>
+  <Volunteers.Dialogue.Lullaby>嗯。孩子们教我唱的，我往底下填了一行祷词。唱到最后一句，他们总要纠正我……一个个都说自己快睡着了，偏偏听得那么仔细。</Volunteers.Dialogue.Lullaby>
+  <Volunteers.Dialogue.OfferHand>向她伸出手，等她自己握住。</Volunteers.Dialogue.OfferHand>
+  <Volunteers.Dialogue.GiveHand>来，扶着我的手。别急，慢慢站。</Volunteers.Dialogue.GiveHand>
+  <Volunteers.Dialogue.Hand>……谢谢。能再借我扶一会儿吗？刚才我一闭眼，还以为舱门又合上了。</Volunteers.Dialogue.Hand>
+  <Volunteers.Dialogue.AskChurch>教堂里发生了什么？</Volunteers.Dialogue.AskChurch>
+  <Volunteers.Dialogue.Church>我们经过教堂的时候，看见钟楼塌了。这里发生过什么？</Volunteers.Dialogue.Church>
+  <Volunteers.Dialogue.Sleeve>她攥紧袖口。过了好一会儿，才把目光从舱门上挪开。</Volunteers.Dialogue.Sleeve>
+  <Volunteers.Dialogue.Silence>那天晚上的事……能晚些再问吗？我想先跟你们离开这里。</Volunteers.Dialogue.Silence>
+  <Volunteers.Dialogue.NoRush>好。等你愿意说的时候，我们再听。</Volunteers.Dialogue.NoRush>
+  <Volunteers.Dialogue.Reassure>好。等你愿意说的时候，我们再听。</Volunteers.Dialogue.Reassure>
+  <Volunteers.Dialogue.Rest>先休息吧。</Volunteers.Dialogue.Rest>
+  <Volunteers.Dialogue.Relax>先休息吧。我就在旁边。</Volunteers.Dialogue.Relax>
+</LanguageData>

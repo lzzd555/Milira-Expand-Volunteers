@@ -2,7 +2,7 @@
 <LanguageData>
 
 	<Volun_RaidSite.label>遇袭营地</Volun_RaidSite.label>
-	<Volun_RaidSite.description>一支被约 1000 袭击点规模米莉安部队（1 名百夫长、3 名士兵 I 型、2 名士兵 II 型）围困的义勇军小队。营地没有抵达期限。击退敌军或带灰雀和扳手两人撤离。</Volun_RaidSite.description>
-	<Volun_RaidSite.arrivedLetter>救援队已抵达义勇军营地。请检查灰雀的出血情况。击退敌军或将灰雀和扳手两人安全撤出。</Volun_RaidSite.arrivedLetter>
+	<Volun_RaidSite.description>一支被约 1000 袭击点规模米莉安部队（1 名百夫长、3 名士兵 I 型、2 名士兵 II 型）围困的义勇军小队。营地没有抵达期限。与扳手交谈，击退敌军或带灰雀和扳手两人撤离。</Volun_RaidSite.description>
+	<Volun_RaidSite.arrivedLetter>救援队已抵达义勇军营地。选中一名殖民者，右键扳手并选择「与扳手交谈」。请及时给灰雀止血。击退敌军或将两人安全撤出。若先击退了敌军，与扳手交谈即可完成救援。</Volun_RaidSite.arrivedLetter>
 
 </LanguageData>

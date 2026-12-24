@@ -8,12 +8,7 @@ using Verse.AI.Group;
 
 namespace MiliraVolunteers;
 
-/// <summary>
-/// Q1 遇袭营地内容生成（PLAN §2.1 + 用户定制：PrefabDef 固定布局）：
-/// 放置居中阵地，薇拉与奥托落图后先处理入队、伤势与围攻，最后布置护卫和阵亡士兵。
-/// 进图即临时入队。灰雀首次入场时负伤倒地，扳手与护卫可直接指挥。
-/// 幂等：战斗已结束只放空营地；二人已随玩家（战斗中离图再进）不重复定点重生。
-/// </summary>
+/// <summary>接头前由义勇军守住营地。仅首次给灰雀施伤、配发武器和创建废品Ⅱ。</summary>
 public class GenStep_VolunRaidSite : GenStep
 {
     // 固定围攻编队（约 1000 袭击点：1 百夫长 288 + 3 士兵 I 型 432 + 2 士兵 II 型 288 = 1008 点）
@@ -30,6 +25,7 @@ public class GenStep_VolunRaidSite : GenStep
     // 与营地建筑共用预制体坐标和朝向。
     private static readonly IntVec3 GunnerSpot = new(9, 0, 5);
     private static readonly IntVec3 ResearcherSpot = new(14, 0, 5);
+    private static readonly IntVec3 ScrapSpot = new(12, 0, 6);
     private static readonly IntVec3[] CorpseSpots = { new(9, 0, 1), new(12, 0, 1) };
 
     public override int SeedPart => 761234501;
@@ -50,59 +46,91 @@ public class GenStep_VolunRaidSite : GenStep
             return;
         }
 
-        Pawn gunner = story.GetOrCreateNpc(NpcIdentity.GunnerTag);
-        Pawn researcher = story.GetOrCreateNpc(NpcIdentity.ResearcherTag);
-        if (gunner == null || researcher == null)
+        bool firstRescue = story.GetFlag(StoryFlags.Q1Stage) == 1;
+        Faction volunteers = Find.FactionManager.FirstFactionOfDef(VolunDefOf.Volun_Faction);
+        if (volunteers == null)
         {
-            Log.Error("[MiliraVolunteers] Q1 story npcs unavailable — raid site generated empty");
-            return;
-        }
-        // 不对已死亡的剧情人物重复生成战斗。
-        if (gunner.Dead || researcher.Dead)
-        {
+            Log.Error("[MiliraVolunteers] Q1 cannot deploy defenders without Volun_Faction.");
             return;
         }
 
-        // 二人已随玩家（战斗未结束离图后再进：随远征队进场，或已被接回殖民地）
-        // → 不再定点重生，只重建敌军围攻；否则落图后立即临时入队
-        if (gunner.Faction != Faction.OfPlayer)
-        {
-            SpawnStoryNpc(map, gunner, Q1Camp.LocalToWorld(anchor, GunnerSpot));
-        }
-        if (researcher.Faction != Faction.OfPlayer)
-        {
-            SpawnStoryNpc(map, researcher, Q1Camp.LocalToWorld(anchor, ResearcherSpot));
-        }
-        bool firstRescue = story.GetFlag(StoryFlags.Q1Stage) == 1;
+        // 二次进图只取原有对象。即使尸体已经被清理，也不能再创建同名角色。
+        Pawn gunner = Survivor(NpcIdentity.GunnerTag);
+        Pawn researcher = Survivor(NpcIdentity.ResearcherTag);
+        if (gunner == null && researcher == null) return;
+
+        Deploy(gunner, NpcIdentity.GunnerTag, GunnerSpot);
+        Deploy(researcher, NpcIdentity.ResearcherTag, ResearcherSpot);
         if (firstRescue)
         {
-            Equip(gunner, "Gun_BoltActionRifle");
-            Equip(researcher, "Gun_Revolver");
+            if (gunner?.Map == map)
+            {
+                Equip(gunner, "Gun_BoltActionRifle");
+                WoundGunner(gunner);
+            }
+            if (researcher?.Map == map) Equip(researcher, "Gun_Revolver");
         }
 
-        // 玩家派系才能正常初始化机械师与受控机兵的动态组件。
-        Q1Finale.RecruitToPlayer(gunner);
-        Q1Finale.RecruitToPlayer(researcher);
-        if (firstRescue && gunner.MapHeld == map)
-        {
-            WoundGunner(gunner);
-        }
         story.SetFlag(StoryFlags.Q1Stage, 2);
-        Messages.Message("Volunteers.Q1.TempRecruited".Translate(), MessageTypeDefOf.PositiveEvent, false);
-
-        SpawnAssault(map, anchor, gunner, researcher);
-        if (firstRescue && researcher.MapHeld == map && ModsConfig.BiotechActive)
+        if (ModsConfig.BiotechActive)
         {
             try
             {
-                SpawnOttoScrapUnit(map, anchor, researcher);
+                story.TryGetRegisteredNpc(Q1Guard.ScrapTag, out var scrap);
+                if (firstRescue && researcher?.Map == map && scrap == null)
+                {
+                    var request = new PawnGenerationRequest(VolunDefOf.Volun_Scrap_II, volunteers,
+                        PawnGenerationContext.NonPlayer, map.Tile, forceGenerateNewPawn: true,
+                        allowDead: false, allowDowned: false);
+                    scrap = PawnGenerator.GeneratePawn(request);
+                }
+                Deploy(scrap, Q1Guard.ScrapTag, ScrapSpot);
+                if (scrap?.Map == map)
+                {
+                    if (firstRescue)
+                    {
+                        story.RegisterStoryNpc(Q1Guard.ScrapTag, scrap);
+                        Equip(scrap, "Volun_Weapon_ScrapArcCarbine");
+                    }
+                    scrap.TryGetComp<CompCanBeDormant>()?.WakeUp();
+                }
             }
             catch (System.Exception ex)
             {
+                // 上游机体或装备生成异常时，仍生成敌军，让救援可以继续。
                 Log.Error($"[MiliraVolunteers] Q1 Scrap-II setup failed: {ex}");
             }
         }
+
+        if (story.GetFlag(StoryFlags.Q1Contacted) == 0 && researcher?.Map == map)
+            Messages.Message("Volunteers.Q1.ContactHint".Translate(), researcher, MessageTypeDefOf.NeutralEvent, false);
+        if (story.GetFlag(StoryFlags.Q1Cleared) == 0)
+            SpawnAssault(map, anchor, gunner, researcher);
         SpawnFallenSoldiers(map, anchor);
+
+        Pawn Survivor(string tag)
+        {
+            story.TryGetRegisteredNpc(tag, out var pawn);
+            if (firstRescue && pawn == null) pawn = story.GetOrCreateNpc(tag);
+            return pawn?.Dead == false ? pawn : null;
+        }
+
+        void Deploy(Pawn pawn, string tag, IntVec3 local)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.Spawned) return;
+            // 不从玩家远行队、在途运输舱、家园或其他地图拉回已经撤出的角色。
+            string stored = Q1Guard.StoredKey(tag);
+            if (pawn.Faction == Faction.OfPlayer && story.GetFlag(stored) != pawn.thingIDNumber) return;
+            if (pawn.ParentHolder != null && pawn.ParentHolder is not WorldPawns) return;
+            if (pawn.IsWorldPawn()) Find.WorldPawns.RemovePawn(pawn);
+            if (pawn.Dead || pawn.Destroyed) return;
+            IntVec3 cell = Q1Camp.LocalToWorld(anchor, local);
+            if (!cell.Standable(map)) cell = CellFinder.RandomClosewalkCellNear(cell, map, 4);
+            GenSpawn.Spawn(pawn, cell, map);
+            story.SetFlag(stored, 0);
+            if (pawn.Faction == volunteers)
+                LordMaker.MakeNewLord(volunteers, new LordJob_Q1Guard(cell), map, new[] { pawn });
+        }
     }
 
     private static void SpawnAssault(Map map, IntVec3 anchor, Pawn gunner, Pawn researcher)
@@ -113,6 +141,11 @@ public class GenStep_VolunRaidSite : GenStep
             Log.Error("[MiliraVolunteers] Milira_Faction missing — raid site generated without attackers");
             return;
         }
+
+        var targets = new List<Thing>();
+        if (gunner?.Map == map) targets.Add(gunner);
+        if (researcher?.Map == map) targets.Add(researcher);
+        if (targets.Count == 0) return;
 
         List<Pawn> enemies = GenerateFixedAssaultSquad(map, milira);
         if (enemies.Count == 0)
@@ -135,13 +168,13 @@ public class GenStep_VolunRaidSite : GenStep
         // 两段式 AI（用户定制）：待机集结 → 定时总攻二人；玩家先手时待机单位会还击
         var lordJob = new LordJob_VolunTimedAssault(
             milira,
-            new List<Thing> { gunner, researcher },
+            targets,
             staging,
             AssaultDelayTicks);
         LordMaker.MakeNewLord(milira, lordJob, map, enemies);
         if (Prefs.DevMode)
         {
-            Log.Message($"[MiliraVolunteers] Q1 camp={anchor}, attackers={enemies.Count}, staging={staging}, gunnerDowned={gunner.Downed}");
+            Log.Message($"[MiliraVolunteers] Q1 camp={anchor}, attackers={enemies.Count}, staging={staging}, gunnerDowned={gunner?.Downed}");
         }
     }
 
@@ -209,24 +242,6 @@ public class GenStep_VolunRaidSite : GenStep
         return best;
     }
 
-    /// <summary>世界 pawn 落图（PLAN §3.2 规范4：Spawn 前必须 RemovePawn，防双重持有）。</summary>
-    private static void SpawnStoryNpc(Map map, Pawn pawn, IntVec3 cell)
-    {
-        if (pawn.Spawned)
-        {
-            pawn.DeSpawn();
-        }
-        if (pawn.IsWorldPawn())
-        {
-            Find.WorldPawns.RemovePawn(pawn);
-        }
-        if (!cell.Standable(map))
-        {
-            cell = CellFinder.RandomClosewalkCellNear(cell, map, 6);
-        }
-        GenSpawn.Spawn(pawn, cell, map);
-    }
-
     /// <summary>双腿受伤，再叠加疼痛与失血造成的意识下降。由原版移动能力判定倒地。</summary>
     private static void WoundGunner(Pawn gunner)
     {
@@ -292,63 +307,6 @@ public class GenStep_VolunRaidSite : GenStep
         }
         ThingWithComps weapon = (ThingWithComps)ThingMaker.MakeThing(def);
         pawn.equipment.AddEquipment(weapon);
-    }
-
-    private static readonly IntVec3 ScrapSpot = new(12, 0, 6);
-
-    private static void SpawnOttoScrapUnit(Map map, IntVec3 anchor, Pawn researcher)
-    {
-        var hediffs = researcher.health.hediffSet;
-        if (!hediffs.HasHediff(HediffDefOf.MechlinkImplant))
-        {
-            researcher.health.AddHediff(HediffDefOf.MechlinkImplant, hediffs.GetBrain());
-        }
-        if (!MechanitorUtility.IsMechanitor(researcher) || VolunDefOf.Volun_Scrap_II == null)
-        {
-            Log.Error("[MiliraVolunteers] Q1 mechanitor or Scrap-II unavailable");
-            return;
-        }
-        if (researcher.mechanitor.OverseenPawns.Any(p => p.kindDef == VolunDefOf.Volun_Scrap_II && !p.Dead))
-        {
-            return;
-        }
-
-        var request = new PawnGenerationRequest(VolunDefOf.Volun_Scrap_II, Faction.OfPlayer,
-            PawnGenerationContext.NonPlayer, map.Tile, forceGenerateNewPawn: true,
-            allowDead: false, allowDowned: false);
-        Pawn scrap = PawnGenerator.GeneratePawn(request);
-        if (scrap == null)
-        {
-            Log.Error("[MiliraVolunteers] Q1 Scrap-II generation failed");
-            return;
-        }
-        IntVec3 cell = Q1Camp.LocalToWorld(anchor, ScrapSpot);
-        if (!cell.InBounds(map) || !cell.Standable(map))
-        {
-            cell = CellFinder.RandomClosewalkCellNear(researcher.Position, map, 4);
-        }
-        GenSpawn.Spawn(scrap, cell, map);
-        Equip(scrap, "Volun_Weapon_ScrapArcCarbine");
-        AssignEscort(researcher, scrap);
-    }
-
-    private static void AssignEscort(Pawn researcher, Pawn scrap)
-    {
-        // AddDirectRelation 会先写入一方再访问另一方，必须先确认两侧均可完成绑定。
-        // 原版 PawnRelationWorker_Overseer 负责分组与带宽更新。
-        if (researcher.relations == null || scrap.relations == null || !researcher.mechanitor.CanOverseeSubject(scrap))
-        {
-            Log.Error("[MiliraVolunteers] Q1 Scrap-II missing relations, overseer component or bandwidth");
-            return;
-        }
-        if (scrap.GetOverseer() == null)
-        {
-            researcher.relations.AddDirectRelation(PawnRelationDefOf.Overseer, scrap);
-        }
-        if (scrap.GetOverseer() != researcher || !scrap.IsColonyMechPlayerControlled)
-        {
-            Log.Error("[MiliraVolunteers] Q1 Scrap-II is not under Otto's control after assignment");
-        }
     }
 
     /// <summary>阵亡者叙事：缺口处两名义勇军士兵遗体（生成后即 Kill，尸体与随身装备留在原地）。</summary>

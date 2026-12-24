@@ -7,9 +7,9 @@
 	<SitePartDef ParentName="Outpost">
 		<defName>Volun_RaidSite</defName>
 		<label>ambushed camp</label>
-		<description>A volunteer squad pinned down by roughly 1,000 raid points of Milian forces (1 Captain, 3 Pawn I, and 2 Pawn II). No travel deadline. Drive off the attackers or evacuate both volunteers.</description>
+		<description>A volunteer squad pinned down by roughly 1,000 raid points of Milian forces (1 Captain, 3 Pawn I, and 2 Pawn II). No travel deadline. Speak to Wrench, then drive off the attackers or evacuate both volunteers.</description>
 		<workerClass>MiliraVolunteers.SitePartWorker_VolunRaidSite</workerClass>
-		<arrivedLetter>Your team has arrived at the volunteer camp. Check Grayfinch for bleeding. Drive off the attackers or evacuate both volunteers alive.</arrivedLetter>
+		<arrivedLetter>Your team has arrived at the volunteer camp. Select a colonist and right-click Wrench to talk to him. Tend Grayfinch, then drive off the attackers or evacuate both volunteers. If the camp is already clear, speaking to Wrench completes the rescue.</arrivedLetter>
 		<arrivedLetterDef>NegativeEvent</arrivedLetterDef>
 		<wantsThreatPoints>false</wantsThreatPoints>
 		<minThreatPoints>0</minThreatPoints>

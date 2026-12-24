@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MiliraVolunteers;
+
+/// <summary>暂停中的剧情窗口。只播放任务提供的场景，回看和快进都不能替玩家选择。</summary>
+internal sealed class Dialog_VolunteerDialogue : Window
+{
+    private readonly string title;
+    private readonly Func<DialogueVoice, Pawn> actor;
+    private readonly Action<Dialog_VolunteerDialogue> finish;
+    private readonly Action previewCleanup;
+    private readonly StringBuilder transcript = new();
+    private readonly HashSet<Pawn> failedPortraits = new();
+    private readonly Pawn player;
+    private readonly string playerName;
+    private Pawn visitor;
+    private string visitorName;
+    private DialogueLine line;
+    private string name;
+    private string body;
+    private string[] replies;
+    private string visible;
+    private float started;
+    private string history;
+    private Vector2 historyScroll;
+    private Vector2 panelScroll;
+    private float measuredWidth;
+    private float bodyHeight;
+    private float[] rowHeights;
+    private float choicesHeight;
+    private bool PlayerSpeaking => line.Voice == DialogueVoice.Player;
+
+    private static string Local(string key) => ("Volunteers.Dialogue." + key).Translate();
+    private readonly string review = Local("History");
+    private readonly string back = Local("Return");
+    private readonly string skip = Local("Skip");
+    private readonly string reveal = Local("Reveal");
+    private readonly string next = Local("Next");
+    private readonly string reply = Local("Reply");
+
+    public override Vector2 InitialSize => new(UI.screenWidth, UI.screenHeight);
+    protected override float Margin => 0f;
+
+    internal static bool Busy => Find.WindowStack == null || Find.WindowStack.NonImmediateDialogWindowOpen;
+
+    internal Dialog_VolunteerDialogue(string title, DialogueLine first, Func<DialogueVoice, Pawn> actor,
+        Action<Dialog_VolunteerDialogue> finish, Action previewCleanup = null)
+    {
+        this.title = title;
+        this.actor = actor;
+        this.finish = finish;
+        this.previewCleanup = previewCleanup;
+        player = actor(DialogueVoice.Player);
+        playerName = Available(player) ? player.LabelShortCap.ToString() : Local("Player");
+        forcePause = absorbInputAroundWindow = true;
+        doWindowBackground = drawShadow = false;
+        grayOutIfOtherDialogOpen = true;
+        Show(first);
+    }
+
+    private static bool Available(Pawn pawn) => pawn != null && !pawn.Destroyed && !pawn.Dead;
+
+    private void Show(DialogueLine current)
+    {
+        line = current;
+        name = PlayerSpeaking ? playerName : Local(line.Voice.ToString());
+        if (!PlayerSpeaking)
+        {
+            // 旁白描述画面中的人物，不把旁白台词算作她的发言。
+            visitor = actor(line.Voice);
+            visitorName = line.Voice != DialogueVoice.Narrator ? name
+                : Available(visitor) ? visitor.LabelShortCap.ToString() : null;
+        }
+        body = Local(line.Key).Replace("{PLAYER}", playerName);
+        replies = Array.ConvertAll(line.Replies, r => Local(r.Key));
+        panelScroll = Vector2.zero;
+        measuredWidth = 0f;
+        transcript.Append(name).Append("   ").AppendLine(body).AppendLine();
+        visible = "";
+        started = Time.realtimeSinceStartup;
+    }
+
+    private void Advance()
+    {
+        if (visible.Length < body.Length) visible = body;
+        else if (line.Next != null) Show(line.Next);
+    }
+
+    private void SkipToChoice()
+    {
+        while (line.Next != null) Show(line.Next);
+        visible = body;
+    }
+
+    private void Select(int index)
+    {
+        var choice = line.Replies[index];
+        if (choice.Next == null)
+        {
+            // 选人窗叠在本窗上。取消后保留当前页，不重复交付研究图。
+            finish(this);
+            return;
+        }
+        if (choice.Next.Voice != DialogueVoice.Player)
+            transcript.Append(playerName).Append("   ").AppendLine(replies[index]).AppendLine();
+        choice.OnSelect?.Invoke();
+        Show(choice.Next);
+    }
+
+    public override void OnAcceptKeyPressed()
+    {
+        Event.current.Use();
+        if (history == null) Advance();
+    }
+
+    public override void OnCancelKeyPressed()
+    {
+        Event.current.Use();
+        if (history != null) history = null;
+        else if (previewCleanup != null) Close();
+        else SkipToChoice();
+    }
+
+    public override void PostClose()
+    {
+        base.PostClose();
+        previewCleanup?.Invoke();
+    }
+
+    // 按完整台词预留空间，只有选项出现时才展开下半部。
+    private void Measure(float width)
+    {
+        if (measuredWidth == width) return;
+        measuredWidth = width;
+        bodyHeight = Mathf.Max(48f, Text.CalcHeight(body, width) + 4f);
+        choicesHeight = 0f;
+        rowHeights = new float[replies.Length];
+        for (int i = 0; i < replies.Length; i++)
+        {
+            rowHeights[i] = Mathf.Max(42f, Text.CalcHeight(replies[i], width - 64f) + 12f);
+            choicesHeight += rowHeights[i] + 6f;
+        }
+    }
+
+    public override void DoWindowContents(Rect rect)
+    {
+        var oldFont = Text.Font;
+        var oldAnchor = Text.Anchor;
+        var oldColor = GUI.color;
+        try
+        {
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Widgets.DrawBoxSolid(rect, new Color(0.025f, 0.04f, 0.055f, 0.63f));
+            float width = Mathf.Min(1050f, rect.width - 40f);
+            float left = (rect.width - width) / 2f;
+            if (history != null)
+            {
+                DrawHistory(new Rect(left, 32f, width, rect.height - 64f));
+                return;
+            }
+
+            if (Event.current.type == EventType.Repaint && visible.Length < body.Length)
+            {
+                float elapsed = Time.realtimeSinceStartup - started;
+                int count = Mathf.Min(body.Length, Mathf.FloorToInt(elapsed * Mathf.Max(25f, body.Length / 3.2f)));
+                if (count > visible.Length) visible = body.Substring(0, count);
+            }
+
+            bool waiting = visible.Length == body.Length && line.Next == null;
+            var header = new Rect(left, 20f, width, 46f);
+            VolunUI.DrawPanel(header, VolunUI.DeckBg, VolunUI.BorderMuted);
+            Widgets.DrawTextureFitted(new Rect(left + 10f, header.y + 7f, 32f, 32f), VolunTextures.OpenHQ, 1f);
+            var heading = new Rect(left + 52f, header.y, width - 316f, header.height);
+            Label(heading, title.Truncate(heading.width), VolunUI.TextPrimary);
+            if (VolunUI.DrawDeckTabButton(new Rect(header.xMax - 116f, header.y + 6f, 110f, 34f), review, false))
+            {
+                visible = body;
+                history = transcript.ToString();
+                historyScroll = Vector2.zero;
+                return;
+            }
+            if (!waiting && VolunUI.DrawDeckTabButton(new Rect(header.xMax - 256f, header.y + 6f, 134f, 34f), skip, false))
+            {
+                SkipToChoice();
+                return;
+            }
+
+            var accent = line.Voice switch
+            {
+                DialogueVoice.Vera => VolunUI.AccentGreen,
+                DialogueVoice.Matins => VolunUI.AccentCyan,
+                DialogueVoice.Player => new Color(0.62f, 0.86f, 0.96f),
+                DialogueVoice.Narrator => VolunUI.TextSecondary,
+                _ => VolunUI.AccentGold
+            };
+
+            Measure(width - 64f);
+            float contentHeight = bodyHeight + (waiting ? choicesHeight : 0f);
+            float height = Mathf.Min(contentHeight + 98f, rect.height - 220f);
+            var panel = new Rect(left, rect.yMax - height - 24f, width, height);
+            var stage = new Rect(left, header.yMax + 8f, width, panel.y - header.yMax - 16f);
+            DrawStage(stage, accent);
+            DrawStory(panel, accent, contentHeight, waiting);
+            if (!waiting && Widgets.ButtonInvisible(new Rect(left, stage.y, width, panel.yMax - stage.y))) Advance();
+        }
+        finally
+        {
+            Text.Anchor = oldAnchor;
+            Text.Font = oldFont;
+            GUI.color = oldColor;
+        }
+    }
+
+    private void DrawStage(Rect stage, Color accent)
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        bool paired = Available(player) && visitorName != null;
+        float offset = paired ? stage.width * 0.23f : 0f;
+        float side = Mathf.Min(480f, Mathf.Min(stage.height - 40f, stage.width * 0.45f));
+        if (visitorName != null)
+            DrawActor(stage.center.x - offset, stage.yMax, side, visitor, visitorName,
+                !PlayerSpeaking && line.Voice != DialogueVoice.Narrator, accent);
+        if (Available(player))
+            DrawActor(stage.center.x + offset, stage.yMax, side, player, playerName, PlayerSpeaking, accent);
+    }
+
+    private void DrawActor(float center, float bottom, float side, Pawn pawn, string label, bool active, Color accent)
+    {
+        // 高亮只改变绘制尺寸，避免随说话人切换生成新的肖像缓存。
+        var frame = new Rect(center - side / 2f, bottom - side - 38f, side, side);
+        Texture portrait = null;
+        if (Available(pawn) && !failedPortraits.Contains(pawn))
+        {
+            try
+            {
+                portrait = PortraitsCache.Get(pawn, frame.size, Rot4.South, cameraZoom: 1.18f,
+                    renderHeadgear: false, healthStateOverride: PawnHealthState.Mobile);
+            }
+            catch (Exception ex)
+            {
+                failedPortraits.Add(pawn);
+                Log.WarningOnce($"[MiliraVolunteers] Dialogue portrait unavailable: {ex.Message}", pawn.thingIDNumber);
+            }
+        }
+        GUI.color = active ? Color.white : new Color(0.72f, 0.75f, 0.78f);
+        if (portrait != null) GUI.DrawTexture(active ? frame : frame.ContractedBy(side * 0.025f), portrait);
+        else Widgets.DrawTextureFitted(frame, VolunTextures.OpenHQ, 0.45f);
+        GUI.color = Color.white;
+
+        float width = Mathf.Clamp(Text.CalcSize(label).x + 36f, 108f, 248f);
+        var plate = new Rect(center - width / 2f, bottom - 34f, width, 32f);
+        VolunUI.DrawPanel(plate, VolunUI.DeckBg, active ? accent : VolunUI.BorderMuted);
+        if (active) Widgets.DrawBoxSolid(new Rect(plate.x, plate.y, 4f, plate.height), accent);
+        Label(plate, label.Truncate(width - 20f), active ? accent : VolunUI.TextSecondary, TextAnchor.MiddleCenter);
+    }
+
+    private void DrawStory(Rect panel, Color accent, float contentHeight, bool waiting)
+    {
+        VolunUI.DrawPanel(panel, VolunUI.DeckBg, VolunUI.BorderMuted);
+        float edge = PlayerSpeaking ? panel.xMax - 5f : panel.x;
+        Widgets.DrawBoxSolid(new Rect(edge, panel.y, 5f, panel.height), accent);
+        Text.Font = GameFont.Medium;
+        var caption = new Rect(panel.x + 24f, panel.y + 6f, panel.width - 48f, 38f);
+        Label(caption, name.Truncate(caption.width), accent, PlayerSpeaking ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft);
+        Text.Font = GameFont.Small;
+
+        // 高 UI 缩放下保留姓名与提示栏，只滚动正文和选项。
+        var area = new Rect(panel.x + 24f, panel.y + 50f, panel.width - 44f, panel.height - 98f);
+        var view = new Rect(0f, 0f, measuredWidth, contentHeight);
+        int selected = -1;
+        Widgets.BeginScrollView(area, ref panelScroll, view);
+        try
+        {
+            Label(new Rect(0f, 0f, view.width, bodyHeight), visible, VolunUI.TextPrimary,
+                PlayerSpeaking ? TextAnchor.UpperRight : TextAnchor.UpperLeft);
+            if (waiting) selected = DrawReplies(accent);
+        }
+        finally
+        {
+            Widgets.EndScrollView();
+        }
+
+        var foot = new Rect(panel.xMax - 224f, panel.yMax - 42f, 200f, 34f);
+        if (waiting && replies.Length == 0)
+        {
+            if (VolunUI.DrawDeckTabButton(foot, next, false)) finish(this);
+        }
+        else
+        {
+            Label(foot, waiting ? reply : visible == body ? next : reveal, accent, TextAnchor.MiddleRight);
+            if (selected >= 0) Select(selected);
+        }
+    }
+
+    private int DrawReplies(Color accent)
+    {
+        if (Event.current.type == EventType.KeyDown && !Event.current.alt && !Event.current.control && !Event.current.command)
+        {
+            int index = Event.current.keyCode - KeyCode.Alpha1;
+            if (index >= 0 && index < replies.Length)
+            {
+                Event.current.Use();
+                return index;
+            }
+        }
+        float y = bodyHeight + 6f;
+        for (int i = 0; i < replies.Length; i++)
+        {
+            float height = rowHeights[i];
+            var row = new Rect(0f, y, measuredWidth, height);
+            bool hover = Mouse.IsOver(row);
+            VolunUI.DrawPanel(row, hover ? VolunUI.HeaderBg : VolunUI.CardBg, hover ? accent : VolunUI.BorderBright);
+            Label(new Rect(0f, y, 40f, height), (i + 1).ToString(), accent, TextAnchor.MiddleCenter);
+            Widgets.DrawBoxSolid(new Rect(40f, y + 10f, 1f, height - 20f), VolunUI.BorderMuted);
+            Label(new Rect(52f, y, row.width - 64f, height), replies[i], hover ? Color.white : VolunUI.TextPrimary);
+            if (Widgets.ButtonInvisible(row)) return i;
+            y += height + 6f;
+        }
+        return -1;
+    }
+
+    private void DrawHistory(Rect panel)
+    {
+        VolunUI.DrawPanel(panel, VolunUI.DeckBg, VolunUI.BorderBright);
+        Label(new Rect(panel.x + 24f, panel.y + 12f, panel.width - 180f, 36f), review, VolunUI.AccentGold);
+        if (VolunUI.DrawDeckTabButton(new Rect(panel.xMax - 140f, panel.y + 12f, 120f, 36f), back, false))
+        {
+            history = null;
+            return;
+        }
+        var area = new Rect(panel.x + 24f, panel.y + 64f, panel.width - 48f, panel.height - 88f);
+        float width = area.width - 20f;
+        var view = new Rect(0f, 0f, width, Text.CalcHeight(history, width) + 8f);
+        Widgets.BeginScrollView(area, ref historyScroll, view);
+        Widgets.Label(view, history);
+        Widgets.EndScrollView();
+    }
+
+    private static void Label(Rect rect, string text, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
+    {
+        Text.Anchor = anchor;
+        GUI.color = color;
+        Widgets.Label(rect, text);
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+    }
+}

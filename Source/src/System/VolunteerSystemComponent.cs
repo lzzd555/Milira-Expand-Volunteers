@@ -95,6 +95,7 @@ public class VolunteerSystemComponent : GameComponent
     public override void LoadedGame()
     {
         base.LoadedGame();
+        Q1Rescue.RestoreContact();
         Command.Restore(GeneralAbilityTier);
     }
 
@@ -117,7 +118,7 @@ public class VolunteerSystemComponent : GameComponent
         if (now % 60 == 0)
         {
             DispatchReports.TryShow();
-            Q1Rescue.CheckEvacuation();
+            Q1Rescue.Tick();
             if (q2QuestIssued) Q2Dialogue.TryShow();
         }
     }

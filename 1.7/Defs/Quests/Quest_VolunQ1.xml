@@ -18,10 +18,16 @@
 		</questNameRules>
 		<questDescriptionRules>
 			<rulesStrings>
-				<li>questDescription->Grayfinch is down and bleeding. Evacuate both Grayfinch and Wrench alive or drive off the attackers. The volunteers are pinned down by roughly 1,000 raid points of Milian units (1 Captain, 3 Pawn I, and 2 Pawn II). The camp has no time limit — evaluate your strength before entering.</li>
+				<li>questDescription->Grayfinch is down and bleeding. Send a colonist to speak to Wrench. Drive off the attackers or evacuate both volunteers alive. If the camp is already clear, speaking to Wrench completes the rescue. The volunteers are pinned down by roughly 1,000 raid points of Milian units (1 Captain, 3 Pawn I, and 2 Pawn II). The camp has no time limit — evaluate your strength before entering.</li>
 			</rulesStrings>
 		</questDescriptionRules>
 		<root Class="MiliraVolunteers.QuestNode_Root_VolunRescue" />
 	</QuestScriptDef>
 
+	<JobDef>
+		<defName>Volun_Q1Contact</defName>
+		<driverClass>MiliraVolunteers.JobDriver_Q1Contact</driverClass>
+		<reportString>going to talk to Wrench.</reportString>
+		<playerInterruptible>true</playerInterruptible>
+	</JobDef>
 </Defs>

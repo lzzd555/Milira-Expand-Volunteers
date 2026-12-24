@@ -12,10 +12,6 @@
   <Volunteers.Q2.Open>The cryptosleep casket is running. Select it and designate it to be opened by a colonist.</Volunteers.Q2.Open>
   <Volunteers.Q2.Welcome>Matins has joined you</Volunteers.Q2.Welcome>
   <Volunteers.Q2.Joined>Vestra has left the casket. Watch for cryptosleep sickness and panic around Milira or Milians. Return to the surface through the concealed door to the southwest.</Volunteers.Q2.Joined>
-  <Volunteers.Q2.Awake>She opens her eyes and reaches to her side as if searching for a long-lost medicine bag.\n\n“Is anyone hurt up there?”\n\n“My name is Vestra. People here called me Matins.”</Volunteers.Q2.Awake>
-  <Volunteers.Q2.Song>She sees the sheet music and taps out a few beats.\n\n“I remember that tune. I used to sing it when the children couldn’t sleep.”</Volunteers.Q2.Song>
-  <Volunteers.Q2.Silence>At the mention of the church, her hands tighten around her sleeves.\n\n“I’ll come with you. About that night… could we talk about it later?”</Volunteers.Q2.Silence>
-  <Volunteers.Q2.Leave>Rest for now.</Volunteers.Q2.Leave>
   <Volunteers.Q2.Abandoned>No rescuers could still fight at the site when the attack ended. Refugees alive: {COUNT}/6. No Volunteer points awarded.</Volunteers.Q2.Abandoned>
   <Volunteers.Q2.Lost>The survivor in the cryptosleep casket did not make it.</Volunteers.Q2.Lost>
 </LanguageData>

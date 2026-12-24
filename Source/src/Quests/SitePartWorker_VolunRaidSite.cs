@@ -1,57 +1,34 @@
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI.Group;
 
 namespace MiliraVolunteers;
 
-/// <summary>
-/// Q1 营地地图卸载安全网（PLAN §3.2 规范5）：地图移除前把未入队的二人
-/// DeSpawn + 回世界持有（KeepForever），防止随临时地图一起 Discard。
-/// </summary>
+/// <summary>未完成的营地卸图时仅收回仍留在这里的三名守军，重访时按原身份和派系落图。</summary>
 public class SitePartWorker_VolunRaidSite : SitePartWorker
 {
     public override void Notify_SiteMapAboutToBeRemoved(SitePart sitePart)
     {
         Map map = sitePart?.site?.Map;
-        VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
-        if (map == null || story == null)
-        {
-            return;
-        }
-        Reclaim(map, story, NpcIdentity.GunnerTag);
-        Reclaim(map, story, NpcIdentity.ResearcherTag);
-    }
+        var story = VolunteersStoryComponent.GetOrCreate();
+        if (map == null || story == null || story.GetFlag(StoryFlags.Q1Stage) != 2) return;
 
-    private static void Reclaim(Map map, VolunteersStoryComponent story, string tag)
-    {
-        if (!story.TryGetRegisteredNpc(tag, out Pawn pawn))
+        bool gunnerHere = Reclaim(NpcIdentity.GunnerTag);
+        bool researcherHere = Reclaim(NpcIdentity.ResearcherTag);
+        // 原版会先卸图，再由任务检查两人已撤出。此时不永久保留被玩家单独遗弃的机体。
+        if (gunnerHere || researcherHere) Reclaim(Q1Guard.ScrapTag);
+
+        bool Reclaim(string tag)
         {
-            return;
-        }
-        if (pawn.Destroyed || pawn.Dead)
-        {
-            return;
-        }
-        // 玩家派系且不在本地图上（已随远征队离开/已接回殖民地）：由玩家侧持有，无需世界层接管
-        if (pawn.Faction == Faction.OfPlayer && pawn.MapHeld != map)
-        {
-            return;
-        }
-        // 战斗中临时入队但被留在这张将销毁的地图上（弃守）：降回义勇军派系，
-        // 交还世界层持有；任务地点仍在，再次进入会重新围攻并重新临时入队
-        if (pawn.Faction == Faction.OfPlayer && pawn.MapHeld == map && pawn.Spawned)
-        {
-            Faction volun = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Volun_Faction"));
-            if (volun != null)
-            {
-                pawn.SetFaction(volun);
-            }
-        }
-        if (pawn.MapHeld == map && pawn.Spawned)
-        {
+            if (!story.TryGetRegisteredNpc(tag, out var pawn) || pawn.Dead || pawn.Map != map) return false;
+
+            // 已入队也保留派系和监督关系。直接交给 MapDeiniter 会触发俘获或移除监督关系。
+            pawn.GetLord()?.Notify_PawnLost(pawn, PawnLostCondition.ExitedMap);
             pawn.DeSpawn();
+            if (!pawn.IsWorldPawn()) Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+            story.SetFlag(Q1Guard.StoredKey(tag), pawn.thingIDNumber);
+            return true;
         }
-        // RegisterStoryNpc 幂等：写回字典并 PassToWorld(KeepForever) 双保险
-        story.RegisterStoryNpc(tag, pawn);
     }
 }

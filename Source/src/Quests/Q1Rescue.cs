@@ -37,32 +37,65 @@ public static class Q1Rescue
         quest.description = "Volunteers.Q1.QuestDesc".Translate();
     }
 
-    // 被背负者随搬运者加入远行队，未必单独发出 LeftMap。待离图流程结束后检查实际归属。
-    public static void CheckEvacuation()
+    internal static QuestPart_VolunQ1 ActivePart()
+    {
+        foreach (Quest quest in Find.QuestManager.ActiveQuestsListForReading)
+            if (quest.State == QuestState.Ongoing && quest.root == VolunDefOf.Volun_Q1_Rescue)
+                return quest.GetFirstPartOfType<QuestPart_VolunQ1>();
+        return null;
+    }
+
+    internal static bool CanSpeak(Pawn pawn) => pawn is { Dead: false, Destroyed: false }
+        && pawn.health.capacities.CanBeAwake && !pawn.InMentalState;
+
+    internal static bool IsContactTarget(Pawn target)
     {
         var story = VolunteersStoryComponent.GetOrCreate();
-        if (story == null || story.GetFlag(StoryFlags.Q1Stage) != 2
-            || story.GetFlag(StoryFlags.Q1Closed) != 0
-            || !story.TryGetRegisteredNpc(NpcIdentity.GunnerTag, out Pawn gunner)
-            || !Evacuated(gunner)
-            || !story.TryGetRegisteredNpc(NpcIdentity.ResearcherTag, out Pawn researcher)
-            || !Evacuated(researcher))
+        return target?.Spawned == true && story != null && story.GetFlag(StoryFlags.Q1Stage) == 2
+            && story.GetFlag(StoryFlags.Q1Contacted) == 0
+            && story.TryGetRegisteredNpc(NpcIdentity.ResearcherTag, out var otto)
+            && otto == target && ActivePart()?.site == target.Map.Parent;
+    }
+
+    internal static Pawn Speaker(VolunteersStoryComponent story)
+    {
+        int id = story.GetFlag(StoryFlags.Q1SpeakerId);
+        return id == 0 ? null : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists
+            .Find(p => p.thingIDNumber == id && !p.Destroyed);
+    }
+
+    // 旧版进入营地就已入队。只在缺少新标记的进行中存档里推断一次。
+    internal static void RestoreContact()
+    {
+        var story = VolunteersStoryComponent.GetOrCreate();
+        if (story == null || story.GetFlag(StoryFlags.Q1Stage) != 2 || story.GetFlag(StoryFlags.Q1Contacted, -1) >= 0) return;
+        bool recruited = (story.TryGetRegisteredNpc(NpcIdentity.ResearcherTag, out var otto) && otto.Faction == Faction.OfPlayer)
+            || (story.TryGetRegisteredNpc(NpcIdentity.GunnerTag, out var vera) && vera.Faction == Faction.OfPlayer);
+        story.SetFlag(StoryFlags.Q1Contacted, recruited ? 1 : 0);
+    }
+
+    internal static void Tick()
+    {
+        var story = VolunteersStoryComponent.GetOrCreate();
+        if (story == null || story.GetFlag(StoryFlags.Q1Closed) != 0) return;
+        int stage = story.GetFlag(StoryFlags.Q1Stage);
+        if (stage == 3)
         {
+            Q1Finale.TryShow(story);
+            return;
+        }
+        if (stage != 2) return;
+        if (story.GetFlag(StoryFlags.Q1Contacted) == 0)
+        {
+            if (story.GetFlag(StoryFlags.Q1SpeakerId) != 0 || story.GetFlag(StoryFlags.Q1Cleared) != 0)
+                ActivePart()?.CheckContact(story);
             return;
         }
 
-        foreach (Quest active in Find.QuestManager.ActiveQuestsListForReading)
-        {
-            if (active?.State != QuestState.Ongoing) continue;
-            foreach (QuestPart part in active.PartsListForReading)
-            {
-                if (part is QuestPart_VolunQ1 rescue)
-                {
-                    rescue.FinishRescue(evacuated: true);
-                    return;
-                }
-            }
-        }
+        // 被背负者随搬运者加入远行队，未必单独发出 LeftMap。待离图流程结束后检查实际归属。
+        if (story.TryGetRegisteredNpc(NpcIdentity.GunnerTag, out var gunner) && Evacuated(gunner)
+            && story.TryGetRegisteredNpc(NpcIdentity.ResearcherTag, out var researcher) && Evacuated(researcher))
+            ActivePart()?.FinishRescue(story, RescueOutcome.Evacuated);
     }
 
     private static bool Evacuated(Pawn pawn)
@@ -88,7 +121,12 @@ public static class StoryFlags
     /// <summary>Q1 阶段：0=未触发 1=信已发+营地已建 2=救援中 3=击退或撤离后收尾。</summary>
     public const string Q1Stage = "Q1_Stage";
 
-    /// <summary>Q1 全链收尾完成（答谢+选领袖+研究图交付+二人入队）。</summary>
+    public const string Q1Contacted = "Q1_Contacted";
+    public const string Q1Cleared = "Q1_Cleared";
+    public const string Q1SpeakerId = "Q1_SpeakerId";
+    public const string Q1Outcome = "Q1_Outcome";
+
+    /// <summary>答谢和任命已结束，或双亡中断。</summary>
     public const string Q1Closed = "Q1_Closed";
 
     /// <summary>选定的义勇军将军 pawn（thingIDNumber）。</summary>

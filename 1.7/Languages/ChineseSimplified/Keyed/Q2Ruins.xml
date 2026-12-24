@@ -12,10 +12,6 @@
   <Volunteers.Q2.Open>低温休眠舱仍在运转。选中舱体，下达「打开」指令，让队员在舱侧操作。</Volunteers.Q2.Open>
   <Volunteers.Q2.Welcome>晨祷加入了队伍</Volunteers.Q2.Welcome>
   <Volunteers.Q2.Joined>薇丝特拉已离开低温休眠舱。请留意低温休眠症和她的精神状态。靠近米莉拉或米莉安时，她可能陷入恐慌。可从西南暗门返回地表。</Volunteers.Q2.Joined>
-  <Volunteers.Q2.Awake>她睁开眼睛，伸手摸了摸身侧，像是在找一只早已不在那里的药箱。\n\n「上面还有人受伤吗？」\n\n「我叫薇丝特拉。这里的人叫我晨祷。」</Volunteers.Q2.Awake>
-  <Volunteers.Q2.Song>看到那张旧谱页，她伸出手指，轻轻打了几下拍子。\n\n「这支曲子……我记得。孩子们睡不着的时候，我就唱这个。」</Volunteers.Q2.Song>
-  <Volunteers.Q2.Silence>听到有人问起教堂，她攥紧了袖口。\n\n「我跟你们走。那天晚上的事……能晚些再问吗？」</Volunteers.Q2.Silence>
-  <Volunteers.Q2.Leave>先休息吧。</Volunteers.Q2.Leave>
   <Volunteers.Q2.Abandoned>守战结束时，现场已无能行动的救援队员。难民生还 {COUNT}/6，本次未获得义勇军点数。</Volunteers.Q2.Abandoned>
   <Volunteers.Q2.Lost>休眠舱里的幸存者没能活下来。</Volunteers.Q2.Lost>
 </LanguageData>
