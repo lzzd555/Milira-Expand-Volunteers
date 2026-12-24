@@ -120,7 +120,7 @@ a{color:#a4fadc;text-decoration:none;font-size:14px}a:hover{text-decoration:unde
 <h2 id="roomName"></h2><p id="story"></p><p id="sceneNote"></p>
 <div id="finds"><div class="row"><strong>可选探索</strong><small>随时可以回到主路</small></div>
 <button>西北侧门</button><button>南侧小门</button><button>深处的响声</button></div>
-<div id="fragment" aria-live="polite"><strong id="item"></strong><p id="memory"></p></div>
+<div id="fragment" aria-live="polite"><strong id="item"></strong><p id="memory"></p><button id="readFile" hidden>阅读</button></div>
 <div class="row"><button id="backUp">暂回地表</button><button id="replay">从入口重走</button></div>
 </div>
 </section>
@@ -146,10 +146,13 @@ const underground=[
  ['“上面还有人受伤吗？”','她抬起手，似乎在摸索平时放药箱的位置。听到有人问起教堂，她的手指紧紧攥住袖口。','薇丝特拉 · 晨祷 已加入。她暂时不愿谈起过去。身边有米莉拉或米莉安时，她可能陷入恐慌。']
 ];
 const finds=[
- ['旧病房','床头的小画','六张病床都空着。一张床的木板上歪歪扭扭地刻着一个长翅膀的人，旁边还有一行小字。“羽毛阿姨，明天也来。”'],
- ['执事值房','两种文字，一支曲子','桌上的旧谱页抄着人类的摇篮曲。有人沿着同一行音符，用米莉拉文字填了一遍祷词。页角有个手写的名字，晨祷。'],
- ['机房','响声的来处','大部分指针都停在零位。只有一只继电器还在开合，每响一声，通往东北的指示灯就闪一次。']
+ ['旧病房','孩子的画','床边有一张蓝色的蜡笔画。','“我现在能自己走到门口了。明天你来，我给你开门。”'],
+ ['执事值房','摇篮曲旧谱','桌边的地上有一册夹着红丝带的旧谱。','孩子写着“你今天又唱错啦！”底下是晨祷的回话。“这样我才知道谁还没睡呀。”'],
+ ['机房','机房检修日志','继电器旁落着一本沾油的检修簿。','“灯留着。总得有人能找到她。”']
 ];
+const papers=['WardPage','OldScore','RelayLog'].map(name=>{
+ const img=new Image();img.onload=()=>draw(true);img.src='../../1.7/Textures/Volun/Dossiers/'+name+'.png';return img;
+});
 const explored=new Set();
 const course=[...document.querySelectorAll('#course button')], sideDoors=[...document.querySelectorAll('#finds button')];
 let depth=0,selectedRoom=-1,sawScore=false;
@@ -162,7 +165,7 @@ function visit(room){
  selectedRoom=selectedRoom===room?-1:room;explored.add(room);show(stage);
 }
 function restart(){
- explored.clear();$('overview').setAttribute('aria-pressed',false);navigate(0);
+ explored.clear();sawScore=false;$('overview').setAttribute('aria-pressed',false);navigate(0);
 }
 function journal(){
  const index=stage===4?3:depth,info=underground[index];
@@ -175,14 +178,20 @@ function journal(){
  $('roomName').textContent=info[0];$('story').textContent=info[1];$('sceneNote').textContent=info[2];
  const fragment=selectedRoom>=0?finds[selectedRoom].slice(1):index===3?
  ['晨祷',sawScore?'“这张谱子……我记得。他们睡不着的时候，我就唱这个。别的事，能晚些再问吗？”':'“我叫薇丝特拉。这里的人叫我晨祷。我跟你们走。那天晚上的事……能晚些再问吗？”']:
- ['推演提示',depth?'点侧门查看房间细节。推演中查看值房即读谱，游戏中请选中执事的书桌。':'可以派一人探路。全员进入地下时，地表时间仍在流逝。'];
+ ['推演提示',depth?'点侧门探索房间，选择「阅读」查看摘录。游戏中选中殖民者，右键地上的档案阅读。':'可以派一人探路。全员进入地下时，地表时间仍在流逝。'];
  $('item').textContent=fragment[0];$('memory').textContent=fragment[1];
+ $('readFile').hidden=selectedRoom<0;
  $('backUp').textContent=index===3?'带她回地表':'暂回地表';
  $('overview').textContent=on('overview')?'恢复探索视野':'显示全图';
  return index===3?stages[4]:info.slice(3);
 }
 course.forEach((b,i)=>b.onclick=()=>navigate(i));
 sideDoors.forEach((b,i)=>b.onclick=()=>visit(i));
+$('readFile').onclick=()=>{
+ if(selectedRoom<0)return;
+ $('memory').textContent=finds[selectedRoom][3];
+ if(selectedRoom===1&&stage===3)sawScore=true;
+};
 $('backUp').onclick=()=>show(5,stage===3);
 $('replay').onclick=restart;
 $('overview').onclick=()=>{$('overview').setAttribute('aria-pressed',!on('overview'));show(stage)};
@@ -552,8 +561,9 @@ function draw(under){
     if(!vault){hide(27,2,12,18);hide(26,2,1,6);hide(26,13,1,7)}
    }
   }
-  if(visible(0)&&hall){rect(7,6,1,1,'#dcc19c',.08);line([[7.1,6.2],[7.5,6.7],[7.9,6.2]],'#8e6249',.1)}
-  if(visible(1)&&hall){rect(19.2,30.15,1.4,.7,'#ecd9b0',.06);line([[19.9,30.2],[19.9,30.8]],'#886242',.07)}
+  [[7,7],[19,29],[31,25]].forEach(([x,y],i)=>{
+   if(visible(i)&&hall&&papers[i].naturalWidth)c.drawImage(papers[i],x,y,1,1);
+  });
   let pts=[[5,36],[5,34],[8,34],[8,29],[12,29],[12,26],[7,26],[7,23]];
   if(hall)pts.push([7,20],[19,20],[19,10],[26,10]);
   if(vault)pts.push([32,10],[32,7]);
@@ -570,7 +580,7 @@ function draw(under){
    else tag(10.5,14.1,'侧门',amber);
    if(visible(1))tag(20,31.7,'执事值房',selectedRoom===1?mint:ivory);
    else tag(19.5,24.4,'小门',amber);
-   if(visible(2))tag(32,26.1,'机房',selectedRoom===2?mint:ivory);
+   if(visible(2))tag(32,28.5,'机房',selectedRoom===2?mint:ivory);
    else if(visible(1))tag(25.8,25,'里门',amber);
    if(vault)tag(32,12.4,stage===4||returned?'晨祷 · 已出舱':'低温休眠舱',mint,1.14);
    else tag(26.5,8,'东北门',amber);
@@ -587,11 +597,10 @@ function draw(under){
 }
 function show(i,early=false){
  earlyReturn=early;$('coords').textContent=positionHint;
- const stageBefore=stage;stage=i;nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ stage=i;nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  const below=i===3||i===4;
  document.body.classList.toggle('below',below);
  if(i===4){
-  if(stageBefore!==4)sawScore=explored.has(1);
   depth=2;
  }
  const copy=below?journal():early?['暂时返回告解间','你已知道如何开启底板，可随时从两侧进出。返回后休眠舱尚未开启，救护所内的状态保留。','再入暗道']:stages[i];
@@ -602,7 +611,7 @@ function show(i,early=false){
  ['title','detail','next'].forEach((id,k)=>$(id).textContent=copy[k]);draw(false);draw(true)
 }
 nav.forEach((b,i)=>b.onclick=()=>{
- if(i===0){depth=0;selectedRoom=-1;explored.clear();$('overview').setAttribute('aria-pressed',false)}
+ if(i===0){depth=0;selectedRoom=-1;sawScore=false;explored.clear();$('overview').setAttribute('aria-pressed',false)}
  if(i===3){selectedRoom=-1;return show(3)}
  if(i===4)return navigate(3);
  if(i===5)depth=2;

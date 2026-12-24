@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Milira_Race 只允许穿戴其种族清单内的服装。 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Milira_Race"]/alienRace/raceRestriction/apparelList</xpath>
+		<value>
+			<li>Milira_SisterDressI</li>
+			<li>Milira_SisterHatI</li>
+			<li>Milira_SisterDressII</li>
+			<li>Milira_SisterHatII</li>
+		</value>
+	</Operation>
+</Patch>

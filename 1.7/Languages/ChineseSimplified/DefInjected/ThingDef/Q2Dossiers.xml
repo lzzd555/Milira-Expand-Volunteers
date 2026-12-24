@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Q2WardPage.label>救护所档案·孩子的画</Volun_Q2WardPage.label>
+  <Volun_Q2WardPage.description>一张揉皱又抚平的画纸。正面画着蓝色的蜡笔画，背面还有几行铅笔字。</Volun_Q2WardPage.description>
+  <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.useLabel>阅读</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.useLabel>
+  <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>送给羽毛阿姨\n\n我把你的翅膀画开了。你每次进门都把它们收起来，我只好猜它们有多大。\n\n我还画了太阳。你说在地下待久了，怪想它的。\n\n我现在能自己走到门口了。明天你来，我给你开门。</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>
+  <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>读完了</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>
+
+  <Volun_Q2OldScore.label>救护所档案·摇篮曲旧谱</Volun_Q2OldScore.label>
+  <Volun_Q2OldScore.description>一册褪色的旧谱，红丝带夹在其中一页。页边留着两种不同的笔迹。</Volun_Q2OldScore.description>
+  <Volun_Q2OldScore.comps.CompReadDiaLog_Nested.useLabel>阅读</Volun_Q2OldScore.comps.CompReadDiaLog_Nested.useLabel>
+  <Volun_Q2OldScore.comps.CompReadDiaLog_Nested.customDiaLog.0.content>一首人类的摇篮曲。有人沿着同一行音符，在下面填了一遍米莉拉的祷词。最后一句被歪歪扭扭地圈了好几遍。\n\n页边有一行孩子写的字。\n「你今天又唱错啦！」\n\n底下是细小工整的回话。\n「这样我才知道谁还没睡呀。」\n\n页角署名，晨祷。</Volun_Q2OldScore.comps.CompReadDiaLog_Nested.customDiaLog.0.content>
+  <Volun_Q2OldScore.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>读完了</Volun_Q2OldScore.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>
+
+  <Volun_Q2RelayLog.label>救护所档案·机房检修日志</Volun_Q2RelayLog.label>
+  <Volun_Q2RelayLog.description>一本沾着油污的检修簿，封皮上印着扳手。最后一页的字迹十分潦草。</Volun_Q2RelayLog.description>
+  <Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.useLabel>阅读</Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.useLabel>
+  <Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.customDiaLog.0.content>夜班交接记录\n\n旧继电器还是响。上楼试过了，站在告解亭旁边都听得见。老执事特意嘱咐我，先别修。\n\n又查了一遍线路。继电器每响一次，走廊里的绿灯就闪一下，一直闪到东北角那扇门前。门里的休眠舱有自己的电源。\n\n最后一行底下划了两道横线。\n\n「灯留着。总得有人能找到她。」</Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.customDiaLog.0.content>
+  <Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>读完了</Volun_Q2RelayLog.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>
+</LanguageData>

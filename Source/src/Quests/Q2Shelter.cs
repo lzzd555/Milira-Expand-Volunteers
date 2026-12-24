@@ -1,5 +1,4 @@
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace MiliraVolunteers;
@@ -97,8 +96,8 @@ public sealed class GenStep_Q2Shelter : GenStep
 
         MapGenerator.PlayerStartSpot = Cell(5, 36);
         Q2Entrance.PlaceExit(map, Cell(5, 37));
-        QuestPart_VolunQ2.For(map)?.PlaceCasket(map, Cell(31, 7));
         Furnish(map);
+        QuestPart_VolunQ2.For(map)?.PlaceCasket(map, Cell(31, 7));
         new GenStep_Fog().Generate(map, parms);
     }
 
@@ -139,45 +138,48 @@ public sealed class GenStep_Q2Shelter : GenStep
         foreach (var (x, y) in new[] { (7,22), (10,19), (15,19), (18,15), (18,10), (24,9), (28,9) })
             Put(light, x, y);
     }
+
+    // 物品放在陈设旁的空地上。升级旧档时原位可能已有物品，只在同一间屋内找空位。
+    internal static void PlaceDossiers(Map map)
+    {
+        Place("Volun_Q2WardPage", 7, 7, 6, 5, 14, 14);
+        Place("Volun_Q2OldScore", 19, 29, 16, 24, 23, 32);
+        Place("Volun_Q2RelayLog", 31, 25, 28, 22, 35, 32);
+
+        void Place(string name, int x, int y, int left, int top, int right, int bottom)
+        {
+            var def = ThingDef.Named(name);
+            if (map.listerThings.ThingsOfDef(def).Count > 0) return;
+            var area = CellRect.FromLimits(Cell(left, bottom), Cell(right, top));
+            foreach (var c in GenRadial.RadialCellsAround(Cell(x, y), 12f, true))
+            {
+                if (!area.Contains(c) || !c.InBounds(map) || !c.Standable(map)
+                    || c.GetFirstBuilding(map) != null || c.GetFirstItem(map) != null) continue;
+                GenSpawn.Spawn(def, c, map);
+                return;
+            }
+            Log.Warning($"[MiliraVolunteers] No free floor space for {name} in the Q2 shelter.");
+        }
+    }
 }
 
-/// <summary>支路只提供线索。选中谱桌才读谱，不因开门揭雾而自动改变对话。</summary>
+/// <summary>保留旧存档中的建筑类型。揭雾和选中陈设均不阅读卷宗。</summary>
 public sealed class Building_Q2ShelterClue : Building
 {
-    private bool discovered;
-    private bool IsScore => def.defName == "Volun_Q2ScoreDesk";
-
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref discovered, "discovered");
-    }
-
-    public override void Notify_Unfogged()
-    {
-        base.Notify_Unfogged();
-        if (discovered || !Spawned || Current.ProgramState != ProgramState.Playing) return;
-        discovered = true;
-        string text = IsScore ? "Volunteers.Q2.Shelter.ScoreHint".Translate().ToString() : def.description;
-        Messages.Message(text, this, MessageTypeDefOf.NeutralEvent, historical: false);
-    }
-
-    public override void Notify_ThingSelected()
-    {
-        base.Notify_ThingSelected();
-        if (IsScore && Spawned && !Position.Fogged(Map))
-            QuestPart_VolunQ2.For(Map)?.ReadScore();
-    }
-
     public override string GetInspectString() => def.description;
+}
 
-    public override void Print(SectionLayer layer)
+/// <summary>Ancot 卷宗在原版 UseItem 完成时执行此效果。允许带到地表或基地再阅读。</summary>
+public sealed class CompUseEffect_Q2ReadScore : CompUseEffect
+{
+    public override void DoEffect(Pawn usedBy)
     {
-        base.Print(layer);
-        if (!IsScore) return;
-        var book = ThingDefOf.TextBook.GetCompProperties<CompProperties_Book>()?.openGraphic?.Graphic;
-        if (book != null)
-            Printer_Plane.PrintPlane(layer, DrawPos + Vector3.up * 0.025f,
-                new Vector2(0.9f, 0.9f), book.MatAt(Rot4.South));
+        if (usedBy.Faction != Faction.OfPlayer) return;
+        foreach (var quest in Find.QuestManager.ActiveQuestsListForReading)
+        {
+            if (quest.State != QuestState.Ongoing || quest.root != VolunDefOf.Volun_Q2_Ruins) continue;
+            quest.GetFirstPartOfType<QuestPart_VolunQ2>()?.ReadScore();
+            return;
+        }
     }
 }

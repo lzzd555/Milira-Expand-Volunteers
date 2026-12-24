@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Reuse the church dossier's item and reading mechanics. These records only come from the infirmary. -->
+  <ThingDef Name="Volun_Q2DossierBase" ParentName="Milira_InformationLetterClassI_Base" Abstract="True">
+    <tradeTags Inherit="False" />
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <graphicData Inherit="False">
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2DossierBase">
+    <defName>Volun_Q2WardPage</defName>
+    <label>infirmary record · a child's drawing</label>
+    <description>A crumpled drawing in blue crayon. A few words are penciled on the back.</description>
+    <graphicData>
+      <texPath>Volun/Dossiers/WardPage</texPath>
+    </graphicData>
+    <comps>
+      <li Class="AncotLibrary.CompProperties_ReadDiaLog_Nested">
+        <useLabel>Read</useLabel>
+        <useJob>UseItem</useJob>
+        <useDuration>120</useDuration>
+        <oneUse>false</oneUse>
+        <customDiaLog>
+          <li>
+            <content>For Auntie Feather\n\nI drew you with your wings open. You always tuck them in when you come through the door, so I had to guess how big they are.\n\nI drew the sun too. You said you missed it down here.\n\nI can walk to the door by myself now. Tomorrow I'll open it for you.</content>
+            <optionText>Finish</optionText>
+          </li>
+        </customDiaLog>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2DossierBase">
+    <defName>Volun_Q2OldScore</defName>
+    <label>infirmary record · an old lullaby</label>
+    <description>A faded folio with a red ribbon marking one page. Two hands have written in the margins.</description>
+    <graphicData>
+      <texPath>Volun/Dossiers/OldScore</texPath>
+    </graphicData>
+    <comps>
+      <li Class="AncotLibrary.CompProperties_ReadDiaLog_Nested">
+        <useLabel>Read</useLabel>
+        <useJob>UseItem</useJob>
+        <useDuration>120</useDuration>
+        <oneUse>false</oneUse>
+        <customDiaLog>
+          <li>
+            <content>A human lullaby. Someone has fitted a Milira prayer beneath the same line of music. A handful of small, crooked circles mark the last phrase.\n\nIn the margin, in a child's hand\n“You got it wrong again!”\n\nBelow, in a finer hand\n“That's how I know who's still awake.”\n\nSigned in the corner, Matins.</content>
+            <optionText>Finish</optionText>
+          </li>
+        </customDiaLog>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>MiliraVolunteers.CompUseEffect_Q2ReadScore</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_Q2DossierBase">
+    <defName>Volun_Q2RelayLog</defName>
+    <label>infirmary record · maintenance log</label>
+    <description>A grease-stained notebook with a wrench on the cover. The last entry was made in a hurry.</description>
+    <graphicData>
+      <texPath>Volun/Dossiers/RelayLog</texPath>
+    </graphicData>
+    <comps>
+      <li Class="AncotLibrary.CompProperties_ReadDiaLog_Nested">
+        <useLabel>Read</useLabel>
+        <useJob>UseItem</useJob>
+        <useDuration>120</useDuration>
+        <oneUse>false</oneUse>
+        <customDiaLog>
+          <li>
+            <content>Night shift · Handover\n\nThe old relay still clicks. You can hear it upstairs by the confessionals. The deacon asked me to leave it alone.\n\nI checked the circuit again. Each click makes the green lamps flicker, all the way to the northeast door. The casket there runs on its own supply.\n\nThe last line is underlined twice.\n\n“Leave the lights on. Someone has to find her.”</content>
+            <optionText>Finish</optionText>
+          </li>
+        </customDiaLog>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

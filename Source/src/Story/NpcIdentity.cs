@@ -135,12 +135,13 @@ public static class NpcIdentity
         {
             return false; // 交给 fallback 链
         }
-        if (ThingMaker.MakeThing(def) is Apparel apparel)
+        var stuff = def.MadeFromStuff ? ThingDefOf.Cloth : null;
+        if (ThingMaker.MakeThing(def, stuff) is not Apparel apparel)
         {
-            pawn.apparel.Wear(apparel, false);
-            return true;
+            return false;
         }
-        return false;
+        pawn.apparel.Wear(apparel, dropReplacedApparel: false);
+        return pawn.apparel.Wearing(apparel);
     }
 
     private static readonly Dictionary<string, TraitDef> TraitCache = new();
@@ -229,14 +230,14 @@ public static class NpcIdentity
             }
         }
 
-        // 修女：装束两级 fallback——KiiroRace 的修女服套装 → 本体传统服饰+兜帽
+        // 联动和无 Kiiro 时的补充定义共用款式 2 的物品 ID。
         if (profile.IsSister && pawn.apparel != null)
         {
-            if (!TryWear(pawn, "Milira_SisterDressI"))
+            if (!TryWear(pawn, "Milira_SisterDressII"))
             {
                 TryWear(pawn, "Milira_BasicDressI");
             }
-            if (!TryWear(pawn, "Milira_SisterHatI"))
+            if (!TryWear(pawn, "Milira_SisterHatII"))
             {
                 TryWear(pawn, "Milira_Hood");
             }

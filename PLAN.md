@@ -68,7 +68,7 @@
 - 游戏性：Q1 救援目标；高研究/建造；**废品科技线蓝图兑换人**（指挥部科技页）
 
 #### 薇丝特拉，圣名"晨祷"（Vestra, called Matins）——米莉拉修女
-- 17 名中介修女中最年轻者，**115 岁**（米莉拉长寿种，沉眠数十年）
+- 17 名中介修女中最年轻者，**115 岁**（米莉拉长寿种，遇袭后沉眠约一二十年）
 - 假旗之夜重伤，被知晓内情的老执事藏入遗址地下室低温休眠舱
 - **她知晓内幕**：遇袭时目睹"教会制式"凶手，老执事抢救她时又告知了部分真相——她清楚这场屠杀是米莉拉守旧派假旗所为、教会当权派是帮凶
 - 创伤内核：**不是恨错了人，而是无法面对族人的罪恶**——她把一生献给人类与米莉拉的沟通，而她的同族屠杀了她的同伴与朋友；说出真相会招来当权派灭口、令信众信仰崩塌，于是她选择沉默与沉眠
@@ -229,21 +229,44 @@
 
 **地下 · 41 × 41 格旧救护所**　从西南回程暗门 (5, 37) 进入，背后留出 5 × 5 格会合空地。沿一格宽的夹道绕过连续转角，经过铁门 (7, 23) 进入分诊厅，再沿地灯走到东北门 (26, 10)。两扇门均可直接通行。用实体门分隔迷雾区，折角负责遮挡射线。入口落点、两个门口和仓侧至少留一格可站立位置。主路可破墙，跳过前面的房间不影响开舱。
 
-**可选房间**　进门就能看到实物，选中陈设可查看短说明。支路不弹强制对话，均不发点数、不占背包。交互图的按钮用于推演，游戏内直接指挥角色走动、开门和检视。
+**可选房间**　三个房间的地上各有一份实体档案。选中殖民者，右键档案并选择「阅读」。殖民者走到物品旁，完成 120 tick 的阅读工作后显示正文。进门、破墙、选中家具或捡起文件都不会自动阅读。可以带走，在其他地图放下后重读。三份都可跳过，无额外奖励，均不影响开舱和入队。
 
-| 房间 | 发现 | 对唤醒的影响 |
+| 房间和落点 | 档案 | 玩家能读到什么 |
 |---|---|---|
-| 西北旧病房 | 六张空床。一块床板刻着长翅膀的小人，旁边有孩子留下的字「羽毛阿姨，明天也来。」 | 提前呈现修女曾在这里照顾过孩子 |
-| 南侧执事值房 | 桌上是一首人类摇篮曲的旧谱，同一行音符下填着米莉拉祷词，页角署名「晨祷」 | 开舱前选中过谱桌，才可向晨祷出示旧谱。只记录是否读过，无需搬走物品 |
-| 值房东侧机房 | 绝大多数表针归零。唯一还在开合的继电器每响一次，通往东北的灯就闪一次 | 解释地表金属声和仍在工作的低温休眠舱。设备是场景陈设，破坏或断开它不会杀死仓内人或阻断复苏 |
+| 西北旧病房 (7, 7) | [孩子的画](1.7/Textures/Volun/Dossiers/WardPage.png) | 画纸背面，孩子答应明天为「羽毛阿姨」开门。旁边床架上的刻画保留 |
+| 南侧执事值房 (19, 29) | [摇篮曲旧谱](1.7/Textures/Volun/Dossiers/OldScore.png) | 教孩子唱歌时留下的批注。开舱前有人完成阅读才解锁同晨祷谈论旧谱的选项，无需随身携带 |
+| 值房东侧机房 (31, 25) | [机房检修日志](1.7/Textures/Volun/Dossiers/RelayLog.png) | 夜班记录解释楼上的响声和通往东北角的绿灯。机房设备不控制休眠舱 |
+
+[物品定义](1.7/Defs/Quests/Q2Dossiers.xml) 继承 Milira Race 的 `Milira_InformationLetterClassI_Base`，使用 Ancot Library 的 `CompReadDiaLog_Nested` 与原版 `UseItem`。不继承本体卷宗的贴图和商店标签。只有旧谱附加 `CompUseEffect_Q2ReadScore`，工作完成时核实任务仍在进行且晨祷仍在舱中。保留原有的 `readScore`，用 `dossiersPlaced` 记录是否已放置。升级时已生成地下室的进行中任务会补放一次，原位被占时在同室找空格。搬走、烧毁或反复读档不刷新。
+
+<details>
+<summary>卷宗贴图 · 生成提示词与文件校验</summary>
+
+按独立贴图要求使用内置 image_gen，三张均为文生图，工具未返回模型名。未使用教会卷宗原图。透明原图等比缩至 256 × 256 RGBA，`Graphic_Single`，地图尺寸 1 × 1。逐张检查 PNG 结构和 CRC、透明边缘、原尺寸及 48 像素预览。以下为共用提示词和各自追加的描述。
+
+Use case: stylized-concept. A single original top-down 2D item sprite for a RimWorld colony game mod. Transparent square PNG, 1:1. ONE isolated object lying flat viewed directly from overhead, physically rotated about 12 degrees on the ground plane. Centered with 10 percent transparent padding. The art must read very clearly at just 42 pixels wide on a grey floor. Simple chunky, slightly irregular flat colored shapes, neat continuous very dark charcoal OUTER OUTLINE about 3 percent of object width, minimal interior linework, limited muted natural colors, one cel-shaded edge bottom right, no gradients. No shadow outside silhouette, no ground, no frame, no scene or UI, no watermark, absolutely no lettering, words, readable writing, numerals, music notes or musical notation.
+
+**WardPage**　A single loose yellowed cream paper sheet from an abandoned infirmary ward, portrait format with one folded bottom corner and a couple small nicks. One bold naive child’s drawing in muted sky-blue wax crayon of a tiny round-headed angel with two outstretched wings and a triangle dress, and one small ochre-yellow crayon sun in the upper corner. The angel is a very simple blue childish drawing ON the flat paper, no other objects. Show mostly pale blank paper.
+
+**OldScore**　An open old song folio, landscape format, two warm ivory paper pages joined at a tall central crease. A prominent long muted crimson fabric ribbon bookmark hangs down from the center seam. A small simple golden feather emblem on the right page. Just three short thick parallel sepia ink dashes on the left page imply faded writing. No notes or musical notation. No actual feather, just the emblem printed on the page. No hard cover. Give it a clean butterfly-like open silhouette.
+
+**RelayLog**　One closed squat field maintenance notebook with a muted desaturated dark teal cover, worn tan page edges and a chunky dark graphite stitched spine down the left side. The front cover bears a large single flat simple pale-ivory wrench symbol printed diagonally on it. One dark irregular oil smudge at the lower right corner. No loose tools or other objects.
+
+| 文件 | SHA-256 |
+|---|---|
+| WardPage.png | `bc6d52d4e498c6dea522d5da3f5a2f4ddca56d014b5906626e06decdf896713f` |
+| OldScore.png | `62fb7f3b5567b67a5eb7b2ab2a26e9c12e6b700c3abde907a2f8a9028fc1d02c` |
+| RelayLog.png | `3a02937b5e1c680ae879185927f219d5be8f171d0f75c6afd96297e6c4b85ce9` |
+
+</details>
 
 **苏醒演出**　晨祷出舱后先入队，待她能行动、意识清醒且不处于精神崩溃状态时开始双人对话。右侧是实际完成开舱工作的殖民者。她先找药箱、询问地表伤员，随后自我介绍。玩家可让她休息、伸手扶她或问起教堂。只有开舱前读过旧谱，才出现另一项回应。
 
-> **开舱者**　「我在执事的桌上见过一张旧谱，页角签着『晨祷』。是你写的吗？」
+> **开舱者**　「我们在执事值房找到一本旧谱，页角签着『晨祷』。是你写的吗？」
 >
 > **晨祷**　「嗯。孩子们教我唱的，我往底下填了一行祷词。唱到最后一句，他们总要纠正我……一个个都说自己快睡着了，偏偏听得那么仔细。」
 
-只有问起教堂，她才攥紧袖口，请玩家晚些再问。此时仍可扶她或停止追问。没有社交检定，所有回应都保留入队结果。
+开舱者问的是「晨祷，当年你进休眠舱之前，这座教堂里发生了什么？」这场袭击距 Q2 已有约一二十年。只有问起这段往事，她才攥紧袖口，请玩家晚些再问。此时仍可扶她或停止追问。没有社交检定，所有回应都保留入队结果。
 
 第一句是询问，无论难民伤亡多少都成立。若地下先完成，地表仍会交战。保留 §2.4 的「不堪回首的过去」，入队提示说明靠近米莉拉或米莉安可能引发恐慌。出舱后能否自行行走按实际健康状态判定。Q2 不揭露假旗行动内幕，不提前消除创伤，两项均留给 Q3。
 
@@ -260,7 +283,9 @@
 
 **既有地下流程检查点**　已构建 1.7 Release 程序集。以本机游戏程序集与隔离测试地图核对自动接取、子图归属、标准休眠舱容纳指定角色与 300 tick 开舱时间、七档奖励、撤空后不重复发奖、Scribe 保存任务状态及谱页标记。模拟出舱状态检查剧情衔接，未运行游戏内完整开舱动画与派系切换。图纸已同步原版 1 × 2 格舱体和东侧操作格。地表战斗的 AI、贴图与两张地图联动仍须在含本体依赖的游戏中实测。
 
-**实装验收**　分别走直达、检视谱页、破墙、开舱中断和双人同时开舱路径。验证复苏前后存读档、对话中断、开舱先于地面战斗结束、同族靠近时的创伤反应与 Q3 门槛。无额外 DLC 条件下验证未揭示时的检视信息、入口开合、炸毁重建、全队进入、两图分兵与读档。检查搬运倒地者返回、一格通道内多人错身、提前撤离重访、难民全灭、先开舱再结束战斗等情形。图中坐标与通路仅用于布局评审，游戏内通行和清图行为尚未验证。
+**卷宗验证**　1.7.5041 rev1065 隔离测试核对了本体卷宗与三件新物品的真实 XML 继承、阅读组件实例化、UseItem 引用、15 个中文字段注入和教会商店排除。地图布局核对三个落点无重叠，模拟测试覆盖已出舱、异地阅读、重复阅读和旧档补放。仍需游戏内确认拾取、阅读窗口、地面显示和实际读档。
+
+**实装验收**　分别走直达、阅读旧谱、破墙、开舱中断和双人同时开舱路径。验证复苏前后存读档、对话中断、开舱先于地面战斗结束、同族靠近时的创伤反应与 Q3 门槛。无额外 DLC 条件下验证未揭示时的检视信息、入口开合、炸毁重建、全队进入、两图分兵与读档。检查搬运倒地者返回、一格通道内多人错身、提前撤离重访、难民全灭、先开舱再结束战斗等情形。图中坐标与通路仅用于布局评审，游戏内通行和清图行为尚未验证。
 
 #### Q3「破晓攻坚」· 双环监押要塞（定稿，待实装）
 
@@ -1052,6 +1077,8 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
 
 ### 2.4 修女机制
 
+- **初始服装**　薇丝特拉生成时穿布制米莉拉修女服与修女帽（款式 2）。启用 Kiiro Race 时使用 Milira Race 的联动定义。未启用时，`LoadFolders.xml` 载入 `1.7/NoKiiro`，补齐款式 1、2 的四个同名物品及米莉拉种族穿戴清单，复用本体贴图和翻译，不追加联动研究或制作台配方。已生成的角色不会在读档时强制换装。
+- **服装验证**　1.7.5041 rev1065 离线检查已覆盖两种加载组合、XML 继承、种族补丁、22 张贴图路径、款式 2 同穿及重复应用身份。待实机分别开启和关闭 Kiiro 后新生成 `Volun_Sister`，确认衣帽与游戏日志。
 - **创伤 hediff `Volun_UnforgettablePast`（不堪回首的过去）**：拒绝谈论过去（她知晓内幕但无法面对族人的罪恶）；**禁社交互动**（patch `TryInteractWith` 时检查 `hediffSet.HasHediff`）、**5 格内存在米莉拉/米莉安时按概率触发 `Volun_PanicBreakdown`**（恐惧崩溃，躲藏/逃跑类 MentalState）——两项逻辑都绑定在本 hediff 的 comp 上，**治愈摘除即全部自动失效**
 - 检测：挂在本 hediff 上的 `HediffComp` 每 250 tick 半径 5 格扫描（性能安全）
 - 身份标记 `Volun_Marker_Sister` 独立保留（永久，治愈后仍在）
@@ -1338,7 +1365,7 @@ DoD：
 
 - [ ] 游戏内首次进图检查两人无随机疤痕，扳手和废品Ⅱ原地守卫灰雀。接头后扳手才能征召和指挥原机，机控中枢、监督关系和 2 带宽消耗各一份。读档检查身份与控制组。
 - [ ] 用开发动作 `MiliraVolunteers → Q1: trigger now (dev)` 测试先清敌再接头、先接头后清敌和直接撤离。中断行走、重复交谈、重访、收图前后读档、取消选人再选。核对任务只完成一次，选将军在结算后。
-- [ ] Q2 开舱前留档，分别跳过谱桌和先点击谱桌。两名殖民者轮流开舱，打断第一人，确认显示实际开舱者。测试回看、快进、让她休息、扶她和问教堂。仅已读谱可出示，奖励不重复。
+- [ ] Q2 开舱前留档，分别测试跳过旧谱、只选中、阅读中断和读完旧谱。两名殖民者轮流开舱，打断第一人，确认显示实际开舱者。测试回看、快进、让她休息、扶她和问教堂。仅已读谱可出示，奖励不重复。
 - [ ] 平地、山地和水域核对居中、可达及实际敌军数量，确认待机后进攻，无上述错误或重复关系警告。
 - [ ] 首进营地确认灰雀清醒、双腿负伤且出血，能被背负。包扎后存读档检查伤势保持，止血并恢复失血后能站起。
 - [ ] 敌军仍在时分批带走扳手与灰雀，检查背起未离场、只撤一人和死亡情形不触发撤离成功。两人离场后只出现一次答谢、研究图和选将军流程。

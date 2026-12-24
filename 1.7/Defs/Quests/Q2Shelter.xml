@@ -40,7 +40,7 @@
   <ThingDef ParentName="Volun_Q2ShelterClue">
     <defName>Volun_Q2ScoreDesk</defName>
     <label>deacon's desk</label>
-    <description>Someone copied the words of a Milira prayer beneath the notes of a human lullaby. At the corner of the page is a name, Matins.</description>
+    <description>An ink stain has soaked into the wood. In the dust, a clean rectangle marks the spot where a book once lay.</description>
     <rotatable>true</rotatable>
     <size>(1,2)</size>
     <graphicData>

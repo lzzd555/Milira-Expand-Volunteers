@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 沿用 Ancot 的 Milira Race 联动物品 ID、贴图和翻译。这里只补穿戴属性，
+	     不引入需要 Kiiro_Apparel_II 的研究和制作台配方。 -->
+	<ThingDef Name="Volun_SisterDressBase" ParentName="Milira_OnSkinBase" Abstract="True">
+		<description>A Milira church habit with a white collar and a gold cross.</description>
+		<costStuffCount>145</costStuffCount>
+		<costList>
+			<DevilstrandCloth>45</DevilstrandCloth>
+		</costList>
+		<stuffCategories>
+			<li>Fabric</li>
+			<li>Leathery</li>
+		</stuffCategories>
+		<statBases>
+			<MaxHitPoints>180</MaxHitPoints>
+			<WorkToMake>7200</WorkToMake>
+			<ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.12</ArmorRating_Heat>
+			<StuffEffectMultiplierArmor>0.15</StuffEffectMultiplierArmor>
+			<Insulation_Cold>8</Insulation_Cold>
+			<Insulation_Heat>6</Insulation_Heat>
+			<StuffEffectMultiplierInsulation_Cold>0.3</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<apparel>
+			<useWornGraphicMask>true</useWornGraphicMask>
+			<layers>
+				<li>Ancot_Pants</li>
+				<li>Middle</li>
+				<li>Shell</li>
+			</layers>
+			<drawData>
+				<dataNorth><layer>40</layer></dataNorth>
+			</drawData>
+			<tags>
+				<li>Milira_Sister</li>
+			</tags>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Legs</li>
+				<li>Arms</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Feet</li>
+				<li>Hands</li>
+			</bodyPartGroups>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef Name="Volun_SisterHatBase" ParentName="Milira_OverheadBase" Abstract="True">
+		<description>A dark veil worn by sisters of the Milira church.</description>
+		<costStuffCount>25</costStuffCount>
+		<costList>
+			<DevilstrandCloth>15</DevilstrandCloth>
+		</costList>
+		<stuffCategories>
+			<li>Fabric</li>
+			<li>Leathery</li>
+		</stuffCategories>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<WorkToMake>4800</WorkToMake>
+			<StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0.1</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<apparel>
+			<useWornGraphicMask>true</useWornGraphicMask>
+			<tags>
+				<li>Milira_OverHead</li>
+				<li>Milira_Maid</li>
+			</tags>
+			<bodyPartGroups>
+				<li>UpperHead</li>
+			</bodyPartGroups>
+		</apparel>
+		<equippedStatOffsets>
+			<MentalBreakThreshold>-0.02</MentalBreakThreshold>
+			<SocialImpact>0.05</SocialImpact>
+		</equippedStatOffsets>
+	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterDressBase">
+		<defName>Milira_SisterDressI</defName>
+		<label>Milira sister dress (style 1)</label>
+		<graphicData>
+			<texPath>Milira/Apparel/Onskin/SisterDressI/SisterDressI</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/Onskin/SisterDressI/SisterDressI</wornGraphicPath>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterHatBase">
+		<defName>Milira_SisterHatI</defName>
+		<label>Milira sister hat (style 1)</label>
+		<graphicData>
+			<texPath>Milira/Apparel/OverHead/SisterHatI/SisterHatI</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/OverHead/SisterHatI/SisterHatI</wornGraphicPath>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterDressBase">
+		<defName>Milira_SisterDressII</defName>
+		<label>Milira sister dress (style 2)</label>
+		<graphicData>
+			<texPath>Milira/Apparel/Onskin/SisterDressII/SisterDressII</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/Onskin/SisterDressII/SisterDressII</wornGraphicPath>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterHatBase">
+		<defName>Milira_SisterHatII</defName>
+		<label>Milira sister hat (style 2)</label>
+		<graphicData>
+			<texPath>Milira/Apparel/OverHead/SisterHatII/SisterHatII</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/OverHead/SisterHatII/SisterHatII</wornGraphicPath>
+		</apparel>
+	</ThingDef>
+</Defs>

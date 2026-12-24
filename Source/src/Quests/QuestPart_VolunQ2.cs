@@ -20,6 +20,7 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
     private Pawn sister;
     private bool discovered;
     private bool readScore;
+    private bool dossiersPlaced;
     private bool joined;
     private bool warned;
 
@@ -48,7 +49,8 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
 
     public void ReadScore()
     {
-        if (!joined) readScore = true;
+        // 开舱动作与任务轮询可能相差一帧。已出舱时不能补记。
+        if (!joined && casket != null && IsSleeperCasket(casket)) readScore = true;
     }
 
     internal bool IsSleeperCasket(Building_CryptosleepCasket target) =>
@@ -72,7 +74,9 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
             string ground = defenseReward >= 0 ? ResultText() : surface?.Status;
             string objective = joined ? "Joined" : discovered ? "Open" : shelter != null ? "Explore"
                 : entrance != null ? "Enter" : survivors >= 0 ? "Search" : "Defend";
-            return (ground.NullOrEmpty() ? "" : ground + "\n") + ("Volunteers.Q2." + objective).Translate();
+            string text = (ground.NullOrEmpty() ? "" : ground + "\n") + ("Volunteers.Q2." + objective).Translate();
+            if (shelter != null && !joined) text += "\n" + "Volunteers.Q2.Shelter.DossierHint".Translate();
+            return text;
         }
     }
 
@@ -81,6 +85,14 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         shelter = map;
         casketCell = cell;
         InstallSleeper();
+        EnsureDossiers();
+    }
+
+    private void EnsureDossiers()
+    {
+        if (dossiersPlaced || shelter == null) return;
+        GenStep_Q2Shelter.PlaceDossiers(shelter);
+        dossiersPlaced = true;
     }
 
     private void InstallSleeper()
@@ -122,6 +134,8 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
             surface.Tick(map);
             if (surface.Cleared) SettleDefense(map);
         }
+        // 升级前已生成的地下地图只补放一次，之后搬走或毁坏不会刷新。
+        if (!dossiersPlaced && shelter != null) EnsureDossiers();
         if (!joined && shelter != null) CheckCasket();
         if (!joined || defenseReward < 0) return;
         var system = VolunteerSystemComponent.GetOrCreate();
@@ -227,6 +241,7 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         Scribe_References.Look(ref sister, "sister");
         Scribe_Values.Look(ref discovered, "discovered");
         Scribe_Values.Look(ref readScore, "readScore");
+        Scribe_Values.Look(ref dossiersPlaced, "dossiersPlaced");
         Scribe_Values.Look(ref joined, "joined");
         Scribe_Values.Look(ref warned, "warned");
         // 原版按文字保存任务说明。读档时更新未进场的说明，旧战场则只提示击退现有敌军。

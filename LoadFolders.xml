@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
 	<v1.7>
-		<li IfModActive="lzzd.MiliraExpandVolunteers">1.7</li>
+		<li>1.7</li>
+		<li IfModNotActive="Ancot.KiiroRace">1.7/NoKiiro</li>
 	</v1.7>
 </loadFolders>
