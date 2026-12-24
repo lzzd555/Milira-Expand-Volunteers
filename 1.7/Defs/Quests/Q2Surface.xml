@@ -15,7 +15,7 @@
     <overrideDeathOnDownedChance>0</overrideDeathOnDownedChance>
   </PawnKindDef>
 
-  <!-- 先穿过各自的外围缺口，途中可以接战。到位或通道被封后改用原版总攻。 -->
+  <!-- 先穿过南侧外围缺口，途中可以接战。到位或通道被封后改用原版总攻。 -->
   <DutyDef>
     <defName>Volun_Q2Advance</defName>
     <alwaysShowWeapon>true</alwaysShowWeapon>

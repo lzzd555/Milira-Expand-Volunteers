@@ -18,7 +18,7 @@ public sealed class GenStep_Q2Church : GenStep
         QuestPart_VolunQ2.For(map)?.StartSurface(map, origin);
     }
 
-    // 尽量就地利用开阔地，不让阵地偏向地图边缘而挤占三面敌军的集结区。
+    // 尽量就地利用开阔地，不让阵地偏向地图边缘而挤占南面敌军的集结区。
     private static CellRect ChooseArea(Map map)
     {
         var best = CellRect.CenteredOn(map.Center, 61, 61);

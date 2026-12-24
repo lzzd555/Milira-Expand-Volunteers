@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<!-- 米莉安的西向网格默认镜像。只有独立绘制了朝左 _west 贴图的穿戴件才需再翻转一次。
+	     仅有 _east 的穿戴件沿用原版镜像。护甲继承 Milian_MiddleBase 的北向 40 层。 -->
 
 	<!-- 废品轻甲（Scrap-I 标配；Scrap-I/II 可穿；材料系数 0.12） -->
 	<ThingDef ParentName="Milian_MiddleBase">
@@ -37,6 +39,9 @@
 				<li>Shoulders</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapLightArmor/ScrapLightArmor</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_LightArmor</li>
 				<li>Volun_Scrap_I</li>
@@ -106,6 +111,9 @@
 				<li>Shoulders</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapPlateArmor/ScrapPlateArmor</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_PlateArmor</li>
 				<li>Volun_Scrap_II</li>
@@ -169,6 +177,9 @@
 				<li>FullHead</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapGoggle/ScrapGoggle</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_Goggle</li>
 				<li>Volun_Scrap_I</li>
@@ -237,6 +248,9 @@
 				<li>Shoulders</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapHunterArmor/ScrapHunterArmor</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_HunterArmor</li>
 				<li>Volun_Scrap_Grappler</li>
@@ -302,6 +316,9 @@
 				<li>FullHead</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapHunterVisor/ScrapHunterVisor</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_HunterVisor</li>
 				<li>Volun_Scrap_Grappler</li>
@@ -648,6 +665,9 @@
 				<li>Arms</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapSapperArmor/ScrapSapperArmor</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_SapperArmor</li>
 				<li>Volun_Scrap_Sapper</li>
@@ -708,6 +728,9 @@
 				<li>FullHead</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Volun/Scrap/Apparel/ScrapSapperHelm/ScrapSapperHelm</wornGraphicPath>
+			<drawData>
+				<dataWest><flip>true</flip></dataWest>
+			</drawData>
 			<tags>
 				<li>Volun_Scrap_SapperHelm</li>
 				<li>Volun_Scrap_Sapper</li>

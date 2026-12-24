@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<Volunteers.OpenHQ>Open volunteer HQ</Volunteers.OpenHQ>
-	<Volunteers.OpenHQDesc>Open the volunteer command system: missions, recruitment, outposts and scrap-tech blueprints.</Volunteers.OpenHQDesc>
+	<Volunteers.OpenHQDesc>Open the volunteer command system: missions, recruitment, corps, technology and supplies.</Volunteers.OpenHQDesc>
 	<Volunteers.Q1.LetterTitle>Volunteer distress signal</Volunteers.Q1.LetterTitle>
 	<Volunteers.Q1.LetterText>A broken transmission cuts into your channel.
 
@@ -53,20 +53,28 @@ Otto: "Not me, I only fix things. Pick someone you trust. That general will lead
 	<Volunteers.Q1.GuideTitle>Volunteer command</Volunteers.Q1.GuideTitle>
 	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general. Vera and Otto have joined your colony.
 
-Next: complete the Volunteer Command Basics research at a research bench, then build the Volunteer Command Post to unlock missions, recruitment, outposts and tech.</Volunteers.Q1.GuideText>
+Next: complete the Volunteer Command Basics research at a research bench, then build the Volunteer Command Post to unlock missions, recruitment, corps, technology and supplies.</Volunteers.Q1.GuideText>
 	<Volunteers.Q1.DeadTitle>Too late</Volunteers.Q1.DeadTitle>
 	<Volunteers.Q1.DeadText>By the time you arrived, the fight was over. Only volunteer bodies remain in the camp, and intel that was never carried away.
 
 The Milira kill team left no one alive. The volunteer storyline ends here.</Volunteers.Q1.DeadText>
 	<Volunteers.ChooseLeader.Title>Choose the volunteer general</Volunteers.ChooseLeader.Title>
-	<Volunteers.ChooseLeader.Hint>The general will lead the local volunteer line and unlock three tiers of abilities as points accumulate (reinforcement call / upgraded reinforcements / full-line support). Choose one of your colonists.</Volunteers.ChooseLeader.Hint>
+	<Volunteers.ChooseLeader.Hint>Call 4 volunteers at 300 points or 8 at 1,500. Complete Q3 for 12 volunteers and orbital support.</Volunteers.ChooseLeader.Hint>
+	<Volunteers.General.Promoted>New support for General {GENERAL}</Volunteers.General.Promoted>
+	<Volunteers.General.Tier1>You have earned 300 lifetime points. Draft your general in combat to call in 4 volunteers by drop pod.</Volunteers.General.Tier1>
+	<Volunteers.General.Tier2>You have earned 1,500 lifetime points. Your general can now call in 8 volunteers with assault rifles, helmets and flak vests.</Volunteers.General.Tier2>
+	<Volunteers.General.Tier3>Assault at Dawn is complete. Your general can now call in 12 volunteers and request orbital fire against enemies in the open.</Volunteers.General.Tier3>
+	<Volunteers.General.CompleteFortress>Complete Assault at Dawn</Volunteers.General.CompleteFortress>
+	<Volunteers.General.Assign>Appoint a general</Volunteers.General.Assign>
+	<Volunteers.General.Change>Change general (current general is {GENERAL})</Volunteers.General.Change>
+	<Volunteers.General.NoCandidates>No other eligible colonists are available.</Volunteers.General.NoCandidates>
 	<Volunteers.ChooseLeader.Skills>Shooting {SHOOTING} / Research {RESEARCH}</Volunteers.ChooseLeader.Skills>
 	<Volunteers.ChooseLeader.Confirm>Take the post</Volunteers.ChooseLeader.Confirm>
 	<Volunteers.ChooseLeader.Cancel>Not yet</Volunteers.ChooseLeader.Cancel>
 	<Volunteers.Q2.LetterTitle>Hymn in the Ruins</Volunteers.Q2.LetterTitle>
 	<Volunteers.Q2.LetterText>Six refugees are trapped in the ruins of a Skyfeathered church. Two are bedridden. The other four have taken up arms and called for help.
 
-Expect 22 Milians in two waves, about 4,200 combat power. You have 120 seconds to prepare after arrival. Both flanks will advance 30 seconds after the first wave sets out. There is no travel deadline.</Volunteers.Q2.LetterText>
+You have 45 seconds to prepare after arrival. All 13 Milians will attack together from the south with 2,496 combat power. There is no travel deadline.</Volunteers.Q2.LetterText>
 	<Volunteers.Q3.LetterTitle>Assault at Dawn</Volunteers.Q3.LetterTitle>
 	<Volunteers.Q3.LetterText>The volunteer intelligence network has located a prison fortress. General, it is time.
 
@@ -75,17 +83,15 @@ Expect 22 Milians in two waves, about 4,200 combat power. You have 120 seconds t
 	<Volunteers.HQ.Status>Points: {POINTS}    Total earned: {TOTAL}    General tier: {TIER} / 3</Volunteers.HQ.Status>
 	<Volunteers.HQ.TabMissions>Missions</Volunteers.HQ.TabMissions>
 	<Volunteers.HQ.TabRecruit>Recruit</Volunteers.HQ.TabRecruit>
-	<Volunteers.HQ.TabOutposts>Outposts</Volunteers.HQ.TabOutposts>
+	<Volunteers.HQ.TabCorps>Corps</Volunteers.HQ.TabCorps>
 	<Volunteers.HQ.TabTech>Tech</Volunteers.HQ.TabTech>
 	<Volunteers.HQ.Missions.Header>Volunteer missions</Volunteers.HQ.Missions.Header>
 	<Volunteers.HQ.Missions.Milestones>Reopen headquarters at {RUINS} lifetime points to receive Q2 (Hymn in the Ruins). Complete Q2 and earn {FORTRESS} lifetime points, then reopen headquarters for Q3 (Assault at Dawn). Spending points does not reduce your lifetime total.</Volunteers.HQ.Missions.Milestones>
 	<Volunteers.HQ.Missions.PoolState>Pool {COUNT} / {CAP}</Volunteers.HQ.Missions.PoolState>
 	<Volunteers.HQ.Recruit.Header>Recruit volunteers</Volunteers.HQ.Recruit.Header>
-	<Volunteers.HQ.Recruit.Placeholder>Recruitment lands in a later phase: spend points to recruit volunteer soldiers (full colonists).</Volunteers.HQ.Recruit.Placeholder>
-	<Volunteers.HQ.Recruit.ExiledState>Complete Q3 (Assault at Dawn) to recruit exiled Milira. Lifetime points earned: {TOTAL}.</Volunteers.HQ.Recruit.ExiledState>
-	<Volunteers.HQ.Outposts.Header>Volunteer outposts</Volunteers.HQ.Outposts.Header>
-	<Volunteers.HQ.Outposts.Placeholder>Outpost system lands in a later phase: hidden world outposts with daily resource output.</Volunteers.HQ.Outposts.Placeholder>
-	<Volunteers.HQ.Outposts.State>Outposts built: {COUNT}</Volunteers.HQ.Outposts.State>
+	<Volunteers.HQ.Recruit.ExiledState>Finish Q2 and earn 2,500 lifetime points to receive Q3. Complete Q3 to recruit exiled Milira.</Volunteers.HQ.Recruit.ExiledState>
+	<Volunteers.HQ.Corps.Header>Guerrilla corps</Volunteers.HQ.Corps.Header>
+	<Volunteers.HQ.Corps.State>Corps formed: {COUNT}</Volunteers.HQ.Corps.State>
 	<Volunteers.HQ.Tech.Header>Scrap-tech blueprints</Volunteers.HQ.Tech.Header>
 	<Volunteers.HQ.Tech.Placeholder>Blueprint exchange lands in a later phase: spend points on scrap-Milian blueprints from Wrench.</Volunteers.HQ.Tech.Placeholder>
 	<Volunteers.HQ.Tech.State>Blueprints unlocked: {COUNT}</Volunteers.HQ.Tech.State>
@@ -121,7 +127,7 @@ Expect 22 Milians in two waves, about 4,200 combat power. You have 120 seconds t
 	<Volunteers.HQ.Status.GeneralTier>General tier</Volunteers.HQ.Status.GeneralTier>
 	<Volunteers.HQ.Status.TierMax>MAX TIER</Volunteers.HQ.Status.TierMax>
 	<Volunteers.HQ.Overview.Missions>Available</Volunteers.HQ.Overview.Missions>
-	<Volunteers.HQ.Overview.Outposts>Outposts</Volunteers.HQ.Overview.Outposts>
+	<Volunteers.HQ.Overview.Corps>Corps</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>Blueprints</Volunteers.HQ.Overview.Blueprints>
 	<Volunteers.HQ.Badge.ComingSoon>Upcoming</Volunteers.HQ.Badge.ComingSoon>
 	<Volunteers.HQ.Badge.Ready>Available</Volunteers.HQ.Badge.Ready>
@@ -131,8 +137,6 @@ Expect 22 Milians in two waves, about 4,200 combat power. You have 120 seconds t
 	<Volunteers.HQ.Tech.TipNeedPrereq>Exchange prerequisite blueprint first: {PREREQ}.</Volunteers.HQ.Tech.TipNeedPrereq>
 	<Volunteers.HQ.Tech.TipNeedPoints>Requires {NEED} volunteer points (current: {CUR}).</Volunteers.HQ.Tech.TipNeedPoints>
 	<Volunteers.HQ.Missions.EmptyNotice>No active operations available yet.</Volunteers.HQ.Missions.EmptyNotice>
-	<Volunteers.HQ.Recruit.SoldierTitle>Volunteer soldier recruitment</Volunteers.HQ.Recruit.SoldierTitle>
-	<Volunteers.HQ.Recruit.ExiledTitle>Exiled Milira contact</Volunteers.HQ.Recruit.ExiledTitle>
 	<Volunteers.HQ.Recruit.ExiledProgress>Q3 points: {TOTAL} / {TARGET}</Volunteers.HQ.Recruit.ExiledProgress>
 	<Volunteers.Scrap.WallRemaining>Wall collapses in: {0}</Volunteers.Scrap.WallRemaining>
 	<Volunteers.Scrap.MineRemaining>Mine self-inert in: {0}</Volunteers.Scrap.MineRemaining>
@@ -155,7 +159,7 @@ Expect 22 Milians in two waves, about 4,200 combat power. You have 120 seconds t
 	<Volunteers.Scrap.ChargePathBlocked>Charge path is blocked.</Volunteers.Scrap.ChargePathBlocked>
 
 	<Volunteers.HQ.Dev.CompleteQ3>DEV Simulate Q3 completion</Volunteers.HQ.Dev.CompleteQ3>
-	<Volunteers.Mission.Guide>Complete within 3 days. Track accepted orders in Quests. Select this command post and choose Deliver supplies.</Volunteers.Mission.Guide>
+	<Volunteers.Mission.Guide>Track accepted orders in Quests. Finish within 3 days. Deliver at this base or assign a worker at the world site. After the first four orders, quotes use the richest base’s wealth when posted.</Volunteers.Mission.Guide>
 	<Volunteers.Mission.Supply>Supply</Volunteers.Mission.Supply>
 	<Volunteers.Mission.Dispatch>Dispatch</Volunteers.Mission.Dispatch>
 	<Volunteers.Mission.Combat>Combat</Volunteers.Mission.Combat>

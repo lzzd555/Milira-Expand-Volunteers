@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_Dispatch</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Volunteer assignment</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Send a caravan to the work site and assign a colonist within three days.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunDispatch" />
+  </QuestScriptDef>
+</Defs>

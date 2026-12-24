@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Work.Send>派出远行队</Volun.Work.Send>
+  <Volun.Work.SendDesc>从玩家基地组建远行队。确认预填的路线后，选择队员和物资。已有远行队也可直接前往。</Volun.Work.SendDesc>
+  <Volun.Work.NoBase>没有找到可派出远行队的基地。也可以调遣现有的远行队。</Volun.Work.NoBase>
+  <Volun.Work.Visit>前往{SITE}</Volun.Work.Visit>
+  <Volun.Work.Arrived>{TEAM}已抵达{SITE}。选中远行队或工作地点，点击「开始工作」指派队员。</Volun.Work.Arrived>
+  <Volun.Work.Begin>开始工作</Volun.Work.Begin>
+  <Volun.Work.BeginDesc>从抵达{SITE}的远行队中选择一名有能力的殖民者承担这项工作。</Volun.Work.BeginDesc>
+  <Volun.Work.Stop>中止工作</Volun.Work.Stop>
+  <Volun.Work.StopDesc>放弃本次工作进度。在委托截止前仍可重新开始。</Volun.Work.StopDesc>
+  <Volun.Work.StopConfirm>确定要中止工作吗？当前工时将清零，本次没有奖励。委托截止时间不变。</Volun.Work.StopConfirm>
+</LanguageData>

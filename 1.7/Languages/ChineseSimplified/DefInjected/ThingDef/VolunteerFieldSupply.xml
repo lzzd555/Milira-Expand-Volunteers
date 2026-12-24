@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_FieldFirstAid.label>战地急救包</Volun_FieldFirstAid.label>
+  <Volun_FieldFirstAid.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。选择 4 格内的非敌对伤员，以 75% 的质量包扎所有需要处理的伤口。</Volun_FieldFirstAid.description>
+  <Volun_FieldRepair.label>米莉安紧急维修包</Volun_FieldRepair.label>
+  <Volun_FieldRepair.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。选择 4 格内受损的己方机械体，立即进行最多 30 次维修。无法补充丢失的武器。</Volun_FieldRepair.description>
+  <Volun_FieldCover.label>便携式防御工事</Volun_FieldCover.label>
+  <Volun_FieldCover.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。选择方向和 8 格内的中心位置，展开一排 5 格长的临时沙袋。持续 3 分钟。</Volun_FieldCover.description>
+  <Volun_FieldTurret.label>便携式自动炮塔</Volun_FieldTurret.label>
+  <Volun_FieldTurret.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。选择 8 格内的空地，部署一座自带电源的自动炮塔。持续 3 分钟。注意避开炮塔射界，以免误伤。</Volun_FieldTurret.description>
+  <Volun_FieldEMP.label>区域电磁干扰装置</Volun_FieldEMP.label>
+  <Volun_FieldEMP.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。选择 24 格内可见的位置，释放半径 6 格的电磁脉冲。脉冲不分敌我。</Volun_FieldEMP.description>
+  <Volun_FieldEvacuation.label>紧急撤离信标</Volun_FieldEvacuation.label>
+  <Volun_FieldEvacuation.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。在地表指定一片露天降落区。穿梭机抵达后，可装载远征队和伤员，再选择世界地图上 70 格以内的目的地起飞。</Volun_FieldEvacuation.description>
+  <Volun_FieldBarrage.label>火力支援信标</Volun_FieldBarrage.label>
+  <Volun_FieldBarrage.description>放在地上，确保 4 格内有清醒且能行动的殖民者，再选中物品使用。在地表标记一处露天敌军阵地，呼叫一轮 4 发炮击。约 7 秒后开始落弹，切勿让友军进入红色危险圈。</Volun_FieldBarrage.description>
+  <Volun_FieldSandbags.label>临时沙袋</Volun_FieldSandbags.label>
+  <Volun_FieldSandbags.description>提供低矮掩护的临时野战工事。</Volun_FieldSandbags.description>
+  <Volun_FieldAutoTurret.label>临时自动炮塔</Volun_FieldAutoTurret.label>
+  <Volun_FieldAutoTurret.description>一座自带电源的自动炮塔，电量耗尽后自动消失。</Volun_FieldAutoTurret.description>
+</LanguageData>

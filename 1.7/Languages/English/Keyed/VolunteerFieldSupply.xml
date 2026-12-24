@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Field.UseFirstAid>Dress wounds</Volun_Field.UseFirstAid>
+  <Volun_Field.UseRepair>Repair mech</Volun_Field.UseRepair>
+  <Volun_Field.UseTurret>Deploy turret</Volun_Field.UseTurret>
+  <Volun_Field.UseEMP>Trigger EMP</Volun_Field.UseEMP>
+  <Volun_Field.UseEvacuation>Call shuttle</Volun_Field.UseEvacuation>
+  <Volun_Field.UseBarrage>Request fire</Volun_Field.UseBarrage>
+  <Volun_Field.Horizontal>Deploy east–west</Volun_Field.Horizontal>
+  <Volun_Field.Vertical>Deploy north–south</Volun_Field.Vertical>
+  <Volun_Field.Requirements>An awake, able colonist must be within four cells and able to see the item.</Volun_Field.Requirements>
+  <Volun_Field.Moved>The item is no longer available on this map.</Volun_Field.Moved>
+  <Volun_Field.Surface>Air support is only available on the surface.</Volun_Field.Surface>
+  <Volun_Field.NoShuttle>The evacuation shuttle is unavailable.</Volun_Field.NoShuttle>
+  <Volun_Field.NoArtillery>Fire support is unavailable.</Volun_Field.NoArtillery>
+  <Volun_Field.OutOfRange>Select a visible target in range.</Volun_Field.OutOfRange>
+  <Volun_Field.InvalidPatient>Select a living, non-hostile patient.</Volun_Field.InvalidPatient>
+  <Volun_Field.NoWounds>Select a patient with wounds that need tending.</Volun_Field.NoWounds>
+  <Volun_Field.NoDamage>Select one of your damaged mechs.</Volun_Field.NoDamage>
+  <Volun_Field.Obstructed>There is not enough open space here.</Volun_Field.Obstructed>
+  <Volun_Field.Landing>The landing area must be unroofed and clear of people, items and construction.</Volun_Field.Landing>
+  <Volun_Field.NoEnemy>Mark an exposed enemy position.</Volun_Field.NoEnemy>
+  <Volun_Field.Unsafe>Non-hostile personnel are inside the danger ring.</Volun_Field.Unsafe>
+  <Volun_Field.Used>Used {ITEM}.</Volun_Field.Used>
+</LanguageData>

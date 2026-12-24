@@ -6,7 +6,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>Volun_Headquarters</defName>
 		<label>volunteer headquarters</label>
-		<description>The command post of the volunteer army. From here the general coordinates missions, recruitment, outposts and scrap-tech blueprints.</description>
+		<description>The command post of the volunteer army. From here the general coordinates missions, recruitment, guerrilla corps, technology and supplies.</description>
 		<thingClass>Building</thingClass>
 		<category>Building</category>
 		<graphicData>

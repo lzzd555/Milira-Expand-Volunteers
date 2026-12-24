@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.HQ.TabSupply>Supplies</Volunteers.HQ.TabSupply>
+  <Volunteers.HQ.Supply.Header>Quartermaster</Volunteers.HQ.Supply.Header>
+  <Volunteers.HQ.Available>{COUNT} points available</Volunteers.HQ.Available>
+  <Volun.Store.Group.Cores>Cores</Volun.Store.Group.Cores>
+  <Volun.Store.Group.Kits>Kits</Volun.Store.Group.Kits>
+  <Volun.Store.Group.Parts>Gear</Volun.Store.Group.Parts>
+  <Volun.Store.Group.Field>Field kits</Volun.Store.Group.Field>
+  <Volun.Store.Group.Milira>Milira</Volun.Store.Group.Milira>
+  <Volun.Store.Group.Upgrades>Upgrades</Volun.Store.Group.Upgrades>
+  <Volun.Store.Kit>{NAME} kit</Volun.Store.Kit>
+  <Volun.Store.Buy>Buy · {COST} pts</Volun.Store.Buy>
+  <Volun.Store.Incoming>Supplies dispatched. Incoming drop pods: {COUNT}.</Volun.Store.Incoming>
+  <Volun.Store.NoDrop>Delivery failed. Check for accessible open ground within 45 cells of headquarters. You kept your points and stock.</Volun.Store.NoDrop>
+  <Volun.Store.Missing>Required item unavailable.</Volun.Store.Missing>
+  <Volun.Store.Chapter>Complete Q{CHAPTER} to unlock.</Volun.Store.Chapter>
+  <Volun.Store.Research>Requires {NAME}.</Volun.Store.Research>
+  <Volun.Store.Short>Not enough points.</Volun.Store.Short>
+  <Volun.Store.Changed>Headquarters or order conditions changed. Review your order again.</Volun.Store.Changed>
+  <Volun.Store.Confirm>Send {NAME} ×{QTY} to {BASE} by drop pod for {COST} points?</Volun.Store.Confirm>
+  <Volun.Store.UpgradeConfirm>Spend {COST} points to unlock {NAME} permanently?</Volun.Store.UpgradeConfirm>
+  <Volun.Store.Owned>Installed</Volun.Store.Owned>
+  <Volun.Store.Installed>Permanent upgrade installed — {NAME}.</Volun.Store.Installed>
+  <Volun.Store.Logistics>Logistics network</Volun.Store.Logistics>
+  <Volun.Store.Logistics.Desc>Reduce corps task times by 10%. Retain progress on current assignments.</Volun.Store.Logistics.Desc>
+  <Volun.Store.Medicine>Field medicine</Volun.Store.Medicine>
+  <Volun.Store.Medicine.Desc>Each summoned volunteer carries 2 units of industrial medicine.</Volun.Store.Medicine.Desc>
+  <Volun.Store.Weapons>Improved weapons</Volun.Store.Weapons>
+  <Volun.Store.Weapons.Desc>Summoned volunteers arrive with charge rifles.</Volun.Store.Weapons.Desc>
+  <Volun.Store.Armor>Heavy protection</Volun.Store.Armor>
+  <Volun.Store.Armor.Desc>Summoned volunteers wear marine armor and marine helmets.</Volun.Store.Armor.Desc>
+  <Volun.Store.Response>Rapid response</Volun.Store.Response>
+  <Volun.Store.Response.Desc>Cut the cooldown for future reinforcement calls by 20%, from 24 hours to 19.2.</Volun.Store.Response.Desc>
+  <Volun.Store.Orbital>Orbital coordination</Volun.Store.Orbital>
+  <Volun.Store.Orbital.Desc>Orbital support hits 3 seconds sooner, about 4 seconds after the call.</Volun.Store.Orbital.Desc>
+  <Volun.Store.Elite>Elite training</Volun.Store.Elite>
+  <Volun.Store.Elite.Desc>Reinforcements have at least 12 shooting and melee, with excellent weapons and armor.</Volun.Store.Elite.Desc>
+  <Volun.Store.FastStrike>Orbital strike confirmed. Impact in about 4 seconds. Stay clear!</Volun.Store.FastStrike>
+</LanguageData>

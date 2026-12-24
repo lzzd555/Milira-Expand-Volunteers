@@ -77,12 +77,12 @@ public class Comp_VolunteerHQ : ThingComp
         foreach (var part in QuestPart_VolunSupply.Active())
         {
             if (!part.CanDeliverAt(parent)) continue;
-            foreach (var option in part.Mission.supplies)
+            foreach (var option in part.Quote.Supplies)
             {
                 int have = VolunteerStock.Count(parent.Map, option.thingDef);
                 string label = "Volunteers.Supply.Option".Translate(part.Mission.LabelCap.Named("NAME"),
                     VolunteerMissionDef.OptionLabel(option).Named("GOODS"), have.Named("HAVE"),
-                    part.Mission.reward.Named("POINTS"));
+                    part.Quote.Reward.Named("POINTS"));
                 options.Add(new FloatMenuOption(label, have >= option.count
                     ? () => part.Deliver(parent, option)
                     : null));

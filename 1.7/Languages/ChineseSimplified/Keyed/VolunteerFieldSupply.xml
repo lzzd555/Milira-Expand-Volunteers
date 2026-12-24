@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Field.UseFirstAid>包扎伤口</Volun_Field.UseFirstAid>
+  <Volun_Field.UseRepair>紧急维修</Volun_Field.UseRepair>
+  <Volun_Field.UseTurret>部署炮塔</Volun_Field.UseTurret>
+  <Volun_Field.UseEMP>释放电磁脉冲</Volun_Field.UseEMP>
+  <Volun_Field.UseEvacuation>呼叫撤离</Volun_Field.UseEvacuation>
+  <Volun_Field.UseBarrage>请求炮击</Volun_Field.UseBarrage>
+  <Volun_Field.Horizontal>东西向展开</Volun_Field.Horizontal>
+  <Volun_Field.Vertical>南北向展开</Volun_Field.Vertical>
+  <Volun_Field.Requirements>物品 4 格内需要有清醒、能行动且能看见物品的殖民者。</Volun_Field.Requirements>
+  <Volun_Field.Moved>物品已不在这张地图上。</Volun_Field.Moved>
+  <Volun_Field.Surface>只能在地表呼叫空中支援。</Volun_Field.Surface>
+  <Volun_Field.NoShuttle>撤离穿梭机不可用。</Volun_Field.NoShuttle>
+  <Volun_Field.NoArtillery>火力支援不可用。</Volun_Field.NoArtillery>
+  <Volun_Field.OutOfRange>请选择范围内可见的目标。</Volun_Field.OutOfRange>
+  <Volun_Field.InvalidPatient>请选择活着的非敌对目标。</Volun_Field.InvalidPatient>
+  <Volun_Field.NoWounds>请选择有伤口需要包扎的伤员。</Volun_Field.NoWounds>
+  <Volun_Field.NoDamage>请选择受损的己方机械体。</Volun_Field.NoDamage>
+  <Volun_Field.Obstructed>此处没有足够的空地。</Volun_Field.Obstructed>
+  <Volun_Field.Landing>降落区内不能有屋顶、人员、物品或在建工程。</Volun_Field.Landing>
+  <Volun_Field.NoEnemy>请标记露天的敌军阵地。</Volun_Field.NoEnemy>
+  <Volun_Field.Unsafe>危险圈内有非敌对人员。</Volun_Field.Unsafe>
+  <Volun_Field.Used>已使用{ITEM}。</Volun_Field.Used>
+</LanguageData>

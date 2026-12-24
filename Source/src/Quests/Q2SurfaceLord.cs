@@ -6,7 +6,7 @@ using Verse.AI.Group;
 
 namespace MiliraVolunteers;
 
-/// <summary>每支分队先待机，再从本侧入口压进。转入原版总攻后不再锁定坐标。</summary>
+/// <summary>待命后从南门压进。转入原版总攻后不再锁定坐标。</summary>
 public sealed class LordJob_Q2Advance : LordJob
 {
     private IntVec3 staging;
@@ -24,8 +24,13 @@ public sealed class LordJob_Q2Advance : LordJob
 
     public override bool AddFleeToil => false;
 
+    internal void SyncAttackTick(int tick)
+    {
+        if (lord.CurLordToil is LordToil_DefendPoint) attackTick = tick;
+    }
+
     // 原版 Defend 的射位会受据点半径约束，但近战工作可直接追逐 65 格内的目标。
-    // 限制待命骑士的索敌范围，避免他们随第一波冲出；防守集结点仍能还击。
+    // 限制待命骑士的索敌范围，避免布防期提前冲出；防守集结点仍能还击。
     public override bool ValidateAttackTarget(Pawn searcher, Thing target)
     {
         if (lord.CurLordToil is not LordToil_DefendPoint) return true;
@@ -60,7 +65,7 @@ public sealed class LordJob_Q2Advance : LordJob
         }
         else if (lord.CurLordToil is LordToil_Q2Advance && lord.ticksInToil % 60 == 0)
         {
-            // 侧路被临时封死时取消途经点，让原版 AI 自行寻找目标或破障。
+            // 入口被临时封死时取消途经点，让原版 AI 自行寻找目标或破障。
             if (lord.ticksInToil >= 2400 || !entrance.Walkable(Map)
                 || lord.ownedPawns.Any(p => p.Spawned && (p.Position.InHorDistOf(entrance, 4f)
                     || !p.CanReach(entrance, PathEndMode.OnCell, Danger.Deadly))))

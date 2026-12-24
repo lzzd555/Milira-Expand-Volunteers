@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Dispatch.Title>Volunteer assignment · {NAME}</Volun.Dispatch.Title>
+  <Volun.Dispatch.Description>Travel from {BASE} to {PLACE}, about {DIST} tiles by land. Use an existing caravan or select the site to form one.\n\n{DETAILS}\n\nAt the site, select the caravan or workplace and start work. Choose one worker. Others may accompany them. Finish within 3 days of acceptance. The return trip has no deadline. Leaving the tile, becoming unable to work or stopping resets progress. You can restart before the original deadline.</Volun.Dispatch.Description>
+  <Volun.Dispatch.Left>Time left on assignment: {0}</Volun.Dispatch.Left>
+  <Volun.Dispatch.Due>Assignment due: {0}</Volun.Dispatch.Due>
+  <Volun.Dispatch.Working>{WORKER} is working at skill level {LEVEL} for {PAY} points. Time remaining: {TIME}.</Volun.Dispatch.Working>
+  <Volun.Dispatch.Waiting>Awaiting a worker · {WORK}. Start within {TIME}.</Volun.Dispatch.Waiting>
+  <Volun.Dispatch.TooLate>There is no longer enough time to finish this assignment.</Volun.Dispatch.TooLate>
+  <Volun.Dispatch.Unfit>Requires an able, free colonist.</Volun.Dispatch.Unfit>
+  <Volun.Dispatch.Disabled>This caravan member cannot perform this work.</Volun.Dispatch.Disabled>
+  <Volun.Dispatch.Unavailable>The order, destination or caravan has changed. Please check again.</Volun.Dispatch.Unavailable>
+  <Volun.Dispatch.Interrupted>Work stopped on “{NAME}”. Progress was lost. You may start again within the original deadline.</Volun.Dispatch.Interrupted>
+  <Volun.Dispatch.Reminder>One day remains for “{NAME}”. Allow time to finish the work.</Volun.Dispatch.Reminder>
+  <Volun.Dispatch.Summary>{WORK}. Level 8 recommended. Lower levels are welcome.\nEarn {MIN}–{MAX} points, or {PAY} at level 8. The worker earns {XP} base XP, subject to learning rate and skill cap. The caravan receives 2–5 packaged survival meals.</Volun.Dispatch.Summary>
+  <Volun.Dispatch.Preview>Level 8 pays {PAY} pts · {XP} base XP · 2–5 meals</Volun.Dispatch.Preview>
+  <Volun.Dispatch.Confirm>Accept “{NAME}”?\n\n{BASE} → {PLACE} · {DIST} tiles\nEstimated travel one way: {TRAVEL}. Actual speed depends on the caravan.\n\n{DETAILS}\n\nArrive and finish within 3 days. Choose a worker on arrival. Return travel is unrestricted.</Volun.Dispatch.Confirm>
+  <Volun.Dispatch.LongTrip>A caravan leaving now at the estimated speed may arrive too late. Consider a nearby caravan.</Volun.Dispatch.LongTrip>
+  <Volun.Dispatch.Unknown>varies by caravan</Volun.Dispatch.Unknown>
+  <Volun.Dispatch.NoSite>No suitable site is available nearby. The offer remains open. Try later or from another base.</Volun.Dispatch.NoSite>
+  <Volun.Dispatch.Accepted>Accepted “{NAME}”. Click to locate {PLACE}, or find it under Quests.</Volun.Dispatch.Accepted>
+  <Volun.Dispatch.Assign>{WORK} · {XP} base XP\nExpected completion: {FINISH} · Spare capacity: {MASS} kg</Volun.Dispatch.Assign>
+  <Volun.Dispatch.Select>Assign</Volun.Dispatch.Select>
+  <Volun.Dispatch.Pay>+{PAY} points · {COUNT} packaged survival meals ({MASS} kg)</Volun.Dispatch.Pay>
+  <Volun.Dispatch.Start>Assign {WORKER} for {HOURS} hours? Estimated finish: {FINISH}.\nThe caravan will stop. Leaving the tile or interrupting the job resets progress.</Volun.Dispatch.Start>
+  <Volun.Dispatch.Low>Skill is below the recommended level of 8. Points and rations are lower, but base XP is unchanged.</Volun.Dispatch.Low>
+  <Volun.Dispatch.Heavy>The extra food may overburden the caravan. You can cancel to manage cargo first.</Volun.Dispatch.Heavy>
+  <Volun.Dispatch.Base>Base rates apply to this order.</Volun.Dispatch.Base>
+  <Volun.Dispatch.Wealth>The richest base had {WEALTH} silver in wealth when this order appeared.</Volun.Dispatch.Wealth>
+  <Volun.Dispatch.Rate>Hours and points ×{FACTOR}. Base XP per hour: {XP}.</Volun.Dispatch.Rate>
+  <Volun.Dispatch.Quantity>Supply quantities and points ×{FACTOR}.</Volun.Dispatch.Quantity>
+</LanguageData>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Dispatch.Title>义勇军外派 · {NAME}</Volun.Dispatch.Title>
+  <Volun.Dispatch.Description>从{BASE}出发，沿可通行路线前往{PLACE}，路程约 {DIST} 格。可调派已有远行队，也可选中工作地点组建新队伍。\n\n{DETAILS}\n\n抵达后选中远行队或工作地点，点击「开始工作」。指派一人，其他人可随行护卫。请在接取后 3 天内完工，返程不限时。工作人员失能、离开该格或主动中止会清空本次工时，原期限内可以重新开工。</Volun.Dispatch.Description>
+  <Volun.Dispatch.Left>外派剩余时间 {0}</Volun.Dispatch.Left>
+  <Volun.Dispatch.Due>外派截止时间 {0}</Volun.Dispatch.Due>
+  <Volun.Dispatch.Working>{WORKER} 正在工作，开工技能 {LEVEL} 级，预计获得 {PAY} 点。剩余工时 {TIME}。</Volun.Dispatch.Working>
+  <Volun.Dispatch.Waiting>等待指派 · {WORK}。最迟还可在 {TIME} 内开工。</Volun.Dispatch.Waiting>
+  <Volun.Dispatch.TooLate>剩余时间不足以完成本单工时，无法再开工。</Volun.Dispatch.TooLate>
+  <Volun.Dispatch.Unfit>需要一名能行动的自由殖民者。</Volun.Dispatch.Unfit>
+  <Volun.Dispatch.Disabled>该队员无法从事这项工作。</Volun.Dispatch.Disabled>
+  <Volun.Dispatch.Unavailable>请重新检查任务、地点与远行队。本次操作未生效。</Volun.Dispatch.Unavailable>
+  <Volun.Dispatch.Interrupted>「{NAME}」工作已中止，本次工时清零。仍可在原期限内重新指派。</Volun.Dispatch.Interrupted>
+  <Volun.Dispatch.Reminder>外派「{NAME}」还剩 1 天，请留足工作时间。</Volun.Dispatch.Reminder>
+  <Volun.Dispatch.Summary>{WORK}，推荐 8 级，低于 8 级也可参加。\n报酬 {MIN}～{MAX} 点，8 级可获 {PAY} 点。工作人员获得 {XP} 基础经验，按个人学习倍率和技能上限结算。另给远行队 2～5 份包装生存食品。</Volun.Dispatch.Summary>
+  <Volun.Dispatch.Preview>8 级可获 {PAY} 点 · 基础经验 {XP} · 口粮 2～5 份</Volun.Dispatch.Preview>
+  <Volun.Dispatch.Confirm>接取「{NAME}」？\n\n{BASE} → {PLACE}　路线 {DIST} 格\n单程预计 {TRAVEL}，实际用时取决于远行队。\n\n{DETAILS}\n\n从接取起 3 天内抵达并完工，返程不限时。抵达后选择一名队员开始工作。</Volun.Dispatch.Confirm>
+  <Volun.Dispatch.LongTrip>按参考速度出发可能来不及完工，建议调派附近的远行队。</Volun.Dispatch.LongTrip>
+  <Volun.Dispatch.Unknown>待远行队确认</Volun.Dispatch.Unknown>
+  <Volun.Dispatch.NoSite>本基地附近没有合适的工作地点。委托仍保留，可稍后或从另一基地接取。</Volun.Dispatch.NoSite>
+  <Volun.Dispatch.Accepted>已接取「{NAME}」。点击此消息查看{PLACE}，也可在任务栏定位。</Volun.Dispatch.Accepted>
+  <Volun.Dispatch.Assign>{WORK} · 基础经验 {XP}\n预计完工时间　{FINISH}　　远行队剩余载重 {MASS} kg</Volun.Dispatch.Assign>
+  <Volun.Dispatch.Select>指派</Volun.Dispatch.Select>
+  <Volun.Dispatch.Pay>义勇军点数 +{PAY}　包装生存食品 ×{COUNT}（{MASS} kg）</Volun.Dispatch.Pay>
+  <Volun.Dispatch.Start>指派{WORKER}工作 {HOURS} 小时？预计于 {FINISH} 完成。\n开工会停下远行队。工作期间离开该格或中止会清空进度。</Volun.Dispatch.Start>
+  <Volun.Dispatch.Low>技能低于推荐的 8 级，点数和口粮较少，基础经验不变。</Volun.Dispatch.Low>
+  <Volun.Dispatch.Heavy>按当前载重，领到口粮后可能超重。可先取消并整理远行队物资。</Volun.Dispatch.Heavy>
+  <Volun.Dispatch.Base>本单按基准报价。</Volun.Dispatch.Base>
+  <Volun.Dispatch.Wealth>入池时最富基地的总财富为 {WEALTH} 银。</Volun.Dispatch.Wealth>
+  <Volun.Dispatch.Rate>工时与点数 ×{FACTOR}，每小时基础经验 {XP}。</Volun.Dispatch.Rate>
+  <Volun.Dispatch.Quantity>交付数量与点数 ×{FACTOR}。</Volun.Dispatch.Quantity>
+</LanguageData>

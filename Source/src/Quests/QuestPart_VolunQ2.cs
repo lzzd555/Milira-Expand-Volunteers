@@ -11,7 +11,8 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
     public Site Site;
     private Q2Surface surface;
     private int survivors = -1;
-    private bool abandoned;
+    // -1 尚未结算，0 撤离未获奖，正数为实际入账额。历史任务沿用当时的结算。
+    private int defenseReward = -1;
     private MapPortal entrance;
     private Map shelter;
     private IntVec3 casketCell = IntVec3.Invalid;
@@ -65,7 +66,7 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         get
         {
             if (quest?.State == QuestState.EndedFailed) return "Volunteers.Q2.Lost".Translate();
-            string ground = survivors >= 0 ? ResultText() : surface?.Status;
+            string ground = defenseReward >= 0 ? ResultText() : surface?.Status;
             string objective = joined ? "Joined" : discovered ? "Open" : shelter != null ? "Explore"
                 : entrance != null ? "Enter" : survivors >= 0 ? "Search" : "Defend";
             return (ground.NullOrEmpty() ? "" : ground + "\n") + ("Volunteers.Q2." + objective).Translate();
@@ -113,13 +114,13 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
     {
         var map = Site?.Map;
         if (map == null || surface == null) return;
-        if (survivors < 0)
+        if (defenseReward < 0)
         {
             surface.Tick(map);
             if (surface.Cleared) SettleDefense(map);
         }
         if (!joined && shelter != null) CheckCasket();
-        if (!joined || survivors < 0) return;
+        if (!joined || defenseReward < 0) return;
         var system = VolunteerSystemComponent.GetOrCreate();
         if (system == null) return;
         system.MarkQ2Completed();
@@ -137,11 +138,11 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
     private void SettleDefense(Map map)
     {
         var system = VolunteerSystemComponent.GetOrCreate();
-        if (system == null) return;
+        if (system == null || defenseReward >= 0) return;
         // 撤空后仍保留遗址和子图。若余敌被友军自行消灭，不在下次重返时补发守备奖励。
-        abandoned = !HasRescuers(map) && !HasRescuers(shelter);
         survivors = surface.Survivors;
-        if (!abandoned) system.EarnPoints(Reward(survivors));
+        defenseReward = HasRescuers(map) || HasRescuers(shelter) ? Reward(survivors) : 0;
+        if (defenseReward > 0) system.EarnPoints(defenseReward);
         string text = ResultText();
         if (entrance == null) text += "\n\n" + "Volunteers.Q2.Search".Translate();
         Find.LetterStack.ReceiveLetter("Volunteers.Q2.Secured".Translate(), text,
@@ -150,10 +151,10 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
 
     internal static int Reward(int count) => 100 + 50 * count;
 
-    private string ResultText() => abandoned
+    private string ResultText() => defenseReward == 0
         ? "Volunteers.Q2.Abandoned".Translate(survivors.Named("COUNT"))
         : "Volunteers.Q2.Results".Translate(survivors.Named("COUNT"),
-        (50 * survivors).Named("BONUS"), Reward(survivors).Named("TOTAL"));
+        (defenseReward - 100).Named("BONUS"), defenseReward.Named("TOTAL"));
 
     private void CheckCasket()
     {
@@ -207,7 +208,13 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         Scribe_References.Look(ref Site, "church");
         Scribe_Deep.Look(ref surface, "defense");
         Scribe_Values.Look(ref survivors, "survivors", -1);
-        Scribe_Values.Look(ref abandoned, "abandoned");
+        Scribe_Values.Look(ref defenseReward, "defenseReward", -1);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && defenseReward < 0 && survivors >= 0)
+        {
+            bool abandoned = false;
+            Scribe_Values.Look(ref abandoned, "abandoned");
+            defenseReward = abandoned ? 0 : Reward(survivors);
+        }
         Scribe_References.Look(ref entrance, "entrance");
         Scribe_References.Look(ref shelter, "shelter");
         Scribe_Values.Look(ref casketCell, "casketCell", IntVec3.Invalid);
@@ -217,6 +224,10 @@ public sealed class QuestPart_VolunQ2 : QuestPartActivable
         Scribe_Values.Look(ref readScore, "readScore");
         Scribe_Values.Look(ref joined, "joined");
         Scribe_Values.Look(ref warned, "warned");
+        // 原版按文字保存任务说明。读档时更新未进场的说明，旧战场则只提示击退现有敌军。
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && Site != null && quest?.State == QuestState.Ongoing)
+            quest.description = (surface?.LegacyBattle == true
+                ? "Volunteers.Q2.LegacyDescription" : "Volunteers.Q2.Description").Translate();
     }
 }
 

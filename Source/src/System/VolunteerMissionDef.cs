@@ -19,7 +19,7 @@ public class VolunteerMissionDef : Def
     public int hours;
 
     public bool LargeSupply => reward == 30;
-    public bool Playable => kind == VolunteerMissionKind.Supply;
+    public bool Playable => kind is VolunteerMissionKind.Supply or VolunteerMissionKind.Dispatch;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -35,13 +35,7 @@ public class VolunteerMissionDef : Def
             yield return "dispatch requires skill and hours";
     }
 
-    public string Requirements()
-    {
-        if (kind == VolunteerMissionKind.Dispatch)
-            return "Volunteers.Mission.Work".Translate(skill.LabelCap.Named("SKILL"), hours.Named("HOURS"));
-        if (kind == VolunteerMissionKind.Combat) return description;
-        return string.Join(" / ", supplies.ConvertAll(OptionLabel));
-    }
+    public string Requirements() => VolunteerQuote.Create(this, 0f).Requirements(this);
 
     public static string OptionLabel(ThingDefCountClass option) => $"{option.thingDef.LabelCap} ×{option.count}";
 }
@@ -52,6 +46,10 @@ public class VolunteerOffer : IExposable
     public VolunteerMissionDef mission;
     public int createdAt;
     public int expiresAt;
+    public VolunteerQuote quote;
+
+    // 旧版卡片已承诺基准价，读旧档时不可根据新财富重定价。
+    public VolunteerQuote Quote => quote ??= VolunteerQuote.Create(mission, 0f);
 
     public void ExposeData()
     {
@@ -59,5 +57,6 @@ public class VolunteerOffer : IExposable
         Scribe_Defs.Look(ref mission, "mission");
         Scribe_Values.Look(ref createdAt, "createdAt");
         Scribe_Values.Look(ref expiresAt, "expiresAt");
+        Scribe_Deep.Look(ref quote, "quote");
     }
 }

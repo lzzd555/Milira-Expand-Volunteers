@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Report.Grade0>需要帮带</Volun.Report.Grade0>
+  <Volun.Report.Grade1>基本完成</Volun.Report.Grade1>
+  <Volun.Report.Grade2>称职</Volun.Report.Grade2>
+  <Volun.Report.Grade3>出色</Volun.Report.Grade3>
+  <Volun.Report.Grade4>杰出</Volun.Report.Grade4>
+  <Volun.Report.Reply>来自{PLACE}的回信\n“{COMMENT}”</Volun.Report.Reply>
+  <Volun.Report.Work>{NAME} · {SKILL} {LEVEL} 级 · 工作 {HOURS} 小时</Volun.Report.Work>
+  <Volun.Report.Pay>义勇军点数 +{POINTS}（本单 8 级基准 {BASE}，技能调整 {BONUS}）</Volun.Report.Pay>
+  <Volun.Report.Goods>{SKILL}实际经验 +{XP}　包装生存食品 ×{COUNT}</Volun.Report.Goods>
+  <Volun.Report.Balance>结算时可用 {BALANCE} 点，累计获得 {TOTAL} 点。</Volun.Report.Balance>
+  <Volun.Report.Remaining>距 Q3 的点数门槛还差 {LEFT} 点。</Volun.Report.Remaining>
+  <Volun.Report.Return>返回基地</Volun.Report.Return>
+  <Volun.Report.Continue>继续行程</Volun.Report.Continue>
+  <Volun.Report.Reroute>原基地已无法抵达。已选中远行队，请在世界地图上重新指定目的地。</Volun.Report.Reroute>
+  <Volun.Report.Overweight>远行队已超重。请在世界地图中整理物品后再出发。</Volun.Report.Overweight>
+  <Volun.Report.Volun_Mission_Harvest.Place>河谷农场</Volun.Report.Volun_Mission_Harvest.Place>
+  <Volun.Report.Volun_Mission_Harvest.Grade0>头两垄得有人带着割。后来分了手，雨前总算收回一车谷子。</Volun.Report.Volun_Mission_Harvest.Grade0>
+  <Volun.Report.Volun_Mission_Harvest.Grade1>南坡的谷子全进了仓，剩下那块洼地我们明早再去。</Volun.Report.Volun_Mission_Harvest.Grade1>
+  <Volun.Report.Volun_Mission_Harvest.Grade2>最后一捆刚搬进棚，雨就下来了。冬天的口粮有着落了。</Volun.Report.Volun_Mission_Harvest.Grade2>
+  <Volun.Report.Volun_Mission_Harvest.Grade3>湿谷和干谷都分开摊好了，连留下当种子的那批也挑得仔细。</Volun.Report.Volun_Mission_Harvest.Grade3>
+  <Volun.Report.Volun_Mission_Harvest.Grade4>这回连倒伏的麦子都救回来了。明春各家都能分到种子，还能匀两袋给邻村。</Volun.Report.Volun_Mission_Harvest.Grade4>
+  <Volun.Report.Volun_Mission_Shift.Place>前线救护站</Volun.Report.Volun_Mission_Shift.Place>
+  <Volun.Report.Volun_Mission_Shift.Grade0>护士守在旁边教了半天。有人帮着换纱布，值夜班的总算吃了口热饭。</Volun.Report.Volun_Mission_Shift.Grade0>
+  <Volun.Report.Volun_Mission_Shift.Grade1>伤员都换过药了。我们还得再检查几处绷带。</Volun.Report.Volun_Mission_Shift.Grade1>
+  <Volun.Report.Volun_Mission_Shift.Grade2>病床边的交班记录一张没少。上一班的医护终于能安心睡觉了。</Volun.Report.Volun_Mission_Shift.Grade2>
+  <Volun.Report.Volun_Mission_Shift.Grade3>夜里刚发现有人发烧就做了处理。今天早上，那孩子还吵着要下床。</Volun.Report.Volun_Mission_Shift.Grade3>
+  <Volun.Report.Volun_Mission_Shift.Grade4>天亮前赶来了两车伤员，病床、药品和人手都调度得恰到好处。今夜没人躺在走廊里。</Volun.Report.Volun_Mission_Shift.Grade4>
+  <Volun.Report.Volun_Mission_Repair.Place>前线维修棚</Volun.Report.Volun_Mission_Repair.Place>
+  <Volun.Report.Volun_Mission_Repair.Grade0>得请老师傅看着接线。好在那台废品米莉安的灯又亮了。</Volun.Report.Volun_Mission_Repair.Grade0>
+  <Volun.Report.Volun_Mission_Repair.Grade1>几台机体都能开机了，走起来还有些响动，得慢慢磨合。</Volun.Report.Volun_Mission_Repair.Grade1>
+  <Volun.Report.Volun_Mission_Repair.Grade2>试车跑完两圈，关节没再卡住。巡逻队能按时出发了。</Volun.Report.Volun_Mission_Repair.Grade2>
+  <Volun.Report.Volun_Mission_Repair.Grade3>这批机体换下来的旧零件，居然还能拼出一套备用传动装置。</Volun.Report.Volun_Mission_Repair.Grade3>
+  <Volun.Report.Volun_Mission_Repair.Grade4>那台被我们拆了三回的老机体又站起来了。修理方法也画在了墙上，学徒照着就能做。</Volun.Report.Volun_Mission_Repair.Grade4>
+  <Volun.Report.Volun_Mission_Mine.Place>临时采矿场</Volun.Report.Volun_Mission_Mine.Place>
+  <Volun.Report.Volun_Mission_Mine.Grade0>我们带着认了几遍矿脉。虽说废石多了些，还是运出几筐好矿。</Volun.Report.Volun_Mission_Mine.Grade0>
+  <Volun.Report.Volun_Mission_Mine.Grade1>矿石装满了车。坑道里还有些碎石要扫。</Volun.Report.Volun_Mission_Mine.Grade1>
+  <Volun.Report.Volun_Mission_Mine.Grade2>这班出的矿够冶炼炉烧一整天，交班时巷道也清干净了。</Volun.Report.Volun_Mission_Mine.Grade2>
+  <Volun.Report.Volun_Mission_Mine.Grade3>顺着石缝找到了矿脉拐弯的地方，省了我们好几天的空挖。</Volun.Report.Volun_Mission_Mine.Grade3>
+  <Volun.Report.Volun_Mission_Mine.Grade4>旧矿道尽头竟然还有一条富矿脉。支护也加固了，明天就能带整队人下井。</Volun.Report.Volun_Mission_Mine.Grade4>
+  <Volun.Report.Volun_Mission_Drill.Place>义勇军靶场</Volun.Report.Volun_Mission_Drill.Place>
+  <Volun.Report.Volun_Mission_Drill.Grade0>我们帮着纠正了几个动作。至少新兵们都记住了枪口该朝哪儿。</Volun.Report.Volun_Mission_Drill.Grade0>
+  <Volun.Report.Volun_Mission_Drill.Grade1>新兵都打完了第一轮实弹，下一课还得多练换弹。</Volun.Report.Volun_Mission_Drill.Grade1>
+  <Volun.Report.Volun_Mission_Drill.Grade2>每个人都能独立验枪、装弹、命中近靶。下回巡逻可以带上他们了。</Volun.Report.Volun_Mission_Drill.Grade2>
+  <Volun.Report.Volun_Mission_Drill.Grade3>那几个总打偏的新兵终于弄懂了怎么调准星。收队时，靶纸上都能看出弹群了。</Volun.Report.Volun_Mission_Drill.Grade3>
+  <Volun.Report.Volun_Mission_Drill.Grade4>最后一轮换了远靶，还刮着横风。平时最紧张的那个孩子打出了全队最好的成绩。</Volun.Report.Volun_Mission_Drill.Grade4>
+  <Volun.Report.Volun_Mission_Fortify.Place>山口哨站</Volun.Report.Volun_Mission_Fortify.Place>
+  <Volun.Report.Volun_Mission_Fortify.Grade0>老木匠帮着重新钉了几根横梁。最漏风的那个缺口补上了。</Volun.Report.Volun_Mission_Fortify.Grade0>
+  <Volun.Report.Volun_Mission_Fortify.Grade1>倒下的路障都重新立好了，沙袋还得再垒齐些。</Volun.Report.Volun_Mission_Fortify.Grade1>
+  <Volun.Report.Volun_Mission_Fortify.Grade2>岗楼、掩体和路障都查过一遍，夜哨不用再守着破墙了。</Volun.Report.Volun_Mission_Fortify.Grade2>
+  <Volun.Report.Volun_Mission_Fortify.Grade3>射击孔的高度重新调过了。站在两边的哨兵现在能互相掩护。</Volun.Report.Volun_Mission_Fortify.Grade3>
+  <Volun.Report.Volun_Mission_Fortify.Grade4>添了排水沟和一条隐蔽通道。下大雨时，我们终于能把伤员从前沿安全抬回来了。</Volun.Report.Volun_Mission_Fortify.Grade4>
+  <Volun.Report.Volun_Mission_Research.Place>战地资料室</Volun.Report.Volun_Mission_Research.Place>
+  <Volun.Report.Volun_Mission_Research.Grade0>老档案员带着分了一遍类，散页总算都编上号了。</Volun.Report.Volun_Mission_Research.Grade0>
+  <Volun.Report.Volun_Mission_Research.Grade1>图纸按机型装了订，少数看不清的标注还得重抄。</Volun.Report.Volun_Mission_Research.Grade1>
+  <Volun.Report.Volun_Mission_Research.Grade2>残页按编号接上了。维修班第一次拿到了完整的检修流程。</Volun.Report.Volun_Mission_Research.Grade2>
+  <Volun.Report.Volun_Mission_Research.Grade3>原来两套图纸用的是不同标尺。把尺寸换算过来，几个月的疑问都解开了。</Volun.Report.Volun_Mission_Research.Grade3>
+  <Volun.Report.Volun_Mission_Research.Grade4>一张旧装配图的背面藏着修订表。现在连哪批零件出了毛病、该怎么查，我们都弄清楚了。</Volun.Report.Volun_Mission_Research.Grade4>
+  <Volun.Report.Volun_Mission_Tame.Place>驮兽营地</Volun.Report.Volun_Mission_Tame.Place>
+  <Volun.Report.Volun_Mission_Tame.Grade0>得有老驯兽员一起牵着走。到了傍晚，那头小兽总算肯靠近鞍具了。</Volun.Report.Volun_Mission_Tame.Grade0>
+  <Volun.Report.Volun_Mission_Tame.Grade1>这批驮兽都试过背鞍了。明天还得带它们多走几圈。</Volun.Report.Volun_Mission_Tame.Grade1>
+  <Volun.Report.Volun_Mission_Tame.Grade2>满载绕营一周，没一头挣脱缰绳。运输队明早能出发。</Volun.Report.Volun_Mission_Tame.Grade2>
+  <Volun.Report.Volun_Mission_Tame.Grade3>平时听到枪响就乱跑的那头，今天稳稳当当地把药箱驮过了靶场。</Volun.Report.Volun_Mission_Tame.Grade3>
+  <Volun.Report.Volun_Mission_Tame.Grade4>新驮队驮着满载的货过了窄桥。领头那匹还学会了停下来等掉队的幼兽。</Volun.Report.Volun_Mission_Tame.Grade4>
+  <Volun.Report.Volun_Mission_Relay.Place>山口中继站</Volun.Report.Volun_Mission_Relay.Place>
+  <Volun.Report.Volun_Mission_Relay.Grade0>我们照着图帮忙接好了天线。现在能听到呼号，报文还得多发几遍。</Volun.Report.Volun_Mission_Relay.Grade0>
+  <Volun.Report.Volun_Mission_Relay.Grade1>中继站重新通电了。信号偶尔会断，短消息已经能传出去。</Volun.Report.Volun_Mission_Relay.Grade1>
+  <Volun.Report.Volun_Mission_Relay.Grade2>今天的值班电报全收齐了，连山背后的巡逻队也听得清。</Volun.Report.Volun_Mission_Relay.Grade2>
+  <Volun.Report.Volun_Mission_Relay.Grade3>昨晚我们得爬上屋顶才能听清半句话。今天坐在炉子旁边，就抄完了整份撤离名单。路上带点吃的，替我们谢谢这位师傅。</Volun.Report.Volun_Mission_Relay.Grade3>
+  <Volun.Report.Volun_Mission_Relay.Grade4>一开机就收到了失联三天的商队呼号。报务员一边抄坐标一边哭，救援队已经在路上了。</Volun.Report.Volun_Mission_Relay.Grade4>
+  <Volun.Report.Volun_Mission_Families.Place>教会收容所</Volun.Report.Volun_Mission_Families.Place>
+  <Volun.Report.Volun_Mission_Families.Grade0>名字的拼法太多，我们得帮着逐一核对。总算替一家人捎出了口信。</Volun.Report.Volun_Mission_Families.Grade0>
+  <Volun.Report.Volun_Mission_Families.Grade1>失散家属的住处都登记了。还有几封信得等下一班信使。</Volun.Report.Volun_Mission_Families.Grade1>
+  <Volun.Report.Volun_Mission_Families.Grade2>收容所的人和撤离名单对上了。几位老人今晚就能收到家书。</Volun.Report.Volun_Mission_Families.Grade2>
+  <Volun.Report.Volun_Mission_Families.Grade3>靠着一首老摇篮曲，我们找到了那对姐妹。她们隔着院子就认出了对方。</Volun.Report.Volun_Mission_Families.Grade3>
+  <Volun.Report.Volun_Mission_Families.Grade4>名单里同名的孩子有四个。靠着家人说起的小习惯，一家家都核实了。今晚饭桌旁的空位终于坐满了。</Volun.Report.Volun_Mission_Families.Grade4>
+</LanguageData>

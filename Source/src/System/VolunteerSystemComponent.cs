@@ -4,32 +4,19 @@ using Verse;
 
 namespace MiliraVolunteers;
 
-/// <summary>据点占位数据类（P5 实装产出/仓库/等级）。</summary>
-public class VolunteerOutpost : IExposable
-{
-    public string outpostDefName;
-    public int level = 1;
-
-    public void ExposeData()
-    {
-        Scribe_Values.Look(ref outpostDefName, "outpostDefName");
-        Scribe_Values.Look(ref level, "level", 1);
-    }
-}
-
 /// <summary>
 /// 义勇军系统层（PLAN §3.1）：
 /// - points / totalPointsEarned（里程碑驱动将军能力，§2.1）
 /// - Q1 落地定时器：殖民者落地满 1 天（60000 tick）自动发求救信（flag 防重，存读档安全）
 /// - Q2/Q3 发信与章节完成标记分开保存，后者控制日常任务池扩容。
-/// - outposts 占位（P5 实装）；unlockedResearches 为旧版研究锁遗留字段，仅兼容旧档读取
+/// - 军团、招募和军需升级跨基地共享。unlockedResearches 为旧版研究锁遗留字段，仅兼容旧档读取
 /// </summary>
 public class VolunteerSystemComponent : GameComponent
 {
     public const int Q1TriggerTicks = 60000;          // 落地 1 天
     public const int Tier1Points = 300;               // 将军一档（Q2 触发线）
-    public const int Tier2Points = 900;               // 将军二档，Q3 另需完成 Q2
-    public const int Tier3Points = 1200;              // 将军三档
+    public const int Tier2Points = 1500;
+    public const int Q3Points = 2500;                 // 攻坚资格，三档另查 Q3Completed
 
     private int points;
     private int totalPointsEarned;
@@ -40,18 +27,23 @@ public class VolunteerSystemComponent : GameComponent
     private bool q2Triggered;
     private bool q2QuestIssued;
     private bool q2Completed;
-    private bool q3Triggered;
+    private bool q3PlaceholderSent;
     private bool q3Completed;
     private VolunteerMissionPool missionPool = new();
+    internal readonly GeneralProgress Command = new();
 
     public VolunteerMissionPool MissionPool => missionPool;
     public bool Q3Completed => q3Completed;
     public int MissionChapter => Q3Completed ? 3 : Q2Completed ? 2 : 1;
-    public bool Q3InProgress => q2Completed && q3Triggered && !q3Completed;
+    public bool Q3Eligible => q2Completed && totalPointsEarned >= Q3Points && !q3Completed;
+    public bool Q3InProgress => Q3Eligible && q3PlaceholderSent;
     public bool Q2Completed => q2Completed;
     public bool Q2InProgress => q2Triggered && !q2Completed;
 
-    public List<VolunteerOutpost> outposts = new List<VolunteerOutpost>();
+    public CorpsCommand Corps = new();
+    public RecruitRoster Recruits = new();
+    internal MilitaryUpgrades Upgrades = new();
+    internal DispatchResults DispatchReports = new();
     public List<string> unlockedResearches = new List<string>();
 
     public VolunteerSystemComponent(Game game)
@@ -71,21 +63,39 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Values.Look(ref q1LetterSent, "q1LetterSent");
         // 存档键沿用旧章节编号，避免旧档把遗址信误认成要塞信。
         Scribe_Values.Look(ref q2Triggered, "q3Triggered");
-        Scribe_Values.Look(ref q3Triggered, "q4Triggered");
+        // 这是占位信的发送记录，不能用作 Q3 任务已创建或已经通关的依据。
+        Scribe_Values.Look(ref q3PlaceholderSent, "q4Triggered");
         // 旧档只有发信记录，不能据此推断 Q2 已成功。
         Scribe_Values.Look(ref q2QuestIssued, "q2QuestIssued");
         Scribe_Values.Look(ref q2Completed, "q2Completed", false);
         Scribe_Values.Look(ref q3Completed, "q3Completed");
+        Command.ExposeData();
         Scribe_Deep.Look(ref missionPool, "volunteerMissionPool");
-        Scribe_Collections.Look(ref outposts, "outposts", LookMode.Deep);
+        // 旧版 outposts 只有空占位，未开放建造和结算。
+        Scribe_Deep.Look(ref Corps, "volunteerCorps");
+        Scribe_Deep.Look(ref Recruits, "volunteerRecruits");
+        Scribe_Deep.Look(ref Upgrades, "volunteerUpgrades");
+        Scribe_Deep.Look(ref DispatchReports, "volunteerDispatchReports");
         Scribe_Collections.Look(ref unlockedResearches, "unlockedResearches", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            // 旧版曾在将军二档提前发出占位信。未达到新门槛时，重新等待开窗通知。
+            if (!q3Completed && !Q3Eligible) q3PlaceholderSent = false;
             missionPool ??= new VolunteerMissionPool();
+            Corps ??= new CorpsCommand();
+            Recruits ??= new RecruitRoster();
+            Upgrades ??= new MilitaryUpgrades();
+            DispatchReports ??= new DispatchResults();
             unlockedResearches ??= new List<string>();
             // unlockedResearches 为旧版 ResearchGate 解锁记录，仅兼容读取，不再使用：
             // 研究锁定已改为静态 def（Base 前置 Volun_Tech_Locked + Scrap 系天文成本）。
         }
+    }
+
+    public override void LoadedGame()
+    {
+        base.LoadedGame();
+        Command.Restore(GeneralAbilityTier);
     }
 
     public override void GameComponentTick()
@@ -97,6 +107,8 @@ public class VolunteerSystemComponent : GameComponent
         }
         int now = Find.TickManager.TicksGame;
         missionPool.Tick(now, MissionChapter);
+        Corps.Tick(now, MissionChapter);
+        if (now % 2500 == 0) Recruits.Tick(now, MissionChapter);
         if (!q1LetterSent && now >= Q1TriggerTicks && Find.Maps.Any(m => m.IsPlayerHome))
         {
             q1LetterSent = true;
@@ -104,17 +116,18 @@ public class VolunteerSystemComponent : GameComponent
         }
         if (now % 60 == 0)
         {
+            DispatchReports.TryShow();
             Q1Rescue.CheckEvacuation();
             if (q2QuestIssued) Q2Dialogue.TryShow();
         }
     }
 
-    /// <summary>将军能力档位（由累计点数推导；P5 的 HediffComp_VolunGeneral 同源）。</summary>
+    /// <summary>前两档按累计收入，最高档只认攻坚成功。</summary>
     public int GeneralAbilityTier
     {
         get
         {
-            if (totalPointsEarned >= Tier3Points) return 3;
+            if (Q3Completed) return 3;
             if (totalPointsEarned >= Tier2Points) return 2;
             if (totalPointsEarned >= Tier1Points) return 1;
             return 0;
@@ -128,11 +141,13 @@ public class VolunteerSystemComponent : GameComponent
         {
             return;
         }
+        int previousTier = GeneralAbilityTier;
         points += amount;
         totalPointsEarned += amount;
+        if (GeneralAbilityTier != previousTier) Command.Sync(GeneralAbilityTier, notify: true);
     }
 
-    /// <summary>兑换只扣可用余额。剧情和将军能力始终读取累计收入。</summary>
+    /// <summary>兑换只扣可用余额，不改变剧情资格或将军能力。</summary>
     public bool TrySpendPoints(int cost)
     {
         if (cost <= 0 || cost > points)
@@ -154,7 +169,9 @@ public class VolunteerSystemComponent : GameComponent
 
     public void MarkQ3Completed()
     {
-        if (Q3InProgress) q3Completed = true;
+        if (!Q3InProgress) return;
+        q3Completed = true;
+        Command.Sync(GeneralAbilityTier, notify: true);
     }
 
     /// <summary>
@@ -164,17 +181,16 @@ public class VolunteerSystemComponent : GameComponent
     /// </summary>
     public bool TryConsumeStoryTriggersOnOpen()
     {
-        // 提前攒够 900 点也要等 Q2 成功，不影响将军档位。
-        if (!q2Completed && !q2QuestIssued && GeneralAbilityTier >= 1)
+        if (!q2Completed && !q2QuestIssued && TotalPointsEarned >= Tier1Points)
         {
             if (!Q2Ruins.TryStart()) return false;
             q2Triggered = true;
             q2QuestIssued = true;
             return true;
         }
-        if (!q3Triggered && Q2Completed && GeneralAbilityTier >= 2)
+        if (!q3PlaceholderSent && Q3Eligible)
         {
-            q3Triggered = true;
+            q3PlaceholderSent = true;
             SendPlaceholderLetter("Q3Placeholder", "Volunteers.Q3.LetterTitle".Translate(), "Volunteers.Q3.LetterText".Translate());
             return true;
         }
@@ -189,8 +205,9 @@ public class VolunteerSystemComponent : GameComponent
         q2Triggered = false;
         q2QuestIssued = false;
         q2Completed = false;
-        q3Triggered = false;
+        q3PlaceholderSent = false;
         q3Completed = false;
+        Command.Sync(GeneralAbilityTier);
     }
 
     private static void SendPlaceholderLetter(string debugTag, TaggedString title, TaggedString text)

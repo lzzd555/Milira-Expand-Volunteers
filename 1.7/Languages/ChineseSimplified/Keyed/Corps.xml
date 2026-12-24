@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Corps.DefaultName>第 {NUMBER} 游击军团</Volun.Corps.DefaultName>
+  <Volun.Corps.Create>组建军团（{COST} 点）</Volun.Corps.Create>
+  <Volun.Corps.Batch>批量改派</Volun.Corps.Batch>
+  <Volun.Corps.CollectAll>全部领取</Volun.Corps.CollectAll>
+  <Volun.Corps.Hint>组建时选择一项长期任务。军团会持续执行，物资自动累积。领取时空投至本基地，任务进度不变。可按当前任务批量改派。</Volun.Corps.Hint>
+  <Volun.Corps.Faster>已强化后勤，所有任务周期缩短 10%。</Volun.Corps.Faster>
+  <Volun.Corps.Next>距下次回馈 {LEFT}</Volun.Corps.Next>
+  <Volun.Corps.Rename>更名</Volun.Corps.Rename>
+  <Volun.Corps.Change>更换任务</Volun.Corps.Change>
+  <Volun.Corps.Collect>领取</Volun.Corps.Collect>
+  <Volun.Corps.Empty>暂无待领物资</Volun.Corps.Empty>
+  <Volun.Corps.Stock>待领取　{GOODS}</Volun.Corps.Stock>
+  <Volun.Corps.Locked>完成 Q{CHAPTER} 后开放</Volun.Corps.Locked>
+  <Volun.Corps.BuildPrompt>花费 {COST} 点义勇军点数组建游击军团，持续执行「{TASK}」？</Volun.Corps.BuildPrompt>
+  <Volun.Corps.ChangePrompt>将 {COUNT} 支军团改派至「{TASK}」？当前未完成的进度会清零，已积累的物资全部保留。</Volun.Corps.ChangePrompt>
+  <Volun.Corps.Failed>无法下达指令，请检查指挥部、点数和任务条件。</Volun.Corps.Failed>
+  <Volun.Corps.Gear>随机米莉拉制式装备 ×1</Volun.Corps.Gear>
+  <Volun.Corps.Gather>资源采集</Volun.Corps.Gather>
+  <Volun.Corps.Salvage>废墟搜刮</Volun.Corps.Salvage>
+  <Volun.Corps.Provisions>后勤筹备</Volun.Corps.Provisions>
+  <Volun.Corps.Medicine>医疗物资募集</Volun.Corps.Medicine>
+  <Volun.Corps.Manufacture>地下军工生产</Volun.Corps.Manufacture>
+  <Volun.Corps.Mining>稀有矿物开采</Volun.Corps.Mining>
+  <Volun.Corps.Convoy>截击米莉拉运输队</Volun.Corps.Convoy>
+  <Volun.Corps.Depot>袭击日盘钢仓库</Volun.Corps.Depot>
+  <Volun.Corps.Crystal>窃取日凌晶</Volun.Corps.Crystal>
+  <Volun.Corps.Armory>劫掠米莉拉军械库</Volun.Corps.Armory>
+</LanguageData>

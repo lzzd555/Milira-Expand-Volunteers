@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef Name="Volun_GeneralSupportBase" Abstract="True">
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>999</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>true</drawAimPie>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Volun_GeneralSupportBase">
+    <defName>Volun_Ability_CallVolunteers4</defName>
+    <label>call 4 volunteers</label>
+    <description>Call in four volunteers with bolt-action rifles by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
+    <iconPath>Volun/UI/OpenHQ</iconPath>
+    <hostile>false</hostile>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_AbilityVolunteerReinforcements">
+        <count>4</count>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Volun_GeneralSupportBase">
+    <defName>Volun_Ability_CallVolunteers8</defName>
+    <label>call 8 volunteers</label>
+    <description>Call in eight volunteers with assault rifles, helmets and flak vests by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
+    <iconPath>Volun/UI/OpenHQ</iconPath>
+    <hostile>false</hostile>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_AbilityVolunteerReinforcements">
+        <count>8</count>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Volun_GeneralSupportBase">
+    <defName>Volun_Ability_CallVolunteers12</defName>
+    <label>call 12 volunteers</label>
+    <description>Call in twelve volunteers with assault rifles, helmets and flak vests by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
+    <iconPath>Volun/UI/OpenHQ</iconPath>
+    <hostile>false</hostile>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_AbilityVolunteerReinforcements">
+        <count>12</count>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Volun_GeneralSupportBase">
+    <defName>Volun_Ability_VolunteerOrbitalStrike</defName>
+    <label>orbital fire support</label>
+    <description>Request a single salvo of ten shells against enemies in the open. Without orbital coordination, impact starts about seven seconds later. Keep friendlies outside the red danger ring until the last shell hits.</description>
+    <iconPath>Milira/UI/LaunchRocketSwarm</iconPath>
+    <hostile>true</hostile>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_AbilityVolunteerOrbitalStrike" />
+    </comps>
+  </AbilityDef>
+</Defs>

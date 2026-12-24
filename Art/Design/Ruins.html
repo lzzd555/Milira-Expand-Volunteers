@@ -28,22 +28,24 @@ a{color:#a4fadc;text-decoration:none;font-size:14px}a:hover{text-decoration:unde
 #totals div{flex:1;background:#1d2b2b;padding:11px 14px}
 #totals strong{display:block;font-size:25px}
 #forces{border-collapse:collapse;width:100%;font-size:14px}
-#forces td,#forces th{padding:12px 4px;border-bottom:1px solid #374949;text-align:right}
+#forces td,#forces th{padding:6px 4px;border-bottom:1px solid #374949;text-align:right}
 #forces td:nth-child(-n+2),#forces th:nth-child(-n+2){text-align:left}
 #forces tr[data-unit]{cursor:pointer}
 #forces tr.active{background:#313937;color:#ffda99}
 #forces tr[data-unit]:hover{background:#364647}
 #forces th{font-weight:400;color:#a9bfbc}
-#forces button{padding:3px 7px;font-size:13px}
+#forces button{padding:3px 9px;font-size:13px}
+#forces td:first-child{width:22%}#forces td:nth-child(2){width:34%}
+#brief strong{white-space:normal}
 #refugees{margin-top:8px;border-top:1px solid #42504b;padding-top:16px}
 #refugees p{margin-top:7px}
 #state{font-size:18px;color:#a4fadc}
 #battleText{min-height:72px}
 @media(max-width:900px){.battle section{grid-template-columns:1fr}#forces td,#forces th{padding:8px 3px;font-size:13px}#totals div{padding:8px}#totals strong{font-size:20px}}
-#overlap{background:#1d2b2b;padding:10px 14px;line-height:1.9}
-#overlap select,#rescue select{font:inherit;color:#fff;background:#263b38;border:1px solid #47736b;border-radius:4px}
-#overlap output{display:block;color:#a4fadc}
-#overlap label{margin-right:10px;white-space:nowrap}
+#remainingPanel{background:#1d2b2b;padding:10px 14px;line-height:1.9}
+#remainingPanel select,#rescue select{font:inherit;color:#fff;background:#263b38;border:1px solid #47736b;border-radius:4px}
+#remainingPanel output{display:block;color:#a4fadc}
+#remainingPanel label{display:inline-block;margin-right:10px;white-space:nowrap}#remainingPanel button{padding:2px 9px}
 .payout #totals,.payout #forces,.payout #forces+small,.payout #refugees,.payout #brief>h2{display:none}
 #rewards table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:13px 0}
 #rewards td,#rewards th{text-align:right;padding:10px 6px;border-bottom:1px solid #40514f}
@@ -80,19 +82,19 @@ a{color:#a4fadc;text-decoration:none;font-size:14px}a:hover{text-decoration:unde
 </style>
 <main>
 <header><h1><span>Q2</span>废墟圣歌</h1><a id="mode" href="#battle">地表战斗 →</a>
-<nav class="fight" id="timeline" aria-label="防守阶段"><button>全局</button><button>布防</button><button>第一波</button><button>跟进预警</button><button>第二波</button><button>战后奖励</button></nav>
+<nav class="fight" id="timeline" aria-label="防守阶段"><button>全局</button><button>布防</button><button>南面进攻</button><button>清场核对</button><button>战后奖励</button></nav>
 <nav class="search" aria-label="任务阶段"><button>地表初见</button><button>检查告解间</button><button>开启暗道</button><button>地下探索</button><button>苏醒</button><button>返回地表</button></nav></header>
 <section>
 <article><div class="heading"><h2><b>01</b>天羽教会遗址</h2><small>地表核心区　61 × 61 格</small></div>
 <canvas id="upper" width="1220" height="1220" aria-label="教堂平面图，东北角有三座告解亭"></canvas>
 <div class="key"><span style="--c:#ffb383">迎战难民</span><span style="--c:#bdca97">沙袋</span><span style="--c:#b6a28a">石墙</span><span style="--c:#966c46">木制陈设</span><span class="fight" style="--c:#ffcba1">十字为卧床者</span><span class="fight" style="--c:#a4fadc">玩家掩护位</span></div></article>
 <div class="fight"><div id="brief">
-<h2>地表防守　<small>两波固定编队 · 进攻间隔 30 秒</small></h2>
+<h2>地表防守　<small>南面单波 · 固定混编</small></h2>
 <div id="totals"></div>
-<table id="forces"><thead><tr><th>进攻方向</th><th>米莉安编队</th><th>台数</th><th>战力</th></tr></thead><tbody id="groups"></tbody></table>
-<small>点击编队查看攻势。箭头表示主要来向，实际路线随交战和破墙改变。</small>
+<table id="forces"><thead><tr><th>兵种</th><th>战场职责</th><th>台数</th><th>单台战力</th><th>合计</th></tr></thead><tbody id="groups"></tbody></table>
+<small>点击兵种查看职责。菱形表示编制，实际站位与行进路线随地形和交战改变。</small>
 <strong id="state"></strong><p id="battleText"></p>
-<div id="overlap" hidden><small>推演 · 第二波出发时，第一波还有多少台能战斗？</small>
+<div id="remainingPanel" hidden><small>各兵种仍能作战的台数</small> <button id="clearAll">全部击退</button> <button id="restoreAll">重置</button>
 <div id="remaining"></div><output id="pressure" aria-live="polite"></output></div>
 <div id="rewards" hidden>
 <label>战前累计义勇军点数 <input type="number" id="before" min="300" value="300" step="1"></label>
@@ -101,9 +103,9 @@ a{color:#a4fadc;text-decoration:none;font-size:14px}a:hover{text-decoration:unde
 <label>卧床者生还 <select id="patients"></select> / 2</label>
 </div>
 <p id="warning" role="status"></p><output id="earned" aria-live="polite"></output>
-<table aria-label="各档生还奖励与剧情进度"><thead><tr><th>生还</th><th>共获点数</th><th>战后累计</th><th>距 900 点</th></tr></thead><tbody id="outcomes"></tbody></table>
-<p>仅清点最初的 6 名难民，卧床、倒地或被搬运时活着都计入。两波均击退才发奖，开仓和重返遗址不会重复获得点数。</p>
-<p>每少一名生还者，少得 50 点，相当于一次 8 级外派。消费只扣可用余额。达到 900 点后还须完成 Q2，再打开指挥部才能触发 Q3。</p>
+<table aria-label="各档生还奖励与剧情进度"><thead><tr><th>生还</th><th>共获点数</th><th>战后累计</th><th>距 2500 点</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p>仅清点最初的 6 名难民，卧床、倒地或被搬运时活着都计入。击退南队后一次结算，开舱和重返遗址不会重复发奖。</p>
+<p>消费只扣可用余额。累计 1500 点解锁将军二档。完成 Q2 且累计 2500 点后，再打开指挥部才能触发 Q3。将军三档在完成 Q3 后开放。</p>
 <small>地图显示难民初始位置。表中为各档假设结果。</small>
 </div>
 <div id="refugees"><strong>难民　4 人自主迎战 · 2 人卧床</strong>
@@ -135,7 +137,7 @@ const stages=[
  ['回程','她已经入队。若受低温休眠症影响，请先照顾她，再通过西南暗门返回告解间。如地表仍在交火，可让她先留在地下。','带她返回地表'],
  ['回到告解间','底板合上后仍可从两侧打开。由西门返回医务室，或走南门经东廊撤出。地表防守已结算且修女入队后，Q2 完成。','回到初见']
 ];
-let stage=0,earlyReturn=false,battle=false,phase=0,focus='';
+let stage=0,earlyReturn=false,battle=false,phase=0,focus=null;
 // 深度仅用于设计推演。实装时按房间是否揭开和开仓结果分别记载。
 const underground=[
  ['门缝下的一线光','身后的底板合上了。走过几道折角，一线绿光从铁门下透出来。隔几秒，门后便响起一声轻微的金属碰撞。','只有来时的暗门和走廊尽头的铁门可见。铁门从这侧能推开。','穿过夹道','走到北端铁门处。可以随时回头，重新进入时保留探索进度。','推开铁门'],
@@ -185,46 +187,42 @@ $('backUp').onclick=()=>show(5,stage===3);
 $('replay').onclick=restart;
 $('overview').onclick=()=>{$('overview').setAttribute('aria-pressed',!on('overview'));show(stage)};
 const forceData=[
- {id:'S',wave:1,label:'南 · 先遣',color:'#ffd28b',units:[5,2,3,0,0,0],
-  route:[[30,60],[30,27],[13,27],[13,22]],labelAt:[40,57]},
- {id:'E',wave:2,label:'东 · 主攻',color:'#ff9683',units:[2,1,3,1,0,0],
-  route:[[60,26],[30,26],[30,17],[21,17]],labelAt:[51,33]},
- {id:'W',wave:2,label:'西 · 突入',color:'#eba6ff',units:[0,0,1,0,2,2],
-  route:[[0,26],[14,26],[14,22]],labelAt:[9,33]}
+ {name:'士兵Ⅰ',role:'正面射击',count:4,cost:144,color:'#ffd28b',hint:'普通射手随主队推进。利用正门内侧沙袋与两侧残墙分散火力。'},
+ {name:'士兵Ⅱ',role:'浮游火力',count:2,cost:144,color:'#ffc07f',hint:'注意浮游火力。有废品Ⅱ时可尝试信号干扰，附属无人机不另计入编制。'},
+ {name:'禁卫军',role:'重装射击',count:2,cost:216,color:'#ff9b80',hint:'禁卫军压制正面守军。注意压低敌方火力，保护两名难民步枪手。'},
+ {name:'百夫长',role:'火力支援',count:1,cost:288,color:'#ff9979',hint:'百夫长与射手一起从南面出发。击退百夫长后，还要处理其他在场敌人。'},
+ {name:'骑士Ⅰ',role:'近战突击',count:2,cost:216,color:'#eba6ff',hint:'骑士Ⅰ向守军逼近。可在中殿留人拦截，避免步枪手被迫近战。'},
+ {name:'骑士Ⅱ',role:'持盾突进',count:1,cost:264,color:'#d2b7ff',hint:'持盾骑士从南门接近，注意用近战掩护难民，争取侧射机会。'},
+ {name:'主教Ⅰ',role:'维修支援',count:1,cost:216,color:'#94dfff',hint:'主教Ⅰ能为友军提供维修支援。进攻队只有这一台主教。'}
 ];
-const power=[144,144,216,288,216,264], kinds=['士兵 I','士兵 II','禁卫军','百夫长','骑士 I','骑士 II'];
-for(const g of forceData){
- g.count=g.units.reduce((a,b)=>a+b,0);
- g.power=g.units.reduce((a,b,i)=>a+b*power[i],0);
- g.roster=g.units.map((v,i)=>v?kinds[i]+' ×'+v:'').filter(Boolean).join('、');
-}
+const forceCount=forceData.reduce((sum,g)=>sum+g.count,0);
+const forcePower=forceData.reduce((sum,g)=>sum+g.count*g.cost,0);
 const orders=[
- ['南面开战，30 秒后两翼跟进','按可呼叫 4 名义勇军增援、依托教堂掩体防守来配兵。南队发起进攻 30 秒后，东西两队自动出发，南队残兵继续作战。点击「第二波」可调整首波残兵人数，「战后奖励」可比较不同生还人数的点数。'],
- ['布防　120 秒 · 7,200 tick','四名难民从医务室出发，自行前往中殿与西廊。两名伤员留在床上。可提前呼叫增援，为难民布置交叉火力。时间均按一倍速计算。'],
- ['第一波　进图 120 秒 · 南侧推进','南面 10 台射手开始推进。两名难民在中殿沙袋后迎战，及时压制能直射他们的敌人。西廊的手枪手会拦截绕行者。两翼跟进倒计时同时开始。'],
- ['跟进预警　首波出发后 0～30 秒','南队仍在推进。趁两翼还未到达，给西廊两名手枪手安排近战掩护。倒计时从南队出发时算起，提前清场或持续交战都不改变出发时间。'],
- ['第二波　进图 150 秒 · 两翼夹击','东面百夫长率 6 台射手压向祭坛。西面 2 台骑士 II 持盾，2 台骑士 I 持剑枪突入，禁卫军提供火力。南面若已清空，步枪手可回援中殿。'],
- ['守住遗址 +100　每名生还者 +50','两波袭击结束后一次结算，最多 400 点。即使无人幸存，也可以继续搜查东翼告解间。']
+ ['南面单波 · 第 45 秒全队出发','首名玩家自由殖民者进图后，敌军在教堂以南约 80 格处集结。玩家可从任意方向入场，提前接战。敌军会还击，清场后即可结算。'],
+ ['布防　45 秒 · 2700 tick','四名难民从医务室前往中殿和西廊，两名伤员留在床上。可在南门布置交叉火力，并在西廊留人保护撤离路线。'],
+ ['南门突击 · 13 台同时推进','全部米莉安沿南门向中殿推进，途中可还击、绕行或破障。步枪手守正门，左轮手保护西廊和医务室南门。'],
+ ['清场核对 · 剩余敌军','按完整编队推演。即使在布防期提前击退所有敌人，也可以结算。暂时失去目标不算击退。'],
+ ['守住遗址 +100　每名生还者 +50','地表守战最多获得 400 点。即使无人幸存，也可以继续搜查东翼告解间。']
 ];
-const survivors=[];
-function remainingFirst(){
- return survivors.reduce((sum,el,i)=>{
-  sum.count+=Number(el.value);sum.power+=Number(el.value)*power[i];return sum;
+function remaining(){
+ return forceData.reduce((sum,g)=>{
+  const n=Number(g.select.value);
+  sum.count+=n;sum.power+=n*g.cost;return sum;
  },{count:0,power:0});
 }
-function overlap(){
- const left=remainingFirst();
- const total=forceData.filter(g=>g.wave===2).reduce((s,g)=>({count:s.count+g.count,power:s.power+g.power}),left);
- $('pressure').textContent='合计 '+total.count+' 台 · 编制战力 '+total.power+'（含首波 '+left.power+'）';
+function setRemaining(full){
+ for(const g of forceData)g.select.value=full?g.count:0;
+ brief(3);
 }
-for(const [i,max] of forceData[0].units.entries()){
- if(!max)continue;
+$('clearAll').onclick=()=>setRemaining(false);
+$('restoreAll').onclick=()=>setRemaining(true);
+for(const g of forceData){
  const label=document.createElement('label'),select=document.createElement('select');
- label.textContent=kinds[i]+' ';
- for(let j=0;j<=max;j++)select.add(new Option(j,j));
- select.value=max;
- select.onchange=()=>brief(4);
- label.append(select);$('remaining').append(label);survivors.push(select);
+ label.textContent=g.name+' ';
+ for(let j=0;j<=g.count;j++)select.add(new Option(j,j));
+ select.value=g.count;
+ select.onchange=()=>brief(3);
+ label.append(select);$('remaining').append(label);g.select=select;
 }
 for(const [id,max] of [['fighters',4],['patients',2]]){
  for(let n=0;n<=max;n++)$(id).add(new Option(n,n));
@@ -239,11 +237,12 @@ function updateRewards(){
  $('outcomes').replaceChildren();
  for(let n=0;n<=6;n++){
   const reward=100+50*n,total=before+reward;
-  const values=[n+' 人','+'+reward,valid?total:'—',valid?Math.max(0,900-total):'—'];
+  const values=[n+' 人','+'+reward,valid?total:'—',valid?Math.max(0,2500-total):'—'];
   const row=$('outcomes').insertRow();
   if(n===saved){
    row.classList.add('chosen');
-   $('earned').textContent='生还 '+saved+' 人 · 义勇军点数 +'+reward+(valid?' · 距 900 点还差 '+Math.max(0,900-total)+' 点':'');
+   const gap=total>=2500?'达到 Q3 点数门槛':'距 2500 点还差 '+(2500-total)+' 点';
+   $('earned').textContent='生还 '+saved+' 人 · 义勇军点数 +'+reward+(valid?' · '+gap:'');
   }
   for(const value of values)row.insertCell().textContent=value;
  }
@@ -251,17 +250,22 @@ function updateRewards(){
 $('before').oninput=updateRewards;
 updateRewards();
 const phaseButtons=[...document.querySelectorAll('#timeline button')];
-function brief(i,id=''){
- phase=i;focus=id;
- document.body.classList.toggle('payout',i===5);
- $('rewards').hidden=i!==5;
- $('overlap').hidden=i!==4||!!id;
- if(i===4)overlap();
+function brief(i,group=null){
+ phase=i;focus=group;
+ document.body.classList.toggle('payout',i===4);
+ $('rewards').hidden=i!==4;
+ $('remainingPanel').hidden=i!==3;
+ if(i===3){
+  const left=remaining();
+  $('pressure').textContent=left.count?'仍有 '+left.count+' 台 · 剩余编制战力 '+left.power:'已击退全部 13 台 · 清点六名难民的生还人数';
+ }
  phaseButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- for(const row of $('groups').rows)row.classList.toggle('active',id?row.dataset.unit===id:(i===2||i===4)&&Number(row.dataset.wave)===i/2);
- const g=forceData.find(v=>v.id===id);
- $('state').textContent=g?g.label+'　'+g.count+' 台 · 战力 '+g.power:orders[i][0];
- $('battleText').textContent=orders[i][1];
+ for(const g of forceData){
+  g.row.classList.toggle('active',g===group);
+  g.row.querySelector('button').setAttribute('aria-pressed',g===group);
+ }
+ $('state').textContent=group?group.name+'　'+group.count+' 台 · 战力 '+group.count*group.cost:orders[i][0];
+ $('battleText').textContent=group?group.hint:orders[i][1];
  draw(false);
 }
 function changeMode(){
@@ -271,23 +275,21 @@ function changeMode(){
  $('mode').textContent=battle?'暗道探索 →':'地表战斗 →';
  $('mode').href=battle?'#explore':'#battle';
  show(0);
- if(battle)brief(rewards?5:0);
+ if(battle)brief(rewards?4:0);
  else if(location.hash==='#underground')restart();
 }
 phaseButtons.forEach((b,i)=>b.onclick=()=>brief(i));
 for(const g of forceData){
  const row=$('groups').insertRow();
- row.dataset.unit=g.id;row.dataset.wave=g.wave;
- const button=document.createElement('button');button.textContent=g.label;button.style.color=g.color;
+ g.row=row;row.dataset.unit=g.name;
+ const button=document.createElement('button');button.textContent=g.name;button.style.color=g.color;
  row.insertCell().append(button);
- for(const value of [g.roster,g.count,g.power])row.insertCell().textContent=value;
- row.onclick=()=>brief(2*g.wave,g.id);
+ for(const value of [g.role,g.count,g.cost,g.count*g.cost])row.insertCell().textContent=value;
+ row.onclick=()=>brief(2,focus===g?null:g);
 }
-for(const wave of [1,2,0]){
- const list=forceData.filter(g=>!wave||g.wave===wave);
+for(const [label,value] of [['布防时间','45 秒'],['南面敌军',forceCount+' 台'],['总战力',forcePower]]){
  const box=document.createElement('div');
- const sum=k=>list.reduce((a,g)=>a+g[k],0);
- box.innerHTML='<small>'+(wave?'第 '+wave+' 波':'全场累计')+' · '+sum('count')+' 台</small><strong>'+sum('power')+'</strong>';
+ box.innerHTML='<small>'+label+'</small><strong>'+value+'</strong>';
  $('totals').append(box);
 }
 window.addEventListener('hashchange',changeMode);
@@ -459,8 +461,7 @@ function draw(under){
   for(let [x,y] of [[21,7],[17,37],[35,36],[43,40],[25,39],[53,19],[7,32],[15,46],[21,51],[39,50],[14,32],[39,24],[27,6]]){
    for(let i=0;i<10;i++){let a=x+rand()*3-1,b=y+rand()*2-1;c.save();c.translate(a,b);c.rotate(rand()*3);rect(0,0,.3+rand()*.53,.38,pick(['#665c4b','#ae9b79','#967e5d']));c.restore()}
   }
-  const deployed=battle&&phase!==5;
-  const rallied=deployed&&phase===4&&remainingFirst().count===0;
+  const deployed=battle&&phase!==4;
   if(!deployed)for(const [x,y] of [[11,16],[13,15],[15,15],[17,16]])pawn(x,y,'#ffac74');
   for(let x of [12,16]){
    dot(x+.5,12.65,.4,'#eaae7d');
@@ -471,33 +472,40 @@ function draw(under){
   grid();
   tag(14.5,9.3,deployed?'卧床伤员 ×2':'旧医务室 · 难民','#ffc29d');tag(46,9.3,'告解间');tag(30.5,9.6,'祭坛');
   if(battle){
-   if(on('path')){
-    for(const g of forceData){
-     if(focus&&g.id!==focus)continue;
-     if(phase===5||phase<3&&phase!==0&&g.wave===2)continue;
-     const residual=phase===4&&g.wave===1;
-     const count=residual?remainingFirst().count:g.count;
-     if(!count)continue;
-     const preview=phase===1||phase===3&&g.wave===2;
-     const pts=preview?[g.route[0],g.id==='S'?[30,50]:g.id==='W'?[7,26]:[53,26]]:g.route;
-     route(pts,g.color);
-     let [a,b]=pts[pts.length-1];dot(a+.5,b+.5,.48,g.color);
-     tag(...g.labelAt,(residual?'南 · 残兵':g.label)+'  '+count+' 台',g.color,1.08);
+   if(deployed&&on('path')){
+    const count=phase===3?remaining().count:forceCount;
+    if(count){
+     const end=phase===1?50:28;
+     route([[30,60],[30,46],[30,end]],'#ffd28b');
+     dot(30.5,end+.5,.48,'#ffd28b');
+     tag(41,57,(phase===3?'南 · 剩余':'南 · 混编')+'  '+count+' 台','#ffd28b',1.08);
+     // 核心区以南的编制示意，统一从南门进入。选中兵种时仅突出对应标记。
+     let slot=0;
+     for(const g of forceData){
+      const visible=phase===3?Number(g.select.value):g.count;
+      for(let j=0;j<g.count;j++,slot++){
+       if(j>=visible)continue;
+       const x=20.5+(slot%5)*1.82,y=60-Math.floor(slot/5)*1.55;
+       c.save();c.globalAlpha=focus&&focus!==g ? .26 : 1;
+       c.translate(x,y);c.rotate(Math.PI/4);
+       rect(-.56,-.56,1.12,1.12,'#202329',.15);
+       rect(-.46,-.46,.92,.92,g.color,.09);c.restore();
+      }
+     }
     }
-    const hold=phase===5?[]:phase===0?[[26,41],[34,41],[15,22],[24,18]]:phase<=2?[[26,41],[34,41],[24,28],[15,22]]:[[15,22],[12,22],[24,18],[26,20],...(phase===3||remainingFirst().count?[[26,41],[34,41]]:[])];
-    for(const [x,y] of hold){
+    for(const [x,y] of [[15,22],[26,41],[34,41]]){
      dot(x+.5,y+.5,.82,'#132b28');dot(x+.5,y+.5,.62,mint);dot(x+.5,y+.5,.32,'#132b28');
     }
    }
    if(deployed){
-    const rifles=rallied?[[26,23],[34,23]]:[[24,41],[36,41]];
+    const rifles=[[24,41],[36,41]];
     const sidearms=[[12,25],[12,28]];
     for(const [x,y] of [...rifles,...sidearms]){
      dot(x+.5,y+.5,.87,'#38271b');dot(x+.5,y+.5,.75,'#ffb383');
      pawn(x,y,'#ffac74');
     }
     tag(7.8,21.9,'左轮 ×2','#ffcb99',.93);
-    tag(30.5,rallied?21.6:38.8,'步枪 ×2','#ffcb99',.93);
+    tag(30.5,38.8,'步枪 ×2','#ffcb99',.93);
    }
    tag(30.5,34,'中殿');tag(13,41.8,'墓园');tag(47,51,'断钟楼');tag(37,48.8,'正门');
    return;

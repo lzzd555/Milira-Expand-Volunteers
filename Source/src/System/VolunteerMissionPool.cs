@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RimWorld.Planet;
 using Verse;
 
 namespace MiliraVolunteers;
@@ -63,8 +64,11 @@ public class VolunteerMissionPool : IExposable
             chapter = 1;
             var initial = DefDatabase<VolunteerMissionDef>.AllDefsListForReading.FindAll(d => d.openingOrder > 0);
             initial.Sort((a, b) => a.openingOrder.CompareTo(b.openingOrder));
+            float wealth = VolunteerQuote.RichestWealth();
+            bool nearby = HasWorkTile();
             foreach (var def in initial)
-                Add(def, now);
+                if (def.kind != VolunteerMissionKind.Dispatch || nearby)
+                    Add(def, now, wealth, tutorial: true);
             nextCheck = 0;
         }
         Tick(now, stage);
@@ -85,22 +89,19 @@ public class VolunteerMissionPool : IExposable
         var defs = DefDatabase<VolunteerMissionDef>.AllDefsListForReading;
         int limit = Math.Max(0, Capacity - refills.Count);
         while (offers.Count > limit) offers.RemoveAt(offers.Count - 1);
-        while (offers.Count < limit)
+        if (offers.Count < limit)
         {
-            var next = Pick(defs, now, previous, playableOnly: false);
-            if (next == null) break;
-            Add(next, now);
-        }
-
-        while (offers.Count == limit && limit > 0)
-        {
-            // 未开放的外派只作预览。交付冷却结束时，不能让预览把可接任务一直挤在池外。
-            int preview = offers.FindIndex(o => !o.mission.Playable && o.mission.kind == VolunteerMissionKind.Dispatch);
-            if (preview < 0) break;
-            var candidate = Pick(defs, now, previous, playableOnly: true);
-            if (candidate == null) break;
-            offers.RemoveAt(preview);
-            Add(candidate, now);
+            // 每批新卡只查一次路线和财富，既有卡及接取预留位不变。
+            float wealth = VolunteerQuote.RichestWealth();
+            bool nearby = HasWorkTile();
+            var busy = new HashSet<VolunteerMissionDef>();
+            foreach (var part in QuestPart_VolunDispatch.Active()) busy.Add(part.Mission);
+            while (offers.Count < limit)
+            {
+                var next = Pick(defs, now, previous, nearby, busy);
+                if (next == null) break;
+                Add(next, now, wealth);
+            }
         }
 
         // 名额满时直接等下一次下架或补位。没有候选时每个游戏小时复查一次。
@@ -112,7 +113,15 @@ public class VolunteerMissionPool : IExposable
         if (largeReadyAt > now) nextCheck = Math.Min(nextCheck, largeReadyAt);
     }
 
-    private VolunteerMissionDef Pick(List<VolunteerMissionDef> defs, int now, int previous, bool playableOnly)
+    private static bool HasWorkTile()
+    {
+        foreach (var map in Find.Maps)
+            if (map.IsPlayerHome && DispatchWorld.TryFind(map, out _, out _)) return true;
+        return false;
+    }
+
+    private VolunteerMissionDef Pick(List<VolunteerMissionDef> defs, int now, int previous,
+        bool nearby, HashSet<VolunteerMissionDef> busy)
     {
         int dispatch = 0, combat = 0;
         foreach (var o in offers)
@@ -125,16 +134,15 @@ public class VolunteerMissionPool : IExposable
         int priority = -1, oldest = int.MaxValue, ties = 0;
         foreach (var d in defs)
         {
-            if (playableOnly && !d.Playable) continue;
             if (d.chapter > chapter || retryAfter.GetValueOrDefault(d.defName) > now
                 || offers.Exists(o => o.mission == d)) continue;
-            if (d.kind == VolunteerMissionKind.Dispatch && dispatch >= 4) continue;
+            if (d.kind == VolunteerMissionKind.Dispatch && (dispatch >= 4 || !nearby || busy.Contains(d))) continue;
             if (d.kind == VolunteerMissionKind.Combat && combat >= chapter - 1) continue;
             if (d.kind == VolunteerMissionKind.Supply && !SupplyAvailable(d, now)) continue;
 
-            // 扩池优先展示新章节首项。优先补足可接的交付，再按最近展示顺序轮转。
+            // 扩池优先展示新章节首项。外勤仍只预览，物资和外派按最近展示顺序轮转。
             int rank = d.chapterDebut && d.chapter > previous ? 3 :
-                d.Playable ? 2 : d.kind == VolunteerMissionKind.Combat && combat == 0 ? 1 : 0;
+                d.kind == VolunteerMissionKind.Combat && combat == 0 ? 2 : d.Playable ? 1 : 0;
             int last = lastOffered.GetValueOrDefault(d.defName);
             if (rank < priority || (rank == priority && last > oldest)) continue;
             if (rank == priority && last == oldest)
@@ -149,13 +157,17 @@ public class VolunteerMissionPool : IExposable
         return best;
     }
 
-    private void Add(VolunteerMissionDef def, int now)
+    private void Add(VolunteerMissionDef def, int now, float wealth, bool tutorial = false)
     {
         int minHours = def.kind == VolunteerMissionKind.Supply ? 24 :
             def.kind == VolunteerMissionKind.Dispatch ? 48 : 72;
         int duration = Rand.RangeInclusive(minHours * 2500, (minHours + 24) * 2500);
         lastOffered[def.defName] = nextId;
-        offers.Add(new VolunteerOffer { id = nextId++, mission = def, createdAt = now, expiresAt = now + duration });
+        offers.Add(new VolunteerOffer
+        {
+            id = nextId++, mission = def, createdAt = now, expiresAt = now + duration,
+            quote = def.Playable ? VolunteerQuote.Create(def, wealth, tutorial) : null
+        });
     }
 
     private bool SupplyAvailable(VolunteerMissionDef def, int now, VolunteerOffer except = null)
@@ -169,16 +181,32 @@ public class VolunteerMissionPool : IExposable
         return true;
     }
 
-    public bool TryAccept(VolunteerOffer offer, Thing hq, int now)
+    public bool TryAccept(VolunteerOffer offer, Thing hq, int now, PlanetTile? destination = null)
     {
         if (offer == null || !offers.Contains(offer) || offer.expiresAt <= now
             || !offer.mission.Playable || offer.mission.chapter > chapter
-            || !SupplyAvailable(offer.mission, now, offer)) return false;
-        if (!QuestPart_VolunSupply.TryStart(hq, offer)) return false;
+            || !QuestPart_VolunSupply.ValidHQ(hq)) return false;
+        if (offer.mission.kind == VolunteerMissionKind.Supply)
+        {
+            if (!SupplyAvailable(offer.mission, now, offer) || !QuestPart_VolunSupply.TryStart(hq, offer))
+                return false;
+        }
+        else if (offer.mission.kind == VolunteerMissionKind.Dispatch)
+        {
+            if (!destination.HasValue || !QuestPart_VolunDispatch.TryStart(hq, offer, destination.Value))
+                return false;
+        }
+        else return false;
         offers.Remove(offer);
         refills.Add(now + RefillDelay);
         nextCheck = Math.Min(nextCheck, now + RefillDelay);
         return true;
+    }
+
+    internal void RecordDispatchResult(VolunteerMissionDef def, bool success, int now)
+    {
+        if (!success && def != null) retryAfter[def.defName] = now + Day;
+        nextCheck = 0;
     }
 
     public void RecordSupplyResult(VolunteerMissionDef def, bool success, int now)

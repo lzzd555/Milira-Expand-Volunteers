@@ -24,6 +24,7 @@ public class Dialog_ChooseLeader : Window
     {
         this.candidates = candidates;
         this.onChosen = onChosen;
+        forcePause = true;
         doCloseX = true;
         closeOnClickedOutside = false;
         absorbInputAroundWindow = true;

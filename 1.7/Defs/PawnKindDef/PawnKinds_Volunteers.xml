@@ -50,6 +50,7 @@
 		<label>volunteer gunner</label>
 		<combatPower>90</combatPower>
 		<fixedGender>Female</fixedGender>
+		<allowOldAgeInjuries>false</allowOldAgeInjuries>
 		<weaponMoney>1200~1800</weaponMoney>
 		<apparelRequired>
 			<li>Volun_Apparel_GunnerCoat</li>
@@ -75,6 +76,7 @@
 		<label>volunteer engineer</label>
 		<combatPower>60</combatPower>
 		<fixedGender>Male</fixedGender>
+		<allowOldAgeInjuries>false</allowOldAgeInjuries>
 		<apparelRequired>
 			<li>Volun_Apparel_MechanicCoat</li>
 		</apparelRequired>
@@ -123,13 +125,12 @@
 		<combatPower>70</combatPower>
 		<defaultFactionType>Volun_Faction</defaultFactionType>
 		<factionLeader>true</factionLeader>
-		<!-- 人类士兵用原版 Outlander 背景池（Volun_Backstory 为空类别会导致生成报错） -->
 		<weaponMoney>200~400</weaponMoney>
 		<weaponTags>
 			<li>Gun</li>
 		</weaponTags>
 		<backstoryCategories>
-			<li>Volun_Backstory</li>
+			<li>Outlander</li>
 		</backstoryCategories>
 	</PawnKindDef>
 
@@ -146,6 +147,31 @@
 		<backstoryCategories>
 			<li>Volun_ExilePool</li>
 		</backstoryCategories>
+		<fixedChildBackstories>
+			<li>Milira_BackstoryChild_01</li>
+			<li>Milira_BackstoryChild_02</li>
+			<li>Milira_BackstoryChild_03</li>
+			<li>Milira_BackstoryChild_04</li>
+			<li>Milira_BackstoryChild_05</li>
+			<li>Milira_BackstoryChild_06</li>
+		</fixedChildBackstories>
+		<fixedAdultBackstories>
+			<li>Volun_ExileAdult_Scholar</li>
+			<li>Volun_ExileAdult_Deserter</li>
+			<li>Volun_ExileAdult_Printer</li>
+			<li>Volun_ExileAdult_JailDoctor</li>
+			<li>Volun_ExileAdult_Mechanist</li>
+			<li>Volun_ExileAdult_Courier</li>
+			<li>Volun_ExileAdult_Farmer</li>
+			<li>Volun_ExileAdult_Drummer</li>
+			<li>Volun_ExileAdult_Poet</li>
+			<li>Volun_ExileAdult_BannerWeaver</li>
+			<li>Volun_ExileAdult_Teacher</li>
+			<li>Volun_ExileAdult_Watcher</li>
+			<li>Volun_ExileAdult_Archaeologist</li>
+			<li>Volun_ExileAdult_Cook</li>
+			<li>Volun_ExileAdult_Navigator</li>
+		</fixedAdultBackstories>
 	</PawnKindDef>
 
 </Defs>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Recruits.Soldier>Volunteer soldier</Volunteers.Recruits.Soldier>
+  <Volunteers.Recruits.Veteran>Volunteer veteran</Volunteers.Recruits.Veteran>
+  <Volunteers.Recruits.Medic>Volunteer medic</Volunteers.Recruits.Medic>
+  <Volunteers.Recruits.Engineer>Volunteer engineer</Volunteers.Recruits.Engineer>
+  <Volunteers.Recruits.Exile>Exiled Milira</Volunteers.Recruits.Exile>
+  <Volunteers.Recruits.Elite>Elite exiled Milira</Volunteers.Recruits.Elite>
+  <Volunteers.Recruits.Next>The roster changes every 5 days. Next rotation in {TIME}.</Volunteers.Recruits.Next>
+  <Volunteers.Recruits.Age>Age {AGE}  ·  {GENDER}</Volunteers.Recruits.Age>
+  <Volunteers.Recruits.View>View profile</Volunteers.Recruits.View>
+  <Volunteers.Recruits.Hire>Hire · {COST} pts</Volunteers.Recruits.Hire>
+  <Volunteers.Recruits.Confirm>Spend {COST} volunteer points to recruit {NAME}?\n\n{NAME} will arrive at the edge of this map and join your colony permanently.</Volunteers.Recruits.Confirm>
+  <Volunteers.Recruits.Joined>{NAME} has arrived and joined your colony.</Volunteers.Recruits.Joined>
+  <Volunteers.Recruits.Empty>No recruits are available until the next rotation.</Volunteers.Recruits.Empty>
+  <Volunteers.Recruits.NeedsHQ>Open a volunteer headquarters at your home base to hire recruits.</Volunteers.Recruits.NeedsHQ>
+  <Volunteers.Recruits.NoFaction>The volunteers cannot be reached.</Volunteers.Recruits.NoFaction>
+  <Volunteers.Recruits.Changed>Recruitment conditions changed. Check the current roster and your available points.</Volunteers.Recruits.Changed>
+  <Volunteers.Recruits.Blocked>No route from the map edge to headquarters could be found. No points were spent.</Volunteers.Recruits.Blocked>
+</LanguageData>

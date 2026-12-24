@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_SupportUnavailable>This support is unavailable.</Volun_SupportUnavailable>
+  <Volun_SupportSurfaceOnly>Support is only available on the surface.</Volun_SupportSurfaceOnly>
+  <Volun_SupportNoAllies>The Volunteers cannot reach or leave this map.</Volun_SupportNoAllies>
+  <Volun_SupportNoCommonThreat>There are no active enemies hostile to both you and the Volunteers.</Volun_SupportNoCommonThreat>
+  <Volun_SupportNoThreat>There are no active threats on this map.</Volun_SupportNoThreat>
+  <Volun_SupportUnseen>Choose a revealed location.</Volun_SupportUnseen>
+  <Volun_SupportBlocked>Choose open ground with a clear route to the map edge.</Volun_SupportBlocked>
+  <Volun_SupportFailed>Support could not arrive. Check for enough open ground nearby and try again.</Volun_SupportFailed>
+  <Volun_SupportIncoming>Drop pods carrying {COUNT} Volunteers are inbound. They will withdraw after the battle.</Volun_SupportIncoming>
+  <Volun_SupportStrikeRoof>Choose a location with no roof overhead.</Volun_SupportStrikeRoof>
+  <Volun_SupportStrikeEnemy>There are no active threats in the target area.</Volun_SupportStrikeEnemy>
+  <Volun_SupportStrikeUnsafe>Friendly or neutral units are in the danger zone.</Volun_SupportStrikeUnsafe>
+  <Volun_SupportStrikeIncoming>Orbital strike confirmed. Shells will land in about 7 seconds. Stay clear!</Volun_SupportStrikeIncoming>
+</LanguageData>

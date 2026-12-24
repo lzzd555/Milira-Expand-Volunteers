@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Report.Grade0>Needed guidance</Volun.Report.Grade0>
+  <Volun.Report.Grade1>Adequate</Volun.Report.Grade1>
+  <Volun.Report.Grade2>Competent</Volun.Report.Grade2>
+  <Volun.Report.Grade3>Excellent</Volun.Report.Grade3>
+  <Volun.Report.Grade4>Outstanding</Volun.Report.Grade4>
+  <Volun.Report.Reply>A note from {PLACE}\n“{COMMENT}”</Volun.Report.Reply>
+  <Volun.Report.Work>{NAME} · {SKILL} level {LEVEL} · {HOURS} hours worked</Volun.Report.Work>
+  <Volun.Report.Pay>Volunteer points +{POINTS} (level 8 rate {BASE}, skill adjustment {BONUS})</Volun.Report.Pay>
+  <Volun.Report.Goods>{SKILL} XP gained +{XP} · Packaged survival meals ×{COUNT}</Volun.Report.Goods>
+  <Volun.Report.Balance>At completion you had {BALANCE} points available and {TOTAL} lifetime points.</Volun.Report.Balance>
+  <Volun.Report.Remaining> You need {LEFT} more points to meet the Q3 threshold.</Volun.Report.Remaining>
+  <Volun.Report.Return>Return to base</Volun.Report.Return>
+  <Volun.Report.Continue>Continue journey</Volun.Report.Continue>
+  <Volun.Report.Reroute>The original base is unreachable. Select a new destination on the world map for the highlighted caravan.</Volun.Report.Reroute>
+  <Volun.Report.Overweight>The caravan is overloaded. Manage its inventory on the world map before moving on.</Volun.Report.Overweight>
+  <Volun.Report.Volun_Mission_Harvest.Place>River Valley Farm</Volun.Report.Volun_Mission_Harvest.Place>
+  <Volun.Report.Volun_Mission_Harvest.Grade0>We had to show your worker how to cut the first two rows. Together we got a cartload in before the rain.</Volun.Report.Volun_Mission_Harvest.Grade0>
+  <Volun.Report.Volun_Mission_Harvest.Grade1>All the grain on the south slope is in. We’ll finish the low field tomorrow.</Volun.Report.Volun_Mission_Harvest.Grade1>
+  <Volun.Report.Volun_Mission_Harvest.Grade2>We carried the last sheaf under cover just as the rain hit. That takes care of our winter stores.</Volun.Report.Volun_Mission_Harvest.Grade2>
+  <Volun.Report.Volun_Mission_Harvest.Grade3>Wet and dry grain are drying separately, with the best seed already picked out for spring.</Volun.Report.Volun_Mission_Harvest.Grade3>
+  <Volun.Report.Volun_Mission_Harvest.Grade4>Even the flattened wheat came in. Every family gets seed next spring and we can spare two sacks for our neighbors.</Volun.Report.Volun_Mission_Harvest.Grade4>
+  <Volun.Report.Volun_Mission_Shift.Place>Frontline Aid Station</Volun.Report.Volun_Mission_Shift.Place>
+  <Volun.Report.Volun_Mission_Shift.Grade0>Our nurse stayed close to help with the dressings. At least the night crew got a hot meal.</Volun.Report.Volun_Mission_Shift.Grade0>
+  <Volun.Report.Volun_Mission_Shift.Grade1>Every patient had a change of dressings. We’ll check a few bandages again on rounds.</Volun.Report.Volun_Mission_Shift.Grade1>
+  <Volun.Report.Volun_Mission_Shift.Grade2>Every bedside chart was ready at handover. The outgoing crew can finally sleep.</Volun.Report.Volun_Mission_Shift.Grade2>
+  <Volun.Report.Volun_Mission_Shift.Grade3>A fever was caught and treated in the night. This morning the kid was already asking to get out of bed.</Volun.Report.Volun_Mission_Shift.Grade3>
+  <Volun.Report.Volun_Mission_Shift.Grade4>Two carts of wounded arrived before dawn. Beds, supplies and staff all went where they were needed. Nobody slept in the corridor.</Volun.Report.Volun_Mission_Shift.Grade4>
+  <Volun.Report.Volun_Mission_Repair.Place>Frontline Repair Shed</Volun.Report.Volun_Mission_Repair.Place>
+  <Volun.Report.Volun_Mission_Repair.Grade0>Our foreman had to check the wiring, but the lights on that scrap Milian are back on.</Volun.Report.Volun_Mission_Repair.Grade0>
+  <Volun.Report.Volun_Mission_Repair.Grade1>The machines power up again. A few joints still rattle when they walk.</Volun.Report.Volun_Mission_Repair.Grade1>
+  <Volun.Report.Volun_Mission_Repair.Grade2>Two laps around the yard without a single jammed joint. The patrol can leave on time.</Volun.Report.Volun_Mission_Repair.Grade2>
+  <Volun.Report.Volun_Mission_Repair.Grade3>Somehow the worn parts from this batch yielded an entire spare transmission.</Volun.Report.Volun_Mission_Repair.Grade3>
+  <Volun.Report.Volun_Mission_Repair.Grade4>That old machine we stripped three times is walking again. The repair diagrams on our wall are clear enough for an apprentice to follow.</Volun.Report.Volun_Mission_Repair.Grade4>
+  <Volun.Report.Volun_Mission_Mine.Place>Temporary Mine</Volun.Report.Volun_Mission_Mine.Place>
+  <Volun.Report.Volun_Mission_Mine.Grade0>We traced the vein together a few times. There was a lot of rubble, but we brought up some good ore.</Volun.Report.Volun_Mission_Mine.Grade0>
+  <Volun.Report.Volun_Mission_Mine.Grade1>The ore cart is full. There’s still loose rock to clear from the tunnel.</Volun.Report.Volun_Mission_Mine.Grade1>
+  <Volun.Report.Volun_Mission_Mine.Grade2>The smelter has enough ore for a full day. The gallery was clean at handover, too.</Volun.Report.Volun_Mission_Mine.Grade2>
+  <Volun.Report.Volun_Mission_Mine.Grade3>A seam in the rock showed where the vein turned. That saved us days of digging blind.</Volun.Report.Volun_Mission_Mine.Grade3>
+  <Volun.Report.Volun_Mission_Mine.Grade4>There’s a rich vein beyond the old tunnel. The supports are reinforced and we can send a full crew down tomorrow.</Volun.Report.Volun_Mission_Mine.Grade4>
+  <Volun.Report.Volun_Mission_Drill.Place>Volunteer Range</Volun.Report.Volun_Mission_Drill.Place>
+  <Volun.Report.Volun_Mission_Drill.Grade0>Our instructors corrected a few stances. At least every recruit remembers where to point the muzzle.</Volun.Report.Volun_Mission_Drill.Grade0>
+  <Volun.Report.Volun_Mission_Drill.Grade1>Everyone finished a live-fire drill. We’ll need another lesson on reloading.</Volun.Report.Volun_Mission_Drill.Grade1>
+  <Volun.Report.Volun_Mission_Drill.Grade2>Everyone can check a rifle, load it and hit the near target. They can join the next patrol.</Volun.Report.Volun_Mission_Drill.Grade2>
+  <Volun.Report.Volun_Mission_Drill.Grade3>The recruits who kept missing finally learned to adjust their sights. By sunset they were shooting real groups.</Volun.Report.Volun_Mission_Drill.Grade3>
+  <Volun.Report.Volun_Mission_Drill.Grade4>We moved the targets back for the final round in a crosswind. The most nervous kid on the line got the best score.</Volun.Report.Volun_Mission_Drill.Grade4>
+  <Volun.Report.Volun_Mission_Fortify.Place>Mountain Pass Post</Volun.Report.Volun_Mission_Fortify.Place>
+  <Volun.Report.Volun_Mission_Fortify.Grade0>Our carpenter had to refit a few beams. The worst gap in the wall is sealed.</Volun.Report.Volun_Mission_Fortify.Grade0>
+  <Volun.Report.Volun_Mission_Fortify.Grade1>The fallen barricades are upright again. We’ll tidy up the sandbags later.</Volun.Report.Volun_Mission_Fortify.Grade1>
+  <Volun.Report.Volun_Mission_Fortify.Grade2>Tower, cover and barricades all checked. Tonight’s sentries won’t be guarding a broken wall.</Volun.Report.Volun_Mission_Fortify.Grade2>
+  <Volun.Report.Volun_Mission_Fortify.Grade3>The firing slits are at the right height now. Sentries on opposite sides can cover each other.</Volun.Report.Volun_Mission_Fortify.Grade3>
+  <Volun.Report.Volun_Mission_Fortify.Grade4>We have drains and a sheltered passage. Even in heavy rain we can carry the wounded back from the line safely.</Volun.Report.Volun_Mission_Fortify.Grade4>
+  <Volun.Report.Volun_Mission_Research.Place>Field Archives</Volun.Report.Volun_Mission_Research.Place>
+  <Volun.Report.Volun_Mission_Research.Grade0>Our archivist helped sort the pile. At least the loose pages are numbered now.</Volun.Report.Volun_Mission_Research.Grade0>
+  <Volun.Report.Volun_Mission_Research.Grade1>The drawings are bound by model. We still need to copy a few faded notes.</Volun.Report.Volun_Mission_Research.Grade1>
+  <Volun.Report.Volun_Mission_Research.Grade2>The fragments fit together in order. Our mechanics finally have a complete inspection procedure.</Volun.Report.Volun_Mission_Research.Grade2>
+  <Volun.Report.Volun_Mission_Research.Grade3>The two sets of drawings used different scales. Converting the measurements cleared up months of confusion.</Volun.Report.Volun_Mission_Research.Grade3>
+  <Volun.Report.Volun_Mission_Research.Grade4>A revision table was hiding on the back of an old assembly drawing. Now we know which parts were faulty and how to check them.</Volun.Report.Volun_Mission_Research.Grade4>
+  <Volun.Report.Volun_Mission_Tame.Place>Pack Animal Camp</Volun.Report.Volun_Mission_Tame.Place>
+  <Volun.Report.Volun_Mission_Tame.Grade0>Our handler had to share the lead rope. By dusk the youngster would finally approach the saddle.</Volun.Report.Volun_Mission_Tame.Grade0>
+  <Volun.Report.Volun_Mission_Tame.Grade1>Every animal has tried a saddle. Tomorrow we’ll walk them around the camp again.</Volun.Report.Volun_Mission_Tame.Grade1>
+  <Volun.Report.Volun_Mission_Tame.Grade2>A full circuit with loaded packs and not one broken lead. The caravan can leave tomorrow.</Volun.Report.Volun_Mission_Tame.Grade2>
+  <Volun.Report.Volun_Mission_Tame.Grade3>The animal that used to bolt at gunfire carried a medicine chest calmly past the range.</Volun.Report.Volun_Mission_Tame.Grade3>
+  <Volun.Report.Volun_Mission_Tame.Grade4>The whole string crossed the narrow bridge fully loaded. The lead animal even learned to wait for the younger ones.</Volun.Report.Volun_Mission_Tame.Grade4>
+  <Volun.Report.Volun_Mission_Relay.Place>Mountain Pass Relay</Volun.Report.Volun_Mission_Relay.Place>
+  <Volun.Report.Volun_Mission_Relay.Grade0>We helped connect the antenna from the diagram. Call signs come through now, though longer messages need repeating.</Volun.Report.Volun_Mission_Relay.Grade0>
+  <Volun.Report.Volun_Mission_Relay.Grade1>The relay has power again. The signal cuts out sometimes, but short messages get through.</Volun.Report.Volun_Mission_Relay.Grade1>
+  <Volun.Report.Volun_Mission_Relay.Grade2>We received every message on the duty roster. Even the patrol beyond the ridge came through clearly.</Volun.Report.Volun_Mission_Relay.Grade2>
+  <Volun.Report.Volun_Mission_Relay.Grade3>Last night we climbed onto the roof to catch half a sentence. Today we copied the whole evacuation list beside the stove. Take some food for the road, with our thanks.</Volun.Report.Volun_Mission_Relay.Grade3>
+  <Volun.Report.Volun_Mission_Relay.Grade4>The first call came from a caravan missing for three days. Our operator was crying while copying the coordinates. A rescue team is already on the road.</Volun.Report.Volun_Mission_Relay.Grade4>
+  <Volun.Report.Volun_Mission_Families.Place>Church Shelter</Volun.Report.Volun_Mission_Families.Place>
+  <Volun.Report.Volun_Mission_Families.Grade0>There were so many spellings to check together. We did get a message out for one family.</Volun.Report.Volun_Mission_Families.Grade0>
+  <Volun.Report.Volun_Mission_Families.Grade1>We recorded where the missing relatives are staying. A few letters will go with the next courier.</Volun.Report.Volun_Mission_Families.Grade1>
+  <Volun.Report.Volun_Mission_Families.Grade2>The names here match the evacuation lists. Several elders will get letters from home tonight.</Volun.Report.Volun_Mission_Families.Grade2>
+  <Volun.Report.Volun_Mission_Families.Grade3>An old lullaby led us to the sisters. They recognized each other from across the yard.</Volun.Report.Volun_Mission_Families.Grade3>
+  <Volun.Report.Volun_Mission_Families.Grade4>Four children had the same name. Stories about their little habits let us match each one to a family. Every seat at dinner was filled tonight.</Volun.Report.Volun_Mission_Families.Grade4>
+</LanguageData>

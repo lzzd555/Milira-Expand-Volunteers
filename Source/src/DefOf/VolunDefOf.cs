@@ -7,6 +7,8 @@ namespace MiliraVolunteers;
 [DefOf]
 public static class VolunDefOf
 {
+    public static FactionDef Volun_Faction;
+
     // PawnKinds
     public static PawnKindDef Volun_Gunner;
     public static PawnKindDef Volun_Researcher;
@@ -67,6 +69,10 @@ public static class VolunDefOf
     public static HediffDef Volun_Momentum;
 
     // Abilities
+    public static AbilityDef Volun_Ability_CallVolunteers4;
+    public static AbilityDef Volun_Ability_CallVolunteers8;
+    public static AbilityDef Volun_Ability_CallVolunteers12;
+    public static AbilityDef Volun_Ability_VolunteerOrbitalStrike;
     public static AbilityDef Volun_Ability_SignalDisruption;
     public static AbilityDef Volun_Ability_Grapple;
     public static AbilityDef Volun_Ability_Netcast;
@@ -90,6 +96,7 @@ public static class VolunDefOf
     // Quest / Site / Letter / Prefab
     public static ThingDef Volun_Headquarters;
     public static QuestScriptDef Volun_SupplyDelivery;
+    public static QuestScriptDef Volun_Dispatch;
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;
     public static QuestScriptDef Volun_Q2_Ruins;

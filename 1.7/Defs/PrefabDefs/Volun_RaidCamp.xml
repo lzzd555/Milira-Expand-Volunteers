@@ -4,14 +4,15 @@
 	<!-- Q1 遇袭营地固定布局（用户方案：PrefabDef 建筑固定 + 三面墙一面沙袋布防）。
 	     叙事：义勇军退守残破围墙（东/西/南三面石墙，南墙留救援入口），北面唯一的开口
 	     是沙袋防线——正中被撕开缺口，米莉拉从缺口涌入；薇拉奥托在墙角据守。
-	     坐标 (x, 0, z)：x 0-23 东西，z 0 北 / 19 南；薇拉奥托站位于 (9,5)/(14,5)（GenStep 代码落位）。
+	     按 Rot4.South 放置，局部 x 从东向西，z 从北向南。地图中心为 (11,6)，薇拉奥托站位于 (9,5)/(14,5)。
 	     尸体无法进 prefab（pawn 非 thing 布局项），由 GenStep 生成两名 Volun_Soldier 后 Kill 留尸。 -->
 	<PrefabDef>
 		<defName>Volun_RaidCamp</defName>
-		<size>(24,20)</size>
+		<size>(24,14)</size>
 		<things>
 			<!-- 北面（z=2）：唯一沙袋面（布沙袋），x 5~18，中间 x 10~11 缺口（被突破处） -->
 			<Sandbags>
+				<stuff>Cloth</stuff>
 				<rects>
 					<li>(5,2,9,2)</li>
 					<li>(12,2,18,2)</li>
@@ -19,6 +20,7 @@
 			</Sandbags>
 			<!-- 外围警戒沙袋（两翼，z=3~6） -->
 			<Sandbags>
+				<stuff>Cloth</stuff>
 				<rects>
 					<li>(3,3,4,3)</li>
 					<li>(19,3,20,3)</li>
@@ -26,15 +28,15 @@
 					<li>(21,4,21,6)</li>
 				</rects>
 			</Sandbags>
-			<!-- 核心工事：三面残破石墙（西/东 z=3~7，南 z=8 全封） -->
+			<!-- 核心工事：三面残破石墙（西/东 z=3~7，南 z=8 留门） -->
 			<Wall>
 				<rects>
 					<li>(5,3,5,7)</li>
 					<li>(18,3,18,7)</li>
-					<li>(5,8,10,8)</li>
+					<li>(8,8,10,8)</li>
 					<li>(13,8,18,8)</li>
 				</rects>
-				<stuff>Granite</stuff>
+				<stuff>BlocksGranite</stuff>
 				<hp>260</hp>
 			</Wall>
 			<!-- 南墙半塌段（残破感） -->
@@ -42,7 +44,7 @@
 				<rects>
 					<li>(5,8,7,8)</li>
 				</rects>
-				<stuff>Granite</stuff>
+				<stuff>BlocksGranite</stuff>
 				<hp>120</hp>
 			</Wall>
 			<!-- 南墙木门（x 11~12，玩家救援入口） -->

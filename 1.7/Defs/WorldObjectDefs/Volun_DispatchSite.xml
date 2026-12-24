@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>Volun_DispatchSite</defName>
+    <label>volunteer work site</label>
+    <description>A temporary volunteer work site. Send a caravan here, then assign one of its colonists to work on the world map.</description>
+    <worldObjectClass>MiliraVolunteers.VolunDispatchSite</worldObjectClass>
+    <texture>World/WorldObjects/Camp</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Camp</expandingIconTexture>
+    <expandingIconPriority>70</expandingIconPriority>
+    <canHaveMap>false</canHaveMap>
+    <validLaunchTarget>false</validLaunchTarget>
+  </WorldObjectDef>
+</Defs>

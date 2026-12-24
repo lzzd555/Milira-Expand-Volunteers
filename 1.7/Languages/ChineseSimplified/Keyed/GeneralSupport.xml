@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_SupportUnavailable>当前无法呼叫这项支援。</Volun_SupportUnavailable>
+  <Volun_SupportSurfaceOnly>只能在地表呼叫支援。</Volun_SupportSurfaceOnly>
+  <Volun_SupportNoAllies>义勇军无法到达或撤出这张地图。</Volun_SupportNoAllies>
+  <Volun_SupportNoCommonThreat>战场上没有我方和义勇军的共同敌人。</Volun_SupportNoCommonThreat>
+  <Volun_SupportNoThreat>战场上没有正在活动的敌人。</Volun_SupportNoThreat>
+  <Volun_SupportUnseen>请选择已探明的位置。</Volun_SupportUnseen>
+  <Volun_SupportBlocked>请选择可通往地图边缘的露天空地。</Volun_SupportBlocked>
+  <Volun_SupportFailed>支援未能抵达。请检查目标附近是否有足够的露天空地，然后重试。</Volun_SupportFailed>
+  <Volun_SupportIncoming>载有 {COUNT} 名义勇军的空投舱即将抵达。增援部队将在战斗结束后撤离。</Volun_SupportIncoming>
+  <Volun_SupportStrikeRoof>请选择没有屋顶遮挡的位置。</Volun_SupportStrikeRoof>
+  <Volun_SupportStrikeEnemy>目标区域内没有正在活动的敌人。</Volun_SupportStrikeEnemy>
+  <Volun_SupportStrikeUnsafe>危险区内有己方或非敌对人员，无法呼叫炮击。</Volun_SupportStrikeUnsafe>
+  <Volun_SupportStrikeIncoming>轨道打击已确认。炮弹约 7 秒后落地，请远离目标区域！</Volun_SupportStrikeIncoming>
+</LanguageData>

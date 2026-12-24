@@ -10,12 +10,13 @@ namespace MiliraVolunteers;
 public sealed class QuestNode_Root_VolunSupply : QuestNode
 {
     protected override bool TestRunInt(Slate slate) =>
-        slate.Get<VolunteerMissionDef>("volunMission")?.Playable == true;
+        slate.Get<VolunteerMissionDef>("volunMission")?.kind == VolunteerMissionKind.Supply;
 
     protected override void RunInt()
     {
         var part = QuestGen.quest.AddPart<QuestPart_VolunSupply>();
         part.Mission = QuestGen.slate.Get<VolunteerMissionDef>("volunMission");
+        part.Quote = QuestGen.slate.Get<VolunteerQuote>("volunQuote");
         part.OfferId = QuestGen.slate.Get<int>("volunOffer");
         part.MapId = QuestGen.slate.Get<Map>("map").uniqueID;
         part.inSignalEnable = QuestGen.quest.InitiateSignal;
@@ -30,6 +31,12 @@ public sealed class QuestNode_Root_VolunSupply : QuestNode
 public sealed class QuestPart_VolunSupply : QuestPart_Delay
 {
     public VolunteerMissionDef Mission;
+    private VolunteerQuote quote;
+    public VolunteerQuote Quote
+    {
+        get => quote ??= VolunteerQuote.Create(Mission, 0f);
+        internal set => quote = value;
+    }
     public int OfferId;
     public int MapId;
     private bool reminded;
@@ -45,7 +52,7 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
         {
             if (q?.State != QuestState.Ongoing) continue;
             var part = q.GetFirstPartOfType<QuestPart_VolunSupply>();
-            if (part?.Mission != null && !part.settled) yield return part;
+            if (part?.Mission?.kind == VolunteerMissionKind.Supply && !part.settled) yield return part;
         }
     }
 
@@ -67,14 +74,15 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
 
     public static bool TryStart(Thing hq, VolunteerOffer offer)
     {
-        if (!ValidHQ(hq)) return false;
+        if (!ValidHQ(hq) || offer?.mission?.kind != VolunteerMissionKind.Supply) return false;
         var slate = new Slate();
         slate.Set("map", hq.Map);
         slate.Set("volunMission", offer.mission);
         slate.Set("volunOffer", offer.id);
+        slate.Set("volunQuote", offer.Quote);
         slate.Set<string>("resolvedQuestName", "Volunteers.Supply.Title".Translate(offer.mission.LabelCap.Named("NAME")));
         slate.Set<string>("resolvedQuestDescription", "Volunteers.Supply.Description".Translate(
-            offer.mission.Requirements().Named("GOODS"), offer.mission.reward.Named("POINTS"),
+            offer.Quote.Requirements(offer.mission).Named("GOODS"), offer.Quote.Reward.Named("POINTS"),
             hq.Map.Parent.LabelCap.Named("BASE")));
         Quest q = null;
         try
@@ -82,7 +90,7 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
             // 先验证生成结果，避免把生成失败的卡片从待接池移除。
             q = QuestGen.Generate(VolunDefOf.Volun_SupplyDelivery, slate);
             var part = q?.GetFirstPartOfType<QuestPart_VolunSupply>();
-            if (part?.Mission != offer.mission || !q.initiallyAccepted) return false;
+            if (part?.Mission != offer.mission || part.Quote != offer.Quote || !q.initiallyAccepted) return false;
             Find.QuestManager.Add(q);
             if (part.State == QuestPartState.Enabled) return true;
             Find.QuestManager.Remove(q);
@@ -116,13 +124,15 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
         quest.End(QuestEndOutcome.Fail);
     }
 
-    public bool CanDeliverAt(Thing hq) => !settled && quest.State == QuestState.Ongoing
+    public bool CanDeliverAt(Thing hq) => !settled && Mission?.kind == VolunteerMissionKind.Supply
+        && quest.State == QuestState.Ongoing
         && State == QuestPartState.Enabled && TicksLeft > 0 && ValidHQ(hq) && hq.Map.uniqueID == MapId;
 
     public void Deliver(Thing hq, ThingDefCountClass option)
     {
         var system = VolunteerSystemComponent.GetOrCreate();
-        if (system == null || !CanDeliverAt(hq) || !Mission.supplies.Contains(option))
+        if (system == null || !CanDeliverAt(hq) || option?.thingDef == null
+            || !Quote.Supplies.Exists(entry => entry.thingDef == option.thingDef && entry.count == option.count))
         {
             Messages.Message("Volunteers.Supply.Unavailable".Translate(), MessageTypeDefOf.RejectInput, false);
             return;
@@ -135,10 +145,10 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
         }
         settled = true;
         system.MissionPool.RecordSupplyResult(Mission, true, Find.TickManager.TicksGame);
-        system.EarnPoints(Mission.reward);
+        system.EarnPoints(Quote.Reward);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
         Messages.Message("Volunteers.Supply.Delivered".Translate(
-            VolunteerMissionDef.OptionLabel(option).Named("GOODS"), Mission.reward.Named("POINTS"),
+            VolunteerMissionDef.OptionLabel(option).Named("GOODS"), Quote.Reward.Named("POINTS"),
             system.Points.Named("BALANCE"), system.TotalPointsEarned.Named("TOTAL")),
             hq, MessageTypeDefOf.PositiveEvent);
     }
@@ -147,6 +157,7 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
     {
         base.ExposeData();
         Scribe_Defs.Look(ref Mission, "mission");
+        Scribe_Deep.Look(ref quote, "quote");
         Scribe_Values.Look(ref OfferId, "offerId");
         Scribe_Values.Look(ref MapId, "mapId", -1);
         Scribe_Values.Look(ref reminded, "reminded");

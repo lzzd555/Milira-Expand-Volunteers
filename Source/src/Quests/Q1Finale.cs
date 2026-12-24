@@ -79,7 +79,7 @@ public static class Q1Finale
 
     private static void OpenChooseLeader(VolunteersStoryComponent story, Pawn gunner, Pawn researcher)
     {
-        List<Pawn> candidates = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.OrderBy(p => p.LabelShortCap).ToList();
+        List<Pawn> candidates = GeneralProgress.Candidates();
         if (candidates.Count == 0)
         {
             Log.Error("[MiliraVolunteers] no free colonists to choose a general from");
@@ -88,19 +88,9 @@ public static class Q1Finale
         }
         Find.WindowStack.Add(new Dialog_ChooseLeader(candidates, leader =>
         {
-            MakeGeneral(leader);
+            GeneralProgress.Appoint(leader);
             Complete(story, gunner, researcher, leader);
         }));
-    }
-
-    private static void MakeGeneral(Pawn pawn)
-    {
-        if (pawn == null || pawn.health == null)
-        {
-            return;
-        }
-        pawn.health.AddHediff(VolunDefOf.Volun_GeneralRank);
-        VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.LeaderPawnId, pawn.thingIDNumber);
     }
 
     /// <summary>收尾公共段：幸存者入队（战斗开始时已临时入队则幂等跳过）+ 指引信 + flags。</summary>

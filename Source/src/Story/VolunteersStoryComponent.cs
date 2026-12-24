@@ -357,6 +357,15 @@ public static class StoryNpcGenerator
             return null;
         }
 
+        // 教义刻疤独立于 allowOldAgeInjuries。仅处理本次新生成的两人，复用旧角色时保留伤势。
+        if (pawn != null && ModsConfig.IdeologyActive && tag is NpcIdentity.GunnerTag or NpcIdentity.ResearcherTag)
+        {
+            foreach (Hediff scar in pawn.health.hediffSet.hediffs.FindAll(h => h.def == HediffDefOf.Scarification))
+            {
+                pawn.health.RemoveHediff(scar);
+            }
+        }
+
         NpcIdentity.Apply(pawn, tag);
         return pawn;
     }

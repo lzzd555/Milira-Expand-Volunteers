@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Ability_CallVolunteers4.label>呼叫增援（4 人）</Volun_Ability_CallVolunteers4.label>
+  <Volun_Ability_CallVolunteers4.description>战斗中指定一片开阔地，空投 4 名默认携带栓动步枪的义勇军士兵。战斗结束后，援军自行撤离。</Volun_Ability_CallVolunteers4.description>
+  <Volun_Ability_CallVolunteers8.label>呼叫增援（8 人）</Volun_Ability_CallVolunteers8.label>
+  <Volun_Ability_CallVolunteers8.description>战斗中指定一片开阔地，空投 8 名默认配备突击步枪、头盔和防弹背心的义勇军士兵。战斗结束后，援军自行撤离。</Volun_Ability_CallVolunteers8.description>
+  <Volun_Ability_CallVolunteers12.label>呼叫增援（12 人）</Volun_Ability_CallVolunteers12.label>
+  <Volun_Ability_CallVolunteers12.description>战斗中指定一片开阔地，空投 12 名默认配备突击步枪、头盔和防弹背心的义勇军士兵。战斗结束后，援军自行撤离。</Volun_Ability_CallVolunteers12.description>
+  <Volun_Ability_VolunteerOrbitalStrike.label>轨道支援打击</Volun_Ability_VolunteerOrbitalStrike.label>
+  <Volun_Ability_VolunteerOrbitalStrike.description>向露天敌群呼叫一轮轨道炮击，共 10 发，未升级时约 7 秒后开始落弹。最后一发炮弹落地前，请让友军远离红色危险圈。</Volun_Ability_VolunteerOrbitalStrike.description>
+</LanguageData>

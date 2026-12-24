@@ -74,17 +74,18 @@
 		</stages>
 	</HediffDef>
 
-	<!-- 义勇军将军头衔：能力由 P5 的 HediffComp_VolunGeneral 动态授予 -->
+	<!-- 将军头衔为支援能力的唯一载体。 -->
 	<HediffDef>
 		<defName>Volun_GeneralRank</defName>
 		<label>volunteer general</label>
-		<description>The appointed general of the volunteer army. Support abilities unlock as total earned volunteer points reach milestones.</description>
+		<description>Draft the general to call in four volunteers at 300 lifetime points, or eight with better equipment at 1,500. Completing Assault at Dawn unlocks twelve volunteers and orbital support.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<comps>
 			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+			<li Class="MiliraVolunteers.HediffCompProperties_VolunGeneral"/>
 		</comps>
 	</HediffDef>
 

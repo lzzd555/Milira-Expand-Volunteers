@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Volunteers.Q2.NoSite>没有找到可以抵达的教会遗址。下次打开指挥部时会再次尝试。</Volunteers.Q2.NoSite>
-  <Volunteers.Q2.Description>前往天羽教会遗址，保护六名难民。四人会主动迎战，两名伤员留在西北的旧医务室。\n\n抵达后 120 秒，南面 10 台米莉安先行进攻。再过 30 秒，东面 7 台射手和西面 5 台突击部队同时出动，合计战力约 4200。\n\n击退两波敌军可获得 100 点义勇军点数，每名生还者另加 50 点，最多 400 点。倒地仍算生还。</Volunteers.Q2.Description>
-  <Volunteers.Q2.Defend>保护难民，击退两波米莉安。</Volunteers.Q2.Defend>
+  <Volunteers.Q2.Description>前往天羽教会遗址，保护六名难民。四人会主动迎战，两名伤员留在西北的旧医务室。\n\n抵达后有 45 秒布防。南面 13 台米莉安将同时向教堂推进，合计战力 2496。\n\n士兵Ⅰ型 ×4、士兵Ⅱ型 ×2、禁卫军 ×2、百夫长 ×1、骑士Ⅰ型 ×2、骑士Ⅱ型 ×1、主教Ⅰ型 ×1。\n\n击退敌军可获得 100 点义勇军点数，每名生还者另加 50 点，最多 400 点。倒地仍算生还。</Volunteers.Q2.Description>
+  <Volunteers.Q2.LegacyDescription>保护天羽教会遗址的六名难民，击退遗址内剩余的米莉安。\n\n守住遗址可获得 100 点义勇军点数，每名生还者另加 50 点，最多 400 点。倒地仍算生还。</Volunteers.Q2.LegacyDescription>
+  <Volunteers.Q2.Defend>保护难民，击退进攻教堂的米莉安。</Volunteers.Q2.Defend>
   <Volunteers.Q2.Secured>废墟圣歌 · 地表战斗结束</Volunteers.Q2.Secured>
-  <Volunteers.Q2.Results>难民生还 {COUNT}/6。守住遗址 +100，救援 +{BONUS}，共获得 {TOTAL} 点义勇军点数。</Volunteers.Q2.Results>
+  <Volunteers.Q2.Results>难民生还 {COUNT}/6。守住遗址 +100，生还者加入游击军团 +{BONUS}，共获得 {TOTAL} 点义勇军点数。</Volunteers.Q2.Results>
   <Volunteers.Q2.Search>交火平息后，教堂东侧传来有规律的金属轻响。派一名队员检查东北告解间里靠墙的告解亭。</Volunteers.Q2.Search>
   <Volunteers.Q2.Enter>告解亭的底板下藏着一条暗道。派人进去查明声音的来源。</Volunteers.Q2.Enter>
   <Volunteers.Q2.Explore>沿应急灯探索地下救护所，看看走廊尽头有什么。</Volunteers.Q2.Explore>

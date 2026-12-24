@@ -74,6 +74,8 @@ public sealed class CompScrapWingPack : CompApparelReloadable
             }
         }
 
+        // 废品机兵直接用装备栏的卸下图标，其他米莉安保留原有翼架命令。
+        if (ScrapMilianUtility.IsScrapMilian(wearer)) yield break;
         var remove = new Command_Action
         {
             defaultLabel = "Volun_RemoveWingPack".Translate(),

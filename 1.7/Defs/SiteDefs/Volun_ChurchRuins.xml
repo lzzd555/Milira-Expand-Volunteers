@@ -7,7 +7,7 @@
     <workerClass>RimWorld.SitePartWorker</workerClass>
     <approachOrderString>Approach {0}</approachOrderString>
     <approachingReportString>Approaching {0}.</approachingReportString>
-    <arrivedLetter>Two injured refugees are in the northwestern infirmary. Four others will defend the nave and western aisle. The southern assault starts in 120 seconds, followed by both flanks 30 seconds later.</arrivedLetter>
+    <arrivedLetter>Two injured refugees are in the northwestern infirmary. Four others will defend the nave and western aisle. In 45 seconds, 13 Milians will advance together from the south.</arrivedLetter>
     <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
     <requiresFaction>false</requiresFaction>
     <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>

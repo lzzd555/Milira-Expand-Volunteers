@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Work.Send>Send caravan</Volun.Work.Send>
+  <Volun.Work.SendDesc>Form a caravan at a colony. Confirm the suggested route, then select colonists and supplies. You can also send an existing caravan here.</Volun.Work.SendDesc>
+  <Volun.Work.NoBase>No colony can send a caravan here. You can still direct an existing caravan to this site.</Volun.Work.NoBase>
+  <Volun.Work.Visit>Travel to {SITE}</Volun.Work.Visit>
+  <Volun.Work.Arrived>{TEAM} has reached {SITE}. Select the caravan or work site and click Start work to assign a colonist.</Volun.Work.Arrived>
+  <Volun.Work.Begin>Start work</Volun.Work.Begin>
+  <Volun.Work.BeginDesc>Choose an eligible colonist from a caravan at {SITE} to do the job.</Volun.Work.BeginDesc>
+  <Volun.Work.Stop>Stop work</Volun.Work.Stop>
+  <Volun.Work.StopDesc>Give up current progress. You can restart before the deadline.</Volun.Work.StopDesc>
+  <Volun.Work.StopConfirm>Stop work? You will lose current progress and earn nothing for this attempt. The deadline stays the same.</Volun.Work.StopConfirm>
+</LanguageData>

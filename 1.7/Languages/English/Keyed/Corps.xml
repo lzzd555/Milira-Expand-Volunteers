@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Corps.DefaultName>Guerrilla Corps {NUMBER}</Volun.Corps.DefaultName>
+  <Volun.Corps.Create>Form corps ({COST} pts)</Volun.Corps.Create>
+  <Volun.Corps.Batch>Reassign group</Volun.Corps.Batch>
+  <Volun.Corps.CollectAll>Collect all</Volun.Corps.CollectAll>
+  <Volun.Corps.Hint>Each corps repeats its orders and stockpiles the proceeds. Collect by drop pod at this base without resetting progress. Reassign groups by their current orders.</Volun.Corps.Hint>
+  <Volun.Corps.Faster>Improved logistics shortens cycles by 10%.</Volun.Corps.Faster>
+  <Volun.Corps.Next>Next shipment in {LEFT}</Volun.Corps.Next>
+  <Volun.Corps.Rename>Rename</Volun.Corps.Rename>
+  <Volun.Corps.Change>Change orders</Volun.Corps.Change>
+  <Volun.Corps.Collect>Collect</Volun.Corps.Collect>
+  <Volun.Corps.Empty>No supplies in stock</Volun.Corps.Empty>
+  <Volun.Corps.Stock>In stock   {GOODS}</Volun.Corps.Stock>
+  <Volun.Corps.Locked>Requires Q{CHAPTER}</Volun.Corps.Locked>
+  <Volun.Corps.BuildPrompt>Spend {COST} volunteer points to form a guerrilla corps and assign it to “{TASK}”?</Volun.Corps.BuildPrompt>
+  <Volun.Corps.ChangePrompt>Reassign {COUNT} corps to “{TASK}”? Progress on unfinished cycles will be lost. All supplies already collected by the corps will be kept.</Volun.Corps.ChangePrompt>
+  <Volun.Corps.Failed>Cannot issue orders. Check your headquarters, points and mission requirements.</Volun.Corps.Failed>
+  <Volun.Corps.Gear>Random Milira gear ×1</Volun.Corps.Gear>
+  <Volun.Corps.Gather>Gather resources</Volun.Corps.Gather>
+  <Volun.Corps.Salvage>Scavenge ruins</Volun.Corps.Salvage>
+  <Volun.Corps.Provisions>Prepare rations</Volun.Corps.Provisions>
+  <Volun.Corps.Medicine>Gather medical supplies</Volun.Corps.Medicine>
+  <Volun.Corps.Manufacture>Run an underground factory</Volun.Corps.Manufacture>
+  <Volun.Corps.Mining>Mine rare minerals</Volun.Corps.Mining>
+  <Volun.Corps.Convoy>Intercept Milira convoys</Volun.Corps.Convoy>
+  <Volun.Corps.Depot>Raid sun plate steel depots</Volun.Corps.Depot>
+  <Volun.Corps.Crystal>Steal solar crystals</Volun.Corps.Crystal>
+  <Volun.Corps.Armory>Raid Milira armories</Volun.Corps.Armory>
+</LanguageData>

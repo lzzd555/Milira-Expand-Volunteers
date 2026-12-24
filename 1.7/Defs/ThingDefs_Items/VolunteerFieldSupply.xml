@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="Volun_FieldSupplyBase" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>10</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldFirstAid</defName>
+    <label>field first aid kit</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Select a non-hostile living patient within four cells to dress all wounds that need tending at 75% quality.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Medicine/MedicineIndustrial</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.6</Mass>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>FirstAid</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldRepair</defName>
+    <label>field mech repair kit</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Select a damaged colony mech within four cells to perform up to 30 repair steps. Does not replace weapons.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/ComponentSpacer</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>1.5</Mass>
+      <MarketValue>200</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>Repair</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldCover</defName>
+    <label>portable field cover</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Pick a direction and a center within eight cells to deploy five sandbags in a line for three minutes.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/Sandbags_MenuIcon</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>3</Mass>
+      <MarketValue>240</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>Cover</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldTurret</defName>
+    <label>portable automatic turret</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Select an open spot within eight cells to deploy a self-powered automatic turret for three minutes. Watch for friendly fire.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMini_MenuIcon</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>5</Mass>
+      <MarketValue>320</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>Turret</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldEMP</defName>
+    <label>area EMP device</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Select a visible location within 24 cells. A six-cell EMP pulse affects friend and foe alike.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Shell/Shell_EMP</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>1.2</Mass>
+      <MarketValue>320</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>EMP</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldEvacuation</defName>
+    <label>emergency evacuation beacon</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Choose an open surface landing zone. Load the shuttle with your party and wounded, then launch to a destination within 70 tiles.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/Shuttle</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>Evacuation</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldSupplyBase">
+    <defName>Volun_FieldBarrage</defName>
+    <label>fire support beacon</label>
+    <description>Drop on the ground and select the item with an awake, able colonist within four cells. Mark an exposed enemy position on the surface. Four shells will start landing in about seven seconds. Keep friendlies outside the red danger ring.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponSpecial/OrbitalTargeterBombardment/OrbitalTargeterBombardment</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_FieldSupply">
+        <action>Barrage</action>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="Volun_FieldStructure" ParentName="BuildingBase" Abstract="True">
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <rotatable>false</rotatable>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_DestroyAfterDelay">
+        <delayTicks>10800</delayTicks>
+        <destroyMode>Vanish</destroyMode>
+        <displayCountdownOnLabel>true</displayCountdownOnLabel>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldStructure">
+    <defName>Volun_FieldSandbags</defName>
+    <label>temporary sandbags</label>
+    <description>A temporary field position providing low cover.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/Sandbags_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Sandbags</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/Sandbags_MenuIcon</uiIconPath>
+    <fillPercent>0.55</fillPercent>
+    <pathCostIgnoreRepeat>true</pathCostIgnoreRepeat>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="Volun_FieldStructure">
+    <defName>Volun_FieldAutoTurret</defName>
+    <label>temporary automatic turret</label>
+    <description>A short-lived automatic turret with an internal power supply.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMini_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/TurretMini_MenuIcon</uiIconPath>
+    <drawHighlight>true</drawHighlight>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <building>
+      <combatPower>45</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Gun_MiniTurret</turretGunDef>
+      <turretBurstCooldownTime>4.8</turretBurstCooldownTime>
+    </building>
+    <comps>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

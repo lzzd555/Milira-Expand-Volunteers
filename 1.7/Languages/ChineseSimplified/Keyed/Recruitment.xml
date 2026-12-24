@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Recruits.Soldier>义勇军士兵</Volunteers.Recruits.Soldier>
+  <Volunteers.Recruits.Veteran>义勇军老兵</Volunteers.Recruits.Veteran>
+  <Volunteers.Recruits.Medic>义勇军军医</Volunteers.Recruits.Medic>
+  <Volunteers.Recruits.Engineer>义勇军工程师</Volunteers.Recruits.Engineer>
+  <Volunteers.Recruits.Exile>流放米莉拉</Volunteers.Recruits.Exile>
+  <Volunteers.Recruits.Elite>流放米莉拉精英</Volunteers.Recruits.Elite>
+  <Volunteers.Recruits.Next>候选名单每 5 天更新一次，距下次更新还有 {TIME}。</Volunteers.Recruits.Next>
+  <Volunteers.Recruits.Age>{AGE} 岁  ·  {GENDER}</Volunteers.Recruits.Age>
+  <Volunteers.Recruits.View>查看档案</Volunteers.Recruits.View>
+  <Volunteers.Recruits.Hire>招募 · {COST} 点</Volunteers.Recruits.Hire>
+  <Volunteers.Recruits.Confirm>花费 {COST} 点义勇军点数招募 {NAME}？\n\n确认后，{NAME} 将从当前基地的地图边缘抵达，成为正式殖民者。</Volunteers.Recruits.Confirm>
+  <Volunteers.Recruits.Joined>{NAME} 已抵达并加入殖民地。</Volunteers.Recruits.Joined>
+  <Volunteers.Recruits.Empty>本期暂无可招募人员，请等待名单更新。</Volunteers.Recruits.Empty>
+  <Volunteers.Recruits.NeedsHQ>请从基地内的义勇军指挥部招募人员。</Volunteers.Recruits.NeedsHQ>
+  <Volunteers.Recruits.NoFaction>暂时无法联系义勇军。</Volunteers.Recruits.NoFaction>
+  <Volunteers.Recruits.Changed>招募条件已变化，请重新查看候选名单和可用点数。</Volunteers.Recruits.Changed>
+  <Volunteers.Recruits.Blocked>地图边缘没有通往指挥部的可用路线。本次招募未扣除点数。</Volunteers.Recruits.Blocked>
+</LanguageData>
