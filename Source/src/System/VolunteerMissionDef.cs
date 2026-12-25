@@ -19,7 +19,13 @@ public class VolunteerMissionDef : Def
     public int hours;
 
     public bool LargeSupply => reward == 30;
-    public bool Playable => kind is VolunteerMissionKind.Supply or VolunteerMissionKind.Dispatch;
+    public bool IsRescue => kind == VolunteerMissionKind.Combat && defName == "Volun_Mission_Rescue";
+    public bool IsManifest => kind == VolunteerMissionKind.Combat && defName == "Volun_Mission_Manifest";
+    public bool IsTransmission => kind == VolunteerMissionKind.Combat && defName == "Volun_Mission_Transmission";
+    public bool IsHome => kind == VolunteerMissionKind.Combat && defName == "Volun_Mission_Home";
+    public bool IsBlackout => kind == VolunteerMissionKind.Combat && defName == "Volun_Mission_Blackout";
+    public bool IsExpedition => IsRescue || IsManifest || IsTransmission || IsBlackout;
+    public bool Playable => kind is VolunteerMissionKind.Supply or VolunteerMissionKind.Dispatch || IsExpedition || IsHome;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -47,6 +53,15 @@ public class VolunteerOffer : IExposable
     public int createdAt;
     public int expiresAt;
     public VolunteerQuote quote;
+    public RescuePlan rescue;
+    public ManifestPlan manifest;
+    public TransmissionPlan transmission;
+    public BlackoutPlan blackout;
+
+    internal bool ValidExpedition => mission.IsRescue ? rescue?.Valid == true
+        : mission.IsManifest ? manifest?.Valid == true
+        : mission.IsTransmission ? transmission?.Valid == true
+        : mission.IsBlackout && blackout?.Valid == true;
 
     // 旧版卡片已承诺基准价，读旧档时不可根据新财富重定价。
     public VolunteerQuote Quote => quote ??= VolunteerQuote.Create(mission, 0f);
@@ -58,5 +73,9 @@ public class VolunteerOffer : IExposable
         Scribe_Values.Look(ref createdAt, "createdAt");
         Scribe_Values.Look(ref expiresAt, "expiresAt");
         Scribe_Deep.Look(ref quote, "quote");
+        if (mission?.IsRescue == true) Scribe_Deep.Look(ref rescue, "rescue");
+        if (mission?.IsManifest == true) Scribe_Deep.Look(ref manifest, "manifest");
+        if (mission?.IsTransmission == true) Scribe_Deep.Look(ref transmission, "transmission");
+        if (mission?.IsBlackout == true) Scribe_Deep.Look(ref blackout, "blackout");
     }
 }

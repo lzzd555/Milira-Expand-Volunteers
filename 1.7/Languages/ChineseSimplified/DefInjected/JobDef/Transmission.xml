@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_RelayStart.reportString>正在启动电文发送。</Volun_RelayStart.reportString>
+  <Volun_RelayRepair.reportString>正在抢修中继电台。</Volun_RelayRepair.reportString>
+</LanguageData>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Blackout.Accepted>已接取「熄灯行动」。派远行队前往{SITE}，摧毁两座供能塔。</Volun.Blackout.Accepted>
+  <Volun.Blackout.Left>破袭剩余时间 {0}</Volun.Blackout.Left>
+  <Volun.Blackout.Due>破袭截止时间 {0}</Volun.Blackout.Due>
+  <Volun.Blackout.Status>供能塔已摧毁 {COUNT}/2。{DATA}</Volun.Blackout.Status>
+  <Volun.Blackout.Copied>资料已复制。</Volun.Blackout.Copied>
+  <Volun.Blackout.Available>右键中央终端可复制资料。</Volun.Blackout.Available>
+  <Volun.Blackout.Uncopied>未取得资料。</Volun.Blackout.Uncopied>
+  <Volun.Blackout.LostData>无法再复制资料。</Volun.Blackout.LostData>
+  <Volun.Blackout.NoHands>无法操作设备</Volun.Blackout.NoHands>
+  <Volun.Blackout.Copy>复制通讯资料（10 秒）</Volun.Blackout.Copy>
+  <Volun.Blackout.CopyDone>通讯资料已复制。摧毁双塔后额外获得 50 点。</Volun.Blackout.CopyDone>
+  <Volun.Blackout.Cut>{WING} 塔已毁，本组炮塔已停火，守军仍在。</Volun.Blackout.Cut>
+  <Volun.Blackout.Power>供能塔 {WING} · 连接 {COUNT} 座炮塔</Volun.Blackout.Power>
+  <Volun.Blackout.Offline>{WING} 塔供电中断，炮塔已停火。</Volun.Blackout.Offline>
+  <Volun.Blackout.Linked>由 {WING} 塔供电</Volun.Blackout.Linked>
+  <Volun.Blackout.Reminder>「熄灯行动」还剩 1 天，须摧毁两座供能塔。</Volun.Blackout.Reminder>
+  <Volun.Blackout.Success>双塔已毁，通讯站的炮塔全部停火。请注意残余守军。</Volun.Blackout.Success>
+  <Volun.Blackout.Expired>期限已到，未能摧毁双塔。</Volun.Blackout.Expired>
+  <Volun.Blackout.Withdrew>队伍离场或全灭，未能摧毁双塔。</Volun.Blackout.Withdrew>
+  <Volun.Blackout.Lost>未能确认通讯站的破袭结果。</Volun.Blackout.Lost>
+  <Volun.Blackout.Result>摧毁供能塔 {COUNT}/2。{DATA}获得 {PAY} 点义勇军点数。</Volun.Blackout.Result>
+</LanguageData>

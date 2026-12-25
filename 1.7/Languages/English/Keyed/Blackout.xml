@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Blackout.Accepted>Operation Blackout accepted. Send a caravan to the {SITE} and destroy both power towers.</Volun.Blackout.Accepted>
+  <Volun.Blackout.Left>Sabotage time left: {0}</Volun.Blackout.Left>
+  <Volun.Blackout.Due>Sabotage deadline: {0}</Volun.Blackout.Due>
+  <Volun.Blackout.Status>Towers destroyed: {COUNT}/2. {DATA}</Volun.Blackout.Status>
+  <Volun.Blackout.Copied>Files copied.</Volun.Blackout.Copied>
+  <Volun.Blackout.Available>Right-click the central terminal to copy its files.</Volun.Blackout.Available>
+  <Volun.Blackout.Uncopied>Files not recovered.</Volun.Blackout.Uncopied>
+  <Volun.Blackout.LostData>Files no longer accessible.</Volun.Blackout.LostData>
+  <Volun.Blackout.NoHands>Incapable of manipulation</Volun.Blackout.NoHands>
+  <Volun.Blackout.Copy>Copy records (10 s)</Volun.Blackout.Copy>
+  <Volun.Blackout.CopyDone>Records copied. Destroy both towers for 50 extra points.</Volun.Blackout.CopyDone>
+  <Volun.Blackout.Cut>Tower {WING} is down. Its turrets are offline, but the guards remain.</Volun.Blackout.Cut>
+  <Volun.Blackout.Power>Power tower {WING} · {COUNT} linked turrets</Volun.Blackout.Power>
+  <Volun.Blackout.Offline>Power lost from tower {WING}. Turret offline.</Volun.Blackout.Offline>
+  <Volun.Blackout.Linked>Supplied by tower {WING}</Volun.Blackout.Linked>
+  <Volun.Blackout.Reminder>One day remains in Operation Blackout. Destroy both towers.</Volun.Blackout.Reminder>
+  <Volun.Blackout.Success>Both towers are down. The station’s turrets are silent. Watch for surviving guards.</Volun.Blackout.Success>
+  <Volun.Blackout.Expired>Time ran out before both towers were destroyed.</Volun.Blackout.Expired>
+  <Volun.Blackout.Withdrew>The team withdrew or was lost before both towers were destroyed.</Volun.Blackout.Withdrew>
+  <Volun.Blackout.Lost>The fate of the relay could not be confirmed.</Volun.Blackout.Lost>
+  <Volun.Blackout.Result>Towers destroyed: {COUNT}/2. {DATA} Volunteer points earned: {PAY}.</Volun.Blackout.Result>
+</LanguageData>

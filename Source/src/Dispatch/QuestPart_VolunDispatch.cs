@@ -225,7 +225,7 @@ public sealed class QuestPart_VolunDispatch : QuestPart_Delay
                 var system = VolunteerSystemComponent.GetOrCreate();
                 settled = true;
                 system.DispatchReports.Complete(system, mission, quote, level, worker, party, mapId);
-                system.MissionPool.RecordDispatchResult(mission, true, now);
+                system.MissionPool.RecordMissionResult(mission, true, now);
                 quest.End(QuestEndOutcome.Success, sendLetter: false);
                 return;
             }
@@ -244,7 +244,7 @@ public sealed class QuestPart_VolunDispatch : QuestPart_Delay
     {
         if (settled) return;
         settled = true;
-        VolunteerSystemComponent.GetOrCreate()?.MissionPool.RecordDispatchResult(mission, false, GenTicks.TicksGame);
+        VolunteerSystemComponent.GetOrCreate()?.MissionPool.RecordMissionResult(mission, false, GenTicks.TicksGame);
         quest.End(QuestEndOutcome.Fail);
     }
 

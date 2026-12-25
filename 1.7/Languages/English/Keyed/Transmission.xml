@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Radio.Accepted>The last transmission accepted. Send a caravan to the {SITE} and right-click the radio to begin.</Volun.Radio.Accepted>
+  <Volun.Radio.Time>Time left to transmit: {0}</Volun.Radio.Time>
+  <Volun.Radio.Due>Transmission deadline: {0}</Volun.Radio.Due>
+  <Volun.Radio.Reminder>One day remains to transmit. Completed segments have already been paid.</Volun.Radio.Reminder>
+  <Volun.Radio.Segment1>Evacuation coordinates</Volun.Radio.Segment1>
+  <Volun.Radio.Segment2>Convoy schedule</Volun.Radio.Segment2>
+  <Volun.Radio.Segment3>Fortress call sign</Volun.Radio.Segment3>
+  <Volun.Radio.Segment3B>Remnant call sign</Volun.Radio.Segment3B>
+  <Volun.Radio.Segment4>Pickup route</Volun.Radio.Segment4>
+  <Volun.Radio.Summary>Sent {DONE}/{TOTAL} segments. Paid {PAID} points.</Volun.Radio.Summary>
+  <Volun.Radio.Offline>Offline. Repair to over half health.</Volun.Radio.Offline>
+  <Volun.Radio.Waiting>Enemy entry blocked. Signal paused until a safe route opens.</Volun.Radio.Waiting>
+  <Volun.Radio.Sending>Transmitting</Volun.Radio.Sending>
+  <Volun.Radio.Ready>Ready</Volun.Radio.Ready>
+  <Volun.Radio.Progress>{NAME} · {STATE} · {SECONDS}s left · +{PAY} points</Volun.Radio.Progress>
+  <Volun.Radio.Offset>at {SECONDS}s</Volun.Radio.Offset>
+  <Volun.Radio.Arrived>arrived</Volun.Radio.Arrived>
+  <Volun.Radio.Group>{DIRECTION}: {COUNT} Milians ({WHEN})</Volun.Radio.Group>
+  <Volun.Radio.NoPath>No safe approach for the attackers. Check the defenses.</Volun.Radio.NoPath>
+  <Volun.Radio.Changed>The approach or deployment conditions changed. Review the radio forecast and restart.</Volun.Radio.Changed>
+  <Volun.Radio.Started>Transmitting {NAME}. Milians are moving toward the radio!</Volun.Radio.Started>
+  <Volun.Radio.Sent>Sent {NAME}. Earned {PAY} volunteer points.</Volun.Radio.Sent>
+  <Volun.Radio.Busy>Radio reserved</Volun.Radio.Busy>
+  <Volun.Radio.Repair>Field repair (10 seconds)</Volun.Radio.Repair>
+  <Volun.Radio.Start>Start segment {N} (3 seconds)</Volun.Radio.Start>
+  <Volun.Radio.Closed>Transmission assignment ended.</Volun.Radio.Closed>
+  <Volun.Radio.Damaged>The relay is offline. Right-click to repair it. Transmission can continue above half health.</Volun.Radio.Damaged>
+  <Volun.Radio.Full>All segments transmitted. Withdraw from the relay when ready.</Volun.Radio.Full>
+  <Volun.Radio.Partial>Only part of the message got through. All points earned are retained.</Volun.Radio.Partial>
+  <Volun.Radio.Failed>No segment was completed. No reward was earned.</Volun.Radio.Failed>
+</LanguageData>

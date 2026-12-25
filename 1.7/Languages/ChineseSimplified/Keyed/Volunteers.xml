@@ -128,7 +128,6 @@
 	<Volunteers.HQ.Overview.Missions>可接任务</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>游击军团</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>废品蓝图</Volunteers.HQ.Overview.Blueprints>
-	<Volunteers.HQ.Badge.ComingSoon>后续实装</Volunteers.HQ.Badge.ComingSoon>
 	<Volunteers.HQ.Badge.Ready>可兑换</Volunteers.HQ.Badge.Ready>
 	<Volunteers.HQ.Badge.Cost>{COST} 点</Volunteers.HQ.Badge.Cost>
 	<Volunteers.HQ.Tech.UpcomingHeader>后续废品科技路线</Volunteers.HQ.Tech.UpcomingHeader>
@@ -158,7 +157,7 @@
 	<Volunteers.Scrap.ChargePathBlocked>前方冲锋路径受阻。</Volunteers.Scrap.ChargePathBlocked>
 
 	<Volunteers.HQ.Dev.CompleteQ3>DEV 模拟完成 Q3</Volunteers.HQ.Dev.CompleteQ3>
-	<Volunteers.Mission.Guide>接取后在任务栏查看，3 天内完成。物资在本基地指挥部交付，外派在世界地图工作地点指派。首批按基准报价，之后按入池时最富基地的财富定价。</Volunteers.Mission.Guide>
+	<Volunteers.Mission.Guide>接取后在任务栏查看，3 天内完成。物资在本基地指挥部交付，外派到世界地图工作点指派。首批按基准报价，新卡按最富基地财富定价。本土防御单独按当前基地估算，确认后立即引来袭击。</Volunteers.Mission.Guide>
 	<Volunteers.Mission.Supply>物资交付</Volunteers.Mission.Supply>
 	<Volunteers.Mission.Dispatch>人员外派</Volunteers.Mission.Dispatch>
 	<Volunteers.Mission.Combat>外勤作战</Volunteers.Mission.Combat>

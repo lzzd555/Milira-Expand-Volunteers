@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_FieldManifest</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings><li>questName->The convoy manifest</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings><li>questDescription->Intercept the convoy and bring the prisoner manifest out in a caravan.</li></rulesStrings>
+    </questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunManifest" />
+  </QuestScriptDef>
+</Defs>

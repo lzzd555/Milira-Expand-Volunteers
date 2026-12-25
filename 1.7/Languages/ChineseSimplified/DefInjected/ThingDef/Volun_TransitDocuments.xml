@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_TransitManifest.label>押运名册</Volun_TransitManifest.label>
+  <Volun_TransitManifest.description>一册等待转押的囚犯名单。密密麻麻的编号间，夹着几个米莉拉人的名字。右键拾取并随己方远行队带离截击地点。仅带走调令无法完成任务。</Volun_TransitManifest.description>
+  <Volun_TransitOrders.label>押运调令</Volun_TransitOrders.label>
+  <Volun_TransitOrders.description>百夫长携带的密封调令。若名册也已带出，将这份调令随己方远行队带离现场可额外获得 50 点。两件文件可以分批撤出。</Volun_TransitOrders.description>
+</LanguageData>

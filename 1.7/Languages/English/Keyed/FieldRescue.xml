@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Rescue.Scene0>Roadside aid station</Volun.Rescue.Scene0>
+  <Volun.Rescue.Scene1>Burning granary</Volun.Rescue.Scene1>
+  <Volun.Rescue.Scene2>Split convoy</Volun.Rescue.Scene2>
+  <Volun.Rescue.Scene3>Collapsed mine</Volun.Rescue.Scene3>
+  <Volun.Rescue.Hazard0>The shortcut behind the station offers little cover.</Volun.Rescue.Hazard0>
+  <Volun.Rescue.Hazard1>The hay is on fire. Break through the wall or put out the flames.</Volun.Rescue.Hazard1>
+  <Volun.Rescue.Hazard2>The convoy has split. The wounded are in two groups.</Volun.Rescue.Hazard2>
+  <Volun.Rescue.Hazard3>The entrance has collapsed. Clear a path or go around.</Volun.Rescue.Hazard3>
+  <Volun.Rescue.Brief>{SITE} · {COUNT} Milians, {POWER} combat power. {HAZARD}\nRescue 4 volunteers for up to {PAY} points. Combat starts on arrival. Defeat the attackers or cover every survivor to the map edge. Leaving anyone alive behind while enemies remain forfeits the entire reward.</Volun.Rescue.Brief>
+  <Volun.Rescue.Groups>Road column · {FRONT}\nFlanking pursuit · {FLANK}\nRear blockade · {REAR}</Volun.Rescue.Groups>
+  <Volun.Rescue.Rules>One volunteer is down and bleeding, another is limping. Mobile volunteers will flee. Tend or carry the wounded to the edge.\nClearing the site counts both evacuated and living volunteers on site. Otherwise, evacuate every survivor and your whole team, saving at least one volunteer. Losing your entire team, abandoning survivors or missing the deadline pays nothing.\nPoints for 0–4 survivors: {PAY}. Zero survivors pays only if the site is cleared. Finish within 3 days, including travel.</Volun.Rescue.Rules>
+  <Volun.Rescue.Budget>Wealth when posted: {WEALTH} silver · Budget {BUDGET} · Deployed {POWER}</Volun.Rescue.Budget>
+  <Volun.Rescue.Confirm>Accept “{NAME}”? Estimated travel from {BASE}: {TIME} one way.</Volun.Rescue.Confirm>
+  <Volun.Rescue.NoSite>No suitable rescue site is within reach of this base. The offer is still available. Try another base.</Volun.Rescue.NoSite>
+  <Volun.Rescue.Unavailable>Rescue unavailable. Check the offer, destination and factions. Q2 must be complete and violent quests enabled.</Volun.Rescue.Unavailable>
+  <Volun.Rescue.Accepted>Rescue accepted. Send a caravan to {SITE}. Expect combat on arrival.</Volun.Rescue.Accepted>
+  <Volun.Rescue.Time>Rescue time left: {0}</Volun.Rescue.Time>
+  <Volun.Rescue.Due>Rescue deadline: {0}</Volun.Rescue.Due>
+  <Volun.Rescue.Reminder>One day remains for “{NAME}”. Defeat the attackers or finish the evacuation in time.</Volun.Rescue.Reminder>
+  <Volun.Rescue.Cleared>The Milians have been driven off.</Volun.Rescue.Cleared>
+  <Volun.Rescue.Escorted>All survivors and the rescue team got out.</Volun.Rescue.Escorted>
+  <Volun.Rescue.Abandoned>Your team left while enemies remained and living volunteers were still stranded. The rescue failed.</Volun.Rescue.Abandoned>
+  <Volun.Rescue.NoSurvivors>All four volunteers died and your team withdrew before clearing the site.</Volun.Rescue.NoSurvivors>
+  <Volun.Rescue.Wiped>The entire rescue team was lost.</Volun.Rescue.Wiped>
+  <Volun.Rescue.Expired>The three-day deadline passed before the rescue was complete.</Volun.Rescue.Expired>
+  <Volun.Rescue.Lost>Contact with the rescue site was lost before success could be confirmed.</Volun.Rescue.Lost>
+  <Volun.Rescue.Result>Volunteers alive: {COUNT}/4. Volunteer points earned: {POINTS}.</Volun.Rescue.Result>
+  <Volun.Rescue.Evacuated>Volunteers evacuated: {COUNT}/4. Volunteer points earned: {POINTS}.</Volun.Rescue.Evacuated>
+</LanguageData>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Manifest.Brief>旧检查站 · 米莉安 {COUNT} 台，战力 {POWER}。进图后有 45 秒布阵。\n截下中队士兵Ⅱ的名册，随远行队带出得 {PAY} 点。后卫百夫长的调令另加 50 点。名册被带逃或损毁即失败。</Volun.Manifest.Brief>
+  <Volun.Manifest.Groups>开路前卫　{FRONT}\n名册中队　{MIDDLE}\n调令后卫　{REAR}</Volun.Manifest.Groups>
+  <Volun.Manifest.Rules>检查站附近有掩体，末段弯道靠近出口。携带者倒地或死亡后，右键拾取掉落的文件。交战时可从任意可用边缘撤出。清场后请在重组远行队的物品页勾选文件。\n两件可由不同队员分批带出，共得 {BOTH} 点。仅带调令、仅清场或准备期间全队离开均为 0 点。接取后 3 天内完成，最后一批撤离或到期时按已带出的文件结算。</Volun.Manifest.Rules>
+  <Volun.Manifest.Unavailable>暂时无法接取这份截击委托。请检查章节、指挥部、地点与暴力任务设置。</Volun.Manifest.Unavailable>
+  <Volun.Manifest.NoSite>本基地附近没有合适的截击路段。委托仍保留，可换基地重试。</Volun.Manifest.NoSite>
+  <Volun.Manifest.Accepted>已接取「过境名单」。请派远行队前往{SITE}，进图后有 45 秒布阵。</Volun.Manifest.Accepted>
+  <Volun.Manifest.Time>截击剩余时间 {0}</Volun.Manifest.Time>
+  <Volun.Manifest.Due>截击截止时间 {0}</Volun.Manifest.Due>
+  <Volun.Manifest.Direction>押运队从{FROM}面进入，穿过旧检查站后向{TO}面撤离。</Volun.Manifest.Direction>
+  <Volun.Manifest.Prepare>你有 45 秒布阵。优先拦截携带名册的士兵Ⅱ。</Volun.Manifest.Prepare>
+  <Volun.Manifest.Reminder>「过境名单」还剩 1 天，务必把名册随远行队带出。</Volun.Manifest.Reminder>
+  <Volun.Manifest.Status>押运名册　{FILE}\n押运调令　{ORDERS}</Volun.Manifest.Status>
+  <Volun.Manifest.Held>由{HOLDER}携带</Volun.Manifest.Held>
+  <Volun.Manifest.Dropped>已落地，可拾取</Volun.Manifest.Dropped>
+  <Volun.Manifest.Transferring>转移中，尚未交付</Volun.Manifest.Transferring>
+  <Volun.Manifest.Delivered>已带出并交给义勇军</Volun.Manifest.Delivered>
+  <Volun.Manifest.Escaped>已被敌人带走</Volun.Manifest.Escaped>
+  <Volun.Manifest.Destroyed>已损毁</Volun.Manifest.Destroyed>
+  <Volun.Manifest.Success>义勇军已收到押运名册。</Volun.Manifest.Success>
+  <Volun.Manifest.Fled>押运队带着名册离开了截击地点。</Volun.Manifest.Fled>
+  <Volun.Manifest.Burned>押运名册已损毁，无法交付。</Volun.Manifest.Burned>
+  <Volun.Manifest.LeftEarly>押运队抵达前，我方已撤离或失去行动人员。</Volun.Manifest.LeftEarly>
+  <Volun.Manifest.Missing>截击结束，未能把押运名册带出。</Volun.Manifest.Missing>
+  <Volun.Manifest.Expired>三天期限已到，押运名册尚未带出。</Volun.Manifest.Expired>
+  <Volun.Manifest.Both>押运名册、押运调令</Volun.Manifest.Both>
+  <Volun.Manifest.Roster>押运名册</Volun.Manifest.Roster>
+  <Volun.Manifest.OnlyOrders>仅押运调令</Volun.Manifest.OnlyOrders>
+  <Volun.Manifest.Neither>无</Volun.Manifest.Neither>
+  <Volun.Manifest.Result>已带出文件　{FILES}\n获得 {PAY} 点义勇军点数。</Volun.Manifest.Result>
+</LanguageData>

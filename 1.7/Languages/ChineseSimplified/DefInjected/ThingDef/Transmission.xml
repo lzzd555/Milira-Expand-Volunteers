@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_TransmissionRelay.label>义勇军中继电台</Volun_TransmissionRelay.label>
+  <Volun_TransmissionRelay.description>自带电源的中继电台。选择一名殖民者右键启动每段发送，启动后操作员可立即参战。耐久降至一半或以下时暂停发送。右键现场抢修可用站内备件在 10 秒内恢复最多 400 点耐久。</Volun_TransmissionRelay.description>
+</LanguageData>

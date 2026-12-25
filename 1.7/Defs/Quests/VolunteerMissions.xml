@@ -139,7 +139,7 @@
     <kind>Combat</kind>
     <chapter>2</chapter>
     <chapterDebut>true</chapterDebut>
-    <description>Rescue the trapped volunteers.</description>
+    <description>Drive off the Milians or escort all surviving volunteers to safety.</description>
   </MiliraVolunteers.VolunteerMissionDef>
   <MiliraVolunteers.VolunteerMissionDef>
     <defName>Volun_Mission_Manifest</defName>

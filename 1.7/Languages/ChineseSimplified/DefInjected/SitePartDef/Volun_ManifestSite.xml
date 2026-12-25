@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_ManifestSite.label>旧检查站</Volun_ManifestSite.label>
+  <Volun_ManifestSite.description>米莉安押运队将从这座废弃的检查站经过。在他们到达道路另一端之前截下文件。</Volun_ManifestSite.description>
+  <Volun_ManifestSite.approachOrderString>前往{0}</Volun_ManifestSite.approachOrderString>
+  <Volun_ManifestSite.approachingReportString>正在前往{0}。</Volun_ManifestSite.approachingReportString>
+  <Volun_ManifestSite.arrivedLetter>队伍抵达旧检查站。可在检查站附近伏击，或绕到末段弯道拦截。中队的士兵Ⅱ携带名册，后卫的百夫长携带可选调令。请把文件随远行队带出地图。</Volun_ManifestSite.arrivedLetter>
+</LanguageData>

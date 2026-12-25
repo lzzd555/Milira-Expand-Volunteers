@@ -97,6 +97,17 @@ public static class VolunDefOf
     public static ThingDef Volun_Headquarters;
     public static QuestScriptDef Volun_SupplyDelivery;
     public static QuestScriptDef Volun_Dispatch;
+    public static QuestScriptDef Volun_FieldRescue;
+    public static SitePartDef Volun_FieldRescueSite;
+    public static QuestScriptDef Volun_FieldManifest;
+    public static SitePartDef Volun_ManifestSite;
+    public static ThingDef Volun_TransitManifest;
+    public static ThingDef Volun_TransitOrders;
+    public static QuestScriptDef Volun_FieldTransmission;
+    public static SitePartDef Volun_TransmissionSite;
+    public static QuestScriptDef Volun_HomeDefense;
+    public static QuestScriptDef Volun_FieldBlackout;
+    public static SitePartDef Volun_BlackoutSite;
     public static JobDef Volun_Q1Contact;
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;

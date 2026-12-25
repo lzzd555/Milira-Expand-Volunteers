@@ -20,6 +20,8 @@ public class VolunteerMissionPool : IExposable
     private int nextId = 1;
     private int chapter;
     private int nextCheck;
+    private bool rescueAccepted;
+    private string lastFieldMission;
 
     public IReadOnlyList<VolunteerOffer> Offers => offers;
     public int PlayableCount
@@ -39,6 +41,8 @@ public class VolunteerMissionPool : IExposable
     public void ExposeData()
     {
         Scribe_Values.Look(ref chapter, "chapter");
+        Scribe_Values.Look(ref rescueAccepted, "rescueAccepted");
+        Scribe_Values.Look(ref lastFieldMission, "lastFieldMission");
         Scribe_Values.Look(ref nextId, "nextId", 1);
         Scribe_Values.Look(ref smallReadyAt, "smallReadyAt");
         Scribe_Values.Look(ref largeReadyAt, "largeReadyAt");
@@ -52,6 +56,8 @@ public class VolunteerMissionPool : IExposable
             offers.RemoveAll(o => o?.mission == null);
             refills ??= new();
             lastOffered ??= new();
+            if (lastFieldMission == null && (rescueAccepted || lastOffered.ContainsKey("Volun_Mission_Rescue")))
+                lastFieldMission = "Volun_Mission_Rescue";
             retryAfter ??= new();
             nextCheck = 0;
         }
@@ -86,6 +92,23 @@ public class VolunteerMissionPool : IExposable
         chapter = stage;
         offers.RemoveAll(o => o.expiresAt <= now || o.mission.chapter > stage);
         refills.RemoveAll(t => t <= now);
+        // 旧档预览仅补一次编制，保留原编号和过期时间。
+        foreach (var offer in offers)
+        {
+            if (offer.mission.IsRescue && offer.rescue == null)
+                offer.rescue = RescuePlan.Create(VolunteerQuote.RichestWealth(), !rescueAccepted);
+            if (offer.mission.IsManifest && offer.manifest == null)
+                offer.manifest = ManifestPlan.Create(VolunteerQuote.RichestWealth());
+            if (offer.mission.IsTransmission)
+            {
+                offer.transmission ??= TransmissionPlan.Create(VolunteerQuote.RichestWealth(), chapter >= 3);
+                // 扩池只影响待接名单，且只从本单原财富追加第四段。
+                if (chapter >= 3) offer.transmission.UnlockFourth();
+                else if (offer.transmission.Waves?.Count == 4) offer.transmission.Waves.RemoveAt(3);
+            }
+            if (offer.mission.IsBlackout && offer.blackout == null)
+                offer.blackout = BlackoutPlan.Create(VolunteerQuote.RichestWealth());
+        }
         var defs = DefDatabase<VolunteerMissionDef>.AllDefsListForReading;
         int limit = Math.Max(0, Capacity - refills.Count);
         while (offers.Count > limit) offers.RemoveAt(offers.Count - 1);
@@ -96,9 +119,19 @@ public class VolunteerMissionPool : IExposable
             bool nearby = HasWorkTile();
             var busy = new HashSet<VolunteerMissionDef>();
             foreach (var part in QuestPart_VolunDispatch.Active()) busy.Add(part.Mission);
+            bool fieldAvailable = chapter >= 2 && FieldExpedition.CanOffer;
+            bool homeAvailable = chapter >= 2 && HomeDefense.CanOffer;
+            if (chapter >= 2)
+            {
+                if (QuestPart_VolunFieldRescue.Active is { } rescue) busy.Add(rescue.Mission);
+                if (QuestPart_VolunManifest.Active is { } convoy) busy.Add(convoy.Mission);
+                if (QuestPart_VolunTransmission.Active is { } radio) busy.Add(radio.Mission);
+                if (QuestPart_VolunHome.Active is { } raid) busy.Add(raid.Mission);
+                if (QuestPart_VolunBlackout.Active is { } towers) busy.Add(towers.Mission);
+            }
             while (offers.Count < limit)
             {
-                var next = Pick(defs, now, previous, nearby, busy);
+                var next = Pick(defs, now, previous, nearby, busy, fieldAvailable, homeAvailable);
                 if (next == null) break;
                 Add(next, now, wealth);
             }
@@ -121,7 +154,7 @@ public class VolunteerMissionPool : IExposable
     }
 
     private VolunteerMissionDef Pick(List<VolunteerMissionDef> defs, int now, int previous,
-        bool nearby, HashSet<VolunteerMissionDef> busy)
+        bool nearby, HashSet<VolunteerMissionDef> busy, bool fieldAvailable, bool homeAvailable)
     {
         int dispatch = 0, combat = 0;
         foreach (var o in offers)
@@ -134,15 +167,22 @@ public class VolunteerMissionPool : IExposable
         int priority = -1, oldest = int.MaxValue, ties = 0;
         foreach (var d in defs)
         {
-            if (d.chapter > chapter || retryAfter.GetValueOrDefault(d.defName) > now
-                || offers.Exists(o => o.mission == d)) continue;
-            if (d.kind == VolunteerMissionKind.Dispatch && (dispatch >= 4 || !nearby || busy.Contains(d))) continue;
-            if (d.kind == VolunteerMissionKind.Combat && combat >= chapter - 1) continue;
+            if (!d.Playable || d.chapter > chapter || retryAfter.GetValueOrDefault(d.defName) > now
+                || busy.Contains(d) || offers.Exists(o => o.mission == d)) continue;
+            if (d.kind == VolunteerMissionKind.Dispatch && (dispatch >= 4 || !nearby)) continue;
             if (d.kind == VolunteerMissionKind.Supply && !SupplyAvailable(d, now)) continue;
 
-            // 扩池优先展示新章节首项。外勤仍只预览，物资和外派按最近展示顺序轮转。
-            int rank = d.chapterDebut && d.chapter > previous ? 3 :
-                d.kind == VolunteerMissionKind.Combat && combat == 0 ? 2 : d.Playable ? 1 : 0;
+            int rank = 1;
+            if (d.kind == VolunteerMissionKind.Combat)
+            {
+                if (combat >= chapter - 1 || (d.IsHome ? !homeAvailable : !fieldAvailable)) continue;
+                // 首次营救、Q3 扩池破袭优先。之后轮换，已在执行的任务不参与抽选。
+                if (d.IsRescue && lastFieldMission == null) rank = 5;
+                else if (d.chapterDebut && d.chapter > previous) rank = 4;
+                else if (d.defName == lastFieldMission) continue;
+                else if (combat == 0)
+                    rank = !lastOffered.ContainsKey(d.defName) && (d.IsRescue || d.IsManifest || d.IsTransmission) ? 3 : 2;
+            }
             int last = lastOffered.GetValueOrDefault(d.defName);
             if (rank < priority || (rank == priority && last > oldest)) continue;
             if (rank == priority && last == oldest)
@@ -162,11 +202,17 @@ public class VolunteerMissionPool : IExposable
         int minHours = def.kind == VolunteerMissionKind.Supply ? 24 :
             def.kind == VolunteerMissionKind.Dispatch ? 48 : 72;
         int duration = Rand.RangeInclusive(minHours * 2500, (minHours + 24) * 2500);
+        // 轮换按入池时刻记录，过期下架也不会立即重抽同类外勤。
+        if (def.kind == VolunteerMissionKind.Combat && def.Playable) lastFieldMission = def.defName;
         lastOffered[def.defName] = nextId;
         offers.Add(new VolunteerOffer
         {
             id = nextId++, mission = def, createdAt = now, expiresAt = now + duration,
-            quote = def.Playable ? VolunteerQuote.Create(def, wealth, tutorial) : null
+            quote = def.kind != VolunteerMissionKind.Combat ? VolunteerQuote.Create(def, wealth, tutorial) : null,
+            rescue = def.IsRescue ? RescuePlan.Create(wealth, !rescueAccepted) : null,
+            manifest = def.IsManifest ? ManifestPlan.Create(wealth) : null,
+            transmission = def.IsTransmission ? TransmissionPlan.Create(wealth, chapter >= 3) : null,
+            blackout = def.IsBlackout ? BlackoutPlan.Create(wealth) : null
         });
     }
 
@@ -196,6 +242,27 @@ public class VolunteerMissionPool : IExposable
             if (!destination.HasValue || !QuestPart_VolunDispatch.TryStart(hq, offer, destination.Value))
                 return false;
         }
+        else if (offer.mission.IsRescue)
+        {
+            if (!destination.HasValue || !FieldRescue.TryStart(hq, offer, destination.Value)) return false;
+            rescueAccepted = true;
+        }
+        else if (offer.mission.IsManifest)
+        {
+            if (!destination.HasValue || !FieldManifest.TryStart(hq, offer, destination.Value)) return false;
+        }
+        else if (offer.mission.IsTransmission)
+        {
+            if (!destination.HasValue || !FieldTransmission.TryStart(hq, offer, destination.Value)) return false;
+        }
+        else if (offer.mission.IsBlackout)
+        {
+            if (!destination.HasValue || !FieldBlackout.TryStart(hq, offer, destination.Value)) return false;
+        }
+        else if (offer.mission.IsHome)
+        {
+            if (destination.HasValue || !HomeDefense.TryStart(hq, offer)) return false;
+        }
         else return false;
         offers.Remove(offer);
         refills.Add(now + RefillDelay);
@@ -203,7 +270,7 @@ public class VolunteerMissionPool : IExposable
         return true;
     }
 
-    internal void RecordDispatchResult(VolunteerMissionDef def, bool success, int now)
+    internal void RecordMissionResult(VolunteerMissionDef def, bool success, int now)
     {
         if (!success && def != null) retryAfter[def.defName] = now + Day;
         nextCheck = 0;

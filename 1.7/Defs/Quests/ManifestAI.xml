@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 名册携带者只赶路或破障，不使用原版任意边缘撤离的后备任务。 -->
+  <DutyDef>
+    <defName>Volun_ManifestRunner</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="MiliraVolunteers.JobGiver_ManifestRoute" />
+        <li Class="JobGiver_Idle"><ticks>30</ticks></li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <DutyDef>
+    <defName>Volun_ManifestAdvance</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>24</targetAcquireRadius>
+          <targetKeepRadius>28</targetKeepRadius>
+          <needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+        </li>
+        <li Class="MiliraVolunteers.JobGiver_ManifestRoute" />
+        <li Class="JobGiver_Idle"><ticks>30</ticks></li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

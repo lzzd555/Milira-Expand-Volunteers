@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_FieldTransmission</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings><li>questName->The last transmission</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings><li>questDescription->Start each transmission at the relay station and defend it until the signal gets through.</li></rulesStrings>
+    </questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunTransmission" />
+  </QuestScriptDef>
+  <SitePartDef ParentName="Outpost">
+    <defName>Volun_TransmissionSite</defName>
+    <label>volunteer relay station</label>
+    <description>A remote radio relay with its own power supply. Milian troops can trace each transmission.</description>
+    <workerClass>MiliraVolunteers.SitePartWorker_VolunTransmission</workerClass>
+    <approachOrderString>Approach {0}</approachOrderString>
+    <approachingReportString>Approaching {0}.</approachingReportString>
+    <arrivedLetter>The relay is silent. Take time to prepare, then select a colonist and right-click the radio to start a transmission. Choose whether to send another segment after each one gets through. Completed segments are paid immediately.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <requiresFaction>false</requiresFaction>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minThreatPoints>0</minThreatPoints>
+    <tags Inherit="False" />
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Volun_TransmissionSite</defName>
+    <linkWithSite>Volun_TransmissionSite</linkWithSite>
+    <order>400</order>
+    <genStep Class="MiliraVolunteers.GenStep_VolunTransmission" />
+  </GenStepDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Volun_TransmissionRelay</defName>
+    <label>volunteer relay radio</label>
+    <thingClass>MiliraVolunteers.Building_VolunRelay</thingClass>
+    <description>A self-powered relay. Right-click with a colonist to begin each segment. The operator can leave once it starts. Damage to half health or less interrupts the signal. Field repairs take ten seconds and restore up to 400 HP using parts kept on site.</description>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <graphicData>
+      <texPath>Things/Building/Misc/LongRangeMineralScanner</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <isInert>false</isInert>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+  </ThingDef>
+  <JobDef>
+    <defName>Volun_RelayStart</defName>
+    <driverClass>MiliraVolunteers.JobDriver_VolunRelay</driverClass>
+    <reportString>starting a transmission.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>Volun_RelayRepair</defName>
+    <driverClass>MiliraVolunteers.JobDriver_VolunRelay</driverClass>
+    <reportString>repairing the relay radio.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <DutyDef>
+    <defName>Volun_RelayAssault</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Abilities_Aggressive</treeDef>
+        </li>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>16</targetAcquireRadius>
+          <targetKeepRadius>20</targetKeepRadius>
+          <needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+        </li>
+        <li Class="MiliraVolunteers.JobGiver_RelayAssault"/>
+        <li Class="JobGiver_Idle"><ticks>60</ticks></li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

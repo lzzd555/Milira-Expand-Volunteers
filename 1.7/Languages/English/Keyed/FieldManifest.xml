@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Manifest.Brief>Old checkpoint · {COUNT} Milians, {POWER} combat power. Prepare for 45 seconds on arrival.\nBring the Pawn II’s manifest out by caravan for {PAY} points. The captain’s orders add 50. If the manifest escapes or is destroyed, the mission fails.</Volun.Manifest.Brief>
+  <Volun.Manifest.Groups>Vanguard · {FRONT}\nManifest escort · {MIDDLE}\nRearguard · {REAR}</Volun.Manifest.Groups>
+  <Volun.Manifest.Rules>Use cover by the checkpoint or intercept the column at the last bend. Down the carriers and pick up the files. During combat, leave by any available edge. After clearing the site, select the files in the Items tab when reforming your caravan.\nSeparate parties may recover both files for {BOTH} points. The orders alone, clearing the road alone or withdrawing during setup pays nothing. Finish within 3 days of acceptance. Payment is based on files evacuated by the last departure or deadline.</Volun.Manifest.Rules>
+  <Volun.Manifest.Unavailable>This interception is unavailable. Check the chapter, base, destination and violent quest settings.</Volun.Manifest.Unavailable>
+  <Volun.Manifest.NoSite>No suitable road is within reach of this base. The offer remains available. Try another base.</Volun.Manifest.NoSite>
+  <Volun.Manifest.Accepted>The convoy manifest accepted. Send a caravan to the {SITE}. You will have 45 seconds to prepare.</Volun.Manifest.Accepted>
+  <Volun.Manifest.Time>Interception time left: {0}</Volun.Manifest.Time>
+  <Volun.Manifest.Due>Interception deadline: {0}</Volun.Manifest.Due>
+  <Volun.Manifest.Direction>The convoy enters from the {FROM}, passes through the checkpoint and leaves to the {TO}.</Volun.Manifest.Direction>
+  <Volun.Manifest.Prepare>You have 45 seconds to prepare. Intercept the Pawn II carrying the manifest.</Volun.Manifest.Prepare>
+  <Volun.Manifest.Reminder>One day remains. Get the manifest out by caravan.</Volun.Manifest.Reminder>
+  <Volun.Manifest.Status>Manifest · {FILE}\nOrders · {ORDERS}</Volun.Manifest.Status>
+  <Volun.Manifest.Held>Carried by {HOLDER}</Volun.Manifest.Held>
+  <Volun.Manifest.Dropped>On the ground</Volun.Manifest.Dropped>
+  <Volun.Manifest.Transferring>In transit, not delivered</Volun.Manifest.Transferring>
+  <Volun.Manifest.Delivered>Delivered to the volunteers</Volun.Manifest.Delivered>
+  <Volun.Manifest.Escaped>Escaped with the convoy</Volun.Manifest.Escaped>
+  <Volun.Manifest.Destroyed>Destroyed</Volun.Manifest.Destroyed>
+  <Volun.Manifest.Success>The volunteers received the prisoner manifest.</Volun.Manifest.Success>
+  <Volun.Manifest.Fled>The convoy escaped with the manifest.</Volun.Manifest.Fled>
+  <Volun.Manifest.Burned>The manifest was destroyed.</Volun.Manifest.Burned>
+  <Volun.Manifest.LeftEarly>Your team left or was lost before the convoy arrived.</Volun.Manifest.LeftEarly>
+  <Volun.Manifest.Missing>The interception ended without the manifest.</Volun.Manifest.Missing>
+  <Volun.Manifest.Expired>The deadline passed before the manifest was evacuated.</Volun.Manifest.Expired>
+  <Volun.Manifest.Both>manifest and orders</Volun.Manifest.Both>
+  <Volun.Manifest.Roster>manifest</Volun.Manifest.Roster>
+  <Volun.Manifest.OnlyOrders>orders only</Volun.Manifest.OnlyOrders>
+  <Volun.Manifest.Neither>none</Volun.Manifest.Neither>
+  <Volun.Manifest.Result>Files recovered: {FILES}\nVolunteer points earned: {PAY}.</Volun.Manifest.Result>
+</LanguageData>

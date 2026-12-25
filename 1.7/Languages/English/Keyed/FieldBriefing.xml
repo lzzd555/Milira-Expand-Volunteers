@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Field.Unavailable>Expedition unavailable. Check story progress, factions and the violent quests setting.</Volun.Field.Unavailable>
+  <Volun.Field.NoSite>No suitable site is within reach of this base. The offer remains available. Try later or from another base.</Volun.Field.NoSite>
+  <Volun.Field.RadioBrief>Defend the relay for {WAVES} manually started transmissions. Expect {COUNT} Milians with {POWER} total combat power. Each completed segment pays immediately, up to {PAY} points. You keep those points if you leave or lose the relay.</Volun.Field.RadioBrief>
+  <Volun.Field.Wave>Segment {N} · {SECONDS} seconds · {POWER} incoming combat power · +{PAY} points</Volun.Field.Wave>
+  <Volun.Field.Offset>At {SECONDS}s · </Volun.Field.Offset>
+  <Volun.Field.RadioRules>Prepare before you transmit. Right-click the relay to start each segment. The operator can then fight. At half health the relay stops. Right-click to repair and resume. Regroup between segments or leave by an open edge. Reform a caravan when safe. Unfinished segments pay nothing after 3 days.</Volun.Field.RadioRules>
+  <Volun.Field.BlackoutBrief>Approach from any direction. Destroy both power towers for {PAY} points. Expect {COUNT} Milians and {TURRETS} turrets with {POWER} total combat power. Copy the intel before the second tower falls for 50 extra points.</Volun.Field.BlackoutBrief>
+  <Volun.Field.BlackoutDetails>Each wing has {LIGHT} small ion turrets and {HEAVY} heavy railgun turrets. Destroying a tower shuts down its wing’s turrets. The other wing can still cover both sides.\nEach wing · {WING}\nCenter · {CENTER}\n\nRight-click the central terminal to copy intel before destroying the last tower for {TOTAL} points in total. Destroy both towers within 3 days. Anything less pays nothing. You can still loot and leave by the map edge or reform a caravan when safe.</Volun.Field.BlackoutDetails>
+  <Volun.Field.Lure>Lure Milira raid</Volun.Field.Lure>
+  <Volun.Field.Expected>Est. +{PAY} pts</Volun.Field.Expected>
+  <Volun.Field.HomeBrief>Confirming will immediately trigger a Milira raid on {BASE}, estimated at {POWER} raid points. Repel every group within 3 days.</Volun.Field.HomeBrief>
+  <Volun.Field.HomeConfirm>Estimated reward: {PAY} points. The raid determines the actual force, tactics and arrival mode. Earn 1 point for every 20 final raid points.\n\nLosing the base or running out of time pays nothing. Raiders already on the map will keep attacking. Send the signal now?</Volun.Field.HomeConfirm>
+  <Volun.Field.HomeFailed>No raid was launched. Check the base, faction relations and incident conditions.</Volun.Field.HomeFailed>
+</LanguageData>

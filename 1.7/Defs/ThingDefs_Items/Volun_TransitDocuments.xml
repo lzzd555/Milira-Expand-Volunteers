@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="Volun_TransitDocument" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <generateAllowChance>0</generateAllowChance>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <thingCategories>
+      <li>Items</li>
+    </thingCategories>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>90</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="Volun_TransitDocument">
+    <defName>Volun_TransitManifest</defName>
+    <label>prisoner manifest</label>
+    <description>A list of prisoners marked for transfer. Several Milira names appear between the lines of code. Pick it up and leave the ambush map with it in a player caravan. Taking the orders alone will not complete the mission.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="Volun_TransitDocument">
+    <defName>Volun_TransitOrders</defName>
+    <label>convoy orders</label>
+    <description>The captain’s sealed instructions. Carry these orders off the map in a player caravan for 50 extra points if the manifest also gets out. The two documents can leave separately.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+    </graphicData>
+  </ThingDef>
+</Defs>

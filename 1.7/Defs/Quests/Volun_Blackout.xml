@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_FieldBlackout</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings><li>questName->Operation Blackout</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings><li>questDescription->Destroy both power towers. Copy the files before the last tower falls for a bonus.</li></rulesStrings>
+    </questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunBlackout" />
+  </QuestScriptDef>
+  <SitePartDef ParentName="Outpost">
+    <defName>Volun_BlackoutSite</defName>
+    <label>twin-tower relay</label>
+    <description>A fortified Milian signal station. Each power tower supplies a separate group of turrets.</description>
+    <workerClass>MiliraVolunteers.SitePartWorker_VolunBlackout</workerClass>
+    <approachOrderString>Approach {0}</approachOrderString>
+    <approachingReportString>Approaching {0}.</approachingReportString>
+    <arrivedLetter>Each tower controls its own turrets. Destroy both towers in either order. To earn 50 extra points, select a colonist and right-click the central terminal to copy its files while at least one tower is still standing. Once both towers are down, withdraw at the map edge or reform a caravan when safe.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <requiresFaction>false</requiresFaction>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minThreatPoints>0</minThreatPoints>
+    <tags Inherit="False" />
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Volun_BlackoutSite</defName>
+    <linkWithSite>Volun_BlackoutSite</linkWithSite>
+    <order>1100</order>
+    <genStep Class="MiliraVolunteers.GenStep_VolunBlackout" />
+  </GenStepDef>
+  <JobDef>
+    <defName>Volun_CopyIntel</defName>
+    <driverClass>MiliraVolunteers.JobDriver_CopyBlackoutIntel</driverClass>
+    <reportString>copying files from TargetA.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Volun_BlackoutTower</defName>
+    <label>turret power tower</label>
+    <description>A power relay feeding the turrets in one wing of the station. Destroying it permanently disables that group of turrets.</description>
+    <thingClass>MiliraVolunteers.Building_BlackoutTower</thingClass>
+    <graphicData>
+      <texPath>Milira/Building/Production/SunLightGatheringTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.5,7)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>1</fillPercent>
+    <passability>Impassable</passability>
+    <canOverlapZones>false</canOverlapZones>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>5000</WorkToBuild>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Volun_BlackoutTerminal</defName>
+    <label>signal records terminal</label>
+    <description>This terminal holds copies of Milira communications. Copy them before destroying the second tower to earn 50 additional points when both towers fall.</description>
+    <thingClass>MiliraVolunteers.Building_BlackoutTerminal</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/Misc/AncientTerminal/AncientTerminal</texPath>
+    </graphicData>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.3</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+</Defs>

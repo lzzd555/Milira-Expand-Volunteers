@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef ParentName="Outpost">
+    <defName>Volun_FieldRescueSite</defName>
+    <label>trapped volunteers</label>
+    <description>Four volunteers are cut off. Milians are advancing along the road and around their flanks.</description>
+    <workerClass>MiliraVolunteers.SitePartWorker_VolunFieldRescue</workerClass>
+    <approachOrderString>Approach {0}</approachOrderString>
+    <approachingReportString>Approaching {0}.</approachingReportString>
+    <arrivedLetter>Four volunteers need help. One is down and bleeding, and another has a leg injury. Tend or carry the wounded. Drive off the Milians or make sure all survivors get out before the last of your rescuers leave.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <requiresFaction>false</requiresFaction>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minThreatPoints>0</minThreatPoints>
+    <tags Inherit="False" />
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Volun_FieldRescueSite</defName>
+    <linkWithSite>Volun_FieldRescueSite</linkWithSite>
+    <order>400</order>
+    <genStep Class="MiliraVolunteers.GenStep_VolunFieldRescue" />
+  </GenStepDef>
+</Defs>

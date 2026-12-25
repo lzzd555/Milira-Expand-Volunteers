@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Home.Difficulty>The current difficulty disallows violent quests or major threats.</Volun.Home.Difficulty>
+  <Volun.Home.Diplomacy>The Milira faction cannot currently launch a hostile raid against you.</Volun.Home.Diplomacy>
+  <Volun.Home.Early>It is too early for a Milira raid.</Volun.Home.Early>
+  <Volun.Home.Cooldown>The Milira raid cooldown is active at this base. Try again later or check another base.</Volun.Home.Cooldown>
+  <Volun.Home.InvalidMap>Use volunteer headquarters at an eligible player settlement.</Volun.Home.InvalidMap>
+  <Volun.Home.Unavailable>A Milira raid cannot be triggered here right now. Check the incident restrictions, local conditions and available approaches.</Volun.Home.Unavailable>
+  <Volun.Home.Description>Defend {BASE} against the Milira raid you drew here. Repel every group within 3 days to earn 1 volunteer point per 20 final raid points. Other raids, kills and loot do not count. Missing the deadline or losing the settlement pays nothing and does not remove the raiders.</Volun.Home.Description>
+  <Volun.Home.Actual>Final raid points: {POINTS}. Reward for repelling the raid: {REWARD} volunteer points.</Volun.Home.Actual>
+  <Volun.Home.Time>Time left to repel the raid: {0}</Volun.Home.Time>
+  <Volun.Home.Due>Repel the raid by {0}</Volun.Home.Due>
+  <Volun.Home.Reminder>One day remains to repel the Milira raiders at {BASE}.</Volun.Home.Reminder>
+  <Volun.Home.Won>All groups have been repelled. Final raid points: {POINTS}. You earned {REWARD} volunteer points.</Volun.Home.Won>
+  <Volun.Home.Lost>The settlement fell or the deadline passed before you repelled every group. No volunteer points were awarded.</Volun.Home.Lost>
+</LanguageData>

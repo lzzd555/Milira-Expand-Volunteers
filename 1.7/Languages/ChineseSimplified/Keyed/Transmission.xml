@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Radio.Accepted>已接取「最后一段电文」。请派远行队前往{SITE}，右键操作电台开始发送。</Volun.Radio.Accepted>
+  <Volun.Radio.Time>电文任务剩余时间 {0}</Volun.Radio.Time>
+  <Volun.Radio.Due>电文任务截止时间 {0}</Volun.Radio.Due>
+  <Volun.Radio.Reminder>「最后一段电文」还剩 1 天。已传完的段落均已结算。</Volun.Radio.Reminder>
+  <Volun.Radio.Segment1>撤离坐标</Volun.Radio.Segment1>
+  <Volun.Radio.Segment2>押运时刻</Volun.Radio.Segment2>
+  <Volun.Radio.Segment3>要塞呼号</Volun.Radio.Segment3>
+  <Volun.Radio.Segment3B>残部呼号</Volun.Radio.Segment3B>
+  <Volun.Radio.Segment4>接应航线</Volun.Radio.Segment4>
+  <Volun.Radio.Summary>已发 {DONE}/{TOTAL} 段，已入账 {PAID} 点。</Volun.Radio.Summary>
+  <Volun.Radio.Offline>电台停机，需抢修至半耐久以上</Volun.Radio.Offline>
+  <Volun.Radio.Waiting>援军进场受阻，发送暂停，等待安全通路。</Volun.Radio.Waiting>
+  <Volun.Radio.Sending>发送中</Volun.Radio.Sending>
+  <Volun.Radio.Ready>待启动</Volun.Radio.Ready>
+  <Volun.Radio.Progress>{NAME} · {STATE} · 剩余 {SECONDS} 秒 · 本段 +{PAY} 点</Volun.Radio.Progress>
+  <Volun.Radio.Offset>第 {SECONDS} 秒</Volun.Radio.Offset>
+  <Volun.Radio.Arrived>已进场</Volun.Radio.Arrived>
+  <Volun.Radio.Group>{DIRECTION}面 {COUNT} 台（{WHEN}）</Volun.Radio.Group>
+  <Volun.Radio.NoPath>暂无安全的敌军进场通路，请检查布防。</Volun.Radio.NoPath>
+  <Volun.Radio.Changed>来袭路线或部署条件已改变。请查看电台预告并重新启动。</Volun.Radio.Changed>
+  <Volun.Radio.Started>开始发送「{NAME}」。米莉安正向电台推进！</Volun.Radio.Started>
+  <Volun.Radio.Sent>已发完「{NAME}」，获得 {PAY} 点义勇军点数。</Volun.Radio.Sent>
+  <Volun.Radio.Busy>电台已被预约</Volun.Radio.Busy>
+  <Volun.Radio.Repair>现场抢修（10 秒）</Volun.Radio.Repair>
+  <Volun.Radio.Start>启动第 {N} 段发送（3 秒）</Volun.Radio.Start>
+  <Volun.Radio.Closed>电文任务已结束。</Volun.Radio.Closed>
+  <Volun.Radio.Damaged>中继电台受损停机。右键现场抢修，恢复半耐久以上后可继续发送。</Volun.Radio.Damaged>
+  <Volun.Radio.Full>所有电文已发出。请安全撤离中继站。</Volun.Radio.Full>
+  <Volun.Radio.Partial>只传回了部分电文，已获得的点数全部保留。</Volun.Radio.Partial>
+  <Volun.Radio.Failed>未传完任何段落，本次没有奖励。</Volun.Radio.Failed>
+</LanguageData>

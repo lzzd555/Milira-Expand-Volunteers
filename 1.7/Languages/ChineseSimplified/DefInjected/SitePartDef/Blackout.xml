@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_BlackoutSite.label>双塔通讯站</Volun_BlackoutSite.label>
+  <Volun_BlackoutSite.description>米莉安驻守的通讯站，两座供能塔各自为一组炮塔供电。</Volun_BlackoutSite.description>
+  <Volun_BlackoutSite.approachOrderString>前往{0}</Volun_BlackoutSite.approachOrderString>
+  <Volun_BlackoutSite.approachingReportString>正在前往{0}。</Volun_BlackoutSite.approachingReportString>
+  <Volun_BlackoutSite.arrivedLetter>摧毁两座供能塔，顺序不限。每座塔仅控制本组炮塔。至少还有一座塔完好时，选中殖民者，右键中央情报终端复制资料，可在任务成功时额外获得 50 点。双塔摧毁后可从地图边缘撤离，安全时也可重组远行队。</Volun_BlackoutSite.arrivedLetter>
+</LanguageData>

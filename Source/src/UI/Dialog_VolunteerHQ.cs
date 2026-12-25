@@ -91,6 +91,11 @@ public class Dialog_VolunteerHQ : Window
     private Tab currentTab = Tab.Missions;
     private Vector2 scrollPosition;
     private float scrollContentHeight;
+    private int nextHomeEstimate;
+    private int homeOfferId = -1;
+    private float homePoints;
+    private string homeReason;
+    private bool homeReady;
 
     public override Vector2 InitialSize => new Vector2(840f, 580f);
 
@@ -449,67 +454,91 @@ public class Dialog_VolunteerHQ : Window
         if (pool.SupplyReadyAt(true) > now)
             DrawNote("Volunteers.Mission.Large".Translate(TimeLeft(pool.SupplyReadyAt(true), now).Named("TIME")));
 
-        // 可接委托排在外勤预览之前。点击接取会弹出确认框，确认时重新核验任务和地图。
-        for (int pass = 0; pass < 2; pass++)
+        foreach (var offer in pool.Offers)
         {
-            foreach (var offer in pool.Offers)
+            var def = offer.mission;
+            if (!def.Playable) continue;
+            bool dispatch = def.kind == VolunteerMissionKind.Dispatch;
+            bool available = valid && offer.expiresAt > now && system.MissionChapter >= def.chapter;
+            var accent = def.kind == VolunteerMissionKind.Combat ? VolunUI.AccentWarn :
+                dispatch ? VolunUI.AccentCyan : VolunUI.AccentGreen;
+            string requirements, points, disabled = "Volunteers.Supply.Unavailable".Translate();
+            string action = "Volunteers.Mission.Accept".Translate();
+            if (def.IsHome)
             {
-                var def = offer.mission;
-                if (def.Playable != (pass == 0)) continue;
-                bool dispatch = def.kind == VolunteerMissionKind.Dispatch;
-                var accent = dispatch ? VolunUI.AccentCyan : def.Playable ? VolunUI.AccentGreen : VolunUI.TextMuted;
-                string requirements = def.Playable ? offer.Quote.Requirements(def) : def.description;
-                if (dispatch)
-                    requirements = DispatchText.Place(def) + " · " + requirements + "\n" +
-                        "Volun.Dispatch.Preview".Translate(offer.Quote.DispatchPoints(8).Named("PAY"),
-                            offer.Quote.Experience.Named("XP"));
-                float innerWidth = width - 30f;
-                Text.Font = GameFont.Small;
-                float detailsHeight = Text.CalcHeight(requirements, innerWidth - 116f);
-                float titleHeight = Text.CalcHeight(def.LabelCap, innerWidth - 204f);
-                float height = Mathf.Max(86f, titleHeight + detailsHeight + 36f);
-                Rect card = new Rect(0f, y, width, height);
-                VolunUI.DrawPanel(card, def.Playable ? VolunUI.CardBg : VolunUI.CardBgMuted, VolunUI.BorderMuted);
-                Widgets.DrawBoxSolid(new Rect(1f, y + 1f, 3f, height - 2f), accent);
-                VolunUI.DrawBadge(new Rect(13f, y + 10f, 74f, 22f),
-                    ("Volunteers.Mission." + def.kind).Translate(), VolunUI.ViewportBg, accent, accent);
-                GUI.color = def.Playable ? VolunUI.TextPrimary : VolunUI.TextSecondary;
-                Widgets.Label(new Rect(96f, y + 9f, innerWidth - 204f, titleHeight + 2f), def.LabelCap);
-                float detailY = y + 14f + titleHeight;
-                GUI.color = VolunUI.TextSecondary;
-                Widgets.Label(new Rect(14f, detailY, innerWidth - 116f, detailsHeight + 2f), requirements);
-                Text.Font = GameFont.Tiny;
-                GUI.color = offer.expiresAt - now <= 15000 ? VolunUI.AccentWarn : VolunUI.TextMuted;
-                Widgets.Label(new Rect(14f, y + height - 22f, innerWidth - 110f, 20f),
-                    "Volunteers.Mission.Left".Translate(TimeLeft(offer.expiresAt, now).Named("TIME")));
-
-                if (def.Playable)
+                // 共享列表中的本土任务必须在操作基地估价，不得复用另一个基地的威胁点数。
+                if (homeOfferId != offer.id || now >= nextHomeEstimate)
                 {
-                    if (Mouse.IsOver(card))
-                        TooltipHandler.TipRegion(card, QuoteTip(offer));
-                    Text.Anchor = TextAnchor.MiddleCenter;
-                    GUI.color = VolunUI.AccentGold;
-                    Text.Font = GameFont.Small;
-                    string points = dispatch ? $"{offer.Quote.DispatchPoints(0)}–{offer.Quote.DispatchPoints(18)}"
-                        : offer.Quote.Reward.ToString();
-                    Widgets.Label(new Rect(width - 117f, y + 6f, 104f, 24f),
-                        "Volunteers.Mission.Reward".Translate(points.Named("POINTS")));
-                    if (VolunUI.DrawActionButton(new Rect(width - 117f, y + height - 45f, 104f, 32f),
-                        "Volunteers.Mission.Accept".Translate(), VolunUI.ViewportBg, VolunUI.HeaderBg,
-                        accent, accent, valid && offer.expiresAt > now, "Volunteers.Supply.Unavailable".Translate()))
-                    {
-                        if (dispatch) ConfirmDispatch(system, offer);
-                        else ConfirmSupply(system, offer);
-                    }
+                    homeReady = HomeDefense.TryEstimate(hqBuilding, out homePoints, out homeReason);
+                    homeOfferId = offer.id;
+                    nextHomeEstimate = now + 250;
                 }
-                else
-                {
-                    VolunUI.DrawBadge(new Rect(width - 117f, y + (height - 24f) / 2f, 104f, 24f),
-                        "Volunteers.HQ.Badge.ComingSoon".Translate(), VolunUI.ViewportBg, VolunUI.BorderMuted, accent);
-                }
-                Text.Anchor = TextAnchor.UpperLeft;
-                y += height + 7f;
+                available &= homeReady && system.Q2Completed;
+                disabled = homeReason ?? disabled;
+                requirements = homeReady && valid ? HomePreview(hqBuilding.Map, homePoints) : disabled;
+                points = homeReady ? "Volun.Field.Expected".Translate(HomeDefense.Reward(homePoints).Named("PAY")).ToString() : "—";
+                action = "Volun.Field.Lure".Translate();
             }
+            else if (def.IsExpedition)
+            {
+                available &= system.Q2Completed && FieldExpedition.CanOffer && offer.ValidExpedition;
+                disabled = "Volun.Field.Unavailable".Translate();
+                requirements = FieldBriefing.Brief(offer);
+                points = FieldBriefing.Price(offer);
+            }
+            else
+            {
+                var quote = offer.Quote;
+                requirements = quote.Requirements(def);
+                points = quote.Reward.ToString();
+                if (dispatch)
+                {
+                    requirements = DispatchText.Place(def) + " · " + requirements + "\n" +
+                        "Volun.Dispatch.Preview".Translate(quote.DispatchPoints(8).Named("PAY"),
+                            quote.Experience.Named("XP"));
+                    points = $"{quote.DispatchPoints(0)}–{quote.DispatchPoints(18)}";
+                }
+            }
+
+            float buttonWidth = def.IsHome ? 148f : 110f;
+            float right = width - buttonWidth - 12f;
+            float detailWidth = right - 26f;
+            float titleWidth = detailWidth - 82f;
+            Text.Font = GameFont.Small;
+            float detailsHeight = Text.CalcHeight(requirements, detailWidth);
+            float titleHeight = Text.CalcHeight(def.LabelCap, titleWidth);
+            float height = Mathf.Max(88f, titleHeight + detailsHeight + 40f);
+            Rect card = new Rect(0f, y, width, height);
+            VolunUI.DrawPanel(card, VolunUI.CardBg, VolunUI.BorderMuted);
+            Widgets.DrawBoxSolid(new Rect(1f, y + 1f, 3f, height - 2f), accent);
+            VolunUI.DrawBadge(new Rect(13f, y + 10f, 74f, 22f),
+                ("Volunteers.Mission." + def.kind).Translate(), VolunUI.ViewportBg, accent, accent);
+            GUI.color = VolunUI.TextPrimary;
+            Widgets.Label(new Rect(96f, y + 9f, titleWidth, titleHeight + 2f), def.LabelCap);
+            GUI.color = VolunUI.TextSecondary;
+            Widgets.Label(new Rect(14f, y + 14f + titleHeight, detailWidth, detailsHeight + 2f), requirements);
+            Text.Font = GameFont.Tiny;
+            GUI.color = offer.expiresAt - now <= 15000 ? VolunUI.AccentWarn : VolunUI.TextMuted;
+            Widgets.Label(new Rect(14f, y + height - 22f, detailWidth, 20f),
+                "Volunteers.Mission.Left".Translate(TimeLeft(offer.expiresAt, now).Named("TIME")));
+            var detailRect = new Rect(card.x, card.y, right, card.height);
+            if (Mouse.IsOver(detailRect))
+                TooltipHandler.TipRegion(detailRect, def.IsHome ? requirements : QuoteTip(offer));
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = VolunUI.AccentGold;
+            Text.Font = GameFont.Small;
+            Widgets.Label(new Rect(right, y + 8f, buttonWidth, 28f),
+                def.IsHome || points == "—" ? points : "Volunteers.Mission.Reward".Translate(points.Named("POINTS")).ToString());
+            if (VolunUI.DrawActionButton(new Rect(right, y + height - 46f, buttonWidth, 34f),
+                action, VolunUI.ViewportBg, VolunUI.HeaderBg, accent, accent, available, disabled))
+            {
+                if (def.IsHome) ConfirmHomeDefense(system, offer);
+                else if (def.IsExpedition) ConfirmExpedition(system, offer);
+                else if (dispatch) ConfirmDispatch(system, offer);
+                else ConfirmSupply(system, offer);
+            }
+            Text.Anchor = TextAnchor.UpperLeft;
+            y += height + 7f;
         }
 
         Text.Font = GameFont.Tiny;
@@ -532,6 +561,7 @@ public class Dialog_VolunteerHQ : Window
 
     private static string QuoteTip(VolunteerOffer offer)
     {
+        if (offer.mission.IsExpedition) return FieldBriefing.Tip(offer);
         var quote = offer.Quote;
         string basis = quote.Multiplier <= 1f ? "Volun.Dispatch.Base".Translate()
             : "Volun.Dispatch.Wealth".Translate(quote.Wealth.ToString("N0").Named("WEALTH"));
@@ -540,6 +570,53 @@ public class Dialog_VolunteerHQ : Window
                 quote.HourlyExperience.ToString("0.##").Named("XP"))
             : "Volun.Dispatch.Quantity".Translate(quote.Multiplier.ToString("0.####").Named("FACTOR"));
         return basis + "\n" + rate;
+    }
+
+    private static string HomePreview(Map map, float points) =>
+        "Volun.Field.HomeBrief".Translate(map.Parent.LabelCap.Named("BASE"), points.ToString("0.##").Named("POWER"));
+
+    private void ConfirmHomeDefense(VolunteerSystemComponent system, VolunteerOffer offer)
+    {
+        nextHomeEstimate = 0;
+        if (!HomeDefense.TryEstimate(hqBuilding, out float points, out string reason))
+        {
+            Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        var map = hqBuilding.Map;
+        string prompt = HomePreview(map, points) + "\n\n" +
+            "Volun.Field.HomeConfirm".Translate(HomeDefense.Reward(points).Named("PAY"));
+        Find.WindowStack.Add(new Dialog_MessageBox(prompt, "Volun.Field.Lure".Translate(), () =>
+        {
+            if (hqBuilding.Map != map || !system.MissionPool.TryAccept(offer, hqBuilding, GenTicks.TicksGame))
+            {
+                Messages.Message("Volun.Field.HomeFailed".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Close();
+        }, "GoBack".Translate(), null, offer.mission.LabelCap, buttonADestructive: true));
+    }
+
+    private void ConfirmExpedition(VolunteerSystemComponent system, VolunteerOffer offer)
+    {
+        Map map = hqBuilding.Map;
+        if (!FieldExpedition.TryDestination(map, out var tile, out var travel))
+        {
+            Messages.Message("Volun.Field.NoSite".Translate(), hqBuilding, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        string prompt = "Volun.Rescue.Confirm".Translate(offer.mission.LabelCap.Named("NAME"),
+            map.Parent.LabelCap.Named("BASE"), travel.ToStringTicksToPeriod().Named("TIME")) +
+            "\n\n" + FieldBriefing.Brief(offer) + "\n\n" + FieldBriefing.Detail(offer);
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(prompt, () =>
+        {
+            if (hqBuilding.Map != map || !system.MissionPool.TryAccept(offer, hqBuilding, GenTicks.TicksGame, tile))
+            {
+                Messages.Message("Volun.Field.Unavailable".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            scrollPosition = Vector2.zero;
+        }));
     }
 
     private void ConfirmDispatch(VolunteerSystemComponent system, VolunteerOffer offer)

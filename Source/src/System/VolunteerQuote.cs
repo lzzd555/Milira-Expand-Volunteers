@@ -38,23 +38,25 @@ public sealed class VolunteerQuote : IExposable
         return richest;
     }
 
+    // 物资、外派和远征共用同一财富曲线，预算和件数取整前保留小数。
+    internal static decimal Scale(float wealth, int amount)
+    {
+        decimal value = float.IsFinite(wealth) ? (decimal)(double)Math.Min(wealth, Curve[^1].wealth) : 0m;
+        if (value <= Curve[0].wealth) return amount;
+        for (int i = 1; i < Curve.Length; i++)
+        {
+            var (end, upper) = Curve[i];
+            if (value > end) continue;
+            var (start, lower) = Curve[i - 1];
+            return amount * lower + amount * (upper - lower) * (value - start) / (end - start);
+        }
+        return amount * Curve[^1].factor;
+    }
+
     public static VolunteerQuote Create(VolunteerMissionDef mission, float wealth, bool tutorial = false)
     {
         var quote = new VolunteerQuote { Wealth = float.IsFinite(wealth) ? Math.Max(0f, wealth) : 0f };
-        // 用十进制在区间内做线性插值。先乘基准值再除区间宽，避免恰好整件时向上多取一件。
-        decimal value = tutorial ? 0 : (decimal)(double)Math.Min(quote.Wealth, Curve[^1].wealth);
-        decimal Scale(int amount)
-        {
-            if (value <= Curve[0].wealth) return amount;
-            for (int i = 1; i < Curve.Length; i++)
-            {
-                var (end, upper) = Curve[i];
-                if (value > end) continue;
-                var (start, lower) = Curve[i - 1];
-                return amount * lower + amount * (upper - lower) * (value - start) / (end - start);
-            }
-            return amount * Curve[^1].factor;
-        }
+        decimal Scale(int amount) => VolunteerQuote.Scale(tutorial ? 0f : quote.Wealth, amount);
         static int Round5(decimal points) => 5 * (int)decimal.Floor(points / 5 + 0.5m);
         decimal DispatchScale(int amount) => amount + (Scale(amount) - amount) / 4;
 

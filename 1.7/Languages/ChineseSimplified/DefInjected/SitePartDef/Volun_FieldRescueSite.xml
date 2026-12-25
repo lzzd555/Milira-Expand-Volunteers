@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_FieldRescueSite.label>受困的义勇军</Volun_FieldRescueSite.label>
+  <Volun_FieldRescueSite.description>四名义勇军被困。米莉安正沿公路逼近，并派出侧翼追兵。</Volun_FieldRescueSite.description>
+  <Volun_FieldRescueSite.approachOrderString>前往{0}</Volun_FieldRescueSite.approachOrderString>
+  <Volun_FieldRescueSite.approachingReportString>正在前往{0}。</Volun_FieldRescueSite.approachingReportString>
+  <Volun_FieldRescueSite.arrivedLetter>四名义勇军中，一人倒地出血，一人腿部受伤。请尽快止血或背走伤员。击退米莉安即可完成任务。若选择撤退，请确保最后一批救援队员离开时，所有幸存者都已安全撤出。</Volun_FieldRescueSite.arrivedLetter>
+</LanguageData>

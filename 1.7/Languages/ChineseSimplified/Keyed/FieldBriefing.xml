@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Field.Unavailable>当前无法接取这项远征，请检查章节、敌对派系和暴力任务设置。</Volun.Field.Unavailable>
+  <Volun.Field.NoSite>这座基地附近没有合适的任务地点。委托仍保留，可稍后或从另一座基地重试。</Volun.Field.NoSite>
+  <Volun.Field.RadioBrief>保卫中继电台，手动发送 {WAVES} 段电文。共 {COUNT} 台米莉安，合计战力 {POWER}。每段传完立即入账，最多 {PAY} 点。撤离或电台被毁时保留已得点数。</Volun.Field.RadioBrief>
+  <Volun.Field.Wave>第 {N} 段 · {SECONDS} 秒 · 新增战力 {POWER} · +{PAY} 点</Volun.Field.Wave>
+  <Volun.Field.Offset>第 {SECONDS} 秒　</Volun.Field.Offset>
+  <Volun.Field.RadioRules>进图后可以先布防。右键电台启动一段，操作完成后可立即参战。电台耐久降至一半时停机，右键抢修后续传。每段之间可整备或从可用边缘撤出，安全后也可重组远行队。3 天内未传完的段落不计分。</Volun.Field.RadioRules>
+  <Volun.Field.BlackoutBrief>从任意方向攻入阵地，摧毁两座供能塔得 {PAY} 点。守军 {COUNT} 台、炮塔 {TURRETS} 座，总战力 {POWER}。第二座塔倒下前复制情报另加 50 点。</Volun.Field.BlackoutBrief>
+  <Volun.Field.BlackoutDetails>每翼有 {LIGHT} 座小型离子炮塔和 {HEAVY} 座重型电磁炮塔。摧毁供能塔会使本翼炮塔停火，另一翼仍能跨区掩护。\n每翼守军　{WING}\n中央守军　{CENTER}\n\n可右键中央终端复制情报，完成后再摧毁最后一座塔，共得 {TOTAL} 点。3 天内只复制、只毁一座塔或只清场均为 0 点。摧毁双塔后立即结算，仍可搜集战利品，从地图边缘撤离或在安全后重组远行队。</Volun.Field.BlackoutDetails>
+  <Volun.Field.Lure>引来米莉拉袭击</Volun.Field.Lure>
+  <Volun.Field.Expected>预计 +{PAY} 点</Volun.Field.Expected>
+  <Volun.Field.HomeBrief>确认后将立即在「{BASE}」引来一次米莉拉袭击，预计袭击点数 {POWER}。请在 3 天内击退全部来袭编组。</Volun.Field.HomeBrief>
+  <Volun.Field.HomeConfirm>预计可获 {PAY} 点。实际编制、策略和抵达方式由袭击事件决定，每满 20 点最终袭击点数奖励 1 点。\n\n失去基地或超时没有奖励，已经到场的敌军仍会继续进攻。确定现在发出诱敌信号吗？</Volun.Field.HomeConfirm>
+  <Volun.Field.HomeFailed>袭击没有发起。请检查基地、派系关系与事件条件。</Volun.Field.HomeFailed>
+</LanguageData>

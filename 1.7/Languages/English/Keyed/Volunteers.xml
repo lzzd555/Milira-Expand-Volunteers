@@ -128,7 +128,6 @@ You have 45 seconds to prepare after arrival. All 13 Milians will attack togethe
 	<Volunteers.HQ.Overview.Missions>Available</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>Corps</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>Blueprints</Volunteers.HQ.Overview.Blueprints>
-	<Volunteers.HQ.Badge.ComingSoon>Upcoming</Volunteers.HQ.Badge.ComingSoon>
 	<Volunteers.HQ.Badge.Ready>Available</Volunteers.HQ.Badge.Ready>
 	<Volunteers.HQ.Badge.Cost>{COST} pts</Volunteers.HQ.Badge.Cost>
 	<Volunteers.HQ.Tech.UpcomingHeader>Upcoming scrap-tech tree</Volunteers.HQ.Tech.UpcomingHeader>
@@ -158,7 +157,7 @@ You have 45 seconds to prepare after arrival. All 13 Milians will attack togethe
 	<Volunteers.Scrap.ChargePathBlocked>Charge path is blocked.</Volunteers.Scrap.ChargePathBlocked>
 
 	<Volunteers.HQ.Dev.CompleteQ3>DEV Simulate Q3 completion</Volunteers.HQ.Dev.CompleteQ3>
-	<Volunteers.Mission.Guide>Track accepted orders in Quests. Finish within 3 days. Deliver at this base or assign a worker at the world site. After the first four orders, quotes use the richest base’s wealth when posted.</Volunteers.Mission.Guide>
+	<Volunteers.Mission.Guide>Track orders in Quests and finish within 3 days. Deliver supplies at this HQ and assign workers at the world site. After the first offers, prices scale with your richest base. Home defense uses this base and triggers a raid on confirmation.</Volunteers.Mission.Guide>
 	<Volunteers.Mission.Supply>Supply</Volunteers.Mission.Supply>
 	<Volunteers.Mission.Dispatch>Dispatch</Volunteers.Mission.Dispatch>
 	<Volunteers.Mission.Combat>Combat</Volunteers.Mission.Combat>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_TransmissionSite.label>义勇军中继站</Volun_TransmissionSite.label>
+  <Volun_TransmissionSite.description>偏远的自供能中继站。每发送一段电文，米莉安就会循着信号前来攻击。</Volun_TransmissionSite.description>
+  <Volun_TransmissionSite.approachOrderString>前往{0}</Volun_TransmissionSite.approachOrderString>
+  <Volun_TransmissionSite.approachingReportString>正在前往{0}。</Volun_TransmissionSite.approachingReportString>
+  <Volun_TransmissionSite.arrivedLetter>中继电台尚未开机。布防完毕后，选择一名殖民者右键操作电台，启动第一段发送。每段发送完毕立即获得点数，之后可继续发送，也可撤离。</Volun_TransmissionSite.arrivedLetter>
+</LanguageData>

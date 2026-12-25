@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_FieldRescue</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings><li>questName->Leave no one behind</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings><li>questDescription->Relieve the trapped volunteers or cover their withdrawal.</li></rulesStrings>
+    </questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunFieldRescue" />
+  </QuestScriptDef>
+</Defs>

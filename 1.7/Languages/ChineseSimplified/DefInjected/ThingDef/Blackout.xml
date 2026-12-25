@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_BlackoutTower.label>炮塔供能塔</Volun_BlackoutTower.label>
+  <Volun_BlackoutTower.description>为阵地一翼炮塔供电的中继塔。摧毁后，由它供电的炮塔将永久停火。</Volun_BlackoutTower.description>
+  <Volun_BlackoutTerminal.label>情报终端</Volun_BlackoutTerminal.label>
+  <Volun_BlackoutTerminal.description>存有米莉拉通讯记录的终端。在第二座供能塔被摧毁前复制资料，待双塔均被摧毁时可额外获得 50 点。</Volun_BlackoutTerminal.description>
+</LanguageData>
