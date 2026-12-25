@@ -80,7 +80,7 @@
 - **基础技能值**：医艺2 社交2 研究2 艺术2 种植2 射击1 近战1 建造1 制作1 烹饪1 采矿1 驯兽1
 - **初始技能（公式推导，共 7 火，见 §3.3）**——
   基础等级：社交10(大) 医艺9(大) 研究6(小) 艺术6(小) 种植2 烹饪1(小) 射击1 近战1 建造1 制作1 采矿1 驯兽1
-  有效等级（+米莉拉 aptitude）：研究 **14**（+8 研究超群）· 社交10 · 医艺9 · 艺术6 · 种植2 · 烹饪 **0**（-8，留火彩蛋：假以时日也能"能吃"）· 驯兽 **0**（-8）· 射击1 近战1 建造1 制作1 采矿1
+  启用米莉拉基因补丁时的有效等级（无补丁时沿用上行基础等级）：研究 **14**（+8 研究超群）· 社交10 · 医艺9 · 艺术6 · 种植2 · 烹饪 **0**（-8，留火彩蛋：假以时日也能"能吃"）· 驯兽 **0**（-8）· 射击1 近战1 建造1 制作1 采矿1
 - 游戏性：Q2 发现→加入；治愈前后两套行为；治愈后解锁流放米莉拉招募+军团米莉拉资源任务
 
 **证据链闭环**：薇拉的密信残页 + 奥托的祖传手札 + 薇丝特拉的知情证词 = Q3 真相三块拼图。
@@ -96,7 +96,7 @@
 
 > 命名遵循本体格式"米莉拉 XXX"；童年背景复用本体 `Milira_BackstoryChild` 池。覆盖五类来源：温和派清洗受害者、地下抵抗者、监押要塞解救者、拒命叛逃者、普通不服从者。均不涉及假旗事件与健康状态。
 > **数值基准（对齐本体）**：正值总和 13~15、不设负值（本体 19 条仅 1 条有负）、主项 6~10（本体专家型单值可达 10~14）。
-> **厨子特例**：米莉拉 Xenotype 真实携带厨艺糟糕基因（烹饪 aptitude -8，见 §3.3 注 5）；`篝火的厨子`的烹饪 +8 是刻意设计——基础等级恰好抵消基因惩罚，达成"苦练到正常人水准"（有效 0）；其余背景一律不提供烹饪高值。**驯兽同理受 -8 惩罚**：背景池不再提供驯兽加成（会被抵消成无效数值），除厨子式的"克服"特例。
+> **厨子特例（启用基因补丁时）**：米莉拉 Xenotype 真实携带厨艺糟糕基因（烹饪 aptitude -8，见 §3.3 注 5）；`篝火的厨子`的烹饪 +8 是刻意设计——基础等级恰好抵消基因惩罚，达成"苦练到正常人水准"（有效 0）；其余背景一律不提供烹饪高值。**驯兽同理受 -8 惩罚**：背景池不再提供驯兽加成（会被抵消成无效数值），除厨子式的"克服"特例。
 
 | # | 标题 | defName | 文案 | 加成 |
 |---|---|---|---|---|
@@ -122,17 +122,21 @@
 
 ### 2.1 剧情任务链
 
+**外交条件**　按玩家确认，仅在当前世界的米莉拉派系（`Milira_Faction`）与玩家敌对时发放新主线和剧情来信。由 `VolunteersStoryComponent.HostileMilira` 查询 1.7 的 `Faction.RelationWith(player, allowNull: true)`。中立、盟友、派系缺失、战败或关系尚未建立时等待。保留已接任务、任务结算与对话、点数和将军能力。物资与外派委托照常刷新、接取与结算。开发者立即触发 Q1 仍检查外交关系，单独预览对话不受限。
+
+本机 1.7.5041 rev1065 已编译并检查中英文键和占位符。离线测试使用游戏的派系关系对象和 Scribe 存读，模拟任务生成、入列和发信，覆盖外交变化、提醒防重、已接任务状态和日常委托接取入口。实际地图战斗和游戏内收信待实测。
+
 | 章节 | 名称（暂定） | 触发节点（已定） | 内容 | 解锁 |
 |---|---|---|---|---|
-| Q1 | 火线救援 | **落地满 1 天（60000 tick）且有玩家基地时自动触发，无需点数或指挥部**（系统组件 tick 定时器，flag 防重）：创建**自动接受的任务**（参照原版流浪者加入式，无拒绝路径）+ 世界地图生成"遇袭营地" Site（**无时限、永久有效**）+ ChoiceLetter 求救信（按钮：标记地点跳镜头 / 稍后处理——均只关信，不影响任务与地点存在） | 灰雀清醒倒地流血，扳手和废品Ⅱ以义勇军身份坚守。选一名殖民者右键扳手交谈，接管队伍后击退敌军或带两人撤离。若先清敌，接头即入队并完成任务。任务结束后答谢、交图、推举**义勇军将军**（`Volun_GeneralRank`） | 奥托交付研究图 |
+| Q1 | 火线救援 | **落地满 1 天（60000 tick）、有玩家基地且与米莉拉敌对时自动触发，无需点数或指挥部**（系统组件 tick 定时器，flag 防重）：创建**自动接受的任务**（参照原版流浪者加入式，无拒绝路径）+ 世界地图生成"遇袭营地" Site（**无时限、永久有效**）+ ChoiceLetter 求救信（按钮：标记地点跳镜头 / 稍后处理——均只关信，不影响任务与地点存在） | 灰雀清醒倒地流血，扳手和废品Ⅱ以义勇军身份坚守。选一名殖民者右键扳手交谈，接管队伍后击退敌军或带两人撤离。若先清敌，接头即入队并完成任务。任务结束后答谢、交图、推举**义勇军将军**（`Volun_GeneralRank`） | 奥托交付研究图 |
 | — | 指挥部建立（流程，非任务） | Q1 完成时，奥托**交付研究图**：`Volun_Tech_Base` 研究由隐藏转为**可研究**，玩家在研究桌**完成该研究**后，指挥部方可建造；建成即义勇军系统全功能开放 | — | 义勇军系统 |
-| Q2 | 废墟圣歌 | **累计获得 300 点（将军一档）后，再次打开指挥部界面时自动触发** | 布防 45 秒，抵御南面单波 13 台米莉安（2496 战力），保护 6 名难民 → 遗址隐藏地下室低温休眠舱发现修女 → 加入但拒谈过去 | 地表防守 100～400 点，地下救出修女后入队 |
-| Q3 | 破晓攻坚 | **完成 Q2 且累计获得至少 2500 点后，再次打开指挥部界面时自动触发** | 突破双环监押要塞（守军 7968，含炮塔与陷阱合计 11288），缴获守旧派密档，解救被关押的地下米莉拉。修女解开心结并讲述内幕，薇拉为家人正名。 | 将军三档、流放米莉拉招募、军团米莉拉资源任务、「熄灯行动」与电文第四波 |
+| Q2 | 废墟圣歌 | **累计获得 300 点（将军一档）后，与米莉拉敌对时重新打开指挥部触发** | 布防 45 秒，抵御南面单波 13 台米莉安（2496 战力），保护 6 名难民 → 遗址隐藏地下室低温休眠舱发现修女 → 加入但拒谈过去 | 地表防守 100～400 点，地下救出修女后入队 |
+| Q3 | 破晓攻坚 | **完成 Q2 且累计获得至少 2500 点后，与米莉拉敌对时重新打开指挥部触发** | 突破双环监押要塞（守军 7968，含炮塔与陷阱合计 11288），缴获守旧派密档，解救被关押的地下米莉拉。修女解开心结并讲述内幕，薇拉为家人正名。 | 将军三档、流放米莉拉招募、军团米莉拉资源任务、「熄灯行动」与电文第四波 |
 
 **将军实现（hediff 方案，参照 Caravan Adventures 2558957509 的能力-载体绑定思路）**：
 - `Volun_GeneralRank` HediffDef：`isBad=false`、`everCurableByItem=false`、`DisappearsOnDeath`——将军身份的唯一载体，随 pawn 序列化跨存档
 - 将军一档在累计 300 点时开放，二档在 1500 点时开放。**三档只在 Q3 成功结算并写入 `Q3Completed` 后开放**。指挥部与 `HediffComp_VolunGeneral` 统一读取系统组件的 `GeneralAbilityTier`。完成 Q3 优先判为三档，未通关时依次按 1500、300 和未达标判为二、一、零档。见 §2.2 里程碑表。
-- Q1 结算选将，之后可在指挥部「招募」页补任或改任。征召将军后可在地表战斗中选择支援落点。移除头衔或将军死亡时收回技能，换将与升级继承剩余冷却。读档时按头衔、累计点数和通关记录恢复，不重发晋升信。
+- Q1 结算选将，之后可在指挥部「招募」页补任或改任。首次任命、换将和开发者预览都排除扳手和灰雀。按剧情人物引用及原始角色类型核对身份，改名或入队后仍排除，保留旧档现任将军。征召将军后可在地表战斗中选择支援落点。移除头衔或将军死亡时收回技能，换将与升级继承剩余冷却。读档时按头衔、累计点数和通关记录恢复，不重发晋升信。
 - **首测参数**　4 人携带栓动步枪，8 人和 12 人配备突击步枪、钢盔和防弹背心。友军在指定空地周围 7 格内空投，战后撤离。三档另可对露天敌群呼叫一轮轨道炮击，10 发，约 7 秒后开始落弹，红色危险圈内有非敌对人员时禁止呼叫。增援和轨道打击各自基础冷却 1 个游戏日（60000 tick），升级效果见 §2.2。
 
 #### Q2「废墟圣歌」地图与任务（单波地表与地下救援已接入）
@@ -279,7 +283,7 @@ Use case: stylized-concept. A single original top-down 2D item sprite for a RimW
 
 **1.7 实现依据**　本机 1.7.5041 rev1065 的 Core 定义和 `Assembly-CSharp.dll` 已静态核对。地表通过 Site 的独立 GenStep 按固定格位布置教堂。调查完成后将东侧告解亭原位替换为同外观、同占格的自定义 `MapPortal`，开合只改外观，保持原有双向绑定。首次通行通过 `GetOtherMap` 生成子图，用独立的 `MapGeneratorDef`、`pocketMapSize = 41` 和 Core 的 `Underground` 群系。西南固定生成一个 `PocketMapExit`，由 `SpawnSetup` 绑定入口。无需直接引用 Anomaly 的 `CaveExit`。原版 `Site.ShouldRemoveMapNow` 检查关联子图的角色，移除母图会连带清理子图，未完成重访需另行保存地点与进度。
 
-本机 1.7 的 `JobDriver_EnterPortal` 在入口相邻格等待 90 tick 后切图。原版 `FogGrid.Notify_PawnEnteringDoor` 和 `FloodUnfogAdjacent` 随通行揭开连通区域，需检查生成时初始迷雾及破墙行为。告解亭使用 `JobDriver_Q2InspectRow`。原版 `Building_CryptosleepCasket.TryAcceptThing` 接收通过 `VolunteersStoryComponent.GetOrCreateNpc(NpcIdentity.SisterTag)` 取得的角色，先解除世界持有。舱负责深存角色，任务与剧情组件只存引用。通过 `JobDriver_Open` 完成的原版开舱及其他出舱路径均由 `QuestPart_VolunQ2` 跟踪，复用 Q1 的入队逻辑。使用已有 `NpcIdentity` 身份和创伤，保留 `Patch_HediffSocialBlock` 的日常社交限制。保存入口发现、地下地图关联、谱页检视、低温休眠舱发现、复苏入队、待播放对话与守战结算状态。图中的分区遮罩只模拟发现顺序。
+本机 1.7 的 `JobDriver_EnterPortal` 在入口相邻格等待 90 tick 后切图。原版 `FogGrid.Notify_PawnEnteringDoor` 和 `FloodUnfogAdjacent` 随通行揭开连通区域，需检查生成时初始迷雾及破墙行为。告解亭使用 `JobDriver_Q2InspectRow`。原版 `Building_CryptosleepCasket.TryAcceptThing` 接收通过 `VolunteersStoryComponent.GetOrCreateNpc(NpcIdentity.SisterTag)` 取得的角色，先解除世界持有。舱负责深存角色，任务与剧情组件只存引用。通过 `JobDriver_Open` 完成的原版开舱及其他出舱路径均由 `QuestPart_VolunQ2` 跟踪，复用 Q1 的入队逻辑。使用已有 `NpcIdentity` 身份和创伤，保留日常互动，按 §2.4 限制社交工作和文化仪式。保存入口发现、地下地图关联、谱页检视、低温休眠舱发现、复苏入队、待播放对话与守战结算状态。图中的分区遮罩只模拟发现顺序。
 
 **既有地下流程检查点**　已构建 1.7 Release 程序集。以本机游戏程序集与隔离测试地图核对自动接取、子图归属、标准休眠舱容纳指定角色与 300 tick 开舱时间、七档奖励、撤空后不重复发奖、Scribe 保存任务状态及谱页标记。模拟出舱状态检查剧情衔接，未运行游戏内完整开舱动画与派系切换。图纸已同步原版 1 × 2 格舱体和东侧操作格。地表战斗的 AI、贴图与两张地图联动仍须在含本体依赖的游戏中实测。
 
@@ -389,6 +393,10 @@ Use case: stylized-concept. A single original top-down 2D item sprite for a RimW
 
 **进度规则**　成功结算通过 `EarnPoints` 同时增加可用余额和累计获得。`TrySpendPoints` 只扣余额。剧情资格和将军前两档均读 `TotalPointsEarned`，消费不回退。Q3 开启与将军三档解锁分别检查。
 
+**剧情引导**　Q1 收图后，任命结束或无候选人时都寄出研究、建造和接单指引。选中指挥部、打开「任务」页、交付物资或查看外派报告时，均通过 `VolunteerSystemComponent.StoryGuidance()` 显示当前目标。首次累计达到或超过 300 点时记录一封紧急通讯提醒，敌对时发送，有指挥部时可从信件定位，重开指挥部才正式发放 Q2。进行中提示查看「废墟圣歌」任务。Q2 完成后才显示 Q3 点数目标，招募页此时才显示攻坚进度。外派报告保留结算时的余额和累计值，下一步按查看时的进度更新。新增随档保存的 `ruinsNoticePending`，旧档默认关闭。和平期间达标，转为敌对后每 60 tick 检查并补发一次。若先开窗接到 Q2，清除待发提醒。
+
+**引导验证**　1.7.5041 rev1065 Release 编译通过。用游戏程序集和模拟的发信、遗址创建结果完成中英文共 38 项离线检查，涵盖 299/300、跨档、余额清零、组件存读、延迟查看报告、重复开窗和 2499/2500。仍需在游戏内核对指挥部面板排版、提醒信定位和遗址生成。
+
 | 达成条件 | 将军支援 | 剧情与委托 |
 |---|---|---|
 | 累计不足 300 点 | 尚未开放 | Q1 后建设指挥部，完成物资与外派 |
@@ -400,7 +408,7 @@ Use case: stylized-concept. A single original top-down 2D item sprite for a RimW
 
 **节奏校准**　累计 300 点时 Q2 全救，战后为 700 点。再赚 800 点升到二档，再赚 1000 点取得 Q3 点数资格。即使在攻坚前超过 2500 点，收到任务信、进入要塞或仅占领终端都不能升至三档。任务成功结算时更新能力，换将和读档按累计点数与完成记录恢复，不因重复检查再次发信。
 
-Q2 在累计 300 点后开窗发放，沿用 `q2QuestIssued` 防重。Q3 独立检查 `Q2Completed && TotalPointsEarned >= 2500`，两项先后不限。满足后首次打开任一指挥部发一次占位信。旧档保留已完成记录，未达新门槛的旧占位信不占用本次通知。招募页显示攻坚点数，二档后的侧栏目标为完成 Q3。当前可在开发者上帝模式下用指挥部「模拟完成 Q3」验证三档。接入正式要塞时需独立记录任务创建状态，避免占位信阻断任务。
+以下发放均以与米莉拉敌对为前提。Q2 在累计 300 点后开窗发放，沿用 `q2QuestIssued` 防重。Q3 独立检查 `Q2Completed && TotalPointsEarned >= 2500`，两项先后不限。满足后首次打开任一指挥部发一次占位信。旧档保留已完成记录，未达新门槛的旧占位信不占用本次通知。招募页显示攻坚点数，二档后的侧栏目标为完成 Q3。当前可在开发者上帝模式下用指挥部「模拟完成 Q3」验证三档。接入正式要塞时需独立记录任务创建状态，避免占位信阻断任务。
 
 #### 日常委托的财富曲线与报价（物资和外派已接入，外勤待实装）
 
@@ -518,7 +526,7 @@ Q2 在累计 300 点后开窗发放，沿用 `q2QuestIssued` 防重。Q3 独立�
 
 **进度和任务池**
 
-Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完成 Q2 且累计至少 2500 点后开窗触发。无一次性联络奖励。以下推进示例按基准财富计算。
+下述主线均需与米莉拉敌对，日常委托不受限制。Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完成 Q2 且累计至少 2500 点后开窗触发。无一次性联络奖励。以下推进示例按基准财富计算。
 
 **物资交付**　每种物资按 `ceil(基础数量 × M)` 计算，点数按 `R5(基础点数 × M)` 计算。补充药箱先向上取整工业医药数量，草药固定为该数的两倍，选择其中一项整单交付。成功只发点数。下表为自然刷新时的两端值。
 
@@ -990,7 +998,9 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
 >
 > 建造经验 +800　包装生存食品 ×4
 >
-> 可用 180 点　累计 480 / 2500 点　距 Q3 还差 2020 点
+> 结算时可用 180 点，累计获得 480 点。
+>
+> 为 Q3「破晓攻坚」做准备。累计目标 2500 点，还差 2020 点。
 >
 > 【返回基地】　【继续行程】
 
@@ -1077,9 +1087,9 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
 
 ### 2.4 修女机制
 
-- **初始服装**　薇丝特拉生成时穿布制米莉拉修女服与修女帽（款式 2）。启用 Kiiro Race 时使用 Milira Race 的联动定义。未启用时，`LoadFolders.xml` 载入 `1.7/NoKiiro`，补齐款式 1、2 的四个同名物品及米莉拉种族穿戴清单，复用本体贴图和翻译，不追加联动研究或制作台配方。已生成的角色不会在读档时强制换装。
-- **服装验证**　1.7.5041 rev1065 离线检查已覆盖两种加载组合、XML 继承、种族补丁、22 张贴图路径、款式 2 同穿及重复应用身份。待实机分别开启和关闭 Kiiro 后新生成 `Volun_Sister`，确认衣帽与游戏日志。
-- **创伤 hediff `Volun_UnforgettablePast`（不堪回首的过去）**：拒绝谈论过去（她知晓内幕但无法面对族人的罪恶）；**禁社交互动**（patch `TryInteractWith` 时检查 `hediffSet.HasHediff`）、**5 格内存在米莉拉/米莉安时按概率触发 `Volun_PanicBreakdown`**（恐惧崩溃，躲藏/逃跑类 MentalState）——两项逻辑都绑定在本 hediff 的 comp 上，**治愈摘除即全部自动失效**
+- **初始服装**　薇丝特拉生成时穿布制米莉拉修女服与修女帽（款式 2）。启用 Kiiro Race 时使用 Milira Race 的联动定义。未启用时，`LoadFolders.xml` 载入 `1.7/NoKiiro`，补齐款式 1、2、3 的六件衣帽及米莉拉种族穿戴清单，复用本体贴图和翻译，不追加联动研究或制作台配方。已生成的角色不会在读档时强制换装。
+- **服装验证**　1.7.5041 rev1065 离线检查已覆盖两种加载组合、XML 继承、种族补丁、33 张贴图路径、三套衣帽各自同穿及款式 2 重复应用身份。待实机分别开启和关闭 Kiiro 后新生成 `Volun_Sister`，确认默认款式 2，再试穿款式 1、3 并检查游戏日志。
+- **不堪回首的过去（`Volun_UnforgettablePast`）**　创伤期间暂时禁用社交技能和社交工作（如狱卒），保留技能等级和热情。晨祷仍能闲聊、接受安慰和进行 Q2 剧情对话。她无法担任文化仪式角色或旁观。5 格内出现米莉拉或米莉安时仍可能恐惧崩溃。移除创伤后上述限制和恐惧检测自动解除。
 - 检测：挂在本 hediff 上的 `HediffComp` 每 250 tick 半径 5 格扫描（性能安全）
 - 身份标记 `Volun_Marker_Sister` 独立保留（永久，治愈后仍在）
 - 治愈（Q3）：移除 `Volun_UnforgettablePast` → 添加 **`Volun_BrightFuture`（光明美好的未来）**：`MentalBreakThreshold` -10%（statOffsets -0.1）+ **疼痛偏移 -10%**（stage `painOffset` -0.1）→ 对话树讲述经历
@@ -1101,7 +1111,7 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
 | 其他结算信/指引信等通知 | `LetterDef` 普通信件 |
 | Q1 接头、战后答谢与收图，Q2 晨祷苏醒 | `Dialog_VolunteerDialogue` 双人剧情窗口，回应在台词下方展开 |
 | Q3 真相讲述（待实装） | 薇拉密信、奥托手札和修女证词各一节 |
-| Q1 选领袖（动态列殖民者） | 自定义 `Dialog_ChooseLeader : Window`（原版对话树无动态列表能力；复用 RKU 窗口绘制结构） |
+| Q1 选将军与指挥部换将 | `Dialog_ChooseLeader` 点选后金色高亮，底部固定显示已选姓名。选定前禁用确认，点击确认才任命 |
 | 通讯台联系义勇军（对话奥托/薇拉、查支援冷却，可选） | Harmony Postfix 挂 `FactionDialogMaker.FactionDialogFor`，向原版通讯对话注入"联系义勇军"选项进入自定义子树（Wolfein AIPT 同款） |
 | 指挥部系统交互（含奥托坐镇的科技页） | `Dialog_VolunteerHQ` 窗口内文本 |
 | P7 可选演出增强 | JobDriver 走位读信/对话（BertEvent `JobDriver_ReadLetter` 同款） |
@@ -1121,6 +1131,8 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
 **如何修改**　中英台词分别在 `1.7/Languages/{ChineseSimplified,English}/Keyed/Dialogue.xml`。[VolunteerConversations.cs](Source/src/Story/VolunteerConversations.cs) 用 `Next` 连接连续台词、用 `Replies` 等待选择，`Topics` 允许两个话题任意顺序各问一次。选项接入 `Player` 节点，右侧角色说出完整回应。以 Q2 为例，`Awakening(true)` 才加入 `ShowScore`，接到 `Song` 和 `Lullaby`，再回到其他出口。没有下一节点时由任务回调收尾。
 
 **显示与输入**　[Dialog_VolunteerDialogue.cs](Source/src/UI/Dialog_VolunteerDialogue.cs) 在当前游戏画面上暂停并加暗色遮罩。用 `PortraitsCache` 绘制左侧剧情人物和右侧实际参与者，高亮当前发言人。只在肖像中隐藏头饰、摆正倒地姿势，不改变装备和伤势。以玩家角色的实际短名替换 `{PLAYER}`。点击台词或按确认键先补全本句，再次操作翻页。选项支持点击和数字键。跳至选项或 Esc 只走连续台词，回看不会执行选择。没有后继的末句须显式结束。无法确定右侧人物时用通用称呼，保留左侧居中。
+
+**对话框高度**　Q1、Q2 和开发者预览共用固定高度的底框。常规高度为 346 个界面单位，低分辨率或高缩放时按可用高度缩小。逐字结束、出现选项和翻页不会改变底框的位置，超长内容在框内滚动。1.7.5041 rev1065 的 Release 构建通过。模拟中英文和五种界面尺寸，1020 组显示前后对比中发生位移的次数从 450 降至 0。回看、跳过、数字键选择和结束操作另通过 100 项检查。游戏内仍需核对实际字体和滚动效果。
 
 **进度与读档**　沿用世界组件的 `storyFlags`。不序列化窗口、回看和当场追问。未结束的对话按进度重新打开。
 
@@ -1150,7 +1162,7 @@ Q1 仍由落地定时器触发。Q2 在累计 300 点后开窗触发，Q3 在完
         ├─ Corps、Recruits 和军需升级记录
         ├─ missionPool / cooldowns / unlockedResearches
         ├─ GameComponentTick：待接卡片逐条到期和自动补位、军团结算与招募轮换（独立于 Q1 防重判断）
-        └─ 剧情调度：Q1 落地定时器（60000 tick）；
+        └─ 剧情调度：发放新主线前检查与米莉拉敌对，Q1 落地定时器（60000 tick）
            开窗检测：Q2 累计 300，Q3 完成 Q2 且累计 2500，分别防重
            支援档位：累计 300 / 1500 / Q3Completed（优先检查通关标记）
 
@@ -1182,7 +1194,7 @@ RimWorld 生成管线：①backstory skillGains（含随机浮动）→ ②年�
 ```
 基础等级（SetSkill 钉）= 基础值(1~4) + 童年 skillGains + 成年 skillGains（负截 0）
 有效等级（游戏内显示/使用）= 基础等级 + aptitude 基因修正（运行时叠加，不进 SetSkill）
-米莉拉 aptitude（MiliraXenotype，全体米莉拉携带）：研究 +8（研究超群）/ 烹饪 -8（厨艺糟糕）/ 驯兽 -8（驯兽糟糕）
+米莉拉 aptitude（仅携带 MiliraXenotype 时）：研究 +8（研究超群）/ 烹饪 -8（厨艺糟糕）/ 驯兽 -8（驯兽糟糕）
 ```
 
 约定：
@@ -1190,8 +1202,10 @@ RimWorld 生成管线：①backstory skillGains（含随机浮动）→ ②年�
 2. **数值来源三层**：基础值（§1.2 各卡"基础技能值"表，阅历/教育叙事）+ 背景加成 + 基因修正——技能表不单独拍数值，全部按公式推导
 3. **SetSkill 唯一职责**：生成后消除随机浮动，钉在公式值上（负值项截 0）
 4. **数值基准**：背景单值 ≤10（本体专家级）、单条正和参照本体 10~19；剧情 NPC 背景总量允许 20~24（略超本体均值，特权明确标注）；基础值每项 1~4、总量 16~20
-5. **基因查证结论（2026-12，最终版）**：米莉拉基因 = 基因 patch（3257000248）`MiliraXenotype`，patch 同时将其设为 `Milira_Faction` 默认 xenotype——**全体米莉拉携带**。技能相关：研究超群（aptitude +8）/ 厨艺糟糕（-8）/ 驯兽糟糕（-8，原版 `AptitudeTerrible` 模板）；博闻/谈判专家/慢条斯理等为 stat 修正不影响等级。aptitude 是运行时叠加层（`LevelIncludingAptitudes`），SetSkill 只钉基础值——**公式两段式，勿混**
-6. 激情独立设定（7 火/人，见 §1.2），不受背景影响；薇丝特拉生成走 `MiliraXenotype`（种族默认），"同一人"基因天然一致，无需额外锁定
+5. **米莉拉基因补丁可选**　晨祷和流放者共用 `Volun_MiliraBase`，种族固定为 `Milira_Race`。`1.7/Patches/Milira/Patch_OptionalXenotype.xml` 仅在加载了 `MiliraXenotype` 定义时为该基底添加异种配置。定义由 Milira Race Gene Patch（`Ancot.MiliraRaceGenePatch`，工坊 3257000248）提供。未启用时由游戏使用默认异种，无上述基因加减成。保留原有基础技能与背景，不改写存档中的角色。
+6. 激情独立设定（7 火/人，见 §1.2），不受背景影响。
+
+**可选基因兼容实测**　1.7.5041 rev1065，启用生物技术，以同一份 Q2 触发前存档测试。未启用基因补丁时，修女和流放者的异种候选均为 0，晨祷生成为米莉拉种族、基础人异种。使用调试移动和清敌，完成阅读旧谱、开舱、入队、苏醒对话及 Q2 结算。重启读档后入队状态、点数和任务池正常，未重复发放。启用基因补丁时，两者各有 1 个候选，晨祷携带 `MiliraXenotype`。本机基因补丁仅声明支持到 1.6。当时该组出现两次随机社交失败，关闭开发者日志窗口后苏醒对话正常结束。后续社交调整见 §2.4。
 
 ### 3.3 Def 命名规范
 
@@ -1277,13 +1291,13 @@ DoD：
 6. `MentalState_Volunteers.xml`：`Volun_PanicBreakdown`（恐惧行为树挂逃跑/躲藏 worker，recoveryMessage、baseInspectLine）
 7. `Hediffs_Volunteers.xml`：
     - `Volun_Marker_Sister`（身份标记，isBad=false 不可移除，永久）
-    - `Volun_UnforgettablePast`（**不堪回首的过去（创伤）**：isBad=true、everCurableByItem=false；禁社交 patch 与恐惧检测 comp 都绑定于此，摘除即失效）
+    - `Volun_UnforgettablePast`（**不堪回首的过去（创伤）**：isBad=true、everCurableByItem=false；社交工作限制、文化仪式限制和恐惧检测均随创伤移除而失效）
     - `Volun_BrightFuture`（**光明美好的未来**：isBad=false、everCurableByItem=false；`MentalBreakThreshold` statOffsets -0.1 + stage `painOffset` -0.1）
     - `Volun_NetBound`（捕网禁移 hediff，Moving 上限为 0，5s 自然消退）
     - `Volun_GeneralRank`（**将军头衔 hediff**：isBad=false、everCurableByItem=false、DisappearsOnDeath；能力由 P5 的 `HediffComp_VolunGeneral` 动态授予，见 §2.1）
 8. `Building_VolunHQ.xml`：`Volun_Headquarters`（3x3，costList 钢铁+零部件+组件，researchPrereq=Volun_Tech_Base，DesignationCategory 估算临时放"建筑"）
 9. `ResearchProjects_Volunteers.xml`：`Volun_Tech_Base`（初始隐藏，Q1 研究图解锁为可研究，玩家研究完成后解锁指挥部建造）、`Volun_Tech_Scrap1~5`（隐藏，点数蓝图完成；前置链 1→2→{3,4,5}）
-10. `Patch_MiliraFaction.xml`：`Milira_Faction` 加 `permanentEnemy=true`（P7 改为设置项开关）
+10. 保留米莉拉本体的永久敌对规则。1.7 本体在 `Factions_Milira.xml` 中定义 `permanentEnemyToEveryoneExcept`，`MiliraGameComponent_OverallControl` 随剧情维护例外名单。义勇军的主线判定只查询双方当前的外交关系。原先义勇军每 2500 tick 额外写入的 `permanentEnemy=true` 会让游戏的 `Faction.CanChangeGoodwillFor` 拒绝好感变化，即使玩家已在本体的例外名单中。
 11. ~~ThoughtDefs~~ 移至 P2：心情类 Thought 需要 C# ThoughtWorker（检查 hediff 存在）配套，与 P2 生成代码同批实现
 
 DoD：
@@ -1323,19 +1337,21 @@ DoD：
 **目标**：系统入口与五页窗口骨架可用，状态随档保存。
 
 任务清单：
-1. `System/VolunteerSystemComponent.cs`：points、totalPointsEarned、Corps、Recruits、missionPool、cooldowns、unlockedResearches；`ExposeData()`；`GameComponentTick()`（军团结算 + **Q1 落地定时器**：`TicksGame - 游戏开始tick >= 60000` 且 Q1 未触发 → 触发 Q1 信件，flag 防重）
-2. `UI/Comp_VolunteerHQ.cs` 打开指挥部时独立检测未触发剧情。Q2 查累计 300 点，Q3 查 `Q2Completed && TotalPointsEarned >= 2500`。创建任务并发信后开窗，不依赖将军当前是否在场。
+1. `System/VolunteerSystemComponent.cs`：points、totalPointsEarned、Corps、Recruits、missionPool、cooldowns、unlockedResearches；`ExposeData()`；`GameComponentTick()`（军团结算 + **Q1 落地定时器**：`TicksGame >= 60000` 后每 60 tick 检查基地、敌对和防重条件，创建营地并发信后才记为已发。选址失败时隔 1 游戏小时重试）
+2. `UI/Comp_VolunteerHQ.cs` 打开指挥部时仅在与米莉拉敌对时检测未触发剧情。Q2 查累计 300 点，Q3 查 `Q2Completed && TotalPointsEarned >= 2500`。创建任务并发信后开窗，不依赖将军当前是否在场。
 3. `UI/Dialog_VolunteerHQ.cs`：`Window` 子类，五页签框架（任务/招募/军团/科技/军需），支援栏先显示 300、1500 两个点数目标，达到二档后改为「完成破晓攻坚」，通关后显示满档。Q3 进度及流放招募提示单独读取 2500 点和章节标记，不能复用二档门槛。中英文同步更新
 4. godMode 调试分别验证累计点数、Q2 完成和 Q3 完成，保留清冷却与解锁科技工具。调试增加点数也不能代替通关。
-5. `Patches/Patch_HediffSocialBlock.cs`：`Volun_UnforgettablePast` 禁社交（patch `Pawn_InteractionsTracker.TryInteractWith` 前置拦截，判断 `pawn.health.hediffSet.HasHediff(Volun_UnforgettablePast)`——摘除 hediff 即自动恢复社交）
+5. `Hediffs_Volunteers.xml` 使用原版 `HediffStage.disabledWorkTags` 的 `Social` 标签。移除对 `Pawn_InteractionsTracker.TryInteractWith` 的拦截。`Patches/Patch_TraumaRitual.cs` 通过 `RitualRoleAssignments.PawnNotAssignableReason`、`CanParticipate` 和 `GatheringsUtility.ShouldPawnKeepAttendingRitual` 检查创伤，覆盖手动和自动分配、必需角色、旁观及出席检查。
 
 DoD：
 - [ ] 手动完成 `Volun_Tech_Base` 建成指挥部后，Gizmo 可开窗
-- [ ] Q1 定时器：新档无指挥部、累计及余额均为 0，落地满 1 天且有玩家基地时自动出信（flag 防重，存读档安全）
+- [ ] Q1 定时器：新档无指挥部、累计及余额均为 0，落地满 1 天且有玩家基地，中立或盟友时无信，转敌对后自动发信一次，读档不重发
+- [ ] 和平期间交付物资和外派跨过 300 点，存读后仍可接单但无新主线。转敌对后核对补信、立即开窗接取无多余提醒。已接 Q2 后恢复和平，仍应能结算，Q3 来信等到敌对后再开窗。
 - [ ] 累计 299/300 验证 Q2 信只发一次。Q2 未完成时累计超过 2500 也不发 Q3 信。完成 Q2 后核对 2499/2500、先达标后完成、旧占位信、重复开窗与消费后读档。
 - [ ] 五页签切换正常，窗口缩放/关闭无异常
 - [ ] 点数加减 → 存读档保持
-- [ ] 带 `Volun_UnforgettablePast` 的 pawn 无法发起/接收社交互动（含安慰等）；摘除 hediff 后恢复
+- [x] 创伤期间晨祷可以闲聊和被安慰，社交技能和狱卒工作禁用，无法参加文化仪式。移除创伤后恢复原有社交等级和热情，重新开放仪式资格。
+  - 1.7.5041 rev1065 实测覆盖无基因补丁的旧存档、启用补丁后重跑 Q2。两组各 12 次随机社交全部成功，原版闲聊、安慰和善意交谈均通过。通过仪式分配接口验证角色及旁观限制。测试中直接移除创伤，社交恢复为 10 级大热情，可再次参加庆典。尚未实测 Q3 治愈任务。
 
 ### P4 剧情链 Q1-Q3
 
@@ -1491,7 +1507,7 @@ DoD：
 ### P7 打磨与发布
 
 任务清单：
-1. Mod 设置（`VolunteersModSettings`）：宣战开关（读设置决定 patch 生效，改为运行时 `Faction` good will 处理或 PatchOperations）、崩溃触发频率倍率、数值倍率
+1. Mod 设置（`VolunteersModSettings`）：崩溃触发频率倍率、数值倍率
 2. 双语补齐：全部 Keyed/DefInjected 英文化；翻译键命名审查
 3. 存档兼容：模拟"旧版本档升新版模组"路径（版本号字段 + 迁移逻辑）；卸载模组读档不炸（Def 缺失容错）
 4. Debug Gizmo 审查收口；`Debug` 面板注册剧情跳关命令
@@ -1521,7 +1537,7 @@ DoD：
 
 1. **本体米莉安着装/部署机制已核实**（2026-12，Milira 1.7 `Milira.dll`）：`MilianUtility.IsMilian` 仅判 `body == Milian_Body && IsMechanoid`；护甲权限由 `Milira.CompTargetable_Milian.targetableMilianPawnkinds` 控制（须通过 patch 将废品追加到 `Milian_Lining`）；武器装备由 `Milira.CompTargetableWeapon.Available`（右键与 `PawnColumnWorker_EquipmentMilian` 共用）按远程/近战通用判定，不再额外锁废品标签，转而通过 `CompAbilityEffect_RequireWeapon` 与 `Comp_VolunMomentum` 做技能/机制的装备门控；头部渲染由 `PawnRenderNode_MilianHead` 硬编码，需继承覆写 `PawnRenderNode_ScrapMilianHead`；`Building_MechGestator.Notify_FormingCompleted` 后处理强穿羽线内衬，由低优先级 Postfix 剥离；废品培育配方双挂 `MechGestator` 与 `Milian_Gestator`。
 2. **1.7 API 变动**：涉及窗口/研究/带宽的 API 以本机 1.7 反编译为准；RKU 1.7 源码作同行参照
-3. **修女禁社交**：trait 无法原生禁互动，P3 的 Harmony patch 需覆盖发起与接收两侧，并处理"被安慰"等边缘交互
-4. **派系宣战 patch 的卸载安全**：permanentEnemy 直接改本体 def，卸载模组后已生成的存档里敌对关系残留——P7 设置项用 goodwill 修正兜底
+3. **文化仪式的范围**　分娩、引力船起航、王座演讲和灵树连接也使用仪式分工界面。这四类活动不受晨祷的文化仪式限制，仍遵循原版各自的要求。
+4. **旧档外交关系**　不再写入米莉拉的永久敌对设定。重启后以存档和本体的实际关系为准，不自动修改好感或恢复旧关系。
 5. **性能**：修女 250 tick 扫描、军团结算、任务池刷新均为低频 tick，无帧率风险；避免在 UI 绘制内做 LINQ 分配（参照 RKU 窗口的缓存字符串做法）
 6. **抗 GC 回归测试**：每次涉及 storyNpcs 的改动后，重复 P2 DoD 的三项验证（存读一致/白名单在册/长挂机存活）

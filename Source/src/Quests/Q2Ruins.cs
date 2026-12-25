@@ -9,7 +9,8 @@ namespace MiliraVolunteers;
 
 public sealed class QuestNode_Root_VolunRuins : QuestNode
 {
-    protected override bool TestRunInt(Slate slate) => slate.Get<Site>("site") != null;
+    protected override bool TestRunInt(Slate slate) =>
+        VolunteersStoryComponent.HostileMilira != null && slate.Get<Site>("site") != null;
 
     protected override void RunInt()
     {
@@ -23,6 +24,7 @@ internal static class Q2Ruins
 {
     internal static bool TryStart()
     {
+        if (VolunteersStoryComponent.HostileMilira == null) return false;
         // 即使调试时重置了故事标记，也不可给同一个剧情角色再建一座遗址。
         foreach (Quest active in Find.QuestManager.ActiveQuestsListForReading)
             if (active?.root == VolunDefOf.Volun_Q2_Ruins && active.State == QuestState.Ongoing)

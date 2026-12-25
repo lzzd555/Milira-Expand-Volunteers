@@ -100,7 +100,11 @@ public static class DevDebug
             Messages.Message($"[MiliraVolunteers] Q1 already started (stage={story.GetFlag(StoryFlags.Q1Stage)}) — use 'Q1: reset (dev)' first to retest", MessageTypeDefOf.RejectInput, false);
             return;
         }
-        VolunteerSystemComponent.GetOrCreate().q1LetterSent = true; // 防定时器稍后重复点火
+        if (VolunteersStoryComponent.HostileMilira == null)
+        {
+            Messages.Message("Volunteers.Story.RequiresHostility".Translate(), MessageTypeDefOf.RejectInput, false);
+            return;
+        }
         Q1Rescue.Start();
     }
 

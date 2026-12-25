@@ -10,6 +10,10 @@ namespace MiliraVolunteers;
 /// <summary>暂停中的剧情窗口。只播放任务提供的场景，回看和快进都不能替玩家选择。</summary>
 internal sealed class Dialog_VolunteerDialogue : Window
 {
+    // 预留姓名、提示栏、两行正文和四个单行选项。小屏幕还需给上方人物和标题留空间。
+    private const float PanelHeight = 346f;
+    private const float MinSpaceAbovePanel = 220f;
+
     private readonly string title;
     private readonly Func<DialogueVoice, Pawn> actor;
     private readonly Action<Dialog_VolunteerDialogue> finish;
@@ -132,7 +136,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
         previewCleanup?.Invoke();
     }
 
-    // 按完整台词预留空间，只有选项出现时才展开下半部。
+    // 只测量框内的滚动内容，不用台词长度或选项数量调整面板和人物位置。
     private void Measure(float width)
     {
         if (measuredWidth == width) return;
@@ -203,7 +207,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
 
             Measure(width - 64f);
             float contentHeight = bodyHeight + (waiting ? choicesHeight : 0f);
-            float height = Mathf.Min(contentHeight + 98f, rect.height - 220f);
+            float height = Mathf.Min(PanelHeight, rect.height - MinSpaceAbovePanel);
             var panel = new Rect(left, rect.yMax - height - 24f, width, height);
             var stage = new Rect(left, header.yMax + 8f, width, panel.y - header.yMax - 16f);
             DrawStage(stage, accent);

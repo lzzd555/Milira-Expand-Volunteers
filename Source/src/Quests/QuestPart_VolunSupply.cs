@@ -147,10 +147,10 @@ public sealed class QuestPart_VolunSupply : QuestPart_Delay
         system.MissionPool.RecordSupplyResult(Mission, true, Find.TickManager.TicksGame);
         system.EarnPoints(Quote.Reward);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
-        Messages.Message("Volunteers.Supply.Delivered".Translate(
+        string receipt = "Volunteers.Supply.Delivered".Translate(
             VolunteerMissionDef.OptionLabel(option).Named("GOODS"), Quote.Reward.Named("POINTS"),
-            system.Points.Named("BALANCE"), system.TotalPointsEarned.Named("TOTAL")),
-            hq, MessageTypeDefOf.PositiveEvent);
+            system.Points.Named("BALANCE"), system.TotalPointsEarned.Named("TOTAL"));
+        Messages.Message(system.WithStoryGuidance(receipt), hq, MessageTypeDefOf.PositiveEvent);
     }
 
     public override void ExposeData()

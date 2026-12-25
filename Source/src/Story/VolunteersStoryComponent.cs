@@ -61,7 +61,6 @@ public class VolunteersStoryComponent : WorldComponent
             nextProtectTick = Find.TickManager.TicksGame + ProtectIntervalTicks;
             ProtectRegisteredStoryNpcsFromGc();
             PinVolunteerFactionGoodwill();
-            SetMiliraFactionPermanentEnemy();
             EnsureVolunFactionLeader();
         }
     }
@@ -100,6 +99,12 @@ public class VolunteersStoryComponent : WorldComponent
     }
 
     // ── NPC 存取 ────────────────────────────────────────────────
+
+    // 入队时原版 SetFaction 可能重写 kindDef。用随档保存的角色引用识别两名救援目标。
+    internal bool IsRescueVolunteer(Pawn pawn) =>
+        pawn != null && storyNpcs != null &&
+        (storyNpcs.GetValueOrDefault(NpcIdentity.GunnerTag) == pawn
+            || storyNpcs.GetValueOrDefault(NpcIdentity.ResearcherTag) == pawn);
 
     public bool IsStoryNpcMarkedDead(string tag)
     {
@@ -246,17 +251,19 @@ public class VolunteersStoryComponent : WorldComponent
         }
     }
 
-    /// <summary>
-    /// 卡利多对地面所有派系宣战（PLAN §1.1 ④）。不能用 XML patch：本体组件直接读写
-    /// Milira_Faction.permanentEnemyToEveryoneExcept 列表，替换节点会 NRE；
-    /// 此处运行时设 permanentEnemy=true（幂等），不触碰本体的 Except 列表。
-    /// </summary>
-    private static void SetMiliraFactionPermanentEnemy()
+    /// <summary>仅在发放主线时查询当前世界的外交关系，不改写米莉拉本体的派系定义。</summary>
+    internal static Faction HostileMilira
     {
-        FactionDef miliraDef = DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction");
-        if (miliraDef != null && !miliraDef.permanentEnemy)
+        get
         {
-            miliraDef.permanentEnemy = true;
+            var factions = Find.World?.factionManager;
+            var player = factions?.OfPlayer;
+            if (player == null) return null;
+            var def = DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction");
+            var milira = def == null ? null : factions.FirstFactionOfDef(def);
+            if (milira == null || milira == player || milira.defeated) return null;
+            return milira.RelationWith(player, allowNull: true)?.kind == FactionRelationKind.Hostile
+                ? milira : null;
         }
     }
 

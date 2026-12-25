@@ -13,7 +13,7 @@ public class QuestNode_Root_VolunRescue : QuestNode
 {
     protected override bool TestRunInt(Slate slate)
     {
-        return true;
+        return VolunteersStoryComponent.HostileMilira != null;
     }
 
     protected override void RunInt()
@@ -21,12 +21,8 @@ public class QuestNode_Root_VolunRescue : QuestNode
         Quest quest = QuestGen.quest;
         Slate slate = QuestGen.slate;
 
-        Faction milira = Find.FactionManager?.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamedSilentFail("Milira_Faction"));
-        if (milira == null)
-        {
-            Log.Error("[MiliraVolunteers] Milira_Faction missing — Q1 site cannot be created");
-            return;
-        }
+        Faction milira = VolunteersStoryComponent.HostileMilira;
+        if (milira == null) return;
 
         // 玩家家附近 7~27 格找营地 tile（原版 QuestNode_GetSiteTile 同款距离）
         Map homeMap = Find.AnyPlayerHomeMap;

@@ -41,14 +41,16 @@
 	<Volunteers.Q1.JoinedSolo>扳手已加入殖民地。请击退猎杀队。</Volunteers.Q1.JoinedSolo>
 	<Volunteers.Q1.BlueprintUnlocked>已收下研究图，《义勇军指挥基础》现在可以研究了。</Volunteers.Q1.BlueprintUnlocked>
 	<Volunteers.Q1.GuideTitle>义勇军指挥部</Volunteers.Q1.GuideTitle>
-	<Volunteers.Q1.GuideText>{LEADER} 已就任义勇军将军。
-
-下一步：在研究桌完成《义勇军指挥基础》研究，之后即可建造义勇军指挥部，解锁任务、招募、军团、科技与军需系统。</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.GuideText>{LEADER} 已就任义勇军将军。</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.GuideVacant>暂时没有合适的将军人选。建好指挥部后，可在「招募」页补任。</Volunteers.Q1.GuideVacant>
+	<Volunteers.Q1.GuideBuild>扳手交给你的研究图已经解封。请先在研究桌完成《义勇军指挥基础》，再从建筑菜单的「杂项」中建造义勇军指挥部。\n\n打开指挥部的「任务」页，接取物资交付或人员外派委托。累计获得 {TARGET} 点且与米莉拉敌对时，重新打开指挥部接收紧急通讯。花掉点数不会影响剧情进度。</Volunteers.Q1.GuideBuild>
 	<Volunteers.Q1.DeadTitle>为时已晚</Volunteers.Q1.DeadTitle>
 	<Volunteers.Q1.DeadText>你们赶到时，战斗已经结束。营地里只剩义勇军的遗体，和来不及被带走的情报。
 
 米莉拉的猎杀队没有留下活口。义勇军剧情线就此中断。</Volunteers.Q1.DeadText>
 	<Volunteers.ChooseLeader.Title>选择义勇军将军</Volunteers.ChooseLeader.Title>
+	<Volunteers.ChooseLeader.Prompt>请先选择一名殖民者</Volunteers.ChooseLeader.Prompt>
+	<Volunteers.ChooseLeader.Selected>已选中　{NAME}</Volunteers.ChooseLeader.Selected>
 	<Volunteers.ChooseLeader.Hint>累计 300 点可呼叫 4 人，1500 点可呼叫 8 人。完成 Q3 后可呼叫 12 人并使用轨道打击。</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>将军 {GENERAL} 获得新支援</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>累计获得 300 点。征召将军后，可在战斗中呼叫 4 名义勇军空投增援。</Volunteers.General.Tier1>
@@ -76,10 +78,17 @@
 	<Volunteers.HQ.TabCorps>军团</Volunteers.HQ.TabCorps>
 	<Volunteers.HQ.TabTech>科技</Volunteers.HQ.TabTech>
 	<Volunteers.HQ.Missions.Header>义勇军任务</Volunteers.HQ.Missions.Header>
-	<Volunteers.HQ.Missions.Milestones>累计获得 {RUINS} 点后，重新打开指挥部接收 Q2「废墟圣歌」。完成 Q2 且累计获得 {FORTRESS} 点后，再次打开指挥部接收 Q3「破晓攻坚」。兑换只扣可用点数。</Volunteers.HQ.Missions.Milestones>
+	<Volunteers.Story.RequiresHostility>只有与米莉拉敌对时，义勇军才会发来新的主线任务。日常委托照常开放。</Volunteers.Story.RequiresHostility>
+	<Volunteers.Story.FirstOrders>先接取物资或外派委托。累计获得 {TARGET} 点后，重新打开指挥部接收 Q2「废墟圣歌」。</Volunteers.Story.FirstOrders>
+	<Volunteers.Story.RuinsGoal>Q2「废墟圣歌」需要累计 {TARGET} 点。再通过物资或外派委托获得 {LEFT} 点。</Volunteers.Story.RuinsGoal>
+	<Volunteers.Story.Incoming>义勇军指挥部收到紧急通讯</Volunteers.Story.Incoming>
+	<Volunteers.Story.RuinsReady>紧急通讯已到达。重新打开义勇军指挥部，接收 Q2「废墟圣歌」。</Volunteers.Story.RuinsReady>
+	<Volunteers.Story.RuinsActive>完成 Q2「废墟圣歌」。可在任务栏查看天羽教会遗址的位置和当前目标。</Volunteers.Story.RuinsActive>
+	<Volunteers.Story.FortressGoal>为 Q3「破晓攻坚」做准备。累计目标 {TARGET} 点，还差 {LEFT} 点。</Volunteers.Story.FortressGoal>
+	<Volunteers.Story.FortressReady>要塞情报已到达。重新打开义勇军指挥部，查收「破晓攻坚」来信。</Volunteers.Story.FortressReady>
 	<Volunteers.HQ.Missions.PoolState>任务池 {COUNT} / {CAP}</Volunteers.HQ.Missions.PoolState>
 	<Volunteers.HQ.Recruit.Header>招募义勇军</Volunteers.HQ.Recruit.Header>
-	<Volunteers.HQ.Recruit.ExiledState>完成 Q2 并累计 2500 点后可接收 Q3 来信，通关 Q3 后开放流放米莉拉招募。</Volunteers.HQ.Recruit.ExiledState>
+	<Volunteers.HQ.Recruit.ExiledState>累计获得 {TARGET} 点且与米莉拉敌对时，可查收「破晓攻坚」来信。完成该任务后开放流放米莉拉招募。</Volunteers.HQ.Recruit.ExiledState>
 	<Volunteers.HQ.Corps.Header>游击军团</Volunteers.HQ.Corps.Header>
 	<Volunteers.HQ.Corps.State>已组建 {COUNT} 支</Volunteers.HQ.Corps.State>
 	<Volunteers.HQ.Tech.Header>废品科技蓝图</Volunteers.HQ.Tech.Header>

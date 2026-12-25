@@ -16,7 +16,7 @@
 		<initialResistanceRange>50~70</initialResistanceRange>
 	</PawnKindDef>
 
-	<!-- 米莉拉基底（修女/流放者）：走 MiliraXenotype 保证 aptitude（研究+8/烹饪-8/驯兽-8） -->
+	<!-- 修女和流放者始终使用米莉拉种族。仅在基因补丁启用时指定其异种。 -->
 	<PawnKindDef Name="Volun_MiliraBase" ParentName="Volun_HumanBase" Abstract="True">
 		<race>Milira_Race</race>
 		<fixedGender>Female</fixedGender>
@@ -37,11 +37,6 @@
 			<li>Milira_ShortFly</li>
 		</abilities>
 		<useFactionXenotypes>false</useFactionXenotypes>
-		<xenotypeSet>
-			<xenotypeChances>
-				<MiliraXenotype MayRequire="Ludeon.RimWorld.Biotech">1</MiliraXenotype>
-			</xenotypeChances>
-		</xenotypeSet>
 	</PawnKindDef>
 
 	<!-- 薇拉·灰雀：Q1 女抢手（背景/技能由 P2 生成代码固定） -->

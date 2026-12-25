@@ -41,14 +41,16 @@ The camp is surrounded by 1 Captain, 3 Pawn I and 2 Pawn II units, about 1,000 r
 	<Volunteers.Q1.JoinedSolo>Wrench has joined your colony. Drive off the hunters.</Volunteers.Q1.JoinedSolo>
 	<Volunteers.Q1.BlueprintUnlocked>Blueprints received. Volunteer Command Basics can now be researched.</Volunteers.Q1.BlueprintUnlocked>
 	<Volunteers.Q1.GuideTitle>Volunteer command</Volunteers.Q1.GuideTitle>
-	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general.
-
-Next: complete the Volunteer Command Basics research at a research bench, then build the Volunteer Command Post to unlock missions, recruitment, corps, technology and supplies.</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.GuideText>{LEADER} has taken the post of volunteer general.</Volunteers.Q1.GuideText>
+	<Volunteers.Q1.GuideVacant>No one is eligible to serve as general yet. After building the headquarters, you can appoint one on the Recruit tab.</Volunteers.Q1.GuideVacant>
+	<Volunteers.Q1.GuideBuild>Wrench’s blueprints are unsealed. Research Volunteer Command Basics at a research bench, then build the volunteer headquarters from the Misc tab in the Architect menu.\n\nOpen the Missions tab at headquarters to take supply or dispatch orders. Once you’ve earned {TARGET} lifetime points, reopen headquarters while hostile to the Milira to receive an urgent transmission. Spending points won’t slow your story progress.</Volunteers.Q1.GuideBuild>
 	<Volunteers.Q1.DeadTitle>Too late</Volunteers.Q1.DeadTitle>
 	<Volunteers.Q1.DeadText>By the time you arrived, the fight was over. Only volunteer bodies remain in the camp, and intel that was never carried away.
 
 The Milira kill team left no one alive. The volunteer storyline ends here.</Volunteers.Q1.DeadText>
 	<Volunteers.ChooseLeader.Title>Choose the volunteer general</Volunteers.ChooseLeader.Title>
+	<Volunteers.ChooseLeader.Prompt>Select a colonist first</Volunteers.ChooseLeader.Prompt>
+	<Volunteers.ChooseLeader.Selected>Selected · {NAME}</Volunteers.ChooseLeader.Selected>
 	<Volunteers.ChooseLeader.Hint>Call 4 volunteers at 300 points or 8 at 1,500. Complete Q3 for 12 volunteers and orbital support.</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>New support for General {GENERAL}</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>You have earned 300 lifetime points. Draft your general in combat to call in 4 volunteers by drop pod.</Volunteers.General.Tier1>
@@ -76,10 +78,17 @@ You have 45 seconds to prepare after arrival. All 13 Milians will attack togethe
 	<Volunteers.HQ.TabCorps>Corps</Volunteers.HQ.TabCorps>
 	<Volunteers.HQ.TabTech>Tech</Volunteers.HQ.TabTech>
 	<Volunteers.HQ.Missions.Header>Volunteer missions</Volunteers.HQ.Missions.Header>
-	<Volunteers.HQ.Missions.Milestones>Reopen headquarters at {RUINS} lifetime points to receive Q2 (Hymn in the Ruins). Complete Q2 and earn {FORTRESS} lifetime points, then reopen headquarters for Q3 (Assault at Dawn). Spending points does not reduce your lifetime total.</Volunteers.HQ.Missions.Milestones>
+	<Volunteers.Story.RequiresHostility>New story missions are only available while the Milira are hostile. Routine orders remain available.</Volunteers.Story.RequiresHostility>
+	<Volunteers.Story.FirstOrders>Start with supply or dispatch orders. At {TARGET} lifetime points, reopen headquarters to receive Q2 (Hymn in the Ruins).</Volunteers.Story.FirstOrders>
+	<Volunteers.Story.RuinsGoal>Q2 (Hymn in the Ruins) requires {TARGET} lifetime points. Earn {LEFT} more through supply or dispatch orders.</Volunteers.Story.RuinsGoal>
+	<Volunteers.Story.Incoming>Urgent transmission at volunteer headquarters</Volunteers.Story.Incoming>
+	<Volunteers.Story.RuinsReady>An urgent transmission is waiting. Reopen volunteer headquarters to receive Q2 (Hymn in the Ruins).</Volunteers.Story.RuinsReady>
+	<Volunteers.Story.RuinsActive>Complete Q2 (Hymn in the Ruins). See Quests for the church ruins and your current objective.</Volunteers.Story.RuinsActive>
+	<Volunteers.Story.FortressGoal>Prepare for Q3 (Assault at Dawn). Earn {LEFT} more points to reach {TARGET} lifetime points.</Volunteers.Story.FortressGoal>
+	<Volunteers.Story.FortressReady>Fortress intelligence has arrived. Reopen volunteer headquarters to read the Assault at Dawn letter.</Volunteers.Story.FortressReady>
 	<Volunteers.HQ.Missions.PoolState>Pool {COUNT} / {CAP}</Volunteers.HQ.Missions.PoolState>
 	<Volunteers.HQ.Recruit.Header>Recruit volunteers</Volunteers.HQ.Recruit.Header>
-	<Volunteers.HQ.Recruit.ExiledState>Finish Q2 and earn 2,500 lifetime points to receive Q3. Complete Q3 to recruit exiled Milira.</Volunteers.HQ.Recruit.ExiledState>
+	<Volunteers.HQ.Recruit.ExiledState>After earning {TARGET} lifetime points, open headquarters while hostile to the Milira to receive the Assault at Dawn letter. Complete that mission to recruit exiled Milira.</Volunteers.HQ.Recruit.ExiledState>
 	<Volunteers.HQ.Corps.Header>Guerrilla corps</Volunteers.HQ.Corps.Header>
 	<Volunteers.HQ.Corps.State>Corps formed: {COUNT}</Volunteers.HQ.Corps.State>
 	<Volunteers.HQ.Tech.Header>Scrap-tech blueprints</Volunteers.HQ.Tech.Header>

@@ -125,4 +125,27 @@
 			<wornGraphicPath>Milira/Apparel/OverHead/SisterHatII/SisterHatII</wornGraphicPath>
 		</apparel>
 	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterDressBase">
+		<defName>Milira_SisterDressIII</defName>
+		<label>Milira sister dress (style 3)</label>
+		<description>A Milira church habit with a white capelet and a closed skirt.</description>
+		<graphicData>
+			<texPath>Milira/Apparel/Onskin/SisterDressIII/SisterDressIII</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/Onskin/SisterDressIII/SisterDressIII</wornGraphicPath>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="Volun_SisterHatBase">
+		<defName>Milira_SisterHatIII</defName>
+		<label>Milira sister hat (style 3)</label>
+		<graphicData>
+			<texPath>Milira/Apparel/OverHead/SisterHatIII/SisterHatIII</texPath>
+		</graphicData>
+		<apparel>
+			<wornGraphicPath>Milira/Apparel/OverHead/SisterHatIII/SisterHatIII</wornGraphicPath>
+		</apparel>
+	</ThingDef>
 </Defs>

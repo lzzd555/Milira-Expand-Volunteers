@@ -75,8 +75,9 @@ public sealed class DispatchResults : IExposable
             string goods = "Volun.Report.Goods".Translate(mission.skill.LabelCap.Named("SKILL"),
                 experience.ToString("0.##").Named("XP"), meals.Named("COUNT"));
             string progress = "Volun.Report.Balance".Translate(balance.Named("BALANCE"), total.Named("TOTAL"));
-            if (total < VolunteerSystemComponent.Q3Points)
-                progress += "Volun.Report.Remaining".Translate((VolunteerSystemComponent.Q3Points - total).Named("LEFT"));
+            // 收益保留结算快照，延后查看时按当前章节给出下一步。
+            var system = VolunteerSystemComponent.GetOrCreate();
+            if (system != null) progress = system.WithStoryGuidance(progress);
             return reply + "\n\n" + work + "\n\n" + pay + "\n" + goods + "\n\n" + progress;
         }
     }

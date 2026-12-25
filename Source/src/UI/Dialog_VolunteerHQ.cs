@@ -428,6 +428,13 @@ public class Dialog_VolunteerHQ : Window
         bool valid = QuestPart_VolunSupply.ValidHQ(hqBuilding);
         float y = 4f;
         Text.Anchor = TextAnchor.UpperLeft;
+        string objective = system.StoryGuidance();
+        if (objective.Length > 0)
+        {
+            Text.Font = GameFont.Small;
+            GUI.color = VolunUI.AccentGold;
+            DrawNote(objective);
+        }
         Text.Font = GameFont.Tiny;
         GUI.color = VolunUI.TextSecondary;
         string info = "Volunteers.Mission.Guide".Translate();
@@ -509,9 +516,6 @@ public class Dialog_VolunteerHQ : Window
         GUI.color = VolunUI.TextSecondary;
         if (pool.Offers.Count == 0)
             DrawNote("Volunteers.HQ.Missions.EmptyNotice".Translate());
-        DrawNote("Volunteers.HQ.Missions.Milestones".Translate(
-            VolunteerSystemComponent.Tier1Points.Named("RUINS"),
-            VolunteerSystemComponent.Q3Points.Named("FORTRESS")));
         GUI.color = Color.white;
         return y;
 
@@ -611,11 +615,11 @@ public class Dialog_VolunteerHQ : Window
         }
 
         if (system == null) return y;
-        if (!system.Q3Completed)
+        if (system.Q2Completed && !system.Q3Completed)
         {
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-            string description = "Volunteers.HQ.Recruit.ExiledState".Translate();
+            string description = "Volunteers.HQ.Recruit.ExiledState".Translate(VolunteerSystemComponent.Q3Points.Named("TARGET"));
             float height = Text.CalcHeight(description, width);
             GUI.color = VolunUI.TextSecondary;
             Widgets.Label(new Rect(0f, y, width, height), description);

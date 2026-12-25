@@ -10,7 +10,6 @@
   <Volun.Report.Pay>义勇军点数 +{POINTS}（本单 8 级基准 {BASE}，技能调整 {BONUS}）</Volun.Report.Pay>
   <Volun.Report.Goods>{SKILL}实际经验 +{XP}　包装生存食品 ×{COUNT}</Volun.Report.Goods>
   <Volun.Report.Balance>结算时可用 {BALANCE} 点，累计获得 {TOTAL} 点。</Volun.Report.Balance>
-  <Volun.Report.Remaining>距 Q3 的点数门槛还差 {LEFT} 点。</Volun.Report.Remaining>
   <Volun.Report.Return>返回基地</Volun.Report.Return>
   <Volun.Report.Continue>继续行程</Volun.Report.Continue>
   <Volun.Report.Reroute>原基地已无法抵达。已选中远行队，请在世界地图上重新指定目的地。</Volun.Report.Reroute>

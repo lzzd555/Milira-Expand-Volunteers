@@ -65,10 +65,12 @@ public static class Q1Finale
             if (leader != null) GeneralProgress.Appoint(leader);
             story.SetFlag(StoryFlags.Q1Closed, 1);
             window.Close();
-            if (leader != null)
-                Find.LetterStack.ReceiveLetter("Volunteers.Q1.GuideTitle".Translate(),
-                    "Volunteers.Q1.GuideText".Translate(leader.LabelShortCap.Named("LEADER")),
-                    LetterDefOf.PositiveEvent, leader);
+            string intro = leader != null
+                ? "Volunteers.Q1.GuideText".Translate(leader.LabelShortCap.Named("LEADER"))
+                : "Volunteers.Q1.GuideVacant".Translate();
+            var guide = "Volunteers.Q1.GuideBuild".Translate(VolunteerSystemComponent.Tier1Points.Named("TARGET"));
+            Find.LetterStack.ReceiveLetter("Volunteers.Q1.GuideTitle".Translate(),
+                intro + "\n\n" + guide, LetterDefOf.PositiveEvent, leader == null ? null : new LookTargets(leader));
         }
     }
 

@@ -26,6 +26,7 @@ public class Dialog_ChooseLeader : Window
         this.onChosen = onChosen;
         forcePause = true;
         doCloseX = true;
+        closeOnAccept = false;
         closeOnClickedOutside = false;
         absorbInputAroundWindow = true;
     }
@@ -40,33 +41,39 @@ public class Dialog_ChooseLeader : Window
         Widgets.Label(hintRect, "Volunteers.ChooseLeader.Hint".Translate());
 
         // 候选列表（滚动）
-        Rect listRect = new Rect(0f, 88f, inRect.width, inRect.height - 88f - 44f);
+        Rect statusRect = new Rect(0f, inRect.height - 82f, inRect.width, 32f);
+        Rect listRect = new Rect(0f, 88f, inRect.width, statusRect.y - 96f);
         Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, candidates.Count * 44f);
         Widgets.BeginScrollView(listRect, ref scrollPos, viewRect);
         for (int i = 0; i < candidates.Count; i++)
         {
             Pawn pawn = candidates[i];
             Rect row = new Rect(0f, i * 44f, viewRect.width, 40f);
-            if (selected == pawn)
-            {
-                Widgets.DrawBoxSolid(row, new Color(0.3f, 0.4f, 0.3f, 0.6f));
-            }
             string label = $"{pawn.LabelShortCap} — {pawn.ageTracker.AgeBiologicalYears} {pawn.gender.GetLabel()} · {"Volunteers.ChooseLeader.Skills".Translate(pawn.skills.GetSkill(SkillDefOf.Shooting).Level.Named("SHOOTING"), pawn.skills.GetSkill(SkillDefOf.Intellectual).Level.Named("RESEARCH"))}";
-            if (Widgets.ButtonText(row, label))
+            if (VolunUI.DrawDeckTabButton(row, label.Truncate(row.width - 16f), selected == pawn))
             {
                 selected = pawn;
             }
         }
         Widgets.EndScrollView();
 
+        // 名单滚动后仍可核对当前人选。
+        string status = selected == null ? "Volunteers.ChooseLeader.Prompt".Translate()
+            : "Volunteers.ChooseLeader.Selected".Translate(selected.LabelShortCap.Named("NAME"));
+        VolunUI.DrawBadge(statusRect, status.Truncate(statusRect.width - 16f), VolunUI.DeckBg,
+            selected == null ? VolunUI.BorderMuted : VolunUI.AccentGold,
+            selected == null ? VolunUI.TextSecondary : VolunUI.AccentGold);
+
         // 底部确认/取消
         Rect confirmRect = new Rect(0f, inRect.height - 40f, inRect.width / 2f - 4f, 36f);
         Rect cancelRect = new Rect(inRect.width / 2f + 4f, inRect.height - 40f, inRect.width / 2f - 4f, 36f);
-        if (Widgets.ButtonText(confirmRect, "Volunteers.ChooseLeader.Confirm".Translate(), active: selected != null))
+        if (VolunUI.DrawActionButton(confirmRect, "Volunteers.ChooseLeader.Confirm".Translate(),
+                VolunUI.CardBg, VolunUI.HeaderBg, VolunUI.AccentGold, VolunUI.TextPrimary, active: selected != null))
         {
             Pawn chosen = selected;
             Close();
             onChosen(chosen);
+            return;
         }
         if (Widgets.ButtonText(cancelRect, "Volunteers.ChooseLeader.Cancel".Translate()))
         {

@@ -12,6 +12,13 @@ namespace MiliraVolunteers;
 /// </summary>
 public class Comp_VolunteerHQ : ThingComp
 {
+    public override string CompInspectStringExtra()
+    {
+        return QuestPart_VolunSupply.ValidHQ(parent)
+            ? VolunteerSystemComponent.GetOrCreate()?.StoryGuidance()
+            : null;
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo g in base.CompGetGizmosExtra())

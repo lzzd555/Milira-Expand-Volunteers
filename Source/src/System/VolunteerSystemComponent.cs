@@ -7,7 +7,7 @@ namespace MiliraVolunteers;
 /// <summary>
 /// 义勇军系统层（PLAN §3.1）：
 /// - points / totalPointsEarned（里程碑驱动将军能力，§2.1）
-/// - Q1 落地定时器：殖民者落地满 1 天（60000 tick）自动发求救信（flag 防重，存读档安全）
+/// - Q1 落地满 1 天后等待米莉拉与玩家敌对。外交关系只限制新主线和来信。
 /// - Q2/Q3 发信与章节完成标记分开保存，后者控制日常任务池扩容。
 /// - 军团、招募和军需升级跨基地共享。unlockedResearches 为旧版研究锁遗留字段，仅兼容旧档读取
 /// </summary>
@@ -24,6 +24,8 @@ public class VolunteerSystemComponent : GameComponent
     public int TotalPointsEarned => totalPointsEarned;
 
     public bool q1LetterSent;
+    private int nextRescueAttempt;
+    private bool ruinsNoticePending;
     private bool q2Triggered;
     private bool q2QuestIssued;
     private bool q2Completed;
@@ -39,6 +41,36 @@ public class VolunteerSystemComponent : GameComponent
     public bool Q3InProgress => Q3Eligible && q3PlaceholderSent;
     public bool Q2Completed => q2Completed;
     public bool Q2InProgress => q2Triggered && !q2Completed;
+
+    // 指挥部和委托结算共用当前目标。旧档的占位信不等同于遗址任务。
+    internal string StoryGuidance()
+    {
+        if (Q3Completed || Q3InProgress) return string.Empty;
+        if (!q2Completed && q2QuestIssued)
+        {
+            if (VolunteersStoryComponent.GetOrCreate()?.IsStoryNpcMarkedDead(NpcIdentity.SisterTag) == true)
+                return string.Empty;
+            return "Volunteers.Story.RuinsActive".Translate();
+        }
+        if (VolunteersStoryComponent.HostileMilira == null)
+            return "Volunteers.Story.RequiresHostility".Translate();
+        if (!q2Completed)
+        {
+            if (totalPointsEarned >= Tier1Points) return "Volunteers.Story.RuinsReady".Translate();
+            if (totalPointsEarned == 0) return "Volunteers.Story.FirstOrders".Translate(Tier1Points.Named("TARGET"));
+            return "Volunteers.Story.RuinsGoal".Translate(Tier1Points.Named("TARGET"),
+                (Tier1Points - totalPointsEarned).Named("LEFT"));
+        }
+        if (Q3Eligible) return "Volunteers.Story.FortressReady".Translate();
+        return "Volunteers.Story.FortressGoal".Translate(Q3Points.Named("TARGET"),
+            (Q3Points - totalPointsEarned).Named("LEFT"));
+    }
+
+    internal string WithStoryGuidance(string text)
+    {
+        string hint = StoryGuidance();
+        return hint.Length == 0 ? text : text + "\n" + hint;
+    }
 
     public CorpsCommand Corps = new();
     public RecruitRoster Recruits = new();
@@ -61,6 +93,7 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Values.Look(ref points, "points");
         Scribe_Values.Look(ref totalPointsEarned, "totalPointsEarned");
         Scribe_Values.Look(ref q1LetterSent, "q1LetterSent");
+        Scribe_Values.Look(ref ruinsNoticePending, "ruinsNoticePending");
         // 存档键沿用旧章节编号，避免旧档把遗址信误认成要塞信。
         Scribe_Values.Look(ref q2Triggered, "q3Triggered");
         // 这是占位信的发送记录，不能用作 Q3 任务已创建或已经通关的依据。
@@ -110,13 +143,15 @@ public class VolunteerSystemComponent : GameComponent
         missionPool.Tick(now, MissionChapter);
         Corps.Tick(now, MissionChapter);
         if (now % 2500 == 0) Recruits.Tick(now, MissionChapter);
-        if (!q1LetterSent && now >= Q1TriggerTicks && Find.Maps.Any(m => m.IsPlayerHome))
-        {
-            q1LetterSent = true;
-            Q1Rescue.Start(); // PLAN §2.1 Q1：求救信+自动接受任务+遇袭营地 Site 一体启动
-        }
         if (now % 60 == 0)
         {
+            if (!q1LetterSent && now >= Q1TriggerTicks && now >= nextRescueAttempt
+                && VolunteersStoryComponent.HostileMilira != null && Find.Maps.Any(m => m.IsPlayerHome))
+            {
+                nextRescueAttempt = now + GenDate.TicksPerHour; // 选址失败时避免连续生成空任务
+                Q1Rescue.Start();
+            }
+            if (ruinsNoticePending) TryNotifyRuinsReady();
             DispatchReports.TryShow();
             Q1Rescue.Tick();
             if (q2QuestIssued) Q2Dialogue.TryShow();
@@ -143,9 +178,34 @@ public class VolunteerSystemComponent : GameComponent
             return;
         }
         int previousTier = GeneralAbilityTier;
+        int previousTotal = totalPointsEarned;
         points += amount;
         totalPointsEarned += amount;
         if (GeneralAbilityTier != previousTier) Command.Sync(GeneralAbilityTier, notify: true);
+        // 和平期间跨档只记下待发提醒。接到正式任务时取消尚未发出的提醒。
+        if (previousTotal < Tier1Points && totalPointsEarned >= Tier1Points && !q2QuestIssued && !q2Completed)
+        {
+            ruinsNoticePending = true;
+            TryNotifyRuinsReady();
+        }
+    }
+
+    private void TryNotifyRuinsReady()
+    {
+        if (VolunteersStoryComponent.HostileMilira == null) return;
+        ruinsNoticePending = false;
+        Building hq = null;
+        foreach (var map in Find.Maps)
+        {
+            if (!map.IsPlayerHome) continue;
+            var buildings = map.listerBuildings.AllBuildingsColonistOfDef(VolunDefOf.Volun_Headquarters);
+            if (buildings.Count == 0) continue;
+            hq = buildings[0];
+            if (map == Find.CurrentMap) break;
+        }
+        Find.LetterStack.ReceiveLetter("Volunteers.Story.Incoming".Translate(),
+            "Volunteers.Story.RuinsReady".Translate(), LetterDefOf.NeutralEvent,
+            hq == null ? null : new LookTargets(hq));
     }
 
     /// <summary>兑换只扣可用余额，不改变剧情资格或将军能力。</summary>
@@ -165,6 +225,8 @@ public class VolunteerSystemComponent : GameComponent
         if (Q2InProgress)
         {
             q2Completed = true;
+            string hint = StoryGuidance();
+            if (hint.Length > 0) Messages.Message(hint, MessageTypeDefOf.NeutralEvent);
         }
     }
 
@@ -182,11 +244,13 @@ public class VolunteerSystemComponent : GameComponent
     /// </summary>
     public bool TryConsumeStoryTriggersOnOpen()
     {
+        if (VolunteersStoryComponent.HostileMilira == null) return false;
         if (!q2Completed && !q2QuestIssued && TotalPointsEarned >= Tier1Points)
         {
             if (!Q2Ruins.TryStart()) return false;
             q2Triggered = true;
             q2QuestIssued = true;
+            ruinsNoticePending = false;
             return true;
         }
         if (!q3PlaceholderSent && Q3Eligible)
@@ -203,6 +267,8 @@ public class VolunteerSystemComponent : GameComponent
     public void DebugResetStoryFlags()
     {
         q1LetterSent = false;
+        nextRescueAttempt = 0;
+        ruinsNoticePending = false;
         q2Triggered = false;
         q2QuestIssued = false;
         q2Completed = false;

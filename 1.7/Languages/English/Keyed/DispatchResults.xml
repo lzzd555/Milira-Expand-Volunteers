@@ -10,7 +10,6 @@
   <Volun.Report.Pay>Volunteer points +{POINTS} (level 8 rate {BASE}, skill adjustment {BONUS})</Volun.Report.Pay>
   <Volun.Report.Goods>{SKILL} XP gained +{XP} · Packaged survival meals ×{COUNT}</Volun.Report.Goods>
   <Volun.Report.Balance>At completion you had {BALANCE} points available and {TOTAL} lifetime points.</Volun.Report.Balance>
-  <Volun.Report.Remaining> You need {LEFT} more points to meet the Q3 threshold.</Volun.Report.Remaining>
   <Volun.Report.Return>Return to base</Volun.Report.Return>
   <Volun.Report.Continue>Continue journey</Volun.Report.Continue>
   <Volun.Report.Reroute>The original base is unreachable. Select a new destination on the world map for the highlighted caravan.</Volun.Report.Reroute>

@@ -14,27 +14,21 @@ public static class Q1Rescue
     public static void Start()
     {
         VolunteersStoryComponent story = VolunteersStoryComponent.GetOrCreate();
-        if (story == null)
-        {
-            return;
-        }
+        var system = VolunteerSystemComponent.GetOrCreate();
+        if (story == null || system == null || VolunteersStoryComponent.HostileMilira == null) return;
         if (story.GetFlag(StoryFlags.Q1Stage) > 0)
         {
+            system.q1LetterSent = true;
             return; // 已启动（存读档防重）
         }
 
-        Slate slate = new Slate();
-        // GenerateQuestAndMakeAvailable = QuestGen.Generate + QuestManager.Add（autoAccept 分支内 SetInitiallyAccepted）
-        Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(VolunDefOf.Volun_Q1_Rescue, slate);
-        if (quest == null)
-        {
-            Log.Error("[MiliraVolunteers] Q1 quest generation returned null");
-            return;
-        }
-        // autoAccept=true 的 quest 在 Generate 内已 Accept 并入列；
-        // 名字/描述此时已 resolve，直接覆盖为翻译键结果
+        // 根节点选址失败也可能返回空任务。确认营地和求救信已生成，再入列并消耗触发机会。
+        Quest quest = QuestGen.Generate(VolunDefOf.Volun_Q1_Rescue, new Slate());
+        if (quest?.GetFirstPartOfType<QuestPart_VolunQ1>()?.site == null) return;
         quest.name = "Volunteers.Q1.QuestName".Translate();
         quest.description = "Volunteers.Q1.QuestDesc".Translate();
+        Find.QuestManager.Add(quest);
+        system.q1LetterSent = true;
     }
 
     internal static QuestPart_VolunQ1 ActivePart()

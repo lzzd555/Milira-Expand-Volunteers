@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Milira Race Gene Patch 可选。只有实际加载了异种定义时才让生成器引用它。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/XenotypeDef[defName="MiliraXenotype"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/PawnKindDef[@Name="Volun_MiliraBase"]</xpath>
+			<value>
+				<xenotypeSet>
+					<xenotypeChances>
+						<MiliraXenotype>1</MiliraXenotype>
+					</xenotypeChances>
+				</xenotypeSet>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -21,7 +21,9 @@ internal sealed class GeneralProgress
 
     private static bool CanAppoint(Pawn pawn) =>
         pawn != null && !pawn.Destroyed && !pawn.Dead && pawn.IsFreeColonist && !pawn.IsQuestLodger()
-        && pawn.abilities != null && pawn.skills != null && !DevelopmentalStageExtensions.Baby(pawn.DevelopmentalStage);
+        && pawn.abilities != null && pawn.skills != null && !DevelopmentalStageExtensions.Baby(pawn.DevelopmentalStage)
+        && pawn.kindDef != VolunDefOf.Volun_Gunner && pawn.kindDef != VolunDefOf.Volun_Researcher
+        && VolunteersStoryComponent.GetOrCreate()?.IsRescueVolunteer(pawn) != true;
 
     internal static List<Pawn> Candidates(Pawn current = null) =>
         PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists

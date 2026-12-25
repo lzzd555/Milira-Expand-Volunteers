@@ -11,16 +11,23 @@
 		<everCurableByItem>false</everCurableByItem>
 	</HediffDef>
 
-	<!-- 不堪回首的过去（创伤）：禁社交（P3 patch）+ 恐惧检测（下方 comp） -->
+	<!-- 社交工作由原版禁用，文化仪式由 Patch_TraumaRitual 限制。保留日常互动。 -->
 	<HediffDef>
 		<defName>Volun_UnforgettablePast</defName>
 		<label>unforgettable past</label>
 		<labelNoun>an unforgettable past</labelNoun>
-		<description>She knows the truth of that night, but cannot face the sin of her own kin. She refuses to speak of the past, and the sight of Milira or Milian drags her back to the purge.</description>
+		<description>She knows the truth of that night, but cannot face the sin of her own kin. She refuses to speak of the past, and the sight of Milira or Milian drags her back to the purge. Until she recovers, she cannot use her Social skill, perform social work or attend ideoligion rituals. She can still chat and receive comfort.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<disabledWorkTags>
+					<li>Social</li>
+				</disabledWorkTags>
+			</li>
+		</stages>
 		<comps>
 			<!-- 恐惧扫描（PLAN §2.4）：250tick 扫半径5格米莉拉/米莉安 → 15%/次触发恐惧崩溃；治愈摘除即失效 -->
 			<li Class="MiliraVolunteers.HediffCompProperties_FearOfMilira">

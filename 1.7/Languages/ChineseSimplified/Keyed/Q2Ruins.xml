@@ -11,6 +11,7 @@
   <Volunteers.Q2.Explore>沿应急灯探索地下救护所，看看走廊尽头有什么。</Volunteers.Q2.Explore>
   <Volunteers.Q2.Open>低温休眠舱仍在运转。选中舱体，下达「打开」指令，让队员在舱侧操作。</Volunteers.Q2.Open>
   <Volunteers.Q2.Welcome>晨祷加入了队伍</Volunteers.Q2.Welcome>
+  <Volunteers.Q2.RitualBlocked>受「不堪回首的过去」影响，{PAWN_labelShort}暂时无法参加文化仪式。</Volunteers.Q2.RitualBlocked>
   <Volunteers.Q2.Joined>薇丝特拉已离开低温休眠舱。请留意低温休眠症和她的精神状态。靠近米莉拉或米莉安时，她可能陷入恐慌。可从西南暗门返回地表。</Volunteers.Q2.Joined>
   <Volunteers.Q2.Abandoned>守战结束时，现场已无能行动的救援队员。难民生还 {COUNT}/6，本次未获得义勇军点数。</Volunteers.Q2.Abandoned>
   <Volunteers.Q2.Lost>休眠舱里的幸存者没能活下来。</Volunteers.Q2.Lost>

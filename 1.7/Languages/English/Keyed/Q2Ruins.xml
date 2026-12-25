@@ -14,4 +14,5 @@
   <Volunteers.Q2.Joined>Vestra has left the casket. Watch for cryptosleep sickness and panic around Milira or Milians. Return to the surface through the concealed door to the southwest.</Volunteers.Q2.Joined>
   <Volunteers.Q2.Abandoned>No rescuers could still fight at the site when the attack ended. Refugees alive: {COUNT}/6. No Volunteer points awarded.</Volunteers.Q2.Abandoned>
   <Volunteers.Q2.Lost>The survivor in the cryptosleep casket did not make it.</Volunteers.Q2.Lost>
+  <Volunteers.Q2.RitualBlocked>{PAWN_labelShort} cannot attend rituals while recovering from past trauma.</Volunteers.Q2.RitualBlocked>
 </LanguageData>
