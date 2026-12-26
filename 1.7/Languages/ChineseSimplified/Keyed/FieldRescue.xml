@@ -8,9 +8,9 @@
   <Volun.Rescue.Hazard1>粮堆已经起火，可以破墙救人或先灭火。</Volun.Rescue.Hazard1>
   <Volun.Rescue.Hazard2>车队被截成两段，伤员分散在两处。</Volun.Rescue.Hazard2>
   <Volun.Rescue.Hazard3>矿场入口已塌方，可以清障或绕行。</Volun.Rescue.Hazard3>
-  <Volun.Rescue.Brief>{SITE} · 米莉安 {COUNT} 台，战力 {POWER}。{HAZARD}\n营救 4 人，全救 {PAY} 点。进图即战。击退敌军，或让所有幸存者随救援队从地图边缘撤离。救援队撤完时若敌军仍在且留有活人，整单失败。</Volun.Rescue.Brief>
+  <Volun.Rescue.Brief>{SITE} · 米莉安 {COUNT} 台，战力 {POWER}。{HAZARD}\n营救 4 人，全救 {PAY} 点。进图即战。击退围攻的米莉安，或让所有幸存者随救援队从地图边缘撤离。救援队撤完时若围攻队仍在且留有活人，整单失败。</Volun.Rescue.Brief>
   <Volun.Rescue.Groups>公路前队　{FRONT}\n侧路追兵　{FLANK}\n后方封路　{REAR}</Volun.Rescue.Groups>
-  <Volun.Rescue.Rules>一人倒地出血，一人跛行。能走的义勇军会自行撤离。可先包扎，或右键背伤员到地图边缘。\n清场时，已撤出和仍在场的活人都计分。敌军仍在时，至少救出 1 人，全体幸存者和己方出战人员都撤出才结算。救援队全灭、弃援或超时不得分。\n生还 0～4 人依次得 {PAY} 点，0 人仅在清场时得分。接取后 3 天内完成，含去程。</Volun.Rescue.Rules>
+  <Volun.Rescue.Rules>一人倒地出血，一人跛行。能走的义勇军会自行撤离。可先包扎，或右键背伤员到地图边缘。\n击退本次围攻后，已撤出和仍在场的幸存者都计分。无需消灭其他敌人。围攻队仍在时，至少救出 1 人，全体幸存者和己方出战人员都撤出才结算。救援队全灭、弃援或超时不得分。\n生还 0～4 人依次得 {PAY} 点，0 人仅在击退围攻队后得分。接取后 3 天内完成，含去程。</Volun.Rescue.Rules>
   <Volun.Rescue.Budget>入池时基地财富 {WEALTH} 银 · 战力预算 {BUDGET} · 实配 {POWER}</Volun.Rescue.Budget>
   <Volun.Rescue.Confirm>接取「{NAME}」？从{BASE}出发，单程预计 {TIME}。</Volun.Rescue.Confirm>
   <Volun.Rescue.NoSite>本基地附近未找到可及时抵达的营救地点。委托仍保留，可换基地重试。</Volun.Rescue.NoSite>
@@ -18,11 +18,11 @@
   <Volun.Rescue.Accepted>已接取营救任务。请派远行队前往{SITE}，抵达后立即交战。</Volun.Rescue.Accepted>
   <Volun.Rescue.Time>营救剩余时间 {0}</Volun.Rescue.Time>
   <Volun.Rescue.Due>营救截止时间 {0}</Volun.Rescue.Due>
-  <Volun.Rescue.Reminder>「{NAME}」还剩 1 天。请在期限内击退敌军或完成撤离。</Volun.Rescue.Reminder>
+  <Volun.Rescue.Reminder>「{NAME}」还剩 1 天。请在期限内击退围攻的米莉安或完成撤离。</Volun.Rescue.Reminder>
   <Volun.Rescue.Cleared>米莉安的围攻已被击退。</Volun.Rescue.Cleared>
   <Volun.Rescue.Escorted>所有幸存者和救援队均已撤离。</Volun.Rescue.Escorted>
-  <Volun.Rescue.Abandoned>救援队撤完时敌军仍在，尚有活着的义勇军未撤出。营救失败。</Volun.Rescue.Abandoned>
-  <Volun.Rescue.NoSurvivors>四名义勇军全部阵亡，救援队撤离时敌军仍在。</Volun.Rescue.NoSurvivors>
+  <Volun.Rescue.Abandoned>救援队撤完时围攻队仍在，尚有活着的义勇军未撤出。营救失败。</Volun.Rescue.Abandoned>
+  <Volun.Rescue.NoSurvivors>四名义勇军全部阵亡，救援队撤离时围攻队仍在。</Volun.Rescue.NoSurvivors>
   <Volun.Rescue.Wiped>救援队全灭，营救失败。</Volun.Rescue.Wiped>
   <Volun.Rescue.Expired>三天期限已到，未能及时完成营救。</Volun.Rescue.Expired>
   <Volun.Rescue.Lost>与营救地点失去联系，未能确认营救成功。</Volun.Rescue.Lost>

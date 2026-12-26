@@ -5,6 +5,7 @@
   <Volun.Home.Early>尚未达到米莉拉袭击事件的最早发生时间。</Volun.Home.Early>
   <Volun.Home.Cooldown>本基地的米莉拉袭击事件仍在冷却，可稍后再试或在其他基地查看。</Volun.Home.Cooldown>
   <Volun.Home.InvalidMap>请在符合条件的己方基地使用义勇军指挥部。</Volun.Home.InvalidMap>
+  <Volun.Home.NoGroup>本基地的袭击点数不足以组成米莉拉部队。可在其他基地的指挥部查看。</Volun.Home.NoGroup>
   <Volun.Home.Unavailable>本基地暂时无法触发米莉拉袭击。请检查事件限制、环境和来袭条件。</Volun.Home.Unavailable>
   <Volun.Home.Description>在「{BASE}」抵御本次引来的米莉拉袭击。3 天内击退全部来袭编组，按最终袭击点数每满 20 点获得 1 点义勇军点数。其他袭击、击杀数和战利品均不计分。逾期或失去基地无报酬，来袭者不会因此消失。</Volun.Home.Description>
   <Volun.Home.Actual>本次袭击点数 {POINTS}，击退后可获 {REWARD} 点义勇军点数。</Volun.Home.Actual>

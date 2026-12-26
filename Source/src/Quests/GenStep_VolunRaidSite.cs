@@ -22,6 +22,13 @@ public class GenStep_VolunRaidSite : GenStep
     // 敌军待机时长（进图后多少 tick 才总攻；7200=120 秒，给玩家布阵先手的窗口）
     private const int AssaultDelayTicks = 7200;
 
+    internal static bool IsAssaultKind(Pawn pawn)
+    {
+        foreach (var (defName, _) in FixedAssaultSquad)
+            if (pawn.kindDef?.defName == defName) return true;
+        return false;
+    }
+
     // 与营地建筑共用预制体坐标和朝向。
     private static readonly IntVec3 GunnerSpot = new(9, 0, 5);
     private static readonly IntVec3 ResearcherSpot = new(14, 0, 5);
@@ -171,6 +178,8 @@ public class GenStep_VolunRaidSite : GenStep
             targets,
             staging,
             AssaultDelayTicks);
+        var part = Q1Rescue.ActivePart();
+        if (part != null && part.site == map.Parent) part.RegisterAssault(enemies);
         LordMaker.MakeNewLord(milira, lordJob, map, enemies);
         if (Prefs.DevMode)
         {

@@ -26,9 +26,23 @@ public class Dialog_ChooseLeader : Window
         this.onChosen = onChosen;
         forcePause = true;
         doCloseX = true;
-        closeOnAccept = false;
+        closeOnAccept = true;
         closeOnClickedOutside = false;
         absorbInputAroundWindow = true;
+    }
+
+    public override void OnAcceptKeyPressed()
+    {
+        Event.current.Use();
+        Confirm();
+    }
+
+    private void Confirm()
+    {
+        if (selected == null) return;
+        Pawn chosen = selected;
+        Close();
+        onChosen(chosen);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -44,12 +58,31 @@ public class Dialog_ChooseLeader : Window
         Rect statusRect = new Rect(0f, inRect.height - 82f, inRect.width, 32f);
         Rect listRect = new Rect(0f, 88f, inRect.width, statusRect.y - 96f);
         Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, candidates.Count * 44f);
+        var ev = Event.current;
+        if (ev.type == EventType.KeyDown && !ev.alt && !ev.control && !ev.command && candidates.Count > 0)
+        {
+            int index = ev.keyCode switch
+            {
+                KeyCode.UpArrow => Math.Max(0, candidates.IndexOf(selected) - 1),
+                KeyCode.DownArrow => Math.Min(candidates.Count - 1, candidates.IndexOf(selected) + 1),
+                >= KeyCode.Alpha1 and <= KeyCode.Alpha9 => ev.keyCode - KeyCode.Alpha1,
+                _ => -1
+            };
+            if (index >= 0 && index < candidates.Count)
+            {
+                selected = candidates[index];
+                float top = index * 44f;
+                scrollPos.y = Mathf.Clamp(scrollPos.y, Mathf.Max(0f, top + 40f - listRect.height), top);
+                ev.Use();
+            }
+        }
         Widgets.BeginScrollView(listRect, ref scrollPos, viewRect);
         for (int i = 0; i < candidates.Count; i++)
         {
             Pawn pawn = candidates[i];
             Rect row = new Rect(0f, i * 44f, viewRect.width, 40f);
             string label = $"{pawn.LabelShortCap} — {pawn.ageTracker.AgeBiologicalYears} {pawn.gender.GetLabel()} · {"Volunteers.ChooseLeader.Skills".Translate(pawn.skills.GetSkill(SkillDefOf.Shooting).Level.Named("SHOOTING"), pawn.skills.GetSkill(SkillDefOf.Intellectual).Level.Named("RESEARCH"))}";
+            if (i < 9) label = $"{i + 1}  {label}";
             if (VolunUI.DrawDeckTabButton(row, label.Truncate(row.width - 16f), selected == pawn))
             {
                 selected = pawn;
@@ -70,9 +103,7 @@ public class Dialog_ChooseLeader : Window
         if (VolunUI.DrawActionButton(confirmRect, "Volunteers.ChooseLeader.Confirm".Translate(),
                 VolunUI.CardBg, VolunUI.HeaderBg, VolunUI.AccentGold, VolunUI.TextPrimary, active: selected != null))
         {
-            Pawn chosen = selected;
-            Close();
-            onChosen(chosen);
+            Confirm();
             return;
         }
         if (Widgets.ButtonText(cancelRect, "Volunteers.ChooseLeader.Cancel".Translate()))

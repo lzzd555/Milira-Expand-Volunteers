@@ -54,9 +54,13 @@
 		<weaponTags>
 			<li>GunHeavy</li>
 		</weaponTags>
-		<backstoryCategories>
-			<li>Volun_StoryNpc</li>
-		</backstoryCategories>
+		<backstoryFiltersOverride>
+			<li>
+				<categories>
+					<li>Volun_StoryNpc</li>
+				</categories>
+			</li>
+		</backstoryFiltersOverride>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_GunnerChild</li>
 		</fixedChildBackstories>
@@ -79,9 +83,13 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
-		<backstoryCategories>
-			<li>Volun_StoryNpc</li>
-		</backstoryCategories>
+		<backstoryFiltersOverride>
+			<li>
+				<categories>
+					<li>Volun_StoryNpc</li>
+				</categories>
+			</li>
+		</backstoryFiltersOverride>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_ResearcherChild</li>
 		</fixedChildBackstories>
@@ -100,9 +108,13 @@
 		<weaponTags>
 			<li>GunLight</li>
 		</weaponTags>
-		<backstoryCategories>
-			<li>Volun_StoryNpc</li>
-		</backstoryCategories>
+		<backstoryFiltersOverride>
+			<li>
+				<categories>
+					<li>Volun_StoryNpc</li>
+				</categories>
+			</li>
+		</backstoryFiltersOverride>
 		<fixedChildBackstories>
 			<li>Volun_Backstory_SisterChild</li>
 		</fixedChildBackstories>
@@ -139,9 +151,14 @@
 		<weaponTags>
 			<li>Gun</li>
 		</weaponTags>
-		<backstoryCategories>
-			<li>Volun_ExilePool</li>
-		</backstoryCategories>
+		<backstoryFiltersOverride>
+			<li>
+				<categories>
+					<li>Volun_ExilePool</li>
+					<li>Milira_General</li>
+				</categories>
+			</li>
+		</backstoryFiltersOverride>
 		<fixedChildBackstories>
 			<li>Milira_BackstoryChild_01</li>
 			<li>Milira_BackstoryChild_02</li>

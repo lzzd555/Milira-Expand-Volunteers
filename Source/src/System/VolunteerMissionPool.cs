@@ -77,6 +77,8 @@ public class VolunteerMissionPool : IExposable
                     Add(def, now, wealth, tutorial: true);
             nextCheck = 0;
         }
+        // 开窗立即复查待接防御，避免旧档或财富下降后无效委托占位。
+        if (offers.Exists(o => o.mission.IsHome)) nextCheck = 0;
         Tick(now, stage);
     }
 
@@ -112,6 +114,11 @@ public class VolunteerMissionPool : IExposable
         var defs = DefDatabase<VolunteerMissionDef>.AllDefsListForReading;
         int limit = Math.Max(0, Capacity - refills.Count);
         while (offers.Count > limit) offers.RemoveAt(offers.Count - 1);
+        bool insufficientPoints = false;
+        bool homeAvailable = chapter >= 2 && (offers.Count < limit || offers.Exists(o => o.mission.IsHome))
+            && HomeDefense.CanOffer(out insufficientPoints);
+        // 按自然下架处理，空位本轮补入；不动接取预留位，也不触发失败冷却。
+        if (insufficientPoints) offers.RemoveAll(o => o.mission.IsHome);
         if (offers.Count < limit)
         {
             // 每批新卡只查一次路线和财富，既有卡及接取预留位不变。
@@ -120,7 +127,6 @@ public class VolunteerMissionPool : IExposable
             var busy = new HashSet<VolunteerMissionDef>();
             foreach (var part in QuestPart_VolunDispatch.Active()) busy.Add(part.Mission);
             bool fieldAvailable = chapter >= 2 && FieldExpedition.CanOffer;
-            bool homeAvailable = chapter >= 2 && HomeDefense.CanOffer;
             if (chapter >= 2)
             {
                 if (QuestPart_VolunFieldRescue.Active is { } rescue) busy.Add(rescue.Mission);
@@ -137,8 +143,8 @@ public class VolunteerMissionPool : IExposable
             }
         }
 
-        // 名额满时直接等下一次下架或补位。没有候选时每个游戏小时复查一次。
-        nextCheck = offers.Count < limit ? now + Day / 24 : int.MaxValue;
+        // 本土防御按实时威胁计价，有待接防御或空位时每游戏小时复查一次。
+        nextCheck = offers.Count < limit || offers.Exists(o => o.mission.IsHome) ? now + Day / 24 : int.MaxValue;
         foreach (var offer in offers) nextCheck = Math.Min(nextCheck, offer.expiresAt);
         if (NextRefill >= 0) nextCheck = Math.Min(nextCheck, NextRefill);
         foreach (int t in retryAfter.Values) if (t > now) nextCheck = Math.Min(nextCheck, t);

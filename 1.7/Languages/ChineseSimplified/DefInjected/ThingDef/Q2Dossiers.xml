@@ -3,7 +3,7 @@
   <Volun_Q2WardPage.label>救护所档案·孩子的画</Volun_Q2WardPage.label>
   <Volun_Q2WardPage.description>一张揉皱又抚平的画纸。正面画着蓝色的蜡笔画，背面还有几行铅笔字。</Volun_Q2WardPage.description>
   <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.useLabel>阅读</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.useLabel>
-  <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>送给羽毛阿姨\n\n我把你的翅膀画开了。你每次进门都把它们收起来，我只好猜它们有多大。\n\n我还画了太阳。你说在地下待久了，怪想它的。\n\n我现在能自己走到门口了。明天你来，我给你开门。</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>
+  <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>给羽毛阿姨：\n\n只有蓝色蜡笔了，所以太阳也是蓝的。\n\n翅膀画到纸外面去了，你每次钻门进来都收着，我只能照着影子猜。要是画小了你别笑。\n\n我的腿不怎么疼了，刚才扶着床沿走到门口都没摔。明天早上你来换药，我先给你开门。</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.content>
   <Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>读完了</Volun_Q2WardPage.comps.CompReadDiaLog_Nested.customDiaLog.0.optionText>
 
   <Volun_Q2OldScore.label>救护所档案·摇篮曲旧谱</Volun_Q2OldScore.label>

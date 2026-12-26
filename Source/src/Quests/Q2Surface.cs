@@ -200,9 +200,7 @@ public sealed class Q2SurfaceSquad : IExposable
 
     public bool Ready => legacyBattle ? issued > 0 : issued == Size;
     internal bool LegacyBattle => legacyBattle;
-    // 正常离图会 PassToWorld。短暂离图（例如跳跃）本身不能触发胜利。
-    public int Active => members.Count(p => p != null && !p.Dead && !p.Destroyed && !p.Downed
-        && (p.MapHeld != null || !p.IsWorldPawn()));
+    public int Active => members.Count(MissionEnemy.IsActive);
 
     internal static Q2SurfaceSquad FromLegacy(Q2SurfaceSquad[] squads)
     {

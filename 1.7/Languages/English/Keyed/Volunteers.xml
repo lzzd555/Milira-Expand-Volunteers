@@ -49,8 +49,8 @@ The camp is surrounded by 1 Captain, 3 Pawn I and 2 Pawn II units, about 1,000 r
 
 The Milira kill team left no one alive. The volunteer storyline ends here.</Volunteers.Q1.DeadText>
 	<Volunteers.ChooseLeader.Title>Choose the volunteer general</Volunteers.ChooseLeader.Title>
-	<Volunteers.ChooseLeader.Prompt>Select a colonist first</Volunteers.ChooseLeader.Prompt>
-	<Volunteers.ChooseLeader.Selected>Selected · {NAME}</Volunteers.ChooseLeader.Selected>
+	<Volunteers.ChooseLeader.Prompt>Choose with numbers or arrows. Press Enter to confirm.</Volunteers.ChooseLeader.Prompt>
+	<Volunteers.ChooseLeader.Selected>{NAME} · Enter to confirm</Volunteers.ChooseLeader.Selected>
 	<Volunteers.ChooseLeader.Hint>Call 4 volunteers at 300 points or 8 at 1,500. Complete Q3 for 12 volunteers and orbital support.</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>New support for General {GENERAL}</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>You have earned 300 lifetime points. Draft your general in combat to call in 4 volunteers by drop pod.</Volunteers.General.Tier1>
@@ -125,7 +125,7 @@ You have 45 seconds to prepare after arrival. All 13 Milians will attack togethe
 	<Volunteers.HQ.Status.TotalPoints>Total earned</Volunteers.HQ.Status.TotalPoints>
 	<Volunteers.HQ.Status.GeneralTier>General tier</Volunteers.HQ.Status.GeneralTier>
 	<Volunteers.HQ.Status.TierMax>MAX TIER</Volunteers.HQ.Status.TierMax>
-	<Volunteers.HQ.Overview.Missions>Available</Volunteers.HQ.Overview.Missions>
+	<Volunteers.HQ.Overview.Missions>Offers</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>Corps</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>Blueprints</Volunteers.HQ.Overview.Blueprints>
 	<Volunteers.HQ.Badge.Ready>Available</Volunteers.HQ.Badge.Ready>

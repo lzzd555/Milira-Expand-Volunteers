@@ -5,6 +5,7 @@
   <Volun.Home.Early>It is too early for a Milira raid.</Volun.Home.Early>
   <Volun.Home.Cooldown>The Milira raid cooldown is active at this base. Try again later or check another base.</Volun.Home.Cooldown>
   <Volun.Home.InvalidMap>Use volunteer headquarters at an eligible player settlement.</Volun.Home.InvalidMap>
+  <Volun.Home.NoGroup>Too few raid points to form a Milira group at this base. Check the headquarters at another base.</Volun.Home.NoGroup>
   <Volun.Home.Unavailable>A Milira raid cannot be triggered here right now. Check the incident restrictions, local conditions and available approaches.</Volun.Home.Unavailable>
   <Volun.Home.Description>Defend {BASE} against the Milira raid you drew here. Repel every group within 3 days to earn 1 volunteer point per 20 final raid points. Other raids, kills and loot do not count. Missing the deadline or losing the settlement pays nothing and does not remove the raiders.</Volun.Home.Description>
   <Volun.Home.Actual>Final raid points: {POINTS}. Reward for repelling the raid: {REWARD} volunteer points.</Volun.Home.Actual>

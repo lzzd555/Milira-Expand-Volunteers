@@ -30,15 +30,27 @@ internal static class HomeDefense
 {
     private static IncidentDef Raid => DefDatabase<IncidentDef>.GetNamedSilentFail("Milira_Raid");
 
-    internal static bool CanOffer
+    private const string NoGroup = "Volun.Home.NoGroup";
+
+    // 共享任务池中只要有一座基地能组队，就保留该单。临时事件限制不算点数不足。
+    internal static bool CanOffer(out bool insufficientPoints)
     {
-        get
+        insufficientPoints = false;
+        if (Availability(out var raid, out _) != null) return false;
+        foreach (var map in Find.Maps)
         {
-            if (Availability(out var raid, out _) != null) return false;
-            foreach (var map in Find.Maps)
-                if (map.IsPlayerHome && !raid.Worker.FiredTooRecently(map)) return true;
-            return false;
+            if (!map.IsPlayerHome || raid.Worker.FiredTooRecently(map)) continue;
+            var posts = map.listerBuildings.AllBuildingsColonistOfDef(VolunDefOf.Volun_Headquarters);
+            if (posts.Count == 0) continue;
+            var error = Estimate(posts[0], out _);
+            if (error == null)
+            {
+                insufficientPoints = false;
+                return true;
+            }
+            if (error == NoGroup) insufficientPoints = true;
         }
+        return false;
     }
 
     private static string Availability(out IncidentDef raid, out Faction faction)
@@ -69,7 +81,8 @@ internal static class HomeDefense
         if (raid.Worker.FiredTooRecently(map)) return "Volun.Home.Cooldown";
 
         float threat = StorytellerUtility.DefaultThreatPointsNow(map);
-        if (!float.IsFinite(threat) || threat <= 0f) return "Volun.Home.Unavailable";
+        if (!float.IsFinite(threat)) return "Volun.Home.Unavailable";
+        if (threat <= 0f) return NoGroup;
         var group = PawnGroupKindDefOf.Combat;
         parms = new IncidentParms
         {
@@ -83,26 +96,43 @@ internal static class HomeDefense
         return null;
     }
 
+    // 米莉拉难度补丁在原版最低点数保护之后执行，最终点数仍可能买不起任何编组。
+    // 使用与实际出兵相同的组队条件检查，不创建单位，也不把折算后的点数写回事件。
+    private static bool CanAssemble(IncidentParms parms, out float points)
+    {
+        var strategy = parms.raidStrategy ?? RaidStrategyDefOf.ImmediateAttack;
+        var arrival = parms.raidArrivalMode ?? PawnsArrivalModeDefOf.EdgeWalkIn;
+        points = IncidentWorker_Raid.AdjustedRaidPoints(parms.points, arrival, strategy,
+            parms.faction, PawnGroupKindDefOf.Combat, parms.target, parms.raidAgeRestriction);
+        if (!float.IsFinite(points) || points <= 0f) return false;
+        var group = IncidentParmsUtility.GetDefaultPawnGroupMakerParms(PawnGroupKindDefOf.Combat, parms);
+        group.points = points;
+        group.raidStrategy = strategy;
+        foreach (var maker in parms.faction.def.pawnGroupMakers)
+            if (maker.kindDef == group.groupKind && maker.commonality > 0f && maker.CanGenerateFrom(group))
+                return true;
+        return false;
+    }
+
     internal static bool TryEstimate(Thing hq, out float points, out string reason)
     {
+        var error = Estimate(hq, out points);
+        reason = error?.Translate().ToString();
+        return error == null;
+    }
+
+    private static string Estimate(Thing hq, out float points)
+    {
         points = 0f;
-        reason = null;
         // 预览只按常规边缘步入估算。地图、难度、米莉拉倍率沿用原版已打补丁的计算。
         Rand.PushState();
         try
         {
             string error = Prepare(hq, out _, out var parms);
-            if (error != null)
-            {
-                reason = error.Translate();
-                return false;
-            }
-            points = IncidentWorker_Raid.AdjustedRaidPoints(parms.points, PawnsArrivalModeDefOf.EdgeWalkIn,
-                RaidStrategyDefOf.ImmediateAttack, parms.faction, PawnGroupKindDefOf.Combat, parms.target);
-            if (float.IsFinite(points) && points > 0f) return true;
+            if (error != null) return error;
+            if (CanAssemble(parms, out points)) return null;
             points = 0f;
-            reason = "Volun.Home.Unavailable".Translate();
-            return false;
+            return NoGroup;
         }
         finally
         {
@@ -120,6 +150,11 @@ internal static class HomeDefense
         Map map = hq.Map;
         try
         {
+            // 确认时按原版权重选取一次实际策略和抵达方式。交给事件时沿用选择，禁止空袭击。
+            if (!CanAssemble(parms, out _)) return false;
+            var worker = (IncidentWorker_RaidEnemy)raid.Worker;
+            worker.ResolveRaidStrategy(parms, PawnGroupKindDefOf.Combat);
+            if (!worker.TryResolveRaidArriveMode(parms) || !CanAssemble(parms, out _)) return false;
             var slate = new Slate();
             slate.Set("map", map);
             slate.Set("volunOffer", offer);

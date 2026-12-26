@@ -10,8 +10,8 @@ namespace MiliraVolunteers;
 /// <summary>暂停中的剧情窗口。只播放任务提供的场景，回看和快进都不能替玩家选择。</summary>
 internal sealed class Dialog_VolunteerDialogue : Window
 {
-    // 预留说话人标签、Medium 字号正文、紧凑选项条与底部提示栏。
-    private const float PanelHeight = 310f;
+    // 预留说话人标签、Medium 字号正文、舒适选项条与底部提示栏。
+    private const float PanelHeight = 346f;
     private const float MinSpaceAbovePanel = 200f;
 
     private readonly string title;
@@ -68,7 +68,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
         playerName = Available(player) ? player.LabelShortCap.ToString() : Local("Player");
         forcePause = absorbInputAroundWindow = true;
         doWindowBackground = drawShadow = false;
-        grayOutIfOtherDialogOpen = true;
+        grayOutIfOtherDialogOpen = false;
         Show(first);
     }
 
@@ -127,7 +127,11 @@ internal sealed class Dialog_VolunteerDialogue : Window
     public override void OnAcceptKeyPressed()
     {
         Event.current.Use();
-        if (history == null) Advance();
+        if (history != null) return;
+        if (visible == body && line.Next == null && replies.Length == 0)
+            finish(this);
+        else
+            Advance();
     }
 
     public override void OnCancelKeyPressed()
@@ -155,7 +159,6 @@ internal sealed class Dialog_VolunteerDialogue : Window
             Text.Font = GameFont.Medium;
             bodyHeight = Mathf.Max(36f, Text.CalcHeight(body, width) + 6f);
 
-            Text.Font = GameFont.Small;
             choicesHeight = 0f;
             rowHeights = new float[replies.Length];
             if (replies.Length == 0)
@@ -168,14 +171,14 @@ internal sealed class Dialog_VolunteerDialogue : Window
             for (int i = 0; i < replies.Length; i++)
                 longest = Mathf.Max(longest, Text.CalcSize(replies[i]).x);
 
-            float maxChoiceWidth = Mathf.Min(560f, width);
-            float minChoiceWidth = Mathf.Min(260f, width);
-            choiceWidth = Mathf.Clamp(longest + 60f, minChoiceWidth, maxChoiceWidth);
-            float textWidth = Mathf.Max(80f, choiceWidth - 54f);
+            float maxChoiceWidth = Mathf.Min(740f, width);
+            float minChoiceWidth = Mathf.Min(440f, width);
+            choiceWidth = Mathf.Clamp(longest + 96f, minChoiceWidth, maxChoiceWidth);
+            float textWidth = Mathf.Max(120f, choiceWidth - 62f);
             for (int i = 0; i < replies.Length; i++)
             {
-                rowHeights[i] = Mathf.Max(30f, Text.CalcHeight(replies[i], textWidth) + 10f);
-                choicesHeight += rowHeights[i] + 5f;
+                rowHeights[i] = Mathf.Max(38f, Text.CalcHeight(replies[i], textWidth) + 10f);
+                choicesHeight += rowHeights[i] + 6f;
             }
         }
         finally
@@ -194,7 +197,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-            Widgets.DrawBoxSolid(rect, new Color(0.025f, 0.04f, 0.055f, 0.63f));
+            Widgets.DrawBoxSolid(rect, new Color(0.02f, 0.03f, 0.045f, 0.22f));
             float width = Mathf.Min(980f, rect.width - 48f);
             float left = (rect.width - width) / 2f;
             if (history != null)
@@ -239,7 +242,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
             };
 
             Measure(width - 76f);
-            float contentHeight = bodyHeight + (waiting && replies.Length > 0 ? 12f + choicesHeight : 0f);
+            float contentHeight = bodyHeight + (waiting && replies.Length > 0 ? 14f + choicesHeight : 0f);
             float height = Mathf.Min(PanelHeight, rect.height - MinSpaceAbovePanel);
             var panel = new Rect(left, rect.yMax - height - 24f, width, height);
             var stage = new Rect(left, header.yMax + 8f, width, panel.y - header.yMax - 16f);
@@ -286,7 +289,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
                 Log.WarningOnce($"[MiliraVolunteers] Dialogue portrait unavailable: {ex.Message}", pawn.thingIDNumber);
             }
         }
-        GUI.color = active ? Color.white : new Color(0.72f, 0.75f, 0.78f);
+        GUI.color = active ? Color.white : new Color(0.84f, 0.86f, 0.88f);
         if (portrait != null) GUI.DrawTexture(active ? frame : frame.ContractedBy(side * 0.025f), portrait);
         else Widgets.DrawTextureFitted(frame, VolunTextures.OpenHQ, 0.45f);
         GUI.color = Color.white;
@@ -309,17 +312,17 @@ internal sealed class Dialog_VolunteerDialogue : Window
             Text.Font = GameFont.Small;
             float badgeWidth = Mathf.Clamp(Text.CalcSize(name).x + 28f, 96f, panel.width - 56f);
             float badgeX = PlayerSpeaking ? panel.xMax - 28f - badgeWidth : panel.x + 28f;
-            var badge = new Rect(badgeX, panel.y + 12f, badgeWidth, 26f);
+            var badge = new Rect(badgeX, panel.y + 12f, badgeWidth, 28f);
             VolunUI.DrawPanel(badge, VolunUI.HeaderBg, VolunUI.BorderMuted);
             float stripX = PlayerSpeaking ? badge.xMax - 3f : badge.x;
             Widgets.DrawBoxSolid(new Rect(stripX, badge.y, 3f, badge.height), accent);
             Label(badge.ContractedBy(10f, 0f), name.Truncate(badge.width - 20f), accent, TextAnchor.MiddleCenter);
-            VolunUI.DrawDivider(panel.x + 28f, panel.y + 46f, panel.width - 56f, VolunUI.BorderMuted);
+            VolunUI.DrawDivider(panel.x + 28f, panel.y + 48f, panel.width - 56f, VolunUI.BorderMuted);
         }
 
         // 高 UI 缩放下保留姓名与提示栏，只滚动正文和选项。
-        float top = IsNarration ? 26f : 56f;
-        var area = new Rect(panel.x + 28f, panel.y + top, panel.width - 56f, panel.height - top - 40f);
+        float top = IsNarration ? 26f : 58f;
+        var area = new Rect(panel.x + 28f, panel.y + top, panel.width - 56f, panel.height - top - 38f);
         var view = new Rect(0f, 0f, measuredWidth, contentHeight);
         int selected = -1;
         Widgets.BeginScrollView(area, ref panelScroll, view);
@@ -328,7 +331,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
             Text.Font = GameFont.Medium;
             Label(new Rect(0f, 0f, view.width, bodyHeight), visible,
                 IsNarration ? VolunUI.TextSecondary : VolunUI.TextPrimary,
-                PlayerSpeaking ? TextAnchor.UpperRight : TextAnchor.UpperLeft);
+                TextAnchor.UpperLeft);
             Text.Font = GameFont.Small;
             if (waiting) selected = DrawReplies(accent);
         }
@@ -363,20 +366,26 @@ internal sealed class Dialog_VolunteerDialogue : Window
                 return index;
             }
         }
-        float x = PlayerSpeaking ? measuredWidth - choiceWidth : 0f;
-        float y = bodyHeight + 12f;
+        float y = bodyHeight + 14f;
         for (int i = 0; i < replies.Length; i++)
         {
             float height = rowHeights[i];
-            var row = new Rect(x, y, choiceWidth, height);
+            var row = new Rect(0f, y, choiceWidth, height);
             bool hover = Mouse.IsOver(row);
-            VolunUI.DrawPanel(row, hover ? VolunUI.HeaderBg : VolunUI.CardBg, hover ? accent : VolunUI.BorderBright);
-            Label(new Rect(x, y, 32f, height), (i + 1).ToString(), accent, TextAnchor.MiddleCenter);
-            Widgets.DrawBoxSolid(new Rect(x + 32f, y + 6f, 1f, height - 12f), VolunUI.BorderMuted);
-            Label(new Rect(x + 42f, y, choiceWidth - 54f, height), replies[i], hover ? Color.white : VolunUI.TextPrimary);
-            if (Widgets.ButtonInvisible(row)) return i;
-            y += height + 5f;
+            VolunUI.DrawPanel(row, hover ? VolunUI.HeaderBg : VolunUI.CardBg, hover ? accent : VolunUI.BorderMuted);
+            Text.Font = GameFont.Small;
+            Label(new Rect(0f, y, 36f, height), (i + 1).ToString(), accent, TextAnchor.MiddleCenter);
+            Widgets.DrawBoxSolid(new Rect(36f, y + 7f, 1f, height - 14f), VolunUI.BorderMuted);
+            Text.Font = GameFont.Medium;
+            Label(new Rect(48f, y, choiceWidth - 62f, height), replies[i], hover ? Color.white : VolunUI.TextPrimary);
+            if (Widgets.ButtonInvisible(row))
+            {
+                Text.Font = GameFont.Small;
+                return i;
+            }
+            y += height + 6f;
         }
+        Text.Font = GameFont.Small;
         return -1;
     }
 

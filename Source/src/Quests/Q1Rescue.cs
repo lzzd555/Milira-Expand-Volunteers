@@ -79,17 +79,21 @@ public static class Q1Rescue
             return;
         }
         if (stage != 2) return;
+        var part = ActivePart();
+        if (part == null) return;
+        part.CheckAssault(story);
+        if (story.GetFlag(StoryFlags.Q1Stage) != 2) return;
         if (story.GetFlag(StoryFlags.Q1Contacted) == 0)
         {
             if (story.GetFlag(StoryFlags.Q1SpeakerId) != 0 || story.GetFlag(StoryFlags.Q1Cleared) != 0)
-                ActivePart()?.CheckContact(story);
+                part.CheckContact(story);
             return;
         }
 
         // 被背负者随搬运者加入远行队，未必单独发出 LeftMap。待离图流程结束后检查实际归属。
         if (story.TryGetRegisteredNpc(NpcIdentity.GunnerTag, out var gunner) && Evacuated(gunner)
             && story.TryGetRegisteredNpc(NpcIdentity.ResearcherTag, out var researcher) && Evacuated(researcher))
-            ActivePart()?.FinishRescue(story, RescueOutcome.Evacuated);
+            part.FinishRescue(story, RescueOutcome.Evacuated);
     }
 
     private static bool Evacuated(Pawn pawn)

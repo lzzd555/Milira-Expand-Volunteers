@@ -129,6 +129,7 @@ public class VolunteerSystemComponent : GameComponent
     {
         base.LoadedGame();
         Q1Rescue.RestoreContact();
+        NpcIdentity.RestoreStoryBackstories();
         Command.Restore(GeneralAbilityTier);
     }
 

@@ -49,8 +49,8 @@
 
 米莉拉的猎杀队没有留下活口。义勇军剧情线就此中断。</Volunteers.Q1.DeadText>
 	<Volunteers.ChooseLeader.Title>选择义勇军将军</Volunteers.ChooseLeader.Title>
-	<Volunteers.ChooseLeader.Prompt>请先选择一名殖民者</Volunteers.ChooseLeader.Prompt>
-	<Volunteers.ChooseLeader.Selected>已选中　{NAME}</Volunteers.ChooseLeader.Selected>
+	<Volunteers.ChooseLeader.Prompt>用数字或方向键选择人选，按回车确认</Volunteers.ChooseLeader.Prompt>
+	<Volunteers.ChooseLeader.Selected>已选中　{NAME}　·　回车确认</Volunteers.ChooseLeader.Selected>
 	<Volunteers.ChooseLeader.Hint>累计 300 点可呼叫 4 人，1500 点可呼叫 8 人。完成 Q3 后可呼叫 12 人并使用轨道打击。</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>将军 {GENERAL} 获得新支援</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>累计获得 300 点。征召将军后，可在战斗中呼叫 4 名义勇军空投增援。</Volunteers.General.Tier1>
@@ -125,7 +125,7 @@
 	<Volunteers.HQ.Status.TotalPoints>累计获得</Volunteers.HQ.Status.TotalPoints>
 	<Volunteers.HQ.Status.GeneralTier>将军档位</Volunteers.HQ.Status.GeneralTier>
 	<Volunteers.HQ.Status.TierMax>已达最高档位</Volunteers.HQ.Status.TierMax>
-	<Volunteers.HQ.Overview.Missions>可接任务</Volunteers.HQ.Overview.Missions>
+	<Volunteers.HQ.Overview.Missions>待接委托</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>游击军团</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>废品蓝图</Volunteers.HQ.Overview.Blueprints>
 	<Volunteers.HQ.Badge.Ready>可兑换</Volunteers.HQ.Badge.Ready>

@@ -28,6 +28,8 @@ public static class NpcIdentity
         // (技能, 基础等级, 激情)
         public List<(SkillDef skill, int level, Passion passion)> Skills;
         public bool IsSister;
+        public string ChildhoodDefName;
+        public string AdulthoodDefName;
         public BodyTypeDef BodyType;
         public string ApparelDefName;
         public Color ApparelColor;
@@ -61,6 +63,8 @@ public static class NpcIdentity
                 (SkillDefOf.Social, 0, Passion.None),
             },
             BodyType = BodyTypeDefOf.Female,
+            ChildhoodDefName = "Volun_Backstory_GunnerChild",
+            AdulthoodDefName = "Volun_Backstory_GunnerAdult",
             ApparelDefName = "Volun_Apparel_GunnerCoat",
             ApparelColor = new Color(0.455f, 0.490f, 0.443f),
         },
@@ -90,6 +94,8 @@ public static class NpcIdentity
                 (SkillDefOf.Animals, 1, Passion.None),
             },
             BodyType = BodyTypeDefOf.Male,
+            ChildhoodDefName = "Volun_Backstory_ResearcherChild",
+            AdulthoodDefName = "Volun_Backstory_ResearcherAdult",
             ApparelDefName = "Volun_Apparel_MechanicCoat",
             ApparelColor = new Color(0.569f, 0.510f, 0.459f),
         },
@@ -99,7 +105,7 @@ public static class NpcIdentity
             Gender = Gender.Female, BiologicalAge = 115f,
             Traits = new List<(string defName, int degree)>
             {
-                ("Xenophile", 0),
+                ("HAR_Xenophobia", -1),
                 ("Kind", 0),
                 ("Beauty", 1),
                 ("GreatMemory", 0),
@@ -120,6 +126,8 @@ public static class NpcIdentity
                 (SkillDefOf.Animals, 1, Passion.None),
             },
             IsSister = true,
+            ChildhoodDefName = "Volun_Backstory_SisterChild",
+            AdulthoodDefName = "Volun_Backstory_SisterAdult",
         },
     };
 
@@ -185,6 +193,9 @@ public static class NpcIdentity
         // 固定姓名
         pawn.Name = new NameTriple(profile.First, profile.Nick, profile.Last);
 
+        // 固定背景（防止原版 Outlander SolidBio 绕过 fixed*Backstories 覆盖）
+        EnsureBackstories(pawn, tag);
+
         // 固定性别与体型（防止随机生成体型与专属贴图不匹配）
         pawn.gender = profile.Gender;
         if (pawn.story != null && profile.BodyType != null)
@@ -201,17 +212,15 @@ public static class NpcIdentity
             pawn.story.traits.allTraits.Clear();
             foreach (var (defName, degree) in profile.Traits)
             {
+                // 人形异种框架 1.7 的亲外与排外共用一个特性，-1 才是亲外。
                 TraitDef def = ResolveTrait(defName);
+                if (defName == "HAR_Xenophobia" && def == null)
+                    def = ResolveTrait("Xenophobia");
                 if (def != null)
                 {
                     pawn.story.traits.GainTrait(new Trait(def, degree, true));
                 }
-                else if (defName == "Xenophile")
-                {
-                    // Ideology DLC 未启用时的优雅降级：跳过亲外主义，其余特性照给
-                    Log.Warning("[MiliraVolunteers] Xenophile (Ideology DLC) not found — sister keeps other traits.");
-                }
-                else
+                else if (defName != "HAR_Xenophobia")
                 {
                     Log.Error($"[MiliraVolunteers] trait def not found: {defName}");
                 }
@@ -253,6 +262,44 @@ public static class NpcIdentity
             if (!pawn.health.hediffSet.HasHediff(VolunDefOf.Volun_Marker_Sister))
             {
                 pawn.health.AddHediff(VolunDefOf.Volun_Marker_Sister);
+            }
+        }
+    }
+
+    internal static void EnsureBackstories(Pawn pawn, string tag)
+    {
+        if (pawn?.story == null || !Profiles.TryGetValue(tag, out var profile))
+        {
+            return;
+        }
+        bool changed = false;
+        var child = DefDatabase<BackstoryDef>.GetNamedSilentFail(profile.ChildhoodDefName);
+        if (child != null && pawn.story.Childhood != child)
+        {
+            pawn.story.Childhood = child;
+            changed = true;
+        }
+        var adult = DefDatabase<BackstoryDef>.GetNamedSilentFail(profile.AdulthoodDefName);
+        if (adult != null && pawn.story.Adulthood != adult)
+        {
+            pawn.story.Adulthood = adult;
+            changed = true;
+        }
+        if (changed)
+        {
+            pawn.Notify_DisabledWorkTypesChanged();
+        }
+    }
+
+    internal static void RestoreStoryBackstories()
+    {
+        var story = VolunteersStoryComponent.GetOrCreate();
+        if (story == null) return;
+        foreach (string tag in Profiles.Keys)
+        {
+            if (story.TryGetRegisteredNpc(tag, out var pawn) && !pawn.Dead)
+            {
+                EnsureBackstories(pawn, tag);
             }
         }
     }
