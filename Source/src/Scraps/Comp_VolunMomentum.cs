@@ -37,6 +37,8 @@ public class Comp_VolunMomentum : ThingComp
     private IntVec3 lastCell = IntVec3.Invalid;
     private Vector3 lastMoveDir = Vector3.forward;
     private readonly Dictionary<int, int> hitCooldownByPawnId = new Dictionary<int, int>();
+    private int nextImpactSoundTick;
+    private int nextReadySoundTick;
 
     public CompProperties_VolunMomentum Props => (CompProperties_VolunMomentum)props;
 
@@ -125,6 +127,7 @@ public class Comp_VolunMomentum : ThingComp
             || pawn.CurJobDef == JobDefOf.CastAbilityOnWorldTile
             || pawn.stances?.curStance is Stance_Warmup;
 
+        bool wasFull = IsFullMomentum;
         if (isMoving)
         {
             float gainPerTick = 1f / Mathf.Max(1f, Props.fullChargeSeconds * 60f);
@@ -145,9 +148,27 @@ public class Comp_VolunMomentum : ThingComp
             TryPerformRam(pawn);
         }
 
+        // 先结算本 tick 的撞击消耗，避免刚提示蓄满就失去动能。
+        if (!wasFull && IsFullMomentum && Find.TickManager.TicksGame >= nextReadySoundTick)
+        {
+            ScrapSounds.Milira_BeepA.PlayAt(pawn.Position, pawn.Map, 0.3f);
+            nextReadySoundTick = Find.TickManager.TicksGame + 120;
+        }
+
         if (pawn.IsHashIntervalTick(15))
         {
             SyncMomentumHediff(pawn);
+        }
+    }
+
+    // 主动冲锋和被动冲撞共用单机限频，同一批受击者只响一次。
+    internal void PlayRamImpact(Pawn target)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now >= nextImpactSoundTick)
+        {
+            ScrapSounds.MeleeHit_BionicPunch.PlayAt(target.Position, target.Map, 1.6f);
+            nextImpactSoundTick = now + 8;
         }
     }
 
@@ -211,6 +232,7 @@ public class Comp_VolunMomentum : ThingComp
 
             ScrapMovementUtility.ComputePrimaryMeleeDamage(caster, out DamageDef dmgDef, out float dmgAmount, out float ap);
             DamageInfo dinfo = new DamageInfo(dmgDef, dmgAmount, ap, -1f, caster, null, caster.equipment?.Primary?.def);
+            PlayRamImpact(target);
             target.TakeDamage(dinfo);
             FleckMaker.ThrowMicroSparks(target.DrawPos, map);
 

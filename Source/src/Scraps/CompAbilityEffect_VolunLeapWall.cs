@@ -103,6 +103,7 @@ public class PawnFlyer_VolunLeapWall : PawnFlyer
             return;
         }
 
+        ScrapSounds.Milira_HammerSkill_Landing.PlayAt(Position, map, 0.55f);
         if (targetPawn != null && targetPawn.Spawned && !targetPawn.Dead && targetPawn.Map == map)
         {
             ScrapMovementUtility.ComputePrimaryMeleeDamage(caster, out DamageDef dmgDef, out float dmgAmount, out float ap);
@@ -140,6 +141,7 @@ public class PawnFlyer_VolunLeapWall : PawnFlyer
             }
         }
 
+        bool raisedWall = false;
         for (int i = 0; i < ringCells.Count; i++)
         {
             IntVec3 cell = ringCells[i];
@@ -169,12 +171,17 @@ public class PawnFlyer_VolunLeapWall : PawnFlyer
             }
 
             Thing wall = GenSpawn.Spawn(wallDef, cell, map);
+            raisedWall |= wall?.Spawned == true;
             Comp_VolunTimedDespawn timer = wall?.TryGetComp<Comp_VolunTimedDespawn>();
             if (timer != null)
             {
                 timer.ticksRemaining = wallDurationTicks;
             }
             FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), map, 1.4f, Color.gray);
+        }
+        if (raisedWall)
+        {
+            ScrapSounds.PsycastWallraise.PlayAt(center, map);
         }
     }
 }
@@ -243,7 +250,8 @@ public class CompAbilityEffect_VolunLeapWall : CompAbilityEffect
             caster,
             landCell,
             map,
-            VolunDefOf.Volun_LeapWallFlyer);
+            VolunDefOf.Volun_LeapWallFlyer,
+            launchSound: ScrapSounds.JumpMechLaunch);
 
         if (flyer is PawnFlyer_VolunLeapWall leapFlyer)
         {

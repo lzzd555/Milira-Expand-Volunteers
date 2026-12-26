@@ -148,6 +148,7 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
 
         ScrapMovementUtility.ComputePrimaryMeleeDamage(caster, out DamageDef dmgDef, out float dmgAmount, out float ap);
         float finalDmg = Mathf.Max(1f, dmgAmount * damageMultiplier);
+        caster.TryGetComp<Comp_VolunMomentum>()?.PlayRamImpact(candidates[0]);
 
         for (int i = 0; i < candidates.Count; i++)
         {
@@ -329,10 +330,12 @@ public class CompAbilityEffect_VolunCuirassierCharge : CompAbilityEffect
             caster,
             endCell,
             map,
-            VolunDefOf.Volun_CuirassierChargeFlyer);
+            VolunDefOf.Volun_CuirassierChargeFlyer,
+            landSound: ScrapSounds.JumpMechLand);
 
         if (flyer is PawnFlyer_VolunCuirassierCharge chargeFlyer)
         {
+            ScrapSounds.Milira_SpearSkill_Fire.PlayAt(startPos.ToIntVec3(), map, 0.55f);
             chargeFlyer.chargeDir = dir;
             chargeFlyer.prevPos = startPos;
             chargeFlyer.hitRadius = Props.hitRadius;

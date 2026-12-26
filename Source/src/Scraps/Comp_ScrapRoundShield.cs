@@ -107,9 +107,14 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
             defender.mindState.lastRangedHarmTick = Find.TickManager.TicksGame;
         }
         impactAngleVect = Vector3Utility.HorizontalVectorFromAngle(angle + 180f);
-        blockEffecter.Spawn().Trigger(defender, source ?? defender);
+        // Ancot 的格挡与破盾特效都自带金属弹开声，破盾时只触发后者。
+        if (outcome == Outcome.Perfect || Stamina > settings.blockCost)
+        {
+            blockEffecter.Spawn().Trigger(defender, source ?? defender);
+        }
         if (outcome == Outcome.Perfect && source is Pawn attacker)
         {
+            SoundDefOf.MetalHitImportant.PlayAt(defender.Position, defender.Map);
             MoteMaker.ThrowText(defender.DrawPos, defender.Map, "Volunteers.Scrap.PerfectBlock".Translate(), Color.yellow, 1.9f);
             ApplyCounter(defender, attacker, settings);
         }
@@ -157,6 +162,7 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
         {
             BreakShield(shield);
             shield.breakEffecter.Spawn().Trigger(owner, owner);
+            ScrapSounds.BuildingDestroyed_Metal_Small.PlayAt(owner.Position, owner.Map);
             MoteMaker.ThrowText(owner.DrawPos, owner.Map, "Ancot.TextMote_Break".Translate(), Color.red, 1.9f);
         }
     }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 只取原版快速闭合的电机声，避免门的速度分支在正常速度播放长行程样本。 -->
+	<SoundDef>
+		<defName>Volun_GrappleReel</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="AudioGrain_Folder">
+						<clipFolderPath>Misc/Door/AutoDoors/Close/Fast</clipFolderPath>
+					</li>
+				</grains>
+				<volumeRange>15~18</volumeRange>
+				<pitchRange>1.05~1.15</pitchRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+</Defs>

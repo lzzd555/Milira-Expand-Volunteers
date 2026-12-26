@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
-using Verse.Sound;
 
 namespace MiliraVolunteers;
 
@@ -44,13 +43,15 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
 
         FleckMaker.ThrowDustPuffThick(target.Cell.ToVector3Shifted(), map, 2.2f, UnityEngine.Color.gray);
         FleckMaker.ThrowMicroSparks(target.Cell.ToVector3Shifted(), map);
-        SoundDefOf.TrapSpring.PlayOneShot(new TargetInfo(target.Cell, map));
 
         HediffDef netDef = VolunDefOf.Volun_NetBound;
         if (netDef == null)
         {
             return;
         }
+
+        ScrapSounds.Milira_Shot_StunImpulse.PlayAt(caster.Position, map, 0.65f);
+        ScrapSounds.GasPack_Deploy.PlayAt(target.Cell, map);
 
         // 移动能力归零可能让单位倒地并掉落物品，先收集目标，避免遍历时修改格内列表。
         HashSet<Pawn> affected = new HashSet<Pawn>();
@@ -70,6 +71,10 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
             }
         }
 
+        if (affected.Count > 0)
+        {
+            SoundDefOf.EnergyShield_AbsorbDamage.PlayAt(target.Cell, map, 0.65f);
+        }
         foreach (Pawn p in affected)
         {
             Hediff existing = p.health.hediffSet.GetFirstHediffOfDef(netDef);

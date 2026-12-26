@@ -114,12 +114,13 @@ public class CompAbilityEffect_VolunHijackCharge : CompAbilityEffect
             victim.stances.stunner.StunFor(90, caster, addBattleLog: false);
         }
 
-        ScrapMovementUtility.TryLaunchFlyer(victim, victimDest, map);
+        ScrapMovementUtility.TryLaunchFlyer(victim, victimDest, map, launchSound: ScrapSounds.Metal_Drop);
         PawnFlyer casterFlyer = ScrapMovementUtility.TryLaunchFlyer(
             caster,
             casterDest,
             map,
-            VolunDefOf.Volun_HijackFlyer);
+            VolunDefOf.Volun_HijackFlyer,
+            launchSound: ScrapSounds.JumpMechLaunch);
 
         if (casterFlyer is PawnFlyer_VolunHijackCharge hijackFlyer)
         {

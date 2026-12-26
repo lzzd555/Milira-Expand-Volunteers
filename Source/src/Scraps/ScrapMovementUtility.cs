@@ -90,18 +90,21 @@ public static class ScrapMovementUtility
         IntVec3 dest,
         Map map,
         ThingDef flyerDef = null,
-        SoundDef landSound = null)
+        SoundDef landSound = null,
+        SoundDef launchSound = null)
     {
         if (pawn == null || map == null || !dest.IsValid || !dest.InBounds(map))
         {
             return null;
         }
 
+        IntVec3 origin = pawn.Position;
         ThingDef resolvedDef = flyerDef ?? ThingDefOf.PawnFlyer;
         PawnFlyer flyer = PawnFlyer.MakeFlyer(resolvedDef, pawn, dest, null, landSound);
         if (flyer != null)
         {
             GenSpawn.Spawn(flyer, dest, map);
+            launchSound?.PlayAt(origin, map);
             return flyer;
         }
 

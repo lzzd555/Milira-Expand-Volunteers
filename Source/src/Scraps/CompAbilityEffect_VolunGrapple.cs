@@ -110,7 +110,7 @@ public class CompAbilityEffect_VolunGrapple : CompAbilityEffect
             {
                 FleckMaker.ThrowMicroSparks(landing.ToVector3Shifted(), map);
                 SoundDefOf.TrapSpring.PlayOneShot(new TargetInfo(caster.Position, map));
-                ScrapMovementUtility.TryLaunchFlyer(caster, landing, map, VolunDefOf.Volun_GrappleFlyer);
+                Reel(caster, landing, map, VolunDefOf.Volun_GrappleFlyer);
             }
             return;
         }
@@ -123,7 +123,7 @@ public class CompAbilityEffect_VolunGrapple : CompAbilityEffect
             if (rescue.IsValid && rescue != victim.Position)
             {
                 // 使用无落地硬直的飞行体，不进入刺击或眩晕分支。
-                ScrapMovementUtility.TryLaunchFlyer(victim, rescue, map, VolunDefOf.Volun_GrappleFlyer);
+                Reel(victim, rescue, map, VolunDefOf.Volun_GrappleFlyer);
             }
             return;
         }
@@ -141,10 +141,16 @@ public class CompAbilityEffect_VolunGrapple : CompAbilityEffect
         IntVec3 pullCell = ScrapMovementUtility.FindLandingCellNear(caster.Position, victim.Position, map, maxRadius: 2);
         ThingDef pullFlyer = VolunDefOf.Volun_GrapplePullFlyer;
         if (pullCell.IsValid && pullCell != victim.Position &&
-            ScrapMovementUtility.TryLaunchFlyer(victim, pullCell, map, pullFlyer) != null)
+            Reel(victim, pullCell, map, pullFlyer) != null)
         {
             return;
         }
         victim.stances?.stunner?.StunFor(pullFlyer.pawnFlyer.stunDurationTicksRange.RandomInRange, caster, addBattleLog: false);
+    }
+
+    private static PawnFlyer Reel(Pawn pawn, IntVec3 dest, Map map, ThingDef flyer)
+    {
+        return ScrapMovementUtility.TryLaunchFlyer(pawn, dest, map, flyer,
+            landSound: ScrapSounds.Metal_Drop, launchSound: ScrapSounds.Volun_GrappleReel);
     }
 }

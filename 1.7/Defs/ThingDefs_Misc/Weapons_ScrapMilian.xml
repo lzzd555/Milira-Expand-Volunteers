@@ -406,6 +406,8 @@
 		<tools>
 			<li>
 				<label>handle</label>
+				<soundMeleeHit>MeleeHit_Metal_Blunt</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_MechanoidBash_Miss</soundMeleeMiss>
 				<capacities>
 					<li>Poke</li>
 				</capacities>
@@ -414,6 +416,8 @@
 			</li>
 			<li>
 				<label>head</label>
+				<soundMeleeHit>MeleeHit_Metal_Blunt</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_MechanoidBash_Miss</soundMeleeMiss>
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
@@ -466,6 +470,8 @@
 		<tools>
 			<li>
 				<label>point</label>
+				<soundMeleeHit>MeleeHit_MonoSword</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
 				<capacities>
 					<li>Stab</li>
 				</capacities>
@@ -475,6 +481,8 @@
 			</li>
 			<li>
 				<label>edge</label>
+				<soundMeleeHit>MeleeHit_MonoSword</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
 				<capacities>
 					<li>Cut</li>
 				</capacities>
@@ -528,6 +536,8 @@
 		<tools>
 			<li>
 				<label>shaft</label>
+				<soundMeleeHit>Pawn_Melee_MechanoidBash_HitPawn</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
@@ -536,6 +546,8 @@
 			</li>
 			<li>
 				<label>point</label>
+				<soundMeleeHit>MeleeHit_Metal_Sharp</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
 				<capacities>
 					<li>Stab</li>
 				</capacities>

@@ -70,8 +70,11 @@
 				<onlyManualCast>true</onlyManualCast>
 				<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
 				<warmupTime>0.5</warmupTime>
+				<warmupEffecter>JumpWarmupEffect</warmupEffecter>
 				<requireLineOfSight>true</requireLineOfSight>
 				<flightEffecterDef>Milian_TurboBurst</flightEffecterDef>
+				<soundCast>JumpPackLaunch</soundCast>
+				<soundLanding>JumpPackLand</soundLanding>
 				<targetParams>
 					<canTargetLocations>true</canTargetLocations>
 					<canTargetPawns>false</canTargetPawns>
