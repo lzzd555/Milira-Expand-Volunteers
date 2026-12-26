@@ -39,14 +39,20 @@ public class QuestPart_VolunQ1 : QuestPart
 
     internal void Contact(Pawn actor)
     {
-        if (finished || quest.State != QuestState.Ongoing || site?.Map == null || actor.Map != site.Map) return;
         var story = VolunteersStoryComponent.GetOrCreate();
-        if (story == null || story.GetFlag(StoryFlags.Q1Contacted) != 0) return;
+        if (finished || quest.State != QuestState.Ongoing || site?.Map == null || actor == null || actor.Map != site.Map
+            || story == null || story.GetFlag(StoryFlags.Q1Contacted) != 0)
+        {
+            if (Prefs.DevMode)
+                Log.Warning($"[MiliraVolunteers] Q1 Contact ignored: finished={finished}, state={quest?.State}, "
+                    + $"sameMap={actor?.Map == site?.Map}, contacted={story?.GetFlag(StoryFlags.Q1Contacted)}");
+            return;
+        }
         story.SetFlag(StoryFlags.Q1SpeakerId, actor.thingIDNumber);
-        CheckContact(story);
+        CheckContact(story, actor);
     }
 
-    internal void CheckContact(VolunteersStoryComponent story)
+    internal void CheckContact(VolunteersStoryComponent story, Pawn directActor = null)
     {
         if (finished || quest.State != QuestState.Ongoing || site?.Map == null) return;
         int speakerId = story.GetFlag(StoryFlags.Q1SpeakerId);
@@ -60,13 +66,22 @@ public class QuestPart_VolunQ1 : QuestPart
             Join(story, vera, otto, cleared: true);
             return;
         }
-        if (speakerId == 0 || Dialog_VolunteerDialogue.Busy) return;
-
-        var actor = Q1Rescue.Speaker(story);
-        if (actor?.Spawned != true || actor.Map != site.Map || !actor.IsColonistPlayerControlled
-            || otto?.Spawned != true || otto.Map != site.Map || !Q1Rescue.CanSpeak(otto)
-            || !actor.CanReachImmediate(otto, PathEndMode.Touch))
+        bool blocked = directActor != null ? Dialog_VolunteerDialogue.AnyDialogueOpen : Dialog_VolunteerDialogue.Busy;
+        if (speakerId == 0 || blocked)
         {
+            if (directActor != null && Prefs.DevMode)
+                Log.Warning($"[MiliraVolunteers] Q1 CheckContact blocked: speakerId={speakerId}, anyDialogueOpen={Dialog_VolunteerDialogue.AnyDialogueOpen}, busy={Dialog_VolunteerDialogue.Busy}");
+            return;
+        }
+
+        var actor = directActor ?? Q1Rescue.Speaker(story);
+        bool close = actor != null && otto != null && (actor.CanReachImmediate(otto, PathEndMode.Touch)
+            || actor.Position.InHorDistOf(otto.Position, 2.5f));
+        if (actor?.Spawned != true || actor.Map != site.Map || !actor.IsColonistPlayerControlled
+            || otto?.Spawned != true || otto.Map != site.Map || !Q1Rescue.CanSpeak(otto) || !close)
+        {
+            if (directActor != null && Prefs.DevMode)
+                Log.Warning($"[MiliraVolunteers] Q1 CheckContact invalid actor/otto: actor={actor?.LabelShortCap}, otto={otto?.LabelShortCap}, close={close}");
             story.SetFlag(StoryFlags.Q1SpeakerId, 0);
             return;
         }

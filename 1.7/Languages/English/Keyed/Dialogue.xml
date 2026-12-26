@@ -13,66 +13,82 @@
   <Volunteers.Dialogue.Next>Continue</Volunteers.Dialogue.Next>
   <Volunteers.Dialogue.Reply>Choose a reply</Volunteers.Dialogue.Reply>
 
-  <Volunteers.Dialogue.Hail>Heads down! Stay close to the sandbags. You picked up our call, right? I’m Wrench. Grayfinch is over there. Both her legs are hurt.</Volunteers.Dialogue.Hail>
-  <Volunteers.Dialogue.HailBrief>Keep your head down and follow the sandbags! I’m Wrench, the one who called for help. Am I glad to see you.</Volunteers.Dialogue.HailBrief>
-  <Volunteers.Dialogue.CheckWound>Check on Grayfinch</Volunteers.Dialogue.CheckWound>
-  <Volunteers.Dialogue.Injury>Grayfinch, can you hear me? Which leg hurts more?</Volunteers.Dialogue.Injury>
-  <Volunteers.Dialogue.AnswerWound>Neither one will hold me up. Bandages in my pouch. Quick, before Wrench tears up that oily rag of his.</Volunteers.Dialogue.AnswerWound>
-  <Volunteers.Dialogue.AskMech>Who controls Scrap-II?</Volunteers.Dialogue.AskMech>
-  <Volunteers.Dialogue.Mech>That Milian hasn’t moved from the sandbags. Are you controlling it?</Volunteers.Dialogue.Mech>
-  <Volunteers.Dialogue.AnswerMech>I am. I call it Scrap-II. It’s been with me since the day I bolted it together. When Grayfinch went down, I told it to hold the breach.</Volunteers.Dialogue.AnswerMech>
-  <Volunteers.Dialogue.TakeCommand>Bring the volunteers under your command</Volunteers.Dialogue.TakeCommand>
-  <Volunteers.Dialogue.Order>Wrench, bring Scrap-II and fall in with us. We’ll take care of Grayfinch.</Volunteers.Dialogue.Order>
-  <Volunteers.Dialogue.Agree>All right. You call the shots. Scrap-II will guard Grayfinch until you give the word.</Volunteers.Dialogue.Agree>
-  <Volunteers.Dialogue.OrderAlone>Wrench, fall in with us. We’ll cover you.</Volunteers.Dialogue.OrderAlone>
-  <Volunteers.Dialogue.AgreeAlone>All right. You call the shots.</Volunteers.Dialogue.AgreeAlone>
+  <Volunteers.Dialogue.Hail>Keep your head down—hug the sandbags! Thank God someone caught that busted radio! I’m Wrench. That’s Grayfinch over there—both legs are hit and she’s bleeding bad!</Volunteers.Dialogue.Hail>
+  <Volunteers.Dialogue.HailBriefMech>Keep your head down, hug the sandbags! I’m Wrench—the one on the radio! Scrap-II out there answers to me, and the poor kid’s barely holding. You’ve got the guns—take the lead?</Volunteers.Dialogue.HailBriefMech>
+  <Volunteers.Dialogue.HailBrief>Keep your head down, hug the sandbags! I’m Wrench—the one calling for help! Those tin cans are pushing in fast. You’ve got the guns—take the lead?</Volunteers.Dialogue.HailBrief>
+  <Volunteers.Dialogue.VeraWoundMech>Left pouch. Bandages. …That mech is Wrench’s. Move it—blocking my line of fire.</Volunteers.Dialogue.VeraWoundMech>
+  <Volunteers.Dialogue.VeraWoundSolo>Can’t move my legs. Left pouch. Bandages.</Volunteers.Dialogue.VeraWoundSolo>
+  <Volunteers.Dialogue.OttoEscort>His name’s Scrap-II! Without him holding that gap, we’d be full of holes already! —Here, frequency’s switched over. You call the shots?</Volunteers.Dialogue.OttoEscort>
+  <Volunteers.Dialogue.OttoSolo>Those tin cans are moving up again! You’ve got the people—call the shots?</Volunteers.Dialogue.OttoSolo>
+  <Volunteers.Dialogue.TakeCommand>Take command of the line</Volunteers.Dialogue.TakeCommand>
+  <Volunteers.Dialogue.Order>I’ve got it. Get Grayfinch patched up—you and your mech hold the breach.</Volunteers.Dialogue.Order>
+  <Volunteers.Dialogue.OrderNoMech>I’ve got it. We’ll hold the breach and see to Grayfinch.</Volunteers.Dialogue.OrderNoMech>
+  <Volunteers.Dialogue.OrderBriefMech>I’ve got it. Bring your mech and work with us to hold this gap.</Volunteers.Dialogue.OrderBriefMech>
+  <Volunteers.Dialogue.OrderBriefSolo>I’ve got it. Stick with us and don’t overextend.</Volunteers.Dialogue.OrderBriefSolo>
+  <Volunteers.Dialogue.Agree>Deal! Hear that, Scrap-II? New boss—stay sharp!</Volunteers.Dialogue.Agree>
+  <Volunteers.Dialogue.AgreeAlone>Deal! Point me where to shoot!</Volunteers.Dialogue.AgreeAlone>
   <Volunteers.Dialogue.Join>Take command</Volunteers.Dialogue.Join>
 
-  <Volunteers.Dialogue.Held>It’s quiet up north. You can lift your head now, Wrench. …{PLAYER}, the two of us couldn’t have held that breach alone. Thanks.</Volunteers.Dialogue.Held>
-  <Volunteers.Dialogue.HeldAnswer>I’m glad we heard you. Wrench, did anyone else pick up your signal?</Volunteers.Dialogue.HeldAnswer>
-  <Volunteers.Dialogue.Evac>Wrench? …I can hear you panting. Good. We both made it out. Thanks for coming back for me, {PLAYER}.</Volunteers.Dialogue.Evac>
-  <Volunteers.Dialogue.EvacAnswer>We got you out, but the hunters are still back there. Who else might be heading to the camp? We need to warn them.</Volunteers.Dialogue.EvacAnswer>
-  <Volunteers.Dialogue.Early>I’m Wrench, the one calling for help on the radio. You drove off the hunters before I could even point the way. Thanks! Grayfinch and I are coming with you, and we’re bringing Scrap-II.</Volunteers.Dialogue.Early>
-  <Volunteers.Dialogue.EarlyAlone>I’m Wrench, the one calling for help on the radio. You drove off the hunters before I could even point the way. Thanks! Grayfinch and I are coming with you.</Volunteers.Dialogue.EarlyAlone>
-  <Volunteers.Dialogue.EarlyAnswer>I’m {PLAYER}. Wrench, did anyone else around here pick up your distress signal?</Volunteers.Dialogue.EarlyAnswer>
-  <Volunteers.Dialogue.Problem>Hard to say. Each volunteer unit holds its own stretch of the line and uses its own frequency. I had one hand on the mic and the other spinning that blasted dial.</Volunteers.Dialogue.Problem>
-  <Volunteers.Dialogue.Offer>Look, here’s a signal mast in Grandpa’s notebook. I added the planning table beside it. With a command post at your settlement, we could mark who needs help and who’s on the way, all on one map.</Volunteers.Dialogue.Offer>
-  <Volunteers.Dialogue.AskBook>Ask about the two sets of handwriting</Volunteers.Dialogue.AskBook>
-  <Volunteers.Dialogue.Book>There are two hands at work here. What did each of you draw?</Volunteers.Dialogue.Book>
-  <Volunteers.Dialogue.Source>The fine lines are Grandpa’s. The thick ones are my changes. See how he used a brand-new mast, all in one piece? I did the math. A few lengths of old pipe will do.</Volunteers.Dialogue.Source>
-  <Volunteers.Dialogue.AskPursuit>Are the Milira after the notebook?</Volunteers.Dialogue.AskPursuit>
-  <Volunteers.Dialogue.Pursuit>Is this notebook why the Milira were hunting you?</Volunteers.Dialogue.Pursuit>
-  <Volunteers.Dialogue.Letter>Wrench used it to build Scrap-II out of wreckage. Of course they want it. But they were after me, too. …I have half a letter. We’ll talk somewhere safer.</Volunteers.Dialogue.Letter>
-  <Volunteers.Dialogue.TakePlans>Take the blueprints</Volunteers.Dialogue.TakePlans>
-  <Volunteers.Dialogue.Accept>I’ll take the plans. When we get back, let’s lay them out on the research bench together.</Volunteers.Dialogue.Accept>
-  <Volunteers.Dialogue.Command>One more thing. Today it was Wrench and me. If two calls come in at once, someone has to decide who goes and who stays. {PLAYER}, will you choose a general to take charge of this front?</Volunteers.Dialogue.Command>
-  <Volunteers.Dialogue.AskTrust>Why trust us?</Volunteers.Dialogue.AskTrust>
-  <Volunteers.Dialogue.Trust>Why put something this important in our hands?</Volunteers.Dialogue.Trust>
-  <Volunteers.Dialogue.Reason>Lying there, I kept wondering who’d take that risk for two strangers. …You did. Next time someone calls for help, I want you on the other end of the radio.</Volunteers.Dialogue.Reason>
-  <Volunteers.Dialogue.AskDuties>Why choose a general before we have a command post?</Volunteers.Dialogue.AskDuties>
-  <Volunteers.Dialogue.Duties>What can a general do before the command post is built?</Volunteers.Dialogue.Duties>
-  <Volunteers.Dialogue.Explain>Start by deciding who’s in charge. There are plans to study and a command post to build. Once we can take on missions, we’ll gather more volunteers.</Volunteers.Dialogue.Explain>
-  <Volunteers.Dialogue.ChooseGeneral>All right. Let’s choose a general.</Volunteers.Dialogue.ChooseGeneral>
-  <Volunteers.Dialogue.RadioThanks>Volunteer radio here. We picked up your signal. Thank you for coming. See to the wounded first. We have one more favor to ask.</Volunteers.Dialogue.RadioThanks>
-  <Volunteers.Dialogue.RadioPlans>There’s an oilcloth bundle in Wrench’s toolbox. His grandfather’s notebook and the drawings he revised. Take the plans and research Volunteer Command Basics to build a command post.</Volunteers.Dialogue.RadioPlans>
-  <Volunteers.Dialogue.RadioCommand>We need a general to coordinate relief across the front. You came under fire to help our people. We trust you. Choose one of your own.</Volunteers.Dialogue.RadioCommand>
+  <Volunteers.Dialogue.Held>North is quiet. Up, Wrench.</Volunteers.Dialogue.Held>
+  <Volunteers.Dialogue.HeldOtto>I’m up, I’m up—I was shielding my toolbox! —{PLAYER}, we owe you big time. Just the two of us, we’d never have held that gap.</Volunteers.Dialogue.HeldOtto>
+  <Volunteers.Dialogue.HeldVera>…Thank you.</Volunteers.Dialogue.HeldVera>
+  <Volunteers.Dialogue.HeldAnswer>Everyone’s breathing—that’s what matters. Catch your breath and pack up.</Volunteers.Dialogue.HeldAnswer>
+  <Volunteers.Dialogue.Evac>…Wrench. Alright?</Volunteers.Dialogue.Evac>
+  <Volunteers.Dialogue.EvacOtto>Breathing—barely, lungs are on fire! Did those tin cans follow us?</Volunteers.Dialogue.EvacOtto>
+  <Volunteers.Dialogue.EvacVera>Lost them. …{PLAYER}, thank you.</Volunteers.Dialogue.EvacVera>
+  <Volunteers.Dialogue.EvacAnswer>You’re both out, that’s enough. The hunters are still near camp—let’s get somewhere safe first.</Volunteers.Dialogue.EvacAnswer>
+  <Volunteers.Dialogue.Early>Whoa—friendly, don’t shoot! I’m Wrench, the one yelling on the radio! I didn’t even get a chance to wave you in and you scrapped the whole lot of them?</Volunteers.Dialogue.Early>
+  <Volunteers.Dialogue.EarlyVera>…I’m Grayfinch. Scrap-II is his; it won’t fire. Camp’s burned. Can we come with you.</Volunteers.Dialogue.EarlyVera>
+  <Volunteers.Dialogue.EarlyVeraAlone>…I’m Grayfinch. Camp’s burned. Can we come with you.</Volunteers.Dialogue.EarlyVeraAlone>
+  <Volunteers.Dialogue.EarlyAnswer>I’m {PLAYER}. Come with us—let’s get those wounds treated back at camp.</Volunteers.Dialogue.EarlyAnswer>
+  <Volunteers.Dialogue.Problem>That busted radio nearly gave me a heart attack! Seven or eight volunteer squads out here, every one on its own frequency. One hand on the mic, the other twisting the dial till my fingers bled—pure luck you picked us up.</Volunteers.Dialogue.Problem>
+  <Volunteers.Dialogue.Offer>Here—take this. Half of Grandpa’s old notebook, plus two sheets I redrew in the back: a signal mast and a dispatch table. You’ve got a solid foothold. Raise a hub there, and next time someone’s pinned down, they won’t be shouting into thin air.</Volunteers.Dialogue.Offer>
+  <Volunteers.Dialogue.AskBook>Examine the two styles of ink in the notebook</Volunteers.Dialogue.AskBook>
+  <Volunteers.Dialogue.Book>There are fine lines and heavy ink in here—what are these drawings?</Volunteers.Dialogue.Book>
+  <Volunteers.Dialogue.Source>Sharp eye! Fine lines are Grandpa’s—old man was fussy, insisted on a single fresh mast. Heavy ink’s mine. Ran the load math myself: weld a few lengths of scrap pipe together and it’ll hold fine. Saves steel!</Volunteers.Dialogue.Source>
+  <Volunteers.Dialogue.AskPursuit>Press them on why the Milira hunted them</Volunteers.Dialogue.AskPursuit>
+  <Volunteers.Dialogue.Pursuit>The Milira sent a whole kill team after you just for a notebook?</Volunteers.Dialogue.Pursuit>
+  <Volunteers.Dialogue.Letter>The notebook is part of it. …There’s more. Later.</Volunteers.Dialogue.Letter>
+  <Volunteers.Dialogue.TakePlans>Take the oilcloth bundle</Volunteers.Dialogue.TakePlans>
+  <Volunteers.Dialogue.Accept>I’ll take it. Once we’re back, we’ll have someone go through these plans properly.</Volunteers.Dialogue.Accept>
+  <Volunteers.Dialogue.Command>Once the mast goes up, the calls will come here. Someone has to coordinate. {PLAYER}, pick a leader.</Volunteers.Dialogue.Command>
+  <Volunteers.Dialogue.AskTrust>Question why they trust strangers so fast</Volunteers.Dialogue.AskTrust>
+  <Volunteers.Dialogue.Trust>We just met, and you want to hand us the whole line?</Volunteers.Dialogue.Trust>
+  <Volunteers.Dialogue.Reason>Most people cut the radio at the first shot. …You came. That’s enough.</Volunteers.Dialogue.Reason>
+  <Volunteers.Dialogue.AskDuties>Ask what a commander does before the hub exists</Volunteers.Dialogue.AskDuties>
+  <Volunteers.Dialogue.Duties>There’s no mast yet. What’s a commander supposed to do right now?</Volunteers.Dialogue.Duties>
+  <Volunteers.Dialogue.Explain>Someone’s got to run point! Who watches the blueprints, where the hub goes up, whose name the stray squads ask for—people need a face to rally to. Put a name out first; we’ll gather the hands as we go.</Volunteers.Dialogue.Explain>
+  <Volunteers.Dialogue.ChooseGeneral>Choose a general</Volunteers.Dialogue.ChooseGeneral>
+  <Volunteers.Dialogue.RadioThanks>…ksshh… Volunteer relay here. Picked up your transponder. Thanks for going under fire to pull them out—tend the wounded first, I’ll keep this short.</Volunteers.Dialogue.RadioThanks>
+  <Volunteers.Dialogue.RadioPlans>There’s an oilcloth bundle tucked inside Wrench’s toolbox—his grandfather’s notebook, plus his revised drawings for a signal mast and dispatch table. They’re yours now. Have someone break them down back home and get a command hub running.</Volunteers.Dialogue.RadioPlans>
+  <Volunteers.Dialogue.RadioCommand>This line’s been scattered too long. Once that hub goes up, distress calls are going to flood in. Someone needs to decide who moves and who holds. You went into the fire for our people—we trust you. Pick one of your own to lead.</Volunteers.Dialogue.RadioCommand>
 
   <Volunteers.Dialogue.Awakening>Hymn in the Ruins · Awakening</Volunteers.Dialogue.Awakening>
-  <Volunteers.Dialogue.MedicineBag>She opens her eyes and reaches for the medical bag at her hip. The strap is still there. A broken thread hangs from the buckle.</Volunteers.Dialogue.MedicineBag>
-  <Volunteers.Dialogue.Injured>Is anyone hurt up there? I… where’s my medical bag?</Volunteers.Dialogue.Injured>
-  <Volunteers.Dialogue.Introduction>I’m sorry. I haven’t even asked your names. I’m Vestra. People here called me Matins.</Volunteers.Dialogue.Introduction>
-  <Volunteers.Dialogue.ShowScore>Show her the sheet signed “Matins”</Volunteers.Dialogue.ShowScore>
-  <Volunteers.Dialogue.Song>We found an old songbook in the deacon’s quarters, signed “Matins” in the corner. Is it yours?</Volunteers.Dialogue.Song>
-  <Volunteers.Dialogue.Lullaby>Yes. The children taught me the tune. I wrote a prayer under the words. They always corrected me on the last line. Funny how closely they listened for children who were nearly asleep.</Volunteers.Dialogue.Lullaby>
-  <Volunteers.Dialogue.OfferHand>Hold out a hand and wait.</Volunteers.Dialogue.OfferHand>
-  <Volunteers.Dialogue.GiveHand>Here, take my hand. Easy. Take your time getting up.</Volunteers.Dialogue.GiveHand>
-  <Volunteers.Dialogue.Hand>…Thank you. Can I hold on a little longer? When I closed my eyes just now, I thought the lid had shut again.</Volunteers.Dialogue.Hand>
-  <Volunteers.Dialogue.AskChurch>Ask about the church all those years ago</Volunteers.Dialogue.AskChurch>
-  <Volunteers.Dialogue.Church>Matins, what happened in this church all those years ago, before you went into cryptosleep?</Volunteers.Dialogue.Church>
-  <Volunteers.Dialogue.Sleeve>She grips her cuff. It takes a long while for her to look away from the casket.</Volunteers.Dialogue.Sleeve>
-  <Volunteers.Dialogue.Silence>That night… could you ask me another time? I’d like to leave this place with you first.</Volunteers.Dialogue.Silence>
-  <Volunteers.Dialogue.NoRush>Of course. We’ll listen when you’re ready.</Volunteers.Dialogue.NoRush>
-  <Volunteers.Dialogue.Reassure>Of course. We’ll listen when you’re ready.</Volunteers.Dialogue.Reassure>
-  <Volunteers.Dialogue.Rest>Get some rest.</Volunteers.Dialogue.Rest>
-  <Volunteers.Dialogue.Relax>Get some rest. I’ll be right here.</Volunteers.Dialogue.Relax>
+  <Volunteers.Dialogue.MedicineBag>Cold mist spills across the tile as the lid pops open. She coughs against the rim, fingers reaching blindly for her hip—the strap is still there, ending in a frayed stump of thread under the buckle.</Volunteers.Dialogue.MedicineBag>
+  <Volunteers.Dialogue.Injured>…My bag? …Deacon, is someone else hurt upstairs—</Volunteers.Dialogue.Injured>
+  <Volunteers.Dialogue.CalmHer>Tell her there’s no one upstairs anymore</Volunteers.Dialogue.CalmHer>
+  <Volunteers.Dialogue.SaySafe>Hold still—you just came out of cryptosleep. There’s nobody left upstairs.</Volunteers.Dialogue.SaySafe>
+  <Volunteers.Dialogue.CheckHer>Tell her to catch her breath first</Volunteers.Dialogue.CheckHer>
+  <Volunteers.Dialogue.SaySlow>Easy, catch your breath first. You’ve been under a long time. You’re safe here.</Volunteers.Dialogue.SaySlow>
+  <Volunteers.Dialogue.NoticeStrangers>The unfamiliar voice freezes her in place. She lifts her head slowly, white feathers stiffening as her eyes dart from your weapons to the dark, silent corridor beyond.</Volunteers.Dialogue.NoticeStrangers>
+  <Volunteers.Dialogue.Introduction>…You’re not from the parish. Why… why aren’t the bells ringing? …I’m Vestra. People here called me Matins. How long… have I been asleep?</Volunteers.Dialogue.Introduction>
+  <Volunteers.Dialogue.ShowScore>Hand her the sheet signed “Matins”</Volunteers.Dialogue.ShowScore>
+  <Volunteers.Dialogue.Song>We found an old sheet of music in the deacon’s quarters, signed “Matins” in the corner. Is it yours?</Volunteers.Dialogue.Song>
+  <Volunteers.Dialogue.Lullaby>…It’s still here. After vespers, the children never wanted to sleep—kept begging for a surface lullaby. I always slipped into a hymn on the last line, and they’d giggle under the blankets and correct me…</Volunteers.Dialogue.Lullaby>
+  <Volunteers.Dialogue.LullabyFollow>…They… they all got out, didn’t they?</Volunteers.Dialogue.LullabyFollow>
+  <Volunteers.Dialogue.OfferHand>Offer a hand to help her up</Volunteers.Dialogue.OfferHand>
+  <Volunteers.Dialogue.OfferHandPanic>Reach out to steady her</Volunteers.Dialogue.OfferHandPanic>
+  <Volunteers.Dialogue.GiveHand>Take my hand. Easy—floor’s slick.</Volunteers.Dialogue.GiveHand>
+  <Volunteers.Dialogue.Hand>…Thank you. Could I… lean on you a second longer? Every time I blink, I feel like that lid is about to shut over me again.</Volunteers.Dialogue.Hand>
+  <Volunteers.Dialogue.AskChurch>Ask what happened to the church back then</Volunteers.Dialogue.AskChurch>
+  <Volunteers.Dialogue.Church>The church upstairs is in ruins. What happened here before you went into that casket?</Volunteers.Dialogue.Church>
+  <Volunteers.Dialogue.Sleeve>She jolts hard, her back thudding against the cold casket wall. Her white feathers flare and clamp tight against her shoulders, breath turning sharp and ragged as if she were hearing something no one else can.</Volunteers.Dialogue.Sleeve>
+  <Volunteers.Dialogue.Silence>…Don’t! Stop—the bells… they’re still ringing, can’t you hear them? …The deacon told me not to look back, pushed me inside, shut the lid…</Volunteers.Dialogue.Silence>
+  <Volunteers.Dialogue.Silence2>…I’m—I’m sorry… I can’t breathe… I can’t talk about it, please don’t ask… just get me out of this room… I can’t keep looking at that casket…</Volunteers.Dialogue.Silence2>
+  <Volunteers.Dialogue.NoRush>Drop the question and lead her out</Volunteers.Dialogue.NoRush>
+  <Volunteers.Dialogue.Reassure>Alright—no more questions. Breathe. Let’s get you out of here.</Volunteers.Dialogue.Reassure>
+  <Volunteers.Dialogue.RestAfterHand>Let her catch her breath before going up</Volunteers.Dialogue.RestAfterHand>
+  <Volunteers.Dialogue.Relax>No rush. Once you’re steady, we’ll head upstairs.</Volunteers.Dialogue.Relax>
+  <Volunteers.Dialogue.Rest>Leave the questions for later and let her rest</Volunteers.Dialogue.Rest>
+  <Volunteers.Dialogue.RelaxDirect>Take a minute to steady yourself. We’ll head up when you’re ready.</Volunteers.Dialogue.RelaxDirect>
 </LanguageData>

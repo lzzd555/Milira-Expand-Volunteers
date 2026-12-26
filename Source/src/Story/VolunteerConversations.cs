@@ -40,12 +40,21 @@ internal static class VolunteerConversations
 
     internal static DialogueLine Contact(bool canAskVera, bool hasEscort)
     {
-        bool fullTeam = canAskVera && hasEscort;
-        var order = new DialogueLine(Player, fullTeam ? "Order" : "OrderAlone",
-            new DialogueLine(Otto, fullTeam ? "Agree" : "AgreeAlone", new DialogueReply("Join")));
-        return Topics(Otto, canAskVera ? "Hail" : "HailBrief", new DialogueReply("TakeCommand", order),
-            canAskVera ? new Topic("CheckWound", "Injury", Vera, "AnswerWound") : null,
-            hasEscort ? new Topic("AskMech", "Mech", Otto, "AnswerMech") : null);
+        var orderKey = (canAskVera, hasEscort) switch
+        {
+            (true, true) => "Order",
+            (true, false) => "OrderNoMech",
+            (false, true) => "OrderBriefMech",
+            (false, false) => "OrderBriefSolo"
+        };
+        var agree = new DialogueLine(Otto, hasEscort ? "Agree" : "AgreeAlone", new DialogueReply("Join"));
+        var take = new DialogueReply("TakeCommand", new DialogueLine(Player, orderKey, agree));
+        if (!canAskVera)
+            return new DialogueLine(Otto, hasEscort ? "HailBriefMech" : "HailBrief", take);
+
+        var ottoFollow = new DialogueLine(Otto, hasEscort ? "OttoEscort" : "OttoSolo", take);
+        var vera = new DialogueLine(Vera, hasEscort ? "VeraWoundMech" : "VeraWoundSolo", ottoFollow);
+        return new DialogueLine(Otto, "Hail", vera);
     }
 
     internal static DialogueLine Rescue(RescueOutcome outcome, bool radio, bool plansTaken, Action deliver,
@@ -53,38 +62,59 @@ internal static class VolunteerConversations
     {
         var appoint = new DialogueReply("ChooseGeneral");
         var command = radio ? new DialogueLine(Radio, "RadioCommand", appoint)
-            : Topics(Vera, "Command", appoint, new Topic("AskTrust", "Trust", Vera, "Reason"),
+            : Topics(Vera, "Command", appoint,
+                new Topic("AskTrust", "Trust", Vera, "Reason"),
                 new Topic("AskDuties", "Duties", Otto, "Explain"));
         if (plansTaken) return command;
 
         var take = new DialogueReply("TakePlans", radio ? command : new DialogueLine(Player, "Accept", command), deliver);
         if (radio) return new DialogueLine(Radio, "RadioThanks", new DialogueLine(Radio, "RadioPlans", take));
 
-        var offer = Topics(Otto, "Offer", take, new Topic("AskBook", "Book", Otto, "Source"),
+        var offer = Topics(Otto, "Offer", take,
+            new Topic("AskBook", "Book", Otto, "Source"),
             new Topic("AskPursuit", "Pursuit", Vera, "Letter"));
         var common = new DialogueLine(Otto, "Problem", offer);
         return outcome switch
         {
-            RescueOutcome.ClearedBeforeContact => new DialogueLine(Otto, hasEscort ? "Early" : "EarlyAlone",
-                new DialogueLine(Player, "EarlyAnswer", common)),
-            RescueOutcome.Evacuated => new DialogueLine(Vera, "Evac", new DialogueLine(Player, "EvacAnswer", common)),
-            _ => new DialogueLine(Vera, "Held", new DialogueLine(Player, "HeldAnswer", common))
+            RescueOutcome.ClearedBeforeContact => new DialogueLine(Otto, "Early",
+                new DialogueLine(Vera, hasEscort ? "EarlyVera" : "EarlyVeraAlone",
+                    new DialogueLine(Player, "EarlyAnswer", common))),
+            RescueOutcome.Evacuated => new DialogueLine(Vera, "Evac",
+                new DialogueLine(Otto, "EvacOtto",
+                    new DialogueLine(Vera, "EvacVera",
+                        new DialogueLine(Player, "EvacAnswer", common)))),
+            _ => new DialogueLine(Vera, "Held",
+                new DialogueLine(Otto, "HeldOtto",
+                    new DialogueLine(Vera, "HeldVera",
+                        new DialogueLine(Player, "HeldAnswer", common))))
         };
     }
 
     internal static DialogueLine Awakening(bool readScore)
     {
-        var rest = new DialogueReply("Rest", new DialogueLine(Player, "Relax"));
+        var restAfterHand = new DialogueReply("RestAfterHand", new DialogueLine(Player, "Relax"));
+        var rest = new DialogueReply("Rest", new DialogueLine(Player, "RelaxDirect"));
         var hand = new DialogueReply("OfferHand", new DialogueLine(Player, "GiveHand",
-            new DialogueLine(Matins, "Hand", rest)));
+            new DialogueLine(Matins, "Hand", restAfterHand)));
+        var handFromPanic = new DialogueReply("OfferHandPanic", new DialogueLine(Player, "GiveHand",
+            new DialogueLine(Matins, "Hand", restAfterHand)));
         var church = new DialogueReply("AskChurch", new DialogueLine(Player, "Church",
-            new DialogueLine(Narrator, "Sleeve", new DialogueLine(Matins, "Silence",
-                new DialogueReply("NoRush", new DialogueLine(Player, "Reassure")), hand))));
+            new DialogueLine(Narrator, "Sleeve",
+                new DialogueLine(Matins, "Silence",
+                    new DialogueLine(Matins, "Silence2",
+                        new DialogueReply("NoRush", new DialogueLine(Player, "Reassure")),
+                        handFromPanic)))));
         var intro = readScore
             ? new DialogueLine(Matins, "Introduction",
                 new DialogueReply("ShowScore", new DialogueLine(Player, "Song",
-                    new DialogueLine(Matins, "Lullaby", hand, church, rest))), hand, church, rest)
+                    new DialogueLine(Matins, "Lullaby",
+                        new DialogueLine(Matins, "LullabyFollow", hand, church, rest)))),
+                hand, church, rest)
             : new DialogueLine(Matins, "Introduction", hand, church, rest);
-        return new DialogueLine(Narrator, "MedicineBag", new DialogueLine(Matins, "Injured", intro));
+        var notice = new DialogueLine(Narrator, "NoticeStrangers", intro);
+        var wake = new DialogueLine(Matins, "Injured",
+            new DialogueReply("CalmHer", new DialogueLine(Player, "SaySafe", notice)),
+            new DialogueReply("CheckHer", new DialogueLine(Player, "SaySlow", notice)));
+        return new DialogueLine(Narrator, "MedicineBag", wake);
     }
 }

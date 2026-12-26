@@ -30,15 +30,14 @@ public sealed class FloatMenuOptionProvider_Q1Contact : FloatMenuOptionProvider
         {
             var job = JobMaker.MakeJob(VolunDefOf.Volun_Q1Contact, clickedPawn);
             job.playerForced = true;
-            actor.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            actor.jobs.TryTakeOrderedJob(job, actor.Drafted ? JobTag.DraftedOrder : JobTag.Misc);
         }, MenuOptionPriority.InitiateSocial, null, clickedPawn), actor, clickedPawn);
     }
 }
 
 public sealed class JobDriver_Q1Contact : JobDriver
 {
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
@@ -47,9 +46,20 @@ public sealed class JobDriver_Q1Contact : JobDriver
         yield return Toils_General.Do(() =>
         {
             Pawn wrench = TargetA.Pawn;
+            bool close = wrench != null && (pawn.CanReachImmediate(wrench, PathEndMode.Touch)
+                || pawn.Position.InHorDistOf(wrench.Position, 2.5f));
+            var part = Q1Rescue.ActivePart();
             if (pawn.IsColonistPlayerControlled && Q1Rescue.CanSpeak(wrench)
-                && Q1Rescue.IsContactTarget(wrench) && pawn.CanReachImmediate(wrench, PathEndMode.Touch))
-                Q1Rescue.ActivePart()?.Contact(pawn);
+                && Q1Rescue.IsContactTarget(wrench) && close && part != null)
+            {
+                part.Contact(pawn);
+            }
+            else if (Prefs.DevMode)
+            {
+                Log.Warning($"[MiliraVolunteers] Q1Contact skipped: controlled={pawn.IsColonistPlayerControlled}, "
+                    + $"canSpeak={Q1Rescue.CanSpeak(wrench)}, target={Q1Rescue.IsContactTarget(wrench)}, "
+                    + $"close={close}, part={part != null}");
+            }
         });
     }
 }
