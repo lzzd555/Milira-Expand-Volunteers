@@ -9,7 +9,6 @@ namespace MiliraVolunteers;
 
 public class CompProperties_ScrapRoundShield : CompProperties_PhysicalShield
 {
-    public float blockCost;
     public float counterFraction;
     public float perfectChance;
     public int perfectStunTicks;
@@ -25,6 +24,9 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
     // 沿用 Ancot 的破盾硬直和重置计时。只把架势设为 0 会在下一 tick 重新回复。
     private static readonly Action<CompPhysicalShield> BreakShield =
         AccessTools.MethodDelegate<Action<CompPhysicalShield>>(AccessTools.DeclaredMethod(typeof(CompPhysicalShield), "Break"));
+    // Ancot 在消耗率属性之外还会按盾牌利器护甲应用一次修正。
+    private static readonly Func<CompPhysicalShield, float> ArmorCostFactor =
+        AccessTools.MethodDelegate<Func<CompPhysicalShield, float>>(AccessTools.DeclaredPropertyGetter(typeof(CompPhysicalShield), "staminaConsumeFactor"));
 
     public override void Initialize(CompProperties props)
     {
@@ -59,12 +61,13 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
         {
             return;
         }
-        absorbed = TryBlock(defender, dinfo.Instigator, angle, melee: false);
+        absorbed = TryBlock(defender, dinfo.Instigator, angle, null, dinfo.Amount, dinfo.ArmorPenetrationInt);
     }
 
-    public bool TryParry(Pawn defender, Pawn attacker)
+    internal bool TryParry(Pawn defender, Verb_MeleeAttack attack)
     {
-        return TryBlock(defender, attacker, (attacker.Position - defender.Position).AngleFlat, melee: true);
+        Pawn attacker = attack.CasterPawn;
+        return TryBlock(defender, attacker, (attacker.Position - defender.Position).AngleFlat, attack);
     }
 
     internal enum Outcome { Miss, Block, Perfect }
@@ -79,8 +82,33 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
         return roll < normal + perfect ? Outcome.Perfect : Outcome.Miss;
     }
 
-    private bool TryBlock(Pawn defender, Thing source, float angle, bool melee)
+    // 近战前缀会拦下整次命中。仅普通格挡时按本次实际攻击部位和武器计算主伤害，
+    // 沿用原版伤害浮动与 Ancot 蓄力倍率，不再次执行攻击、触发特效或枚举追加伤害。
+    private float NormalBlockCost(Verb_MeleeAttack attack, float damage, float penetration)
     {
+        if (attack != null)
+        {
+            Pawn attacker = attack.CasterPawn;
+            float amount = attack.verbProps.AdjustedMeleeDamageAmount(attack, attacker);
+            penetration = attack.verbProps.AdjustedArmorPenetration(attack, attacker);
+            damage = Rand.Range(amount * 0.8f, amount * 1.2f);
+            if (attack is Verb_MeleeAttackDamage_Charged charged)
+            {
+                damage *= charged.ChargedDamageFactor();
+                penetration *= charged.ChargedArmorPenetrationFactor();
+            }
+            damage = Mathf.Max(1f, damage);
+        }
+        StatDef rate = attack != null ? AncotDefOf.Ancot_PhysicalShieldStaminaCost_Melee
+                                      : AncotDefOf.Ancot_PhysicalShieldStaminaCost_Ranged;
+        float cap = MaxStamina * parent.GetStatValue(AncotDefOf.Ancot_PhysicalShieldStaminaCostThershold);
+        return Mathf.Clamp(damage * Mathf.Max(0f, penetration) * parent.GetStatValue(rate) * ArmorCostFactor(this), 0f, cap);
+    }
+
+    private bool TryBlock(Pawn defender, Thing source, float angle, Verb_MeleeAttack attack,
+        float damage = 0f, float penetration = 0f)
+    {
+        bool melee = attack != null;
         if (ShieldState != An_ShieldState.Active || defender.Downed || !defender.Awake()
             || defender.stances.stunner.Stunned)
         {
@@ -101,6 +129,7 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
             return false;
         }
 
+        float cost = outcome == Outcome.Block ? NormalBlockCost(attack, damage, penetration) : 0f;
         defender.mindState.lastHarmTick = Find.TickManager.TicksGame;
         if (!melee)
         {
@@ -108,7 +137,7 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
         }
         impactAngleVect = Vector3Utility.HorizontalVectorFromAngle(angle + 180f);
         // Ancot 的格挡与破盾特效都自带金属弹开声，破盾时只触发后者。
-        if (outcome == Outcome.Perfect || Stamina > settings.blockCost)
+        if (outcome == Outcome.Perfect || Stamina > cost)
         {
             blockEffecter.Spawn().Trigger(defender, source ?? defender);
         }
@@ -121,7 +150,7 @@ public sealed class Comp_ScrapRoundShield : CompPhysicalShield
         else
         {
             MoteMaker.ThrowText(defender.DrawPos, defender.Map, "Ancot.TextMote_Block".Translate(), 1.9f);
-            Drain(this, defender, settings.blockCost);
+            Drain(this, defender, cost);
         }
         return true;
     }

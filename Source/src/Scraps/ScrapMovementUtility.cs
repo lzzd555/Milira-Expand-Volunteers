@@ -59,23 +59,24 @@ public static class ScrapMovementUtility
         {
             return start;
         }
-        dir.Normalize();
+        // Round the displacement, not the absolute position. Truncating a vector from
+        // a cell corner used to make short diagonal pushes vanish in one direction.
+        dir = dir.normalized * maxCells;
+        IntVec3 end = start + new IntVec3(Mathf.RoundToInt(dir.x), 0, Mathf.RoundToInt(dir.z));
+        return TraceToCell(start, end, map);
+    }
 
+    public static IntVec3 TraceToCell(IntVec3 start, IntVec3 end, Map map)
+    {
         IntVec3 lastValid = start;
-        Vector3 originVec = start.ToVector3();
-        for (int step = 1; step <= maxCells; step++)
+        foreach (IntVec3 cell in GenSight.PointsOnLineOfSight(start, end))
         {
-            IntVec3 cell = (originVec + dir * step).ToIntVec3();
-            if (cell == lastValid)
+            if (cell == start)
             {
                 continue;
             }
-            if (!cell.InBounds(map) || !cell.Standable(map) || cell.Impassable(map))
-            {
-                break;
-            }
-            Building edifice = cell.GetEdifice(map);
-            if (edifice != null && edifice.def.passability == Traversability.Impassable)
+            if (!cell.InBounds(map) || !cell.Standable(map) || cell.Impassable(map)
+                || cell.GetEdifice(map) is Building_Door { Open: false })
             {
                 break;
             }
@@ -83,6 +84,19 @@ public static class ScrapMovementUtility
         }
 
         return lastValid;
+    }
+
+    // Rendering can lag behind simulation or stop entirely outside the viewport.
+    public static Vector3 MovementPosition(Pawn pawn)
+    {
+        Vector3 center = pawn.Position.ToVector3Shifted();
+        var path = pawn.pather;
+        if (path != null && path.MovingNow && path.nextCell.IsValid
+            && path.nextCell.DistanceToSquared(pawn.Position) <= 2)
+        {
+            return Vector3.Lerp(center, path.nextCell.ToVector3Shifted(), path.MovePercentage);
+        }
+        return center;
     }
 
     public static PawnFlyer TryLaunchFlyer(

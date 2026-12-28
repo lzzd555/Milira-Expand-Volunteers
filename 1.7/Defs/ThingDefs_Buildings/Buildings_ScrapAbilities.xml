@@ -21,7 +21,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>Volun_ScrapClusterMine</defName>
 		<label>scrap cluster mine</label>
-		<description>An improvised proximity mine scattered by a Sapper's Blast Minefield. Detonates when stepped on by hostile forces and disarms after 30 seconds.</description>
+		<description>A temporary mine fired by a Sapper. Any unit that steps on it will detonate it, including the Sapper and its allies. Expires after 30 seconds.</description>
 		<thingClass>MiliraVolunteers.Building_VolunClusterMine</thingClass>
 		<category>Building</category>
 		<tickerType>Normal</tickerType>
@@ -65,6 +65,15 @@
 			<flightDurationMin>0.15</flightDurationMin>
 			<flightSpeed>35</flightSpeed>
 			<heightFactor>0.12</heightFactor>
+		</pawnFlyer>
+	</ThingDef>
+
+	<ThingDef ParentName="PawnFlyerBase">
+		<defName>Volun_RamKnockbackFlyer</defName>
+		<pawnFlyer>
+			<flightDurationMin>0.16</flightDurationMin>
+			<flightSpeed>15</flightSpeed>
+			<heightFactor>0.18</heightFactor>
 		</pawnFlyer>
 	</ThingDef>
 

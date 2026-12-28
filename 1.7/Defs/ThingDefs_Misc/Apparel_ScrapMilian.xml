@@ -557,6 +557,9 @@
 					<li>Volun_Scrap_Deathstroke</li>
 				</targetableMilianPawnkinds>
 			</li>
+			<li>
+				<compClass>MiliraVolunteers.Comp_DeathstrokeArmorStatus</compClass>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -759,7 +762,7 @@
 	<ThingDef ParentName="Milian_MiddleBase">
 		<defName>Volun_Scrap_CuirassierArmor</defName>
 		<label>scrap cuirassier plate</label>
-		<description>The volunteers reserve their best salvaged plate for this powered suit. Broad pauldrons shield the shoulders. Below the twin waist thrusters, overlapping steel tassets hug the hips and extend down the outside of each leg. A Cuirassier must wear this armor to build momentum and gain speed while moving.</description>
+		<description>The volunteers reserve their best salvaged plate for this powered suit. Broad pauldrons shield the shoulders. Below the twin waist thrusters, overlapping steel tassets hug the hips and extend down the outside of each leg. This plate reduces speed by 1.5 c/s and shortens stagger duration by 30%. It activates the Cuirassier's momentum drive, which adds up to 6.7 c/s.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Volun/Scrap/Apparel/ScrapCuirassierArmor/ScrapCuirassierArmor</texPath>
@@ -785,7 +788,8 @@
 			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
 		</statBases>
 		<equippedStatOffsets>
-			<MoveSpeed>0.20</MoveSpeed>
+			<MoveSpeed>-1.50</MoveSpeed>
+			<StaggerDurationFactor>-0.30</StaggerDurationFactor>
 		</equippedStatOffsets>
 		<apparel>
 			<useWornGraphicMask>false</useWornGraphicMask>
@@ -819,6 +823,9 @@
 				<targetableMilianPawnkinds>
 					<li>Volun_Scrap_Cuirassier</li>
 				</targetableMilianPawnkinds>
+			</li>
+			<li>
+				<compClass>MiliraVolunteers.Comp_CuirassierArmorStatus</compClass>
 			</li>
 		</comps>
 	</ThingDef>

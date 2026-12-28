@@ -5,7 +5,7 @@ using Verse;
 namespace MiliraVolunteers;
 
 /// <summary>
-/// 爆破手集群临时地雷：仅对施放阵营的敌人触发爆炸，30 秒（1800 tick）后自动消散。
+/// 爆破手集群临时地雷：同格的任何存活单位均可引爆，30 秒（1800 tick）后自动消散。
 /// </summary>
 public class Building_VolunClusterMine : Building
 {
@@ -46,52 +46,28 @@ public class Building_VolunClusterMine : Building
             return;
         }
 
-        if (this.IsHashIntervalTick(5) && HasHostileTrigger(Map))
-        {
-            Detonate();
-        }
+        CheckForTrigger();
     }
 
-    private bool HasHostileTrigger(Map map)
+    // 落地时立即检查一次，此后逐 tick 只查本格，避免漏过高速移动的单位。
+    internal void CheckForTrigger()
     {
-        if (map == null)
+        if (!Spawned) return;
+        List<Thing> things = Position.GetThingList(Map);
+        for (int i = 0; i < things.Count; i++)
         {
-            return false;
-        }
-
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(Position, 0.9f, useCenter: true))
-        {
-            if (!cell.InBounds(map))
+            if (things[i] is Pawn { Spawned: true, Dead: false })
             {
-                continue;
-            }
-            List<Thing> things = cell.GetThingList(map);
-            for (int i = 0; i < things.Count; i++)
-            {
-                if (things[i] is Pawn p && !p.Dead && p.Spawned && IsHostileTarget(p))
-                {
-                    return true;
-                }
+                Detonate();
+                return;
             }
         }
-        return false;
-    }
-
-    private bool IsHostileTarget(Pawn p)
-    {
-        Faction refFaction = ownerFaction ?? Faction;
-        if (refFaction == null)
-        {
-            return p.HostileTo(Faction.OfPlayer);
-        }
-        return p.Faction != refFaction && p.HostileTo(refFaction);
     }
 
     private void Detonate()
     {
         Map map = Map;
         IntVec3 center = Position;
-        Faction instigatorFaction = ownerFaction ?? Faction;
         Destroy(DestroyMode.Vanish);
 
         if (map != null && center.InBounds(map))
@@ -128,7 +104,6 @@ public class Building_VolunClusterMine : Building
                 screenShakeFactor: 1f,
                 flammabilityChanceCurve: null,
                 overrideCells: null);
-            _ = instigatorFaction;
         }
     }
 

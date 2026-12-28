@@ -3,7 +3,7 @@
 	<ThingDef ParentName="Milian_ShieldBase">
 		<defName>Volun_Scrap_RoundShield</defName>
 		<label>scrap round shield</label>
-		<description>A salvaged hatch reinforced with a riveted rim and a steel boss. When raised, it covers a 120° frontal arc. Each melee hit has a 55% chance of a normal block, a 15% chance of a perfect parry and a 30% chance to get through. Ranged hits have a 30% chance of a normal block. A normal block costs 8 stamina. A perfect parry costs no stamina, stuns the enemy attacker for 5 seconds and drains 40% of the opposing physical shield's maximum stamina. A broken shield resets after 12 seconds.</description>
+		<description>A salvaged hatch reinforced with a riveted rim and a steel boss. When raised, it covers a 120° frontal arc. Each melee hit has a 55% chance of a normal block, a 15% chance of a perfect parry and a 30% chance to get through. Ranged hits have a 30% chance of a normal block. Normal blocks cost more stamina against stronger hits and higher armor penetration, up to 30% of the shield's maximum stamina per hit. A perfect parry costs no stamina, stuns the enemy attacker for 5 seconds and drains 40% of the opposing physical shield's maximum stamina. A broken shield resets after 12 seconds.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Normal</tickerType>
 		<graphicData>
@@ -29,6 +29,9 @@
 			<Ancot_PhysicalShieldBlockChance_Melee>0.55</Ancot_PhysicalShieldBlockChance_Melee>
 			<Ancot_PhysicalShieldBlockChance_Ranged>0.30</Ancot_PhysicalShieldBlockChance_Ranged>
 			<Ancot_PhysicalShieldMaxStamina>45</Ancot_PhysicalShieldMaxStamina>
+			<Ancot_PhysicalShieldStaminaCost_Melee>2.4</Ancot_PhysicalShieldStaminaCost_Melee>
+			<Ancot_PhysicalShieldStaminaCost_Ranged>2.0</Ancot_PhysicalShieldStaminaCost_Ranged>
+			<Ancot_PhysicalShieldStaminaCostThershold>0.3</Ancot_PhysicalShieldStaminaCostThershold>
 			<Ancot_PhysicalShieldBlockAngle>120</Ancot_PhysicalShieldBlockAngle>
 			<Ancot_PhysicalShieldStaminaRecoverRate>2.4</Ancot_PhysicalShieldStaminaRecoverRate>
 			<Ancot_PhysicalShieldStaminaRecoverRate_Holding>1</Ancot_PhysicalShieldStaminaRecoverRate_Holding>
@@ -81,7 +84,6 @@
 				<blocksRangedWeapons>false</blocksRangedWeapons>
 				<size>Small</size>
 				<shieldBarColor>(0.90,0.65,0.22,0.85)</shieldBarColor>
-				<blockCost>8</blockCost>
 				<perfectChance>0.15</perfectChance>
 				<perfectStunTicks>300</perfectStunTicks>
 				<counterFraction>0.40</counterFraction>

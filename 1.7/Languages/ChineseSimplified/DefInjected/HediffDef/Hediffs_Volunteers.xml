@@ -10,6 +10,8 @@
 	<Volun_NetBound.description>被废品捕网缠住，移动能力降至 0%，可能因此倒地。</Volun_NetBound.description>
 	<Volun_GeneralRank.label>义勇军将军</Volun_GeneralRank.label>
 	<Volun_GeneralRank.description>征召将军后可呼叫支援。累计获得 300 点可呼叫 4 人，1500 点可呼叫装备强化的 8 人。完成「破晓攻坚」后可呼叫 12 人并获得轨道支援。</Volun_GeneralRank.description>
+	<Volun_DeathstrokeDrive.label>叠片甲过载</Volun_DeathstrokeDrive.label>
+	<Volun_DeathstrokeDrive.description>死侍穿戴叠片甲时，整体血量越低，近战攻击冷却越短。血量降至 30% 时，冷却缩短至平时的 60%，此后不再缩短。治疗后效果随血量恢复而减弱。</Volun_DeathstrokeDrive.description>
 	<Volun_Momentum.label>冲锋动能</Volun_Momentum.label>
-	<Volun_Momentum.description>持续移动积蓄的冲锋动能。随蓄能线性提高移速（满动能 +5.0 c/s），并在冲撞前方敌人时转化为近战冲击与击退。</Volun_Momentum.description>
+	<Volun_Momentum.description>冲锋甲使移速降低 1.5 格/秒。持续移动 5 秒蓄满动能，额外获得 6.7 格/秒的移速。撞击的敌人体型越大，消耗的动能越多。</Volun_Momentum.description>
 </LanguageData>

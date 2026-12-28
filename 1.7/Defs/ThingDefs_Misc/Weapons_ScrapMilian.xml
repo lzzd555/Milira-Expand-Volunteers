@@ -382,7 +382,14 @@
 		<equippedStatOffsets>
 			<MeleeHitChance>2</MeleeHitChance>
 		</equippedStatOffsets>
-		<equippedAngleOffset>-45</equippedAngleOffset>
+		<equippedAngleOffset>45.1</equippedAngleOffset>
+		<equippedDistanceOffset>-0.24</equippedDistanceOffset>
+		<modExtensions>
+			<li Class="MiliraVolunteers.ScrapWeaponGrip">
+				<gripPixel>(175,337)</gripPixel>
+				<heldSize>1.50</heldSize>
+			</li>
+		</modExtensions>
 		<costList>
 			<Steel>70</Steel>
 			<Plasteel>10</Plasteel>
@@ -446,7 +453,14 @@
 		<equippedStatOffsets>
 			<MeleeHitChance>4</MeleeHitChance>
 		</equippedStatOffsets>
-		<equippedAngleOffset>-45</equippedAngleOffset>
+		<!-- 残刃原图斜向上 46.8°，抵消后保留米莉安骑士剑的 35° 上扬。 -->
+		<equippedAngleOffset>11.8</equippedAngleOffset>
+		<modExtensions>
+			<li Class="MiliraVolunteers.ScrapWeaponGrip">
+				<gripPixel>(240,272)</gripPixel>
+				<heldSize>1.84</heldSize>
+			</li>
+		</modExtensions>
 		<costList>
 			<Steel>80</Steel>
 			<Plasteel>20</Plasteel>
@@ -512,7 +526,14 @@
 		<equippedStatOffsets>
 			<MeleeHitChance>4</MeleeHitChance>
 		</equippedStatOffsets>
-		<equippedAngleOffset>-45</equippedAngleOffset>
+		<equippedAngleOffset>44.2</equippedAngleOffset>
+		<modExtensions>
+			<li Class="MiliraVolunteers.ScrapWeaponGrip">
+				<heldSize>1.60</heldSize>
+				<chargeGripPixel>(101,404)</chargeGripPixel>
+				<chargeSize>2.50</chargeSize>
+			</li>
+		</modExtensions>
 		<costList>
 			<Steel>100</Steel>
 			<Plasteel>25</Plasteel>

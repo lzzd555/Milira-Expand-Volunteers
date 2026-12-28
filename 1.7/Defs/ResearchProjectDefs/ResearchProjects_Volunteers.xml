@@ -73,7 +73,7 @@
 	<ResearchProjectDef>
 		<defName>Volun_Tech_Scrap4</defName>
 		<label>Milian sapper</label>
-		<description>Field saturation mining: seed a circle with volatile scrap mines that vanish before anyone friendly steps in.</description>
+		<description>Scatter temporary mines across a circular area. Keep friendly units out of the minefield until it expires.</description>
 		<techLevel>Industrial</techLevel>
 		<baseCost>99999999</baseCost>
 		<researchViewX>9</researchViewX>

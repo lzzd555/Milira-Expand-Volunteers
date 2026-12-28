@@ -318,7 +318,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Bodyguard</defName>
 		<label>Bodyguard</label>
-		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Can wield any melee weapon, and when armed with a scrap riot baton, can use Hijack Charge to seize an enemy within 5 cells and bull-rush them 7 cells forward before triggering a point-blank shaped blast. Its round shield can block melee and ranged hits. Perfect parries stun the enemy attacker for 5 seconds and drain the opposing shield’s stamina.</description>
+		<description>A mid-tier melee guard Milian built to degraded Knight-II specifications. Can wield any melee weapon, and when armed with a scrap riot baton, can use Hijack Charge to rush to an enemy within 5 cells, then drive them up to 7 cells farther, striking the target and blasting the surrounding area. Its round shield can block melee and ranged hits. Perfect parries stun the enemy attacker for 5 seconds and drain the opposing shield’s stamina.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>280</MaxHitPoints>
@@ -438,7 +438,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Ranged">
 		<defName>Volun_Scrap_Sapper</defName>
 		<label>Sapper</label>
-		<description>A high-tier demolition Scrap Milian driven by a high transcore. Can wield any ranged weapon, and when armed with a scrap drum launcher, can use Blast Minefield to deploy volatile 30-second minefields up to 35 cells away. Wearing scrap EOD flak armor grants immunity to explosive damage.</description>
+		<description>A high-tier demolition Scrap Milian driven by a high transcore. Can wield any ranged weapon, and when armed with a scrap drum launcher, can use Blast Minefield to deploy volatile 30-second minefields up to 35 cells away every 3 hours. Any unit can trigger the mines, including the Sapper. Wearing scrap EOD flak armor grants immunity to explosive damage.</description>
 		<statBases>
 			<MoveSpeed>4.00</MoveSpeed>
 			<MaxHitPoints>270</MaxHitPoints>
@@ -499,7 +499,7 @@
 	<ThingDef ParentName="Volun_BaseScrapMilian_Melee">
 		<defName>Volun_Scrap_Cuirassier</defName>
 		<label>Cuirassier</label>
-		<description>A high-tier kinetic charger Scrap Milian. Can wield any melee weapon; wearing scrap cuirassier plate activates its momentum drive (up to +5.0 c/s over 5 seconds of movement). While carrying momentum and armed with a scrap charge lance, it passively damages and knocks back enemies in a 135-degree forward arc, and at full momentum can unleash a high-speed linear Kinetic Charge through enemy lines.</description>
+		<description>A heavy Scrap Milian that can take orders beyond its mechanitor's command radius and wield any melee weapon. Cuirassier plate reduces speed by 1.5 c/s and shortens stagger duration by 30%. Five seconds of movement build up to 6.7 c/s of extra speed. With at least 20% momentum and a scrap charge lance, it automatically rams enemies within 2.5 cells in a 135-degree forward arc, and at full momentum can unleash a high-speed linear Kinetic Charge through enemy lines.</description>
 		<statBases>
 			<MoveSpeed>4.10</MoveSpeed>
 			<MaxHitPoints>320</MaxHitPoints>
@@ -519,11 +519,11 @@
 			<li Class="MiliraVolunteers.CompProperties_VolunMomentum">
 				<fullChargeSeconds>5</fullChargeSeconds>
 				<decaySeconds>2</decaySeconds>
-				<maxMoveSpeedBonus>5.0</maxMoveSpeedBonus>
-				<ramRange>1.5</ramRange>
+				<maxMoveSpeedBonus>6.7</maxMoveSpeedBonus>
+				<ramRange>2.5</ramRange>
 				<ramConeDegrees>135</ramConeDegrees>
 				<ramMinMomentum>0.20</ramMinMomentum>
-				<ramMomentumLoss>0.20</ramMomentumLoss>
+				<ramRecoveryTicks>30</ramRecoveryTicks>
 				<knockbackExponent>-0.9</knockbackExponent>
 				<perTargetCooldownTicks>25</perTargetCooldownTicks>
 				<requiredArmor>Volun_Scrap_CuirassierArmor</requiredArmor>

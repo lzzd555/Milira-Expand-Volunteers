@@ -38,7 +38,7 @@
 	<AbilityDef>
 		<defName>Volun_Ability_Grapple</defName>
 		<label>scrap grapple</label>
-		<description>Hook an enemy for 8 stab damage, pull them close and stun them for 1 second. Pull an ally to safety, even if downed, without injury or stun. Target a building to reel yourself rapidly to an open cell beside it without damaging it. Requires a scrap harpoon gun.</description>
+		<description>Fire a hook up to 30 cells. It must latch on before it can deal damage or pull. Strike an enemy for 8 stab damage, pull them close and stun them for 1 second. Pull an ally to safety, even if downed, without injury or stun. Target a building to reel yourself rapidly to an open cell beside it without damaging it. Requires a scrap harpoon gun.</description>
 		<iconPath>Volun/Scrap/UI/Ability_Grapple</iconPath>
 		<cooldownTicksRange>480</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -109,7 +109,7 @@
 	<AbilityDef>
 		<defName>Volun_Ability_HijackCharge</defName>
 		<label>hijack charge</label>
-		<description>Grab a hostile unit within 5 cells and bull-rush forward up to 7 cells, detonating a directional blast upon impact while shielding yourself from the explosion. Requires an equipped scrap riot baton.</description>
+		<description>Rush to an enemy within 5 cells, grab them and drive them up to 7 more cells in the same direction. Obstacles stop the charge early. The target takes 28 blunt damage. The blast hits others within 2.9 cells, sparing the bodyguard. Requires a scrap riot baton.</description>
 		<iconPath>Volun/Scrap/UI/Ability_HijackCharge</iconPath>
 		<cooldownTicksRange>1200</cooldownTicksRange>
 		<hostile>true</hostile>
@@ -182,9 +182,9 @@
 	<AbilityDef>
 		<defName>Volun_Ability_ClusterMines</defName>
 		<label>blast minefield</label>
-		<description>Deploy a grid of volatile scrap mines across a 7-cell radius (3-cell spacing) up to 35 cells away. Mines detonate on hostile contact and self-inert after 30 seconds. Requires an equipped scrap drum launcher.</description>
+		<description>Fire a cluster of mines up to 35 cells away. Mines land 3 cells apart within a 7-cell radius and expire after 30 seconds. Any unit can set one off, including allies and the Sapper. Cooldown is 3 hours. Requires a scrap drum launcher.</description>
 		<iconPath>Volun/Scrap/UI/Ability_ClusterMines</iconPath>
-		<cooldownTicksRange>1800</cooldownTicksRange>
+		<cooldownTicksRange>7500</cooldownTicksRange>
 		<hostile>true</hostile>
 		<aiCanUse>true</aiCanUse>
 		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
@@ -220,13 +220,14 @@
 	<!-- 6. 动能冲锋（甲胄骑兵）：满动能且装备冲锋甲与冲锋骑枪时发起快速直线冲锋 -->
 	<AbilityDef>
 		<defName>Volun_Ability_CuirassierCharge</defName>
+		<gizmoClass>MiliraVolunteers.Command_VolunCharge</gizmoClass>
 		<label>kinetic charge</label>
-		<description>Burst forward in a high-speed linear charge up to 16 cells, trampling and knocking back every hostile unit along your path while expending all kinetic momentum. Requires scrap cuirassier plate, scrap charge lance, and 100% momentum.</description>
+		<description>Cuirassier plate reduces speed by 1.5 c/s. Moving for 5 seconds builds full momentum, adding 6.7 c/s.\n\nWith a charge lance and at least 20% momentum, ram and knock back enemies within 2.5 cells in a 135-degree forward arc. Each size 1.0 target costs one third of a full charge. A size 4.0 target drains it all. Charging pauses for 0.5 seconds after a hit.\n\nSpend full momentum to charge up to 16 cells in a straight line, hitting and knocking back enemies within 2.5 cells of the path.</description>
 		<iconPath>Volun/Scrap/Weapon/ScrapChargeLance</iconPath>
 		<cooldownTicksRange>300</cooldownTicksRange>
 		<hostile>true</hostile>
 		<aiCanUse>true</aiCanUse>
-		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
@@ -243,9 +244,9 @@
 		</verbProperties>
 		<comps>
 			<li Class="MiliraVolunteers.CompProperties_AbilityVolunCuirassierCharge">
-				<hitRadius>1.35</hitRadius>
+				<hitRadius>2.5</hitRadius>
 				<damageMultiplier>1.35</damageMultiplier>
-				<minMomentum>0.99</minMomentum>
+				<minMomentum>1</minMomentum>
 				<knockbackExponent>-0.9</knockbackExponent>
 			</li>
 		</comps>

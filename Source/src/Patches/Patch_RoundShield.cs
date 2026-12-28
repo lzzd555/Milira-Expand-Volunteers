@@ -36,7 +36,7 @@ public static class Patch_RoundShield
         }
         foreach (Apparel item in defender.apparel.WornApparel)
         {
-            if (item.TryGetComp<Comp_ScrapRoundShield>() is { } shield && shield.TryParry(defender, attacker))
+            if (item.TryGetComp<Comp_ScrapRoundShield>() is { } shield && shield.TryParry(defender, __instance))
             {
                 // 原版只在 maneuver 和 tool 齐全时创建可标记为偏转的战斗日志。
                 __result = new DamageWorker.DamageResult

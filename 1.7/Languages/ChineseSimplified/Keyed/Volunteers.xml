@@ -101,9 +101,9 @@
 	<Volunteers.HQ.Tech.Scrap3Title>米莉安护卫（保镖 / 死侍） — {COST} 点</Volunteers.HQ.Tech.Scrap3Title>
 	<Volunteers.HQ.Tech.Scrap3Desc>解锁保镖和死侍。保镖发动劫持冲撞，在终点引发爆炸。死侍发动天崩地裂，跃击后升起持续 25 秒的环形石壁。穿戴叠片甲的死侍受伤越重，近战攻击冷却越短。同时解锁护卫重板甲、钢盔与圆盾、死侍叠片甲与弦月盔，以及两款近战武器。</Volunteers.HQ.Tech.Scrap3Desc>
 	<Volunteers.HQ.Tech.Scrap4Title>米莉安爆破手 — {COST} 点</Volunteers.HQ.Tech.Scrap4Title>
-	<Volunteers.HQ.Tech.Scrap4Desc>解锁爆破手（爆破雷区：35 格投射半径 7 间隔 3 临时雷区，持续 30 秒）、工兵防爆甲、防爆护目镜与转轮榴弹枪。爆破手穿戴防爆甲后免疫爆炸伤害。</Volunteers.HQ.Tech.Scrap4Desc>
+	<Volunteers.HQ.Tech.Scrap4Desc>解锁爆破手、工兵防爆甲、防爆护目镜与转轮榴弹枪。爆破手可在 35 格内撒下半径 7 格的雷区。任何单位都能引爆地雷。地雷持续 30 秒，技能冷却 3 小时。穿戴防爆甲后爆破手免疫爆炸伤害。</Volunteers.HQ.Tech.Scrap4Desc>
 	<Volunteers.HQ.Tech.Scrap5Title>米莉安甲胄骑兵 — {COST} 点</Volunteers.HQ.Tech.Scrap5Title>
-	<Volunteers.HQ.Tech.Scrap5Desc>解锁高阶甲胄骑兵：穿戴骑兵冲锋甲时移动蓄能（5 秒满 100%，最高 +5.0 移速）；携冲锋骑枪时，在动能期间自动对前方 135° 敌人造成伤害与击退，满动能可发起快速直线冲锋。另解锁冲锋甲、盔与骑枪制作配方。</Volunteers.HQ.Tech.Scrap5Desc>
+	<Volunteers.HQ.Tech.Scrap5Desc>解锁甲胄骑兵、冲锋甲、冲锋盔与骑枪。甲胄骑兵可在机械师指挥范围外接受指令。冲锋甲使移速降低 1.5 格/秒，受击抑止时间缩短 30%。持续移动 5 秒蓄满动能，额外获得 6.7 格/秒的移速。持骑枪时自动冲撞前方敌人，撞击消耗取决于敌人体型。满动能可发动直线冲锋。</Volunteers.HQ.Tech.Scrap5Desc>
 	<Volunteers.HQ.Tech.Exchange>兑换蓝图（{COST}）</Volunteers.HQ.Tech.Exchange>
 	<Volunteers.HQ.Tech.Mastered>已掌握</Volunteers.HQ.Tech.Mastered>
 	<Volunteers.HQ.Tech.NeedBase>需完成指挥基础</Volunteers.HQ.Tech.NeedBase>
@@ -138,16 +138,19 @@
 	<Volunteers.HQ.Recruit.ExiledProgress>Q3 点数进度 {TOTAL} / {TARGET}</Volunteers.HQ.Recruit.ExiledProgress>
 	<Volunteers.Scrap.WallRemaining>石壁剩余持续：{0}</Volunteers.Scrap.WallRemaining>
 	<Volunteers.Scrap.MineRemaining>地雷引信剩余：{0}</Volunteers.Scrap.MineRemaining>
-	<Volunteers.Scrap.MomentumInspect>冲锋动能：{PCT}%（移速 +{BONUS} c/s）</Volunteers.Scrap.MomentumInspect>
-	<Volunteers.Scrap.MomentumInspectNoLance>冲锋动能：{PCT}%（移速 +{BONUS} c/s；未装备 {WEAPON}，无法触发冲撞）</Volunteers.Scrap.MomentumInspectNoLance>
+	<Volunteers.Scrap.MomentumLabel>{0}% · {1} 格/秒</Volunteers.Scrap.MomentumLabel>
+	<Volunteers.Scrap.MomentumDetails>冲锋甲移速修正 {0} 格/秒\n动能加速 {1} 格/秒\n抑止时间乘数 {2}</Volunteers.Scrap.MomentumDetails>
+	<Volunteers.Scrap.MomentumInspect>冲锋动能：{PCT}%（加速 {BONUS} 格/秒）</Volunteers.Scrap.MomentumInspect>
+	<Volunteers.Scrap.MomentumInspectNoLance>冲锋动能：{PCT}%（加速 {BONUS} 格/秒；未装备 {WEAPON}，无法触发冲撞）</Volunteers.Scrap.MomentumInspectNoLance>
 	<Volunteers.Scrap.MomentumNeedArmor>动能驱动未激活（需穿戴 {0}）</Volunteers.Scrap.MomentumNeedArmor>
 	<Volunteers.Scrap.MomentumStatPart>冲锋动能：{0} c/s</Volunteers.Scrap.MomentumStatPart>
 	<Volunteers.Scrap.SignalDisrupted>信号干扰剩余 {0}</Volunteers.Scrap.SignalDisrupted>
 	<Volunteers.Scrap.SignalImmune>干扰免疫剩余 {0}</Volunteers.Scrap.SignalImmune>
+	<Volunteers.Scrap.DeathstrokeCooldown>近战冷却 ×{0}</Volunteers.Scrap.DeathstrokeCooldown>
 	<Volunteers.Scrap.PerfectBlock>完美格挡</Volunteers.Scrap.PerfectBlock>
 	<Volunteers.Scrap.FixedBlockChance>护卫圆盾的格挡率固定，不受品质影响。</Volunteers.Scrap.FixedBlockChance>
 	<Volunteers.Scrap.RaiseShield>举起圆盾</Volunteers.Scrap.RaiseShield>
-	<Volunteers.Scrap.RaiseShieldDesc>正面近战命中有 55% 概率普通格挡，另有 15% 概率完美格挡。远程格挡率为 30%。普通格挡消耗 8 点架势，完美格挡不消耗自身架势，使攻击者眩晕 5 秒。若对方持有实体盾，还会削减其最大架势值的 40%。</Volunteers.Scrap.RaiseShieldDesc>
+	<Volunteers.Scrap.RaiseShieldDesc>正面近战命中有 55% 概率普通格挡，另有 15% 概率完美格挡。远程格挡率为 30%。普通格挡按来袭伤害和护甲穿透计算架势消耗，每次最多消耗架势上限的 30%。完美格挡不消耗自身架势，使攻击者眩晕 5 秒。若对方持有实体盾，还会削减其最大架势值的 40%。</Volunteers.Scrap.RaiseShieldDesc>
 	<Volunteers.Scrap.NoGrappleLanding>建筑旁没有可供钩索落脚的空格。</Volunteers.Scrap.NoGrappleLanding>
 	<Volunteers.Scrap.NeedWeapon>需要装备 {0}</Volunteers.Scrap.NeedWeapon>
 	<Volunteers.Scrap.NeedArmor>需要穿戴 {0}</Volunteers.Scrap.NeedArmor>

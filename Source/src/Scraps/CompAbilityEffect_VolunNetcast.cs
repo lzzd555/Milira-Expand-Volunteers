@@ -36,26 +36,29 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
         base.Apply(target, dest);
         Pawn caster = parent?.pawn;
         Map map = caster?.Map;
-        if (caster == null || map == null || !target.Cell.InBounds(map))
+        if (map == null || !target.Cell.InBounds(map) || VolunDefOf.Volun_NetBound == null)
         {
             return;
         }
 
-        FleckMaker.ThrowDustPuffThick(target.Cell.ToVector3Shifted(), map, 2.2f, UnityEngine.Color.gray);
-        FleckMaker.ThrowMicroSparks(target.Cell.ToVector3Shifted(), map);
+        ScrapSounds.Milira_Shot_StunImpulse.PlayAt(caster.Position, map, 0.65f);
+        map.GetComponent<MapComponent_VolunDeployments>().Launch(parent.def, caster, target.Cell);
+    }
 
+    internal static void Land(Map map, IntVec3 center, CompProperties_AbilityVolunNetcast settings)
+    {
         HediffDef netDef = VolunDefOf.Volun_NetBound;
         if (netDef == null)
         {
             return;
         }
 
-        ScrapSounds.Milira_Shot_StunImpulse.PlayAt(caster.Position, map, 0.65f);
-        ScrapSounds.GasPack_Deploy.PlayAt(target.Cell, map);
+        FleckMaker.ThrowDustPuffThick(center.ToVector3Shifted(), map, 2.2f, UnityEngine.Color.gray);
+        FleckMaker.ThrowMicroSparks(center.ToVector3Shifted(), map);
 
         // 移动能力归零可能让单位倒地并掉落物品，先收集目标，避免遍历时修改格内列表。
         HashSet<Pawn> affected = new HashSet<Pawn>();
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(target.Cell, Props.radius, useCenter: true))
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, settings.radius, useCenter: true))
         {
             if (!cell.InBounds(map))
             {
@@ -73,7 +76,7 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
 
         if (affected.Count > 0)
         {
-            SoundDefOf.EnergyShield_AbsorbDamage.PlayAt(target.Cell, map, 0.65f);
+            SoundDefOf.EnergyShield_AbsorbDamage.PlayAt(center, map, 0.65f);
         }
         foreach (Pawn p in affected)
         {
@@ -86,7 +89,7 @@ public class CompAbilityEffect_VolunNetcast : CompAbilityEffect
             HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
             if (disappears != null)
             {
-                disappears.ticksToDisappear = Props.durationTicks;
+                disappears.ticksToDisappear = settings.durationTicks;
             }
         }
     }

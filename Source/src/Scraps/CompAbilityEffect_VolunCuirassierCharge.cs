@@ -7,9 +7,9 @@ namespace MiliraVolunteers;
 
 public class CompProperties_AbilityVolunCuirassierCharge : CompProperties_AbilityEffect
 {
-    public float hitRadius = 1.35f;
+    public float hitRadius = 2.5f;
     public float damageMultiplier = 1.35f;
-    public float minMomentum = 0.99f;
+    public float minMomentum = 1f;
     public float knockbackExponent = -0.9f;
 
     public CompProperties_AbilityVolunCuirassierCharge()
@@ -21,11 +21,11 @@ public class CompProperties_AbilityVolunCuirassierCharge : CompProperties_Abilit
 /// <summary>
 /// 甲胄骑兵快速冲锋飞行体：贴地沿直线高速突进，对路径上全部敌对单位造成伤害与体型曲线击退。
 /// </summary>
-public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
+public partial class PawnFlyer_VolunCuirassierCharge : PawnFlyer
 {
     public Vector3 chargeDir = Vector3.forward;
     public Vector3 prevPos = Vector3.zero;
-    public float hitRadius = 1.35f;
+    public float hitRadius = 2.5f;
     public float damageMultiplier = 1.35f;
     public float knockbackExponent = -0.9f;
     private List<int> hitPawnIds = new List<int>();
@@ -35,7 +35,7 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
         base.ExposeData();
         Scribe_Values.Look(ref chargeDir, "chargeDir", Vector3.forward);
         Scribe_Values.Look(ref prevPos, "prevPos", Vector3.zero);
-        Scribe_Values.Look(ref hitRadius, "hitRadius", 1.35f);
+        Scribe_Values.Look(ref hitRadius, "hitRadius", 2.5f);
         Scribe_Values.Look(ref damageMultiplier, "damageMultiplier", 1.35f);
         Scribe_Values.Look(ref knockbackExponent, "knockbackExponent", -0.9f);
         Scribe_Collections.Look(ref hitPawnIds, "hitPawnIds", LookMode.Value);
@@ -106,7 +106,11 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
         toPos.y = 0f;
         float segLen = Vector3.Distance(fromPos, toPos);
         int steps = Mathf.Max(1, Mathf.CeilToInt(segLen / 0.5f));
-        float scanRadius = hitRadius + 0.5f;
+        float scanRadius = hitRadius + 2.2f;
+        // A player mech in PawnFlyer is unspawned. GenHostility.HostileTo(Thing, Thing)
+        // treats it as uncontrolled even with an overseer, skipping every mid-flight hit.
+        Faction airborneFaction = !caster.Spawned && MechanitorUtility.IsPlayerOverseerSubject(caster)
+            ? caster.Faction : null;
 
         List<Pawn> candidates = new List<Pawn>();
         for (int s = 0; s <= steps; s++)
@@ -123,7 +127,7 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
                 List<Thing> things = cell.GetThingList(map);
                 for (int i = 0; i < things.Count; i++)
                 {
-                    if (things[i] is not Pawn p || p == caster || p.Dead || !p.Spawned || !p.HostileTo(caster))
+                    if (things[i] is not Pawn p || p == caster || p.Dead || !p.Spawned)
                     {
                         continue;
                     }
@@ -131,9 +135,11 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
                     {
                         continue;
                     }
-                    Vector3 pPos = p.DrawPos;
+                    Vector3 pPos = ScrapMovementUtility.MovementPosition(p);
                     pPos.y = 0f;
-                    if (DistancePointToSegmentXZ(pPos, fromPos, toPos) <= hitRadius)
+                    if (DistancePointToSegmentXZ(pPos, fromPos, toPos) <= hitRadius
+                        && (airborneFaction != null ? p.HostileTo(airborneFaction) : p.HostileTo(caster))
+                        && GenSight.LineOfSight(sampleCell, p.Position, map))
                     {
                         candidates.Add(p);
                     }
@@ -153,22 +159,14 @@ public class PawnFlyer_VolunCuirassierCharge : PawnFlyer
         for (int i = 0; i < candidates.Count; i++)
         {
             Pawn target = candidates[i];
+            if (!target.Spawned || target.Dead || target.Map != map)
+            {
+                continue;
+            }
             hitPawnIds.Add(target.thingIDNumber);
 
             DamageInfo dinfo = new DamageInfo(dmgDef, finalDmg, ap, -1f, caster, null, caster.equipment?.Primary?.def);
-            target.TakeDamage(dinfo);
-            FleckMaker.ThrowMicroSparks(target.DrawPos, map);
-
-            int knockbackCells = Comp_VolunMomentum.ComputeKnockbackCells(target.BodySize, knockbackExponent);
-            if (knockbackCells > 0 && !target.Dead && target.Spawned)
-            {
-                IntVec3 knockDest = ScrapMovementUtility.TraceRayLastStandable(target.Position, chargeDir, knockbackCells, map);
-                if (knockDest.IsValid && knockDest != target.Position)
-                {
-                    target.Position = knockDest;
-                    target.Notify_Teleported(endCurrentJob: false, resetTweenedPos: false);
-                }
-            }
+            Comp_VolunMomentum.StrikeAndPush(target, map, dinfo, chargeDir, knockbackExponent);
         }
     }
 
@@ -218,7 +216,7 @@ public class CompAbilityEffect_VolunCuirassierCharge : CompAbilityEffect
         }
         if (comp.Momentum < Props.minMomentum)
         {
-            int pct = Mathf.RoundToInt(comp.Momentum * 100f);
+            int pct = comp.MomentumPercent;
             disabledReason = "Volunteers.Scrap.NeedFullMomentum".Translate(pct.Named("PCT"));
             return false;
         }
@@ -254,12 +252,9 @@ public class CompAbilityEffect_VolunCuirassierCharge : CompAbilityEffect
         dir.Normalize();
 
         float maxRange = parent?.def?.verbProperties?.range ?? 15.9f;
-        int distance = Mathf.Clamp(
-            Mathf.CeilToInt(caster.Position.DistanceTo(targetCell)),
-            1,
-            Mathf.CeilToInt(maxRange));
-
-        return ScrapMovementUtility.TraceRayLastStandable(caster.Position, dir, distance, caster.Map);
+        return caster.Position.DistanceTo(targetCell) <= maxRange
+            ? ScrapMovementUtility.TraceToCell(caster.Position, targetCell, caster.Map)
+            : ScrapMovementUtility.TraceRayLastStandable(caster.Position, dir, Mathf.CeilToInt(maxRange), caster.Map);
     }
 
     public override void DrawEffectPreview(LocalTargetInfo target)
@@ -367,5 +362,57 @@ public class CompAbilityEffect_VolunCuirassierCharge : CompAbilityEffect
         return "Volunteers.Scrap.CuirassierChargeTooltip".Translate(
             (armor?.LabelCap ?? TaggedString.Empty).Named("ARMOR"),
             (lance?.LabelCap ?? TaggedString.Empty).Named("WEAPON"));
+    }
+}
+
+/// <summary>Keep the ability's targeting, key binding, cooldown and disabled reasons.</summary>
+public sealed class Command_VolunCharge : Command_Ability
+{
+    private readonly Comp_VolunMomentum drive;
+
+    public Command_VolunCharge(Ability ability, Pawn pawn) : base(ability, pawn)
+    {
+        drive = pawn.TryGetComp<Comp_VolunMomentum>();
+    }
+
+    public override Color IconDrawColor => drive?.IsFullMomentum == true
+        ? new Color(1f, 0.37f, 0.29f) : base.IconDrawColor;
+
+    protected override GizmoResult GizmoOnGUIInt(Rect rect, GizmoRenderParms parms)
+    {
+        GizmoResult result = base.GizmoOnGUIInt(rect, parms);
+        if (drive == null || Event.current.type != EventType.Repaint)
+        {
+            return result;
+        }
+
+        // Command_Ability paints its own cooldown over this pass. Keep the two readings distinct.
+        bool cooling = !parms.shrunk && ability.CooldownTicksRemaining > 0;
+        Rect fill = rect;
+        if (cooling)
+        {
+            fill.yMin = rect.yMax - 9f;
+        }
+        if (drive.Momentum > 0f && (!drive.IsFullMomentum || cooling))
+        {
+            fill.width *= drive.Momentum;
+            Widgets.DrawBoxSolid(fill, cooling ? new Color(0.3f, 0.86f, 1f, 0.9f) : new Color32(9, 203, 4, 64));
+        }
+        if (!parms.shrunk)
+        {
+            GameFont font = Text.Font;
+            TextAnchor anchor = Text.Anchor;
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.UpperCenter;
+            string percent = drive.MomentumPercent + "%";
+            Vector2 size = Text.CalcSize(percent);
+            Rect label = new Rect(rect.center.x - size.x / 2f - 2f,
+                cooling ? rect.yMax - size.y - 10f : rect.y + 2f, size.x + 4f, size.y);
+            GUI.DrawTexture(label, TexUI.GrayTextBG);
+            Widgets.Label(label, percent);
+            Text.Anchor = anchor;
+            Text.Font = font;
+        }
+        return result;
     }
 }

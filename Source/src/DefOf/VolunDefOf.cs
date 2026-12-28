@@ -59,6 +59,7 @@ public static class VolunDefOf
     public static ThingDef Volun_HijackFlyer;
     public static ThingDef Volun_LeapWallFlyer;
     public static ThingDef Volun_CuirassierChargeFlyer;
+    public static ThingDef Volun_RamKnockbackFlyer;
 
     // Hediffs
     public static HediffDef Volun_Marker_Sister;
@@ -67,6 +68,7 @@ public static class VolunDefOf
     public static HediffDef Volun_NetBound;
     public static HediffDef Volun_GeneralRank;
     public static HediffDef Volun_Momentum;
+    public static HediffDef Volun_DeathstrokeDrive;
 
     // Abilities
     public static AbilityDef Volun_Ability_CallVolunteers4;

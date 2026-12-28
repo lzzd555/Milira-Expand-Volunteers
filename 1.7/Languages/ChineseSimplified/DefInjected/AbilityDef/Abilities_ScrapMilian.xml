@@ -4,20 +4,20 @@
 	<Volun_Ability_SignalDisruption.description>干扰目标点半径 5 格内的敌方无人机，持续 30 秒。独立浮游单元会陷入眩晕，装备型战斗无人机停止射击，携带者仍能正常移动和攻击。干扰期间无法刷新效果，结束后 10 秒内免疫再次干扰。此技能由机体提供，无需武器或护甲。</Volun_Ability_SignalDisruption.description>
 
 	<Volun_Ability_Grapple.label>钩索勾拽</Volun_Ability_Grapple.label>
-	<Volun_Ability_Grapple.description>向 30 格内的目标射出飞爪。勾住敌人时造成 8 点刺伤（穿甲 10%），将其拉回并在落地后眩晕 1 秒。勾住友军时可安全拉回，包括倒地的友军，不造成伤害或眩晕。勾住建筑时则将自己迅速拉至建筑旁的空格。需要废品猎手钉射枪。</Volun_Ability_Grapple.description>
+	<Volun_Ability_Grapple.description>向 30 格内的目标射出飞爪。飞爪扣住目标后，刺击和牵引才会生效。勾住敌人时造成 8 点刺伤（穿甲 10%），将其拉回并在落地后眩晕 1 秒。勾住友军时可安全拉回，包括倒地的友军，不造成伤害或眩晕。勾住建筑时则将自己迅速拉至建筑旁的空格。需要废品猎手钉射枪。</Volun_Ability_Grapple.description>
 
 	<Volun_Ability_Netcast.label>电磁捕网</Volun_Ability_Netcast.label>
 	<Volun_Ability_Netcast.description>向目标点投掷加重捕网。半径 7 格内所有单位的移动能力降至 0%，持续 5 秒。友军、中立单位和施法者也会中网，可能因此倒地。需装备废品猎手钉射枪方可使用。</Volun_Ability_Netcast.description>
 
 	<Volun_Ability_HijackCharge.label>劫持冲撞</Volun_Ability_HijackCharge.label>
-	<Volun_Ability_HijackCharge.description>擒住 5 格内一名敌方单位并携带其向前突进 7 格，在终点触发爆炸冲击波（保镖自身豁免）。需装备废品重型镇暴棍方可使用。</Volun_Ability_HijackCharge.description>
+	<Volun_Ability_HijackCharge.description>冲到 5 格内的敌人所在格，抓住目标并沿冲锋方向再推进最多 7 格，遇阻提前停下。落地时目标承受 28 点钝击，半径 2.9 格内的其他单位受到爆炸伤害，保镖自身豁免。需装备废品重型镇暴棍。</Volun_Ability_HijackCharge.description>
 
 	<Volun_Ability_LeapWall.label>天崩地裂</Volun_Ability_LeapWall.label>
 	<Volun_Ability_LeapWall.description>跃向 15 格内一名目标造成一次近战重击，并以目标为圆心升起半径 5 格的震荡环形石壁，持续 25 秒。需装备废品高频残刃方可使用。</Volun_Ability_LeapWall.description>
 
 	<Volun_Ability_ClusterMines.label>爆破雷区</Volun_Ability_ClusterMines.label>
-	<Volun_Ability_ClusterMines.description>在 35 格内选定中心，于半径 7 区域内以间隔 3 布设只对敌触发的临时地雷集群，30 秒后自动失效。需装备废品转轮榴弹枪方可使用。</Volun_Ability_ClusterMines.description>
+	<Volun_Ability_ClusterMines.description>向 35 格内的目标点发射集群弹，在半径 7 格内每隔 3 格撒下一枚地雷。任何单位踩中都会引爆，包括友军、中立单位和爆破手自己。地雷持续 30 秒，技能冷却 3 小时。需装备废品转轮榴弹枪。</Volun_Ability_ClusterMines.description>
 
 	<Volun_Ability_CuirassierCharge.label>动能冲锋</Volun_Ability_CuirassierCharge.label>
-	<Volun_Ability_CuirassierCharge.description>朝指定方向发起至多 16 格的高速直线冲锋，撞击并击退路径上的所有敌方单位并消耗全部冲锋动能。需穿戴废品骑兵冲锋甲、装备废品冲锋骑枪且达到 100% 动能。</Volun_Ability_CuirassierCharge.description>
+	<Volun_Ability_CuirassierCharge.description>冲锋甲使移速降低 1.5 格/秒。持续移动 5 秒蓄满动能，额外获得 6.7 格/秒的移速。\n\n持骑枪且动能达到 20% 时，自动撞击并击退前方 135°、2.5 格内的敌人。体型 1.0 的目标消耗三分之一条动能，体型达到 4.0 会耗尽动能。每次撞击后暂停蓄能 0.5 秒。\n\n动能蓄满后可消耗全部动能，直线冲锋最多 16 格，撞击并击退沿途 2.5 格内的敌人。</Volun_Ability_CuirassierCharge.description>
 </LanguageData>

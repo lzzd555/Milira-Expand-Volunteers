@@ -1,6 +1,5 @@
 using RimWorld;
 using Verse;
-using Verse.Sound;
 
 namespace MiliraVolunteers;
 
@@ -40,16 +39,17 @@ public class CompAbilityEffect_VolunGrapple : CompAbilityEffect
         return best;
     }
 
-    private static bool Friendly(Pawn caster, Pawn target)
+    internal static bool Friendly(Pawn caster, Pawn target)
     {
         Faction faction = caster.Faction;
         return faction != null && target.Faction != null &&
             (target.Faction == faction || faction.RelationKindWith(target.Faction) == FactionRelationKind.Ally);
     }
 
-    private static bool Eligible(Pawn caster, Thing target)
+    internal static bool Eligible(Pawn caster, Thing target)
     {
-        return caster != null && caster.Spawned && target != null && target.Spawned && target.Map == caster.Map
+        return caster != null && caster.Spawned && !caster.DeadOrDowned
+            && target != null && target.Spawned && target.Map == caster.Map
             && (target is Building || (target is Pawn victim && victim != caster && !victim.Dead
                 && (Friendly(caster, victim) || (!victim.Downed && victim.HostileTo(caster)))));
     }
@@ -102,50 +102,47 @@ public class CompAbilityEffect_VolunGrapple : CompAbilityEffect
             return;
         }
 
+        caster.Map.GetComponent<MapComponent_VolunGrapples>().Launch(
+            caster, target.Thing, parent.verb.EffectiveRange, Props);
+    }
+
+    // 飞钩挂住后只调用一次。返回实际牵引的飞行体，让绳端随被拉动者移动。
+    internal static PawnFlyer Pull(Pawn caster, Thing target, int stabDamage, float armorPenetration)
+    {
         Map map = caster.Map;
-        if (target.Thing is Building building)
+        if (target is Building building)
         {
             IntVec3 landing = LandingCell(caster, building);
-            if (landing.IsValid)
-            {
-                FleckMaker.ThrowMicroSparks(landing.ToVector3Shifted(), map);
-                SoundDefOf.TrapSpring.PlayOneShot(new TargetInfo(caster.Position, map));
-                Reel(caster, landing, map, VolunDefOf.Volun_GrappleFlyer);
-            }
-            return;
+            return landing.IsValid ? Reel(caster, landing, map, VolunDefOf.Volun_GrappleFlyer) : null;
         }
 
-        Pawn victim = target.Pawn;
-        SoundDefOf.TrapSpring.PlayOneShot(new TargetInfo(caster.Position, map));
+        Pawn victim = (Pawn)target;
         if (Friendly(caster, victim))
         {
             IntVec3 rescue = ScrapMovementUtility.FindLandingCellNear(caster.Position, victim.Position, map, maxRadius: 2);
-            if (rescue.IsValid && rescue != victim.Position)
-            {
-                // 使用无落地硬直的飞行体，不进入刺击或眩晕分支。
-                Reel(victim, rescue, map, VolunDefOf.Volun_GrappleFlyer);
-            }
-            return;
+            return rescue.IsValid && rescue != victim.Position
+                ? Reel(victim, rescue, map, VolunDefOf.Volun_GrappleFlyer)
+                : null;
         }
 
-        FleckMaker.ThrowMicroSparks(victim.DrawPos, map);
-        var hit = new DamageInfo(DamageDefOf.Stab, Props.stabDamage, Props.armorPenetration,
+        var hit = new DamageInfo(DamageDefOf.Stab, stabDamage, armorPenetration,
             instigator: caster, weapon: caster.equipment?.Primary?.def);
         hit.SetAngle(victim.DrawPos - caster.DrawPos);
         victim.TakeDamage(hit);
-        if (!Eligible(caster, victim))
+        if (!Eligible(caster, victim) || Friendly(caster, victim))
         {
-            return;
+            return null;
         }
 
         IntVec3 pullCell = ScrapMovementUtility.FindLandingCellNear(caster.Position, victim.Position, map, maxRadius: 2);
         ThingDef pullFlyer = VolunDefOf.Volun_GrapplePullFlyer;
-        if (pullCell.IsValid && pullCell != victim.Position &&
-            Reel(victim, pullCell, map, pullFlyer) != null)
+        if (pullCell.IsValid && pullCell != victim.Position)
         {
-            return;
+            PawnFlyer flyer = Reel(victim, pullCell, map, pullFlyer);
+            if (flyer != null) return flyer;
         }
         victim.stances?.stunner?.StunFor(pullFlyer.pawnFlyer.stunDurationTicksRange.RandomInRange, caster, addBattleLog: false);
+        return null;
     }
 
     private static PawnFlyer Reel(Pawn pawn, IntVec3 dest, Map map, ThingDef flyer)

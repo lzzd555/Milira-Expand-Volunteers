@@ -96,19 +96,37 @@
 		</comps>
 	</HediffDef>
 
+	<HediffDef>
+		<defName>Volun_DeathstrokeDrive</defName>
+		<label>lamellar overdrive</label>
+		<description>Wearing Deathstroke lamellar armor shortens melee cooldown as health falls. Cooldown reaches 60% of normal at 30% health and stays there below that threshold.</description>
+		<hediffClass>MiliraVolunteers.Hediff_DeathstrokeDrive</hediffClass>
+		<isBad>false</isBad>
+		<initialSeverity>1</initialSeverity>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(255, 185, 100)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+	</HediffDef>
+
 	<!-- 甲胄骑兵动能状态显示（实际移速加成由 StatPart_VolunMomentum 驱动） -->
 	<HediffDef>
 		<defName>Volun_Momentum</defName>
 		<label>kinetic momentum</label>
-		<description>Kinetic charge built up while charging continuously. Boosts movement speed up to +5.0 c/s and powers ramming impacts against enemies in front.</description>
+		<description>Cuirassier plate reduces speed by 1.5 c/s. Moving for 5 seconds builds full momentum, adding 6.7 c/s. Ramming heavier enemies consumes more momentum.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<maxSeverity>1.0</maxSeverity>
-		<initialSeverity>0.02</initialSeverity>
+		<initialSeverity>0.0001</initialSeverity>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<defaultLabelColor>(88, 200, 235)</defaultLabelColor>
 		<comps>
+			<li>
+				<compClass>MiliraVolunteers.HediffComp_VolunMomentum</compClass>
+			</li>
 			<li Class="HediffCompProperties_DisappearsOnDeath"/>
 		</comps>
 	</HediffDef>

@@ -1,6 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
-using Verse.Sound;
 
 namespace MiliraVolunteers;
 
@@ -40,18 +41,26 @@ public class CompAbilityEffect_VolunClusterMines : CompAbilityEffect
         base.Apply(target, dest);
         Pawn caster = parent?.pawn;
         Map map = caster?.Map;
-        ThingDef mineDef = VolunDefOf.Volun_ScrapClusterMine;
-        if (caster == null || map == null || mineDef == null || !target.Cell.InBounds(map))
+        if (map == null || VolunDefOf.Volun_ScrapClusterMine == null || !target.Cell.InBounds(map))
         {
             return;
         }
 
-        int step = Props.spacing > 0 ? Props.spacing : 3;
-        int rInt = UnityEngine.Mathf.FloorToInt(Props.radius);
-        float rSq = Props.radius * Props.radius;
+        SoundDef shot = caster.equipment?.Primary?.def.Verbs.FirstOrDefault()?.soundCast;
+        shot.PlayAt(caster.Position, map, 0.7f);
+        map.GetComponent<MapComponent_VolunDeployments>().Launch(parent.def, caster, target.Cell);
+    }
 
-        SoundDefOf.TrapArm.PlayOneShot(new TargetInfo(target.Cell, map));
+    private static bool CanPlace(Map map, IntVec3 cell) =>
+        cell.InBounds(map) && cell.Standable(map) && cell.GetEdifice(map) == null &&
+        cell.GetFirstThing(map, VolunDefOf.Volun_ScrapClusterMine) == null;
 
+    internal static List<IntVec3> Scatter(Map map, IntVec3 center, CompProperties_AbilityVolunClusterMines settings)
+    {
+        var cells = new List<IntVec3>();
+        int step = settings.spacing > 0 ? settings.spacing : 3;
+        int rInt = UnityEngine.Mathf.FloorToInt(settings.radius);
+        float rSq = settings.radius * settings.radius;
         for (int dx = -rInt; dx <= rInt; dx += step)
         {
             for (int dz = -rInt; dz <= rInt; dz += step)
@@ -60,26 +69,34 @@ public class CompAbilityEffect_VolunClusterMines : CompAbilityEffect
                 {
                     continue;
                 }
-                IntVec3 cell = target.Cell + new IntVec3(dx, 0, dz);
-                if (!cell.InBounds(map) || !cell.Standable(map) || cell.GetEdifice(map) != null)
+                IntVec3 cell = center + new IntVec3(dx, 0, dz);
+                if (CanPlace(map, cell))
                 {
-                    continue;
+                    cells.Add(cell);
                 }
-                if (cell.GetFirstThing(map, mineDef) != null)
-                {
-                    continue;
-                }
+            }
+        }
+        return cells;
+    }
 
-                if (GenSpawn.Spawn(mineDef, cell, map) is Building_VolunClusterMine mine)
-                {
-                    mine.SetFaction(caster.Faction);
-                    mine.ownerFaction = caster.Faction;
-                    mine.ticksRemaining = Props.mineDurationTicks;
-                    mine.explosionRadius = Props.explosionRadius;
-                    mine.explosionDamage = Props.explosionDamage;
-                    mine.explosionArmorPen = Props.explosionArmorPen;
-                    FleckMaker.ThrowMicroSparks(mine.DrawPos, map);
-                }
+    internal static void Land(Map map, IntVec3 center, List<IntVec3> cells, Faction owner,
+        CompProperties_AbilityVolunClusterMines settings)
+    {
+        SoundDefOf.TrapArm.PlayAt(center, map);
+        foreach (IntVec3 cell in cells)
+        {
+            // 两发集群弹可能重叠，着地时再次检查，不覆盖已落地的地雷和建筑。
+            if (CanPlace(map, cell) && GenSpawn.Spawn(VolunDefOf.Volun_ScrapClusterMine, cell, map)
+                is Building_VolunClusterMine mine)
+            {
+                mine.SetFaction(owner);
+                mine.ownerFaction = owner;
+                mine.ticksRemaining = settings.mineDurationTicks;
+                mine.explosionRadius = settings.explosionRadius;
+                mine.explosionDamage = settings.explosionDamage;
+                mine.explosionArmorPen = settings.explosionArmorPen;
+                FleckMaker.ThrowMicroSparks(mine.DrawPos, map);
+                mine.CheckForTrigger();
             }
         }
     }
