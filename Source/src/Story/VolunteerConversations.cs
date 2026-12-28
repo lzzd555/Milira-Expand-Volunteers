@@ -117,4 +117,104 @@ internal static class VolunteerConversations
             new DialogueReply("CheckHer", new DialogueLine(Player, "SaySlow", notice)));
         return new DialogueLine(Narrator, "MedicineBag", wake);
     }
+
+    internal static DialogueLine ScrapTech(ScrapTechTalkId id) => id switch
+    {
+        ScrapTechTalkId.Scrap1 => new DialogueLine(Otto, "Scrap1Intro",
+            new DialogueReply("Scrap1AskCable", new DialogueLine(Player, "Scrap1CableQ",
+                new DialogueLine(Otto, "Scrap1CableA1",
+                    new DialogueLine(Otto, "Scrap1CableA2",
+                        new DialogueReply("Scrap1ReplyPractical", new DialogueLine(Player, "Scrap1PracticalQ",
+                            new DialogueLine(Otto, "Scrap1PracticalA"))),
+                        new DialogueReply("Scrap1ReplyCare", new DialogueLine(Player, "Scrap1CareQ",
+                            new DialogueLine(Otto, "Scrap1CareA")))))))),
+
+        ScrapTechTalkId.Scrap2 => Topics(Otto, "Scrap2Intro",
+            new DialogueReply("Scrap2Proceed", new DialogueLine(Player, "Scrap2DoneQ",
+                new DialogueLine(Otto, "Scrap2DoneA"))),
+            new Topic("Scrap2AskGrapple", "Scrap2GrappleQ", Otto, "Scrap2GrappleA"),
+            new Topic("Scrap2AskNet", "Scrap2NetQ", Otto, "Scrap2NetA")),
+
+        ScrapTechTalkId.Scrap3 => new DialogueLine(Otto, "Scrap3Intro1",
+            new DialogueLine(Otto, "Scrap3Intro2",
+                new DialogueReply("Scrap3AskDeathstroke", new DialogueLine(Player, "Scrap3DeathstrokeQ",
+                    new DialogueLine(Otto, "Scrap3DeathstrokeA",
+                        new DialogueReply("Scrap3ReplyNeeded", new DialogueLine(Player, "Scrap3NeededQ",
+                            new DialogueLine(Otto, "Scrap3NeededA"))),
+                        new DialogueReply("Scrap3ReplyHarsh", new DialogueLine(Player, "Scrap3HarshQ",
+                            new DialogueLine(Otto, "Scrap3HarshA")))))))),
+
+        ScrapTechTalkId.Scrap4 => new DialogueLine(Otto, "Scrap4Intro",
+            new DialogueReply("Scrap4AskMines", new DialogueLine(Player, "Scrap4MinesQ",
+                new DialogueLine(Otto, "Scrap4MinesA1",
+                    new DialogueLine(Otto, "Scrap4MinesA2",
+                        new DialogueReply("Scrap4ReplyWorth", new DialogueLine(Player, "Scrap4WorthQ",
+                            new DialogueLine(Otto, "Scrap4WorthA"))),
+                        new DialogueReply("Scrap4ReplyClever", new DialogueLine(Player, "Scrap4CleverQ",
+                            new DialogueLine(Otto, "Scrap4CleverA")))))))),
+
+        _ => Scrap5Dialogue()
+    };
+
+    private static DialogueLine Scrap5Dialogue()
+    {
+        var merge = new DialogueLine(Otto, "Scrap5Origin1",
+            new DialogueLine(Otto, "Scrap5Origin2",
+                new DialogueLine(Narrator, "Scrap5Look",
+                    new DialogueLine(Otto, "Scrap5Church",
+                        new DialogueLine(Otto, "Scrap5Tools",
+                            new DialogueLine(Otto, "Scrap5Wish",
+                                new DialogueReply("Scrap5EndAfter", new DialogueLine(Player, "Scrap5EndAfterQ",
+                                    new DialogueLine(Otto, "Scrap5EndAfterA"))),
+                                new DialogueReply("Scrap5EndNow", new DialogueLine(Player, "Scrap5EndNowQ",
+                                    new DialogueLine(Otto, "Scrap5EndNowA")))))))));
+        return new DialogueLine(Narrator, "Scrap5Scene",
+            new DialogueLine(Otto, "Scrap5Intro1",
+                new DialogueLine(Otto, "Scrap5Intro2",
+                    new DialogueReply("Scrap5WarSurvive", new DialogueLine(Player, "Scrap5WarSurviveQ",
+                        new DialogueLine(Otto, "Scrap5WarSurviveA", merge))),
+                    new DialogueReply("Scrap5WarHurt", new DialogueLine(Player, "Scrap5WarHurtQ",
+                        new DialogueLine(Otto, "Scrap5WarHurtA", merge))),
+                    new DialogueReply("Scrap5WarPeace", new DialogueLine(Player, "Scrap5WarPeaceQ",
+                        new DialogueLine(Otto, "Scrap5WarPeaceA", merge))))));
+    }
+
+    internal static DialogueLine SupportTalk(SupportTalkId id) => id switch
+    {
+        SupportTalkId.HumanTier1 => new DialogueLine(Narrator, "VeraTier1Scene",
+            new DialogueLine(Vera, "VeraTier1Intro1",
+                new DialogueLine(Vera, "VeraTier1Intro2",
+                    new DialogueReply("VeraTier1AskPast", new DialogueLine(Player, "VeraTier1PastQ",
+                        new DialogueLine(Vera, "VeraTier1PastA1",
+                            new DialogueLine(Vera, "VeraTier1PastA2",
+                                new DialogueReply("VeraTier1ReplyRearguard", new DialogueLine(Player, "VeraTier1RearguardQ",
+                                    new DialogueLine(Vera, "VeraTier1RearguardA"))),
+                                new DialogueReply("VeraTier1ReplyStart", new DialogueLine(Player, "VeraTier1StartQ",
+                                    new DialogueLine(Vera, "VeraTier1StartA")))))))))),
+
+        SupportTalkId.HumanTier2 => new DialogueLine(Vera, "VeraTier2Intro1",
+            new DialogueLine(Vera, "VeraTier2Intro2",
+                new DialogueLine(Narrator, "VeraTier2Letter",
+                    new DialogueLine(Vera, "VeraTier2Personal",
+                        new DialogueReply("VeraTier2AskPersonal", new DialogueLine(Player, "VeraTier2PersonalQ",
+                            new DialogueLine(Vera, "VeraTier2PersonalA1",
+                                new DialogueLine(Vera, "VeraTier2PersonalA2",
+                                    new DialogueReply("VeraTier2ReplyChurch", new DialogueLine(Player, "VeraTier2ChurchQ",
+                                        new DialogueLine(Vera, "VeraTier2ChurchA"))),
+                                    new DialogueReply("VeraTier2ReplyProtect", new DialogueLine(Player, "VeraTier2ProtectQ",
+                                        new DialogueLine(Vera, "VeraTier2ProtectA"))))))))))),
+
+        _ => new DialogueLine(Narrator, "VeraOrbitalScene",
+            new DialogueLine(Vera, "VeraOrbitalIntro",
+                new DialogueReply("VeraOrbitalAskWorry", new DialogueLine(Player, "VeraOrbitalWorryQ",
+                    new DialogueLine(Vera, "VeraOrbitalWorryA1",
+                        new DialogueLine(Vera, "VeraOrbitalWorryA2",
+                            new DialogueLine(Vera, "VeraOrbitalWorryA3",
+                                new DialogueReply("VeraOrbitalReplyLine", new DialogueLine(Player, "VeraOrbitalLineQ",
+                                    new DialogueLine(Vera, "VeraOrbitalLineA"))),
+                                new DialogueReply("VeraOrbitalReplyBreak", new DialogueLine(Player, "VeraOrbitalBreakQ",
+                                    new DialogueLine(Vera, "VeraOrbitalBreakA"))),
+                                new DialogueReply("VeraOrbitalReplyGround", new DialogueLine(Player, "VeraOrbitalGroundQ",
+                                    new DialogueLine(Vera, "VeraOrbitalGroundA"))))))))))
+    };
 }

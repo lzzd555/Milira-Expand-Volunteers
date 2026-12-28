@@ -91,4 +91,130 @@
   <Volunteers.Dialogue.Relax>不急，站稳了我们再上楼。</Volunteers.Dialogue.Relax>
   <Volunteers.Dialogue.Rest>不急着细问，让她先缓口气</Volunteers.Dialogue.Rest>
   <Volunteers.Dialogue.RelaxDirect>先缓一会儿吧，等站稳了我们再上楼。</Volunteers.Dialogue.RelaxDirect>
+
+  <Volunteers.Dialogue.Scrap1Title>工坊闲谈 · 废品米莉安</Volunteers.Dialogue.Scrap1Title>
+  <Volunteers.Dialogue.Scrap1Intro>图纸收到了吧？别看废品Ⅰ型准头差点、身板也脆，胜在省料，不吃卡利多那套稀罕件，用基础转译核心就能跑起来。至于Ⅱ型，我实在复刻不了正版的无人机舱，索性在空位塞了台信号干扰器，专治对面那些乱飞的无人机。</Volunteers.Dialogue.Scrap1Intro>
+  <Volunteers.Dialogue.Scrap1AskCable>问起机体上裸露的线缆</Volunteers.Dialogue.Scrap1AskCable>
+  <Volunteers.Dialogue.Scrap1CableQ>图纸我翻过了，有件事挺在意——卡利多的米莉安外壳严丝合缝，怎么咱们这批废品系列身上露着这么多线缆，连护板都没包全？</Volunteers.Dialogue.Scrap1CableQ>
+  <Volunteers.Dialogue.Scrap1CableA1>嘿，我就知道你会问这茬。不是我偷懒，也不是包不上。卡利多造的米莉安，浑身雕花镀边、管线藏得一丝不苟，那是云端拿来充门面的工艺品。</Volunteers.Dialogue.Scrap1CableA1>
+  <Volunteers.Dialogue.Scrap1CableA2>可废品系列不是工艺品，它们生来就是战争的消耗品。省下包外壳的料和工时，能多拼出好几具骨架；线缆走明线，上了火线断哪根一眼就看得见，蹲掩体后头拿钳子拧两圈、缠层胶布就能接着顶上去。真打烂了，拆出转译核心换具架子，照样能用。</Volunteers.Dialogue.Scrap1CableA2>
+  <Volunteers.Dialogue.Scrap1ReplyPractical>打仗讲究皮实好修，体面救不了命</Volunteers.Dialogue.Scrap1ReplyPractical>
+  <Volunteers.Dialogue.Scrap1PracticalQ>有道理。上了火线，好修、补得起，比体面管用得多。</Volunteers.Dialogue.Scrap1PracticalQ>
+  <Volunteers.Dialogue.Scrap1PracticalA>痛快！我就爱跟明白人说话。……话虽这么说，这些铁家伙好歹也是我一颗螺丝一颗螺丝拧出来的，能少报废一台，我还是少心疼一台。</Volunteers.Dialogue.Scrap1PracticalA>
+  <Volunteers.Dialogue.Scrap1ReplyCare>嘴上说得冷硬，手底下可一点没敷衍</Volunteers.Dialogue.Scrap1ReplyCare>
+  <Volunteers.Dialogue.Scrap1CareQ>嘴上把它们说得像一次性工具，可我看你每次在工坊里调一台废品，比修精密仪器还上心。</Volunteers.Dialogue.Scrap1CareQ>
+  <Volunteers.Dialogue.Scrap1CareA>咳，那能一样吗？东西是自己亲手拼起来的，又实打实替咱们挡过枪子儿，哪能真一点不挂心。行吧，我是嘴硬——真到用废的那天，好歹把能留的零件拆回来，别全扔在泥里。</Volunteers.Dialogue.Scrap1CareA>
+
+  <Volunteers.Dialogue.Scrap2Title>工坊闲谈 · 猎手废品</Volunteers.Dialogue.Scrap2Title>
+  <Volunteers.Dialogue.Scrap2Intro>怎么样，猎手这套家伙看着够刁钻吧？单靠正面硬拼，咱们老吃米莉安射程和机动的亏。我想来想去，拼不过正面，就别按他们的规矩打——躲远了就用飞爪拽过来，冲太快就拿捕网兜头按住！</Volunteers.Dialogue.Scrap2Intro>
+  <Volunteers.Dialogue.Scrap2AskGrapple>问起钩索为什么特意能拉回友军</Volunteers.Dialogue.Scrap2AskGrapple>
+  <Volunteers.Dialogue.Scrap2GrappleQ>我看图纸里给飞爪专门加了套缓冲绞盘，还注明可以勾自己人？</Volunteers.Dialogue.Scrap2GrappleQ>
+  <Volunteers.Dialogue.Scrap2GrappleA>……还记得你们在营地救我们那回吗？灰雀两条腿都中了枪，外头火力压得抬不起头，我一个人死活背不动她，只能干着急。打那以后我就琢磨，飞爪不能光用来抓敌人——把抓钩改成两档力道，勾自己人绝不伤皮肉，真有弟兄倒在火力网里，隔着几十步也能一把拽回来。</Volunteers.Dialogue.Scrap2GrappleA>
+  <Volunteers.Dialogue.Scrap2AskNet>问起电磁捕网为什么连自己人也会罩住</Volunteers.Dialogue.Scrap2AskNet>
+  <Volunteers.Dialogue.Scrap2NetQ>不过捕网那张图你没写错吧？上面说网落下来，范围里敌我双方连带它自己都会动弹不得。</Volunteers.Dialogue.Scrap2NetQ>
+  <Volunteers.Dialogue.Scrap2NetA>哈哈，没写错，真不是我手抖写漏了！标准转译核心的算力总共就这么大，想加敌我识别模块，成本得翻几番，还得用卡利多那边的稀罕件。我想开了——干脆一视同仁全按地上几秒！只要别往自己人脚底下甩，先让对面那帮铁罐头动弹不得，剩下的交给枪口说话。</Volunteers.Dialogue.Scrap2NetA>
+  <Volunteers.Dialogue.Scrap2Proceed>收好图纸，回头就让人试装</Volunteers.Dialogue.Scrap2Proceed>
+  <Volunteers.Dialogue.Scrap2DoneQ>路子够野，但确实实用。我这就让人把钉射枪和测距镜配出来试试。</Volunteers.Dialogue.Scrap2DoneQ>
+  <Volunteers.Dialogue.Scrap2DoneA>成！实战顺不顺手记得告诉我，绞盘要是卡绳了我再调！</Volunteers.Dialogue.Scrap2DoneA>
+
+  <Volunteers.Dialogue.Scrap3Title>工坊闲谈 · 米莉安护卫</Volunteers.Dialogue.Scrap3Title>
+  <Volunteers.Dialogue.Scrap3Intro1>这套护卫图纸可费了我不少劲——咱们头一回真正用上高级转译核心。保镖是照着骑士Ⅱ的构型硬凑出来的，圆盾拿废旧舱盖敲的边，模样糙了点，挡刀绝对实诚。真碰上冲进阵里的狠角色，它能直接把对方架起来撞出战线，拖到远处再引爆推进器——宁可自己撞得满身豁口，也不让对面在咱们人堆里动手。</Volunteers.Dialogue.Scrap3Intro1>
+  <Volunteers.Dialogue.Scrap3Intro2>……就是死侍那套叠片甲，我画完自己都盯着发了半天愣。</Volunteers.Dialogue.Scrap3Intro2>
+  <Volunteers.Dialogue.Scrap3AskDeathstroke>问起死侍叠片甲的设计</Volunteers.Dialogue.Scrap3AskDeathstroke>
+  <Volunteers.Dialogue.Scrap3DeathstrokeQ>我看说明里写着，死侍伤得越重，挥刀反而越快。这是怎么做到的？</Volunteers.Dialogue.Scrap3DeathstrokeQ>
+  <Volunteers.Dialogue.Scrap3DeathstrokeA>哪有什么精妙设计，说穿了就是我把关节的安全限位阀全拆了。原装米莉安受损到一定程度就会自动降频、锁死，保着骨架不散架；可咱们拼不起那份从容——与其让它护着骨架干挨打，不如趁报废前把最后一股劲全榨出来，能多砍一刀是一刀。</Volunteers.Dialogue.Scrap3DeathstrokeA>
+  <Volunteers.Dialogue.Scrap3ReplyNeeded>正面啃硬骨头，前线确实需要这种狠角色</Volunteers.Dialogue.Scrap3ReplyNeeded>
+  <Volunteers.Dialogue.Scrap3NeededQ>面对百夫长和骑士，太温和的打法撑不过几回合。你这改动虽然狠，但前线用得上。</Volunteers.Dialogue.Scrap3NeededQ>
+  <Volunteers.Dialogue.Scrap3NeededA>是啊……祖父那半册手札里，字字句句都在琢磨怎么让一套齿轮安安稳稳转上几十年。到了我手里，倒成天研究怎么教一具铁壳子拼命了。</Volunteers.Dialogue.Scrap3NeededA>
+  <Volunteers.Dialogue.Scrap3ReplyHarsh>连安全阀都拆了，这不像你平时爱惜零件的性子</Volunteers.Dialogue.Scrap3ReplyHarsh>
+  <Volunteers.Dialogue.Scrap3HarshQ>平时连颗螺丝都舍不得糟蹋，这回怎么舍得让机体这么硬拼？</Volunteers.Dialogue.Scrap3HarshQ>
+  <Volunteers.Dialogue.Scrap3HarshA>省零件是为了让活人少流血嘛。死侍拆了限位阀是拼命，可只要它把那道石壁砸出来、把冲阵的敌人兜住，后头就能少躺下两个弟兄。……就是每次听见高频刃全速转起来的声音，心里总有点发沉。</Volunteers.Dialogue.Scrap3HarshA>
+
+  <Volunteers.Dialogue.Scrap4Title>工坊闲谈 · 米莉安爆破手</Volunteers.Dialogue.Scrap4Title>
+  <Volunteers.Dialogue.Scrap4Intro>爆破手的图纸交过去了啊——先把丑话说前头：那身黄黑警戒涂装不是为了好看，是为了提醒大伙儿离远点！它穿着防爆甲炸不着自己，咱们的人可别凑上去看热闹。</Volunteers.Dialogue.Scrap4Intro>
+  <Volunteers.Dialogue.Scrap4AskMines>问起地雷为什么做成定时失效</Volunteers.Dialogue.Scrap4AskMines>
+  <Volunteers.Dialogue.Scrap4MinesQ>我倒是有个地方没看明白。你平时恨不得把一颗铆钉掰成两半用，怎么偏偏给这批集群地雷加了自毁熔丝，撒出去过一会儿就自己失效？做成常驻雷不是更省料吗？</Volunteers.Dialogue.Scrap4MinesQ>
+  <Volunteers.Dialogue.Scrap4MinesA1>哟，被你抓着把柄了！按账面算，埋实弹雷确实便宜省事，埋下去就能管很久。可{PLAYER}，你见过打完仗以后的旧战场吗？</Volunteers.Dialogue.Scrap4MinesA1>
+  <Volunteers.Dialogue.Scrap4MinesA2>以前在边区修水泵的时候，我见过好几户人家——仗早打完了，米莉安也退了，结果老乡下地翻土、小孩在田埂上乱跑，一脚踩响了当年留下的旧雷。炸药不长眼睛，敌人走了它还在地里蹲着。多烧几根电容，换这片雷区只炸敌人、打完过一会儿自己散干净，不伤自己人，也不害后来种地的人——这笔账，怎么算都值。</Volunteers.Dialogue.Scrap4MinesA2>
+  <Volunteers.Dialogue.Scrap4ReplyWorth>你想得周全，这份料花得值</Volunteers.Dialogue.Scrap4ReplyWorth>
+  <Volunteers.Dialogue.Scrap4WorthQ>是我光盯着账面了。打赢了还得在这片地上过日子，这笔电容钱确实不能省。</Volunteers.Dialogue.Scrap4WorthQ>
+  <Volunteers.Dialogue.Scrap4WorthA>嘿，这才像话嘛！真等哪天清静了，谁也不想出门踩着自己当年埋下的铁疙瘩。</Volunteers.Dialogue.Scrap4WorthA>
+  <Volunteers.Dialogue.Scrap4ReplyClever>既能封路又不留后患，这设计很稳妥</Volunteers.Dialogue.Scrap4ReplyClever>
+  <Volunteers.Dialogue.Scrap4CleverQ>既能挡住一波冲锋，又不会把路彻底封死，这设计很稳妥。</Volunteers.Dialogue.Scrap4CleverQ>
+  <Volunteers.Dialogue.Scrap4CleverA>那是，也不看看是谁画的图！回头上场试试，保准把冲在最前头那帮铁罐头炸得找不着北。</Volunteers.Dialogue.Scrap4CleverA>
+
+  <Volunteers.Dialogue.Scrap5Title>工坊闲谈 · 甲胄骑兵</Volunteers.Dialogue.Scrap5Title>
+  <Volunteers.Dialogue.Scrap5Scene>工坊里难得没听见敲打铁皮的声响。奥托坐在工作台边，手里慢吞吞地擦着一把沾满机油的扳手，摊在面前的正是甲胄骑兵的蓝图。</Volunteers.Dialogue.Scrap5Scene>
+  <Volunteers.Dialogue.Scrap5Intro1>……拿去吧，{PLAYER}。义勇军攒下来的上等装甲板全用在这身冲锋甲上了，双侧推进器、重型骑枪，蓄满动能一路撞穿防线——祖父那半册手札里的转译法，到这儿算是让我推到头了。</Volunteers.Dialogue.Scrap5Intro1>
+  <Volunteers.Dialogue.Scrap5Intro2>按理说把这套大家伙琢磨出来，我该高兴才对。可画完最后一条管线，我坐这儿愣了半宿。……{PLAYER}，咱俩难得清静会儿，我想问你句实在话：打到现在，你怎么看咱们和米莉拉这场仗？</Volunteers.Dialogue.Scrap5Intro2>
+  <Volunteers.Dialogue.Scrap5WarSurvive>他们打到家门口了，想活命就只能还手</Volunteers.Dialogue.Scrap5WarSurvive>
+  <Volunteers.Dialogue.Scrap5WarSurviveQ>枪都指到脑门上了，哪还有退路？不管云端那边怎么想，想活命就只能接着打。</Volunteers.Dialogue.Scrap5WarSurviveQ>
+  <Volunteers.Dialogue.Scrap5WarSurviveA>是啊，退一步就是家破人亡，谁也没有别的选法。</Volunteers.Dialogue.Scrap5WarSurviveA>
+  <Volunteers.Dialogue.Scrap5WarHurt>不把他们打疼，这场清剿就不会停</Volunteers.Dialogue.Scrap5WarHurt>
+  <Volunteers.Dialogue.Scrap5WarHurtQ>卡利多当权的那帮人从没把地面当回事。不把他们打疼，这场清剿就永远停不下来。</Volunteers.Dialogue.Scrap5WarHurtQ>
+  <Volunteers.Dialogue.Scrap5WarHurtA>你说得对。道理讲不通的时候，手里确实得有能让他们忌惮的硬家伙。</Volunteers.Dialogue.Scrap5WarHurtA>
+  <Volunteers.Dialogue.Scrap5WarPeace>仗不能打一辈子，总得熬到能停火的那天</Volunteers.Dialogue.Scrap5WarPeace>
+  <Volunteers.Dialogue.Scrap5WarPeaceQ>眼下不得不打，可光靠拼命换不来长久太平。我只盼着这仗早晚能打出一个停火的局面。</Volunteers.Dialogue.Scrap5WarPeaceQ>
+  <Volunteers.Dialogue.Scrap5WarPeaceA>真能有那么一天就好了……我也是这么盼着的。</Volunteers.Dialogue.Scrap5WarPeaceA>
+  <Volunteers.Dialogue.Scrap5Origin1>说起来你可能觉得我犯傻。这几年我拆过几百台正版米莉安的残骸，越拆越觉得不对劲——你看它们关节的弧度、手掌的配重，还有外壳上那些根本不挡子弹的雕饰……那压根不像一开始就为了打仗造出来的东西。</Volunteers.Dialogue.Scrap5Origin1>
+  <Volunteers.Dialogue.Scrap5Origin2>祖父手札的夹页里也抄过几段残缺的旧注脚，字里行间透着股仔细和体贴。我老在琢磨——米莉拉最初造出米莉安的时候，到底抱着什么初衷？是为了替族人分担苦活、守着云端的家，还是也曾把它们当成某种陪伴和寄托？</Volunteers.Dialogue.Scrap5Origin2>
+  <Volunteers.Dialogue.Scrap5Look>他低头看着桌上的甲胄骑兵图纸，指节在骑枪和推进器的草图上轻轻敲了两下，扯出一点无奈的苦笑。</Volunteers.Dialogue.Scrap5Look>
+  <Volunteers.Dialogue.Scrap5Church>当年我揣着祖父的手札离开教会，不光是因为手痒想拆明白这些机器的门道。在教会待久了，我早就察觉到高层私下也在碰米莉安的研究，却偏偏拿教条把普通人全拦在门外——多半是出于他们那套见不得光的政治算计。结果呢？多少无辜的教众连像样的武装保护都没有，就这么白白死在卡利多的米莉安手里。</Volunteers.Dialogue.Scrap5Church>
+  <Volunteers.Dialogue.Scrap5Tools>我是咽不下那口气，才想着自己拼出能替普通人撑腰的家伙，背地里还老管它们叫“孩子们”。可你瞧瞧现在——从第一台勉强站起来的废品，到今天这台挂着推进器和骑枪、满载冲锋一直撞到过热停机才肯停下来的甲胄骑兵……我亲手把这些废品米莉安越改越凶，一件件全做成了战争的工具。</Volunteers.Dialogue.Scrap5Tools>
+  <Volunteers.Dialogue.Scrap5Wish>说不无奈是假的。可前线还在死人，我手底下停一天，明天可能就多抬回来一副担架。……我真希望这场战争早点结束啊，{PLAYER}。</Volunteers.Dialogue.Scrap5Wish>
+  <Volunteers.Dialogue.Scrap5EndAfter>等仗打完了，你打算让它们干什么？</Volunteers.Dialogue.Scrap5EndAfter>
+  <Volunteers.Dialogue.Scrap5EndAfterQ>真到了停火那天，你打算拿这帮铁家伙怎么办？</Volunteers.Dialogue.Scrap5EndAfterQ>
+  <Volunteers.Dialogue.Scrap5EndAfterA>那还用说？把骑枪、步枪和推进器全拆下来回炉！给它们换上货筐、锄头和梯子，跟我一块儿修水泵、盖房子、调钟楼。到时候我再慢慢给它们补上严丝合缝的外壳——也算让它们当一回正经的“工艺品”。</Volunteers.Dialogue.Scrap5EndAfterA>
+  <Volunteers.Dialogue.Scrap5EndNow>先把眼下扛过去，那一天总会来的</Volunteers.Dialogue.Scrap5EndNow>
+  <Volunteers.Dialogue.Scrap5EndNowQ>先把眼下这一关扛过去吧。有你撑着后勤，咱们一定能熬到停火那天。</Volunteers.Dialogue.Scrap5EndNowQ>
+  <Volunteers.Dialogue.Scrap5EndNowA>嗯，借你吉言。行了，不发牢骚了——图纸收好，等真造出来，推进器散热要是跟不上，随时来找我改！</Volunteers.Dialogue.Scrap5EndNowA>
+
+  <Volunteers.Dialogue.VeraTier1Title>防线简谈 · 四人援军</Volunteers.Dialogue.VeraTier1Title>
+  <Volunteers.Dialogue.VeraTier1Scene>灰雀靠在箱子边擦枪。听见脚步声，她合上枪栓，抬下巴点了一下桌上的频段表。</Volunteers.Dialogue.VeraTier1Scene>
+  <Volunteers.Dialogue.VeraTier1Intro1>频道并上了。将军发信号，外头能空投四个人过来。……轻装，栓动步枪。</Volunteers.Dialogue.VeraTier1Intro1>
+  <Volunteers.Dialogue.VeraTier1Intro2>落点别选死胡同，也别靠火堆。四人火力薄，落地前几秒最脆。架好侧翼，留退路。</Volunteers.Dialogue.VeraTier1Intro2>
+  <Volunteers.Dialogue.VeraTier1AskPast>问她以前义勇军有没有这么打过援</Volunteers.Dialogue.VeraTier1AskPast>
+  <Volunteers.Dialogue.VeraTier1PastQ>以前义勇军之间，没这么空投支援过？</Volunteers.Dialogue.VeraTier1PastQ>
+  <Volunteers.Dialogue.VeraTier1PastA1>没条件。以前卡利多追着打，频道散，补给断。各支队顾自己都难。</Volunteers.Dialogue.VeraTier1PastA1>
+  <Volunteers.Dialogue.VeraTier1PastA2>过去打仗，十回有八回在断后。回头看，人越来越少。……这回不一样。防线缓过来了。</Volunteers.Dialogue.VeraTier1PastA2>
+  <Volunteers.Dialogue.VeraTier1ReplyRearguard>以后不用总让你一个人断后了</Volunteers.Dialogue.VeraTier1ReplyRearguard>
+  <Volunteers.Dialogue.VeraTier1RearguardQ>现在有人接应了，不用再总让你一个人留最后断后。</Volunteers.Dialogue.VeraTier1RearguardQ>
+  <Volunteers.Dialogue.VeraTier1RearguardA>有人接应，好。……该留的时候，我还是会留。有数。</Volunteers.Dialogue.VeraTier1RearguardA>
+  <Volunteers.Dialogue.VeraTier1ReplyStart>这只是个头，队伍还会变厚实</Volunteers.Dialogue.VeraTier1ReplyStart>
+  <Volunteers.Dialogue.VeraTier1StartQ>四个人只是开始。总台还在转，防线会越站越稳。</Volunteers.Dialogue.VeraTier1StartQ>
+  <Volunteers.Dialogue.VeraTier1StartA>嗯。比以前强多了。……频段收好。</Volunteers.Dialogue.VeraTier1StartA>
+
+  <Volunteers.Dialogue.VeraTier2Title>防线简谈 · 正规班组</Volunteers.Dialogue.VeraTier2Title>
+  <Volunteers.Dialogue.VeraTier2Intro1>前线新编制。八个人。突击步枪，钢盔，防弹背心。全齐。</Volunteers.Dialogue.VeraTier2Intro1>
+  <Volunteers.Dialogue.VeraTier2Intro2>以前被卡利多压着打，防弹衣都凑不齐。缺口拿命填。现在总台稳了，队伍才算长起来。……能正面顶住了。</Volunteers.Dialogue.VeraTier2Intro2>
+  <Volunteers.Dialogue.VeraTier2Letter>她把编制单折起塞进内袋，手指在胸口顿了一下，像是按到了别的纸页。停了两秒，她抬起眼。</Volunteers.Dialogue.VeraTier2Letter>
+  <Volunteers.Dialogue.VeraTier2Personal>{PLAYER}。有件事，之前没细说。</Volunteers.Dialogue.VeraTier2Personal>
+  <Volunteers.Dialogue.VeraTier2AskPersonal>问她是什么事</Volunteers.Dialogue.VeraTier2AskPersonal>
+  <Volunteers.Dialogue.VeraTier2PersonalQ>说吧。</Volunteers.Dialogue.VeraTier2PersonalQ>
+  <Volunteers.Dialogue.VeraTier2PersonalA1>卡利多追我和扳手，不只为手札。我父母知道教会高层的丑事，死了。剩下的家人被发配去边远教区。我翻墙出来，就为找支能护住他们的队伍。</Volunteers.Dialogue.VeraTier2PersonalA1>
+  <Volunteers.Dialogue.VeraTier2PersonalA2>以前义勇军自身难保，不敢连累家里。……现在队伍穿得起防弹甲，顶得住正面，护得住人了。我托了人，悄悄把家人往防区里接。</Volunteers.Dialogue.VeraTier2PersonalA2>
+  <Volunteers.Dialogue.VeraTier2ReplyChurch>问教会高层到底藏着什么</Volunteers.Dialogue.VeraTier2ReplyChurch>
+  <Volunteers.Dialogue.VeraTier2ChurchQ>教会高层和卡利多，到底有什么勾当？</Volunteers.Dialogue.VeraTier2ChurchQ>
+  <Volunteers.Dialogue.VeraTier2ChurchA>父母留了半页密信，在我身上。光半页纸扳不倒他们。……等打进要塞，拿全证据，一起算账。</Volunteers.Dialogue.VeraTier2ChurchA>
+  <Volunteers.Dialogue.VeraTier2ReplyProtect>告诉她防线会护住她的家人</Volunteers.Dialogue.VeraTier2ReplyProtect>
+  <Volunteers.Dialogue.VeraTier2ProtectQ>人接过来就好。只要防线在，不会再让他们任人摆布。</Volunteers.Dialogue.VeraTier2ProtectQ>
+  <Volunteers.Dialogue.VeraTier2ProtectA>……嗯。够了。不管正面还是断后，我的枪都在。</Volunteers.Dialogue.VeraTier2ProtectA>
+
+  <Volunteers.Dialogue.VeraOrbitalTitle>防线简谈 · 轨道炮击</Volunteers.Dialogue.VeraOrbitalTitle>
+  <Volunteers.Dialogue.VeraOrbitalScene>灰雀站在空地边，抬头看了一眼天，收回来时眉心拧着。</Volunteers.Dialogue.VeraOrbitalScene>
+  <Volunteers.Dialogue.VeraOrbitalIntro>轨道炮频段接通了。一轮十发，权限给将军。……从破电台走到这一步，不容易。</Volunteers.Dialogue.VeraOrbitalIntro>
+  <Volunteers.Dialogue.VeraOrbitalAskWorry>问她怎么看着反倒不大高兴</Volunteers.Dialogue.VeraOrbitalAskWorry>
+  <Volunteers.Dialogue.VeraOrbitalWorryQ>听着不太高兴。在担心什么？</Volunteers.Dialogue.VeraOrbitalWorryQ>
+  <Volunteers.Dialogue.VeraOrbitalWorryA1>这套炮击，我太熟了。我在教会卫队待过。迫击炮，轨道炮，教会从来不缺。</Volunteers.Dialogue.VeraOrbitalWorryA1>
+  <Volunteers.Dialogue.VeraOrbitalWorryA2>权限锁在高层手里，只护核心教区。边远哨位求援，发上去没回音。真开炮了，高墙后头随手画个圈，底下还有没有自己人，不管。</Volunteers.Dialogue.VeraOrbitalWorryA2>
+  <Volunteers.Dialogue.VeraOrbitalWorryA3>现在归将军调，是好事。但{PLAYER}，话放前头：落弹慢，红圈里敌我不分。宁可少炸两台米莉安，别往没撤净的自己人头上按。</Volunteers.Dialogue.VeraOrbitalWorryA3>
+  <Volunteers.Dialogue.VeraOrbitalReplyLine>保证红圈里有自己人绝不按下去</Volunteers.Dialogue.VeraOrbitalReplyLine>
+  <Volunteers.Dialogue.VeraOrbitalLineQ>红圈里有自己人，这按钮绝不会按。我们和教会高层不一样。</Volunteers.Dialogue.VeraOrbitalLineQ>
+  <Volunteers.Dialogue.VeraOrbitalLineA>……嗯。握按钮的人不同，重炮才不同。放心了。</Volunteers.Dialogue.VeraOrbitalLineA>
+  <Volunteers.Dialogue.VeraOrbitalReplyBreak>这火力就是用来替前线砸开缺口的</Volunteers.Dialogue.VeraOrbitalReplyBreak>
+  <Volunteers.Dialogue.VeraOrbitalBreakQ>重炮不是拿来供在高墙后头的，就是为了替前线砸开缺口。</Volunteers.Dialogue.VeraOrbitalBreakQ>
+  <Volunteers.Dialogue.VeraOrbitalBreakA>对。砸米莉安阵地，弟兄少流血。……盯紧红圈就行。</Volunteers.Dialogue.VeraOrbitalBreakA>
+  <Volunteers.Dialogue.VeraOrbitalReplyGround>炮火只是辅助，守线还得靠地上的人</Volunteers.Dialogue.VeraOrbitalReplyGround>
+  <Volunteers.Dialogue.VeraOrbitalGroundQ>重炮能救急，但真正守住防线的，还是地上扛枪的人。</Volunteers.Dialogue.VeraOrbitalGroundQ>
+  <Volunteers.Dialogue.VeraOrbitalGroundA>在理。炮落完，收场还得靠自己。有数就行。</Volunteers.Dialogue.VeraOrbitalGroundA>
 </LanguageData>

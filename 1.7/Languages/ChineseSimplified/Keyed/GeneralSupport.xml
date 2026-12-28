@@ -9,6 +9,7 @@
   <Volun_SupportBlocked>请选择可通往地图边缘的露天空地。</Volun_SupportBlocked>
   <Volun_SupportFailed>支援未能抵达。请检查目标附近是否有足够的露天空地，然后重试。</Volun_SupportFailed>
   <Volun_SupportIncoming>载有 {COUNT} 名义勇军的空投舱即将抵达。增援部队将在战斗结束后撤离。</Volun_SupportIncoming>
+  <Volun_SupportMiliraIncoming>载有 {COUNT} 名义勇军米莉拉的空投舱即将抵达。增援部队将在战斗结束后撤离。</Volun_SupportMiliraIncoming>
   <Volun_SupportStrikeRoof>请选择没有屋顶遮挡的位置。</Volun_SupportStrikeRoof>
   <Volun_SupportStrikeEnemy>目标区域内没有正在活动的敌人。</Volun_SupportStrikeEnemy>
   <Volun_SupportStrikeUnsafe>危险区内有己方或非敌对人员，无法呼叫炮击。</Volun_SupportStrikeUnsafe>

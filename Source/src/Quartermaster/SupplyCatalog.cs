@@ -62,6 +62,7 @@ internal sealed class SupplyOffer
 
     internal bool Unlocked(VolunteerSystemComponent system) =>
         Available && system.MissionChapter >= Chapter && (Research == null || Research.IsFinished)
+        && (Upgrade != MilitaryUpgrade.Orbital || system.OrbitalSupportUnlocked)
         && (!Permanent || !system.Upgrades.Has(Upgrade));
 
     internal bool TryOrder(VolunteerSystemComponent system, Thing hq, int quantity)
@@ -164,7 +165,7 @@ internal static class SupplyCatalog
         Upgrade(MilitaryUpgrade.Weapons, 800, 2);
         Upgrade(MilitaryUpgrade.Armor, 1000, 2);
         Upgrade(MilitaryUpgrade.Response, 1000, 2);
-        Upgrade(MilitaryUpgrade.Orbital, 1500, 3);
+        Upgrade(MilitaryUpgrade.Orbital, 1500, 1);
         Upgrade(MilitaryUpgrade.Elite, 2000, 3);
         return list;
     }

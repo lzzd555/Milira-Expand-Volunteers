@@ -9,6 +9,7 @@
   <Volun_SupportBlocked>Choose open ground with a clear route to the map edge.</Volun_SupportBlocked>
   <Volun_SupportFailed>Support could not arrive. Check for enough open ground nearby and try again.</Volun_SupportFailed>
   <Volun_SupportIncoming>Drop pods carrying {COUNT} Volunteers are inbound. They will withdraw after the battle.</Volun_SupportIncoming>
+  <Volun_SupportMiliraIncoming>Drop pods carrying {COUNT} Milira volunteers are inbound. They will leave once the battle ends.</Volun_SupportMiliraIncoming>
   <Volun_SupportStrikeRoof>Choose a location with no roof overhead.</Volun_SupportStrikeRoof>
   <Volun_SupportStrikeEnemy>There are no active threats in the target area.</Volun_SupportStrikeEnemy>
   <Volun_SupportStrikeUnsafe>Friendly or neutral units are in the danger zone.</Volun_SupportStrikeUnsafe>

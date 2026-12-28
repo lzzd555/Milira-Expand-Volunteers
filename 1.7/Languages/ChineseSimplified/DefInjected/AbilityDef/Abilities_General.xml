@@ -6,6 +6,8 @@
   <Volun_Ability_CallVolunteers8.description>战斗中指定一片开阔地，空投 8 名默认配备突击步枪、头盔和防弹背心的义勇军士兵。战斗结束后，援军自行撤离。</Volun_Ability_CallVolunteers8.description>
   <Volun_Ability_CallVolunteers12.label>呼叫增援（12 人）</Volun_Ability_CallVolunteers12.label>
   <Volun_Ability_CallVolunteers12.description>战斗中指定一片开阔地，空投 12 名默认配备突击步枪、头盔和防弹背心的义勇军士兵。战斗结束后，援军自行撤离。</Volun_Ability_CallVolunteers12.description>
+  <Volun_Ability_CallMiliraVolunteers.label>呼叫米莉拉增援（6 人）</Volun_Ability_CallMiliraVolunteers.label>
+  <Volun_Ability_CallMiliraVolunteers.description>战斗中指定一片开阔地，空投 6 名配备磁轨步枪、阿忒弥斯战甲与阿忒弥斯之眼的义勇军米莉拉加入战斗。战斗结束后，援军自行撤离。</Volun_Ability_CallMiliraVolunteers.description>
   <Volun_Ability_VolunteerOrbitalStrike.label>轨道支援打击</Volun_Ability_VolunteerOrbitalStrike.label>
   <Volun_Ability_VolunteerOrbitalStrike.description>向露天敌群呼叫一轮轨道炮击，共 10 发，未升级时约 7 秒后开始落弹。最后一发炮弹落地前，请让友军远离红色危险圈。</Volun_Ability_VolunteerOrbitalStrike.description>
 </LanguageData>

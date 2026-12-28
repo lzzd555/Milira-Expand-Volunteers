@@ -6,12 +6,20 @@ using Verse;
 
 namespace MiliraVolunteers;
 
-/// <summary>将军身份以头衔为准。仅缓存持有人，换将和升级沿用同一条支援冷却。</summary>
+internal readonly struct GeneralSupportState(int humanTier, bool orbitalUnlocked, bool miliraUnlocked)
+{
+    internal int HumanTier { get; } = humanTier;
+    internal bool OrbitalUnlocked { get; } = orbitalUnlocked;
+    internal bool MiliraUnlocked { get; } = miliraUnlocked;
+}
+
+/// <summary>将军身份以头衔为准。仅缓存持有人，三条支援线各自独立存档冷却。</summary>
 internal sealed class GeneralProgress
 {
     private Pawn general;
     private int reinforcementsReadyAt;
     private int strikeReadyAt;
+    private int miliraReinforcementsReadyAt;
 
     internal Pawn General => HasRank(general) ? general : null;
 
@@ -40,18 +48,19 @@ internal sealed class GeneralProgress
         Scribe_References.Look(ref general, "volunGeneral");
         Scribe_Values.Look(ref reinforcementsReadyAt, "volunReinforcementsReadyAt");
         Scribe_Values.Look(ref strikeReadyAt, "volunStrikeReadyAt");
+        Scribe_Values.Look(ref miliraReinforcementsReadyAt, "volunMiliraReinforcementsReadyAt");
     }
 
-    internal void Restore(int tier)
+    internal void Restore(GeneralSupportState state)
     {
         // 旧档只有头衔和 LeaderPawnId。等地图和远行队恢复完毕再补能力，不重发晋升信。
         if (!HasRank(general))
             general = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists
                 .FirstOrDefault(HasRank);
-        Sync(tier);
+        Sync(state);
     }
 
-    internal void Register(Pawn pawn, int tier)
+    internal void Register(Pawn pawn, GeneralSupportState state)
     {
         if (General != null && general != pawn)
         {
@@ -60,49 +69,56 @@ internal sealed class GeneralProgress
         }
         general = pawn;
         VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.LeaderPawnId, pawn.thingIDNumber);
-        Sync(tier);
+        Sync(state);
     }
 
     internal void Unregister(Pawn pawn)
     {
-        ApplyTier(pawn, 0);
+        ApplyState(pawn, default);
         if (general != pawn) return;
         general = null;
         VolunteersStoryComponent.GetOrCreate()?.SetFlag(StoryFlags.LeaderPawnId, 0);
     }
 
-    internal void Sync(int tier, bool notify = false)
+    internal void Sync(GeneralSupportState state)
     {
         var pawn = General;
         if (pawn?.abilities == null) return;
-        ApplyTier(pawn, tier);
-        if (notify)
-        {
-            Find.LetterStack.ReceiveLetter("Volunteers.General.Promoted".Translate(pawn.LabelShortCap.Named("GENERAL")),
-                ("Volunteers.General.Tier" + tier).Translate(), LetterDefOf.PositiveEvent, pawn);
-        }
+        ApplyState(pawn, state);
     }
 
-    private void ApplyTier(Pawn pawn, int tier)
+    internal void Notify(string bodyKey)
+    {
+        var pawn = General;
+        if (pawn?.abilities == null) return;
+        Find.LetterStack.ReceiveLetter(
+            "Volunteers.General.Promoted".Translate(pawn.LabelShortCap.Named("GENERAL")),
+            bodyKey.Translate(), LetterDefOf.PositiveEvent, pawn);
+    }
+
+    private void ApplyState(Pawn pawn, GeneralSupportState state)
     {
         var tracker = pawn.abilities;
         if (tracker == null) return;
-        AbilityDef wanted = tier switch
+        AbilityDef wanted = state.HumanTier switch
         {
             1 => VolunDefOf.Volun_Ability_CallVolunteers4,
             2 => VolunDefOf.Volun_Ability_CallVolunteers8,
-            3 => VolunDefOf.Volun_Ability_CallVolunteers12,
             _ => null
         };
-        // 先回收旧档位，再授予新档位。已存在的技能保留原实例、读档状态与冷却。
+        // 先回收旧档位（含旧版 12 人档），再授予新档位。已存在的技能保留原实例与冷却。
         RemoveOther(VolunDefOf.Volun_Ability_CallVolunteers4);
         RemoveOther(VolunDefOf.Volun_Ability_CallVolunteers8);
         RemoveOther(VolunDefOf.Volun_Ability_CallVolunteers12);
         Grant(wanted, reinforcementsReadyAt);
 
         var strike = VolunDefOf.Volun_Ability_VolunteerOrbitalStrike;
-        if (tier == 3) Grant(strike, strikeReadyAt);
+        if (state.OrbitalUnlocked) Grant(strike, strikeReadyAt);
         else Remove(strike, ref strikeReadyAt);
+
+        var milira = VolunDefOf.Volun_Ability_CallMiliraVolunteers;
+        if (state.MiliraUnlocked) Grant(milira, miliraReinforcementsReadyAt);
+        else Remove(milira, ref miliraReinforcementsReadyAt);
 
         void RemoveOther(AbilityDef def)
         {
@@ -139,7 +155,7 @@ public sealed class HediffComp_VolunGeneral : HediffComp
     public override void CompPostPostAdd(DamageInfo? dinfo)
     {
         var system = VolunteerSystemComponent.GetOrCreate();
-        if (system != null) system.Command.Register(Pawn, system.GeneralAbilityTier);
+        if (system != null) system.Command.Register(Pawn, system.GeneralState);
     }
 
     public override void CompPostPostRemoved()
@@ -155,8 +171,8 @@ public sealed class HediffComp_VolunGeneral : HediffComp
         var system = VolunteerSystemComponent.GetOrCreate();
         if (system == null || Pawn.Dead) return;
         if (system.Command.General == Pawn)
-            system.Command.Sync(system.GeneralAbilityTier);
+            system.Command.Sync(system.GeneralState);
         else if (system.Command.General == null && Pawn.IsFreeColonist)
-            system.Command.Register(Pawn, system.GeneralAbilityTier);
+            system.Command.Register(Pawn, system.GeneralState);
     }
 }

@@ -9,6 +9,19 @@
 	<Volunteers.Preview.Radio>Q1 · 电台简报</Volunteers.Preview.Radio>
 	<Volunteers.Preview.Awakening>Q2 · 晨祷苏醒（未读谱）</Volunteers.Preview.Awakening>
 	<Volunteers.Preview.Score>Q2 · 晨祷苏醒（已读谱）</Volunteers.Preview.Score>
+	<Volunteers.Preview.Scrap1>科技 · 废品米莉安</Volunteers.Preview.Scrap1>
+	<Volunteers.Preview.Scrap2>科技 · 猎手废品</Volunteers.Preview.Scrap2>
+	<Volunteers.Preview.Scrap3>科技 · 米莉安护卫</Volunteers.Preview.Scrap3>
+	<Volunteers.Preview.Scrap4>科技 · 米莉安爆破手</Volunteers.Preview.Scrap4>
+	<Volunteers.Preview.Scrap5>科技 · 米莉安甲胄骑兵</Volunteers.Preview.Scrap5>
+	<Volunteers.Preview.VeraTier1>支援 · 灰雀（四人援军）</Volunteers.Preview.VeraTier1>
+	<Volunteers.Preview.VeraTier2>支援 · 灰雀（正规班组）</Volunteers.Preview.VeraTier2>
+	<Volunteers.Preview.VeraOrbital>支援 · 灰雀（轨道炮击）</Volunteers.Preview.VeraOrbital>
+	<Volunteers.TechTalk.UnlockedHint>《{TECH}》已解锁。扳手有话想聊，选中一名殖民者右键他即可交谈。</Volunteers.TechTalk.UnlockedHint>
+	<Volunteers.TechTalk.Option>与扳手聊聊：{TECH}</Volunteers.TechTalk.Option>
+	<Volunteers.SupportTalk.UnlockedHint>将军已解锁「{ABILITY}」。灰雀有话想说，选中一名殖民者右键她即可交谈。</Volunteers.SupportTalk.UnlockedHint>
+	<Volunteers.SupportTalk.Option>与灰雀聊聊：{ABILITY}</Volunteers.SupportTalk.Option>
+	<Volunteers.SupportTalk.Unavailable>灰雀暂时无法回应</Volunteers.SupportTalk.Unavailable>
 	<Volunteers.Preview.Title>[预览] {SCENE} · Esc 退出</Volunteers.Preview.Title>
 	<Volunteers.Preview.NoAppointment>[预览] 确认后仅结束预览，不会任命将军。</Volunteers.Preview.NoAppointment>
 	<Volunteers.Preview.Busy>请先结束当前对话或关闭将军任命窗口。</Volunteers.Preview.Busy>
@@ -51,11 +64,13 @@
 	<Volunteers.ChooseLeader.Title>选择义勇军将军</Volunteers.ChooseLeader.Title>
 	<Volunteers.ChooseLeader.Prompt>用数字或方向键选择人选，按回车确认</Volunteers.ChooseLeader.Prompt>
 	<Volunteers.ChooseLeader.Selected>已选中　{NAME}　·　回车确认</Volunteers.ChooseLeader.Selected>
-	<Volunteers.ChooseLeader.Hint>累计 300 点可呼叫 4 人，1500 点可呼叫 8 人。完成 Q3 后可呼叫 12 人并使用轨道打击。</Volunteers.ChooseLeader.Hint>
+	<Volunteers.ChooseLeader.Hint>人类增援：300 点 4 人，1500 点 8 人。轨道打击：2500 点解锁。米莉拉增援（6 人）：完成 Q3 解锁。</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>将军 {GENERAL} 获得新支援</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>累计获得 300 点。征召将军后，可在战斗中呼叫 4 名义勇军空投增援。</Volunteers.General.Tier1>
-	<Volunteers.General.Tier2>累计获得 1500 点。将军现在可呼叫 8 名配备突击步枪、头盔和防弹背心的义勇军。</Volunteers.General.Tier2>
-	<Volunteers.General.Tier3>「破晓攻坚」完成。将军现在可呼叫 12 名义勇军，并可向露天敌群呼叫轨道支援打击。</Volunteers.General.Tier3>
+	<Volunteers.General.Tier2>累计获得 1500 点。将军的义勇军增援升至 8 人，配备突击步枪、头盔和防弹背心。</Volunteers.General.Tier2>
+	<Volunteers.General.Orbital>累计获得 2500 点。将军现已解锁独立支援线「轨道支援打击」，可向露天敌群呼叫 10 发轨道炮击。</Volunteers.General.Orbital>
+	<Volunteers.General.Milira>「破晓攻坚」完成。将军现已解锁独立支援线「呼叫米莉拉增援（6 人）」，可空投 6 名配备米莉拉制式武装的义勇军米莉拉参战。</Volunteers.General.Milira>
+	<Volunteers.General.Tier3>「破晓攻坚」完成。将军现已解锁独立支援线「呼叫米莉拉增援（6 人）」，可空投 6 名配备米莉拉制式武装的义勇军米莉拉参战。</Volunteers.General.Tier3>
 	<Volunteers.General.CompleteFortress>完成 Q3「破晓攻坚」</Volunteers.General.CompleteFortress>
 	<Volunteers.General.Assign>任命义勇军将军</Volunteers.General.Assign>
 	<Volunteers.General.Change>改任将军（现任：{GENERAL}）</Volunteers.General.Change>
@@ -125,6 +140,12 @@
 	<Volunteers.HQ.Status.TotalPoints>累计获得</Volunteers.HQ.Status.TotalPoints>
 	<Volunteers.HQ.Status.GeneralTier>将军档位</Volunteers.HQ.Status.GeneralTier>
 	<Volunteers.HQ.Status.TierMax>已达最高档位</Volunteers.HQ.Status.TierMax>
+	<Volunteers.HQ.Status.HumanLine>人类增援</Volunteers.HQ.Status.HumanLine>
+	<Volunteers.HQ.Status.OrbitalLine>轨道打击</Volunteers.HQ.Status.OrbitalLine>
+	<Volunteers.HQ.Status.MiliraLine>米莉拉援军</Volunteers.HQ.Status.MiliraLine>
+	<Volunteers.HQ.Status.Unlocked>已解锁</Volunteers.HQ.Status.Unlocked>
+	<Volunteers.HQ.Status.NeedPoints>{POINTS} 点</Volunteers.HQ.Status.NeedPoints>
+	<Volunteers.HQ.Status.PointsMax>点数线已满</Volunteers.HQ.Status.PointsMax>
 	<Volunteers.HQ.Overview.Missions>待接委托</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>游击军团</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>废品蓝图</Volunteers.HQ.Overview.Blueprints>

@@ -9,6 +9,19 @@
 	<Volunteers.Preview.Radio>Q1 · Radio briefing</Volunteers.Preview.Radio>
 	<Volunteers.Preview.Awakening>Q2 · Matins wakes (sheet music unseen)</Volunteers.Preview.Awakening>
 	<Volunteers.Preview.Score>Q2 · Matins wakes (sheet music read)</Volunteers.Preview.Score>
+	<Volunteers.Preview.Scrap1>Tech · Scrapheap Milians</Volunteers.Preview.Scrap1>
+	<Volunteers.Preview.Scrap2>Tech · Huntsman Scraps</Volunteers.Preview.Scrap2>
+	<Volunteers.Preview.Scrap3>Tech · Milian Guards</Volunteers.Preview.Scrap3>
+	<Volunteers.Preview.Scrap4>Tech · Milian Sapper</Volunteers.Preview.Scrap4>
+	<Volunteers.Preview.Scrap5>Tech · Milian Cuirassier</Volunteers.Preview.Scrap5>
+	<Volunteers.Preview.VeraTier1>Support · Grayfinch (4-soldier squad)</Volunteers.Preview.VeraTier1>
+	<Volunteers.Preview.VeraTier2>Support · Grayfinch (8-soldier squad)</Volunteers.Preview.VeraTier2>
+	<Volunteers.Preview.VeraOrbital>Support · Grayfinch (orbital fire)</Volunteers.Preview.VeraOrbital>
+	<Volunteers.TechTalk.UnlockedHint>{TECH} unlocked. Wrench has something to talk about—select a colonist and right-click him to chat.</Volunteers.TechTalk.UnlockedHint>
+	<Volunteers.TechTalk.Option>Talk to Wrench: {TECH}</Volunteers.TechTalk.Option>
+	<Volunteers.SupportTalk.UnlockedHint>General unlocked {ABILITY}. Grayfinch has something to say—select a colonist and right-click her to talk.</Volunteers.SupportTalk.UnlockedHint>
+	<Volunteers.SupportTalk.Option>Talk to Grayfinch: {ABILITY}</Volunteers.SupportTalk.Option>
+	<Volunteers.SupportTalk.Unavailable>Grayfinch cannot respond right now</Volunteers.SupportTalk.Unavailable>
 	<Volunteers.Preview.Title>[Preview] {SCENE} · Esc to exit</Volunteers.Preview.Title>
 	<Volunteers.Preview.NoAppointment>[Preview] Confirm to exit without appointing a general.</Volunteers.Preview.NoAppointment>
 	<Volunteers.Preview.Busy>Finish the current conversation or close the general selection window first.</Volunteers.Preview.Busy>
@@ -51,11 +64,13 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 	<Volunteers.ChooseLeader.Title>Choose the volunteer general</Volunteers.ChooseLeader.Title>
 	<Volunteers.ChooseLeader.Prompt>Choose with numbers or arrows. Press Enter to confirm.</Volunteers.ChooseLeader.Prompt>
 	<Volunteers.ChooseLeader.Selected>{NAME} · Enter to confirm</Volunteers.ChooseLeader.Selected>
-	<Volunteers.ChooseLeader.Hint>Call 4 volunteers at 300 points or 8 at 1,500. Complete Q3 for 12 volunteers and orbital support.</Volunteers.ChooseLeader.Hint>
+	<Volunteers.ChooseLeader.Hint>Human squad: 4 at 300 pts, 8 at 1,500. Orbital strike: 2,500 pts. Milira squad (6): complete Q3.</Volunteers.ChooseLeader.Hint>
 	<Volunteers.General.Promoted>New support for General {GENERAL}</Volunteers.General.Promoted>
 	<Volunteers.General.Tier1>You have earned 300 lifetime points. Draft your general in combat to call in 4 volunteers by drop pod.</Volunteers.General.Tier1>
 	<Volunteers.General.Tier2>You have earned 1,500 lifetime points. Your general can now call in 8 volunteers with assault rifles, helmets and flak vests.</Volunteers.General.Tier2>
-	<Volunteers.General.Tier3>Assault at Dawn is complete. Your general can now call in 12 volunteers and request orbital fire against enemies in the open.</Volunteers.General.Tier3>
+	<Volunteers.General.Orbital>You have earned 2,500 lifetime points. Your general has unlocked orbital fire support against enemies in the open.</Volunteers.General.Orbital>
+	<Volunteers.General.Milira>Assault at Dawn is complete. Your general can now call in 6 Milira volunteers equipped with rail rifles and Artemis armor.</Volunteers.General.Milira>
+	<Volunteers.General.Tier3>Assault at Dawn is complete. Your general can now call in 6 Milira volunteers equipped with rail rifles and Artemis armor.</Volunteers.General.Tier3>
 	<Volunteers.General.CompleteFortress>Complete Assault at Dawn</Volunteers.General.CompleteFortress>
 	<Volunteers.General.Assign>Appoint a general</Volunteers.General.Assign>
 	<Volunteers.General.Change>Change general (current general is {GENERAL})</Volunteers.General.Change>
@@ -125,6 +140,12 @@ You have 45 seconds to prepare after arrival. All 13 Milians will attack togethe
 	<Volunteers.HQ.Status.TotalPoints>Total earned</Volunteers.HQ.Status.TotalPoints>
 	<Volunteers.HQ.Status.GeneralTier>General tier</Volunteers.HQ.Status.GeneralTier>
 	<Volunteers.HQ.Status.TierMax>MAX TIER</Volunteers.HQ.Status.TierMax>
+	<Volunteers.HQ.Status.HumanLine>Human squad</Volunteers.HQ.Status.HumanLine>
+	<Volunteers.HQ.Status.OrbitalLine>Orbital fire</Volunteers.HQ.Status.OrbitalLine>
+	<Volunteers.HQ.Status.MiliraLine>Milira squad</Volunteers.HQ.Status.MiliraLine>
+	<Volunteers.HQ.Status.Unlocked>Unlocked</Volunteers.HQ.Status.Unlocked>
+	<Volunteers.HQ.Status.NeedPoints>{POINTS} pts</Volunteers.HQ.Status.NeedPoints>
+	<Volunteers.HQ.Status.PointsMax>Points maxed</Volunteers.HQ.Status.PointsMax>
 	<Volunteers.HQ.Overview.Missions>Offers</Volunteers.HQ.Overview.Missions>
 	<Volunteers.HQ.Overview.Corps>Corps</Volunteers.HQ.Overview.Corps>
 	<Volunteers.HQ.Overview.Blueprints>Blueprints</Volunteers.HQ.Overview.Blueprints>

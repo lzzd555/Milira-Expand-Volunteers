@@ -15,6 +15,7 @@
   <Volun.Store.NoDrop>无法完成空投。请检查指挥部周围 45 格内是否有可通行的露天空地。点数和库存已保留。</Volun.Store.NoDrop>
   <Volun.Store.Missing>所需物品不可用。</Volun.Store.Missing>
   <Volun.Store.Chapter>完成 Q{CHAPTER} 后开放</Volun.Store.Chapter>
+  <Volun.Store.Points>累计获得 {POINTS} 点后开放</Volun.Store.Points>
   <Volun.Store.Research>需要科技「{NAME}」</Volun.Store.Research>
   <Volun.Store.Short>可用点数不足。</Volun.Store.Short>
   <Volun.Store.Changed>指挥部或兑换条件已改变，请重新确认。</Volun.Store.Changed>
@@ -27,11 +28,11 @@
   <Volun.Store.Medicine>战地医疗体系</Volun.Store.Medicine>
   <Volun.Store.Medicine.Desc>将军呼叫的每名援军携带 2 份工业药品。</Volun.Store.Medicine.Desc>
   <Volun.Store.Weapons>制式武器改良</Volun.Store.Weapons>
-  <Volun.Store.Weapons.Desc>将军呼叫的援军统一换装电荷步枪。</Volun.Store.Weapons.Desc>
+  <Volun.Store.Weapons.Desc>将军呼叫的人类援军统一换装电荷步枪。</Volun.Store.Weapons.Desc>
   <Volun.Store.Armor>重型防护配发</Volun.Store.Armor>
-  <Volun.Store.Armor.Desc>将军呼叫的援军配备动力装甲和配套头盔。</Volun.Store.Armor.Desc>
+  <Volun.Store.Armor.Desc>将军呼叫的人类援军配备动力装甲和配套头盔。</Volun.Store.Armor.Desc>
   <Volun.Store.Response>快速响应体系</Volun.Store.Response>
-  <Volun.Store.Response.Desc>下次起增援冷却缩短 20%，从 24 小时降至 19.2 小时。</Volun.Store.Response.Desc>
+  <Volun.Store.Response.Desc>下次起增援冷却缩短 20%，从 72 小时降至 57.6 小时。</Volun.Store.Response.Desc>
   <Volun.Store.Orbital>轨道协调系统</Volun.Store.Orbital>
   <Volun.Store.Orbital.Desc>将军轨道打击的首发炮弹约 4 秒后落地，提前 3 秒。</Volun.Store.Orbital.Desc>
   <Volun.Store.Elite>精锐部队建设</Volun.Store.Elite>

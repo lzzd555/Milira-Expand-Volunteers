@@ -84,6 +84,8 @@ internal sealed class SupplyPanel
         if (!offer.Available) reason = "Volun.Store.Missing".Translate();
         else if (system.MissionChapter < offer.Chapter)
             reason = "Volun.Store.Chapter".Translate(offer.Chapter.Named("CHAPTER"));
+        else if (offer.Upgrade == MilitaryUpgrade.Orbital && !system.OrbitalSupportUnlocked)
+            reason = "Volun.Store.Points".Translate(VolunteerSystemComponent.OrbitalPoints.Named("POINTS"));
         else if (offer.Research != null && !offer.Research.IsFinished)
             reason = "Volun.Store.Research".Translate(offer.Research.LabelCap.Named("NAME"));
         else if (!validHQ) reason = "Volunteers.Supply.Unavailable".Translate();

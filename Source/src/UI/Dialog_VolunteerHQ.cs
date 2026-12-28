@@ -217,7 +217,9 @@ public class Dialog_VolunteerHQ : Window
 
         int currentPts = system?.Points ?? 0;
         int totalPts = system?.TotalPointsEarned ?? 0;
-        int tier = system?.GeneralAbilityTier ?? 0;
+        int humanTier = system?.GeneralAbilityTier ?? 0;
+        bool orbitalUnlocked = system?.OrbitalSupportUnlocked == true;
+        bool miliraUnlocked = system?.MiliraSupportUnlocked == true;
 
         Rect ptsBox = new Rect(inner.x, y, inner.width, 54f);
         VolunUI.DrawPanel(ptsBox, VolunUI.ViewportBg, VolunUI.BorderMuted, 1);
@@ -230,7 +232,7 @@ public class Dialog_VolunteerHQ : Window
         Text.Anchor = TextAnchor.LowerLeft;
         GUI.color = VolunUI.AccentGold;
         Widgets.Label(new Rect(ptsBox.x + 8f, ptsBox.y + 18f, ptsBox.width - 16f, 32f), currentPts.ToString());
-        y += 62f;
+        y += 60f;
 
         VolunUI.DrawStatusLine(
             new Rect(inner.x, y, inner.width, 20f),
@@ -238,42 +240,63 @@ public class Dialog_VolunteerHQ : Window
             "Volunteers.HQ.Status.TotalPoints".Translate(),
             totalPts.ToString(),
             VolunUI.TextPrimary);
-        y += 22f;
+        y += 20f;
+
+        float tipTop = y;
+        VolunUI.DrawStatusLine(
+            new Rect(inner.x, y, inner.width, 20f),
+            humanTier > 0 ? VolunUI.AccentCyan : VolunUI.TextMuted,
+            "Volunteers.HQ.Status.HumanLine".Translate(),
+            $"{humanTier} / 2",
+            humanTier > 0 ? VolunUI.AccentCyan : VolunUI.TextMuted);
+        y += 20f;
 
         VolunUI.DrawStatusLine(
             new Rect(inner.x, y, inner.width, 20f),
-            VolunUI.AccentCyan,
-            "Volunteers.HQ.Status.GeneralTier".Translate(),
-            $"{tier} / 3",
-            VolunUI.AccentCyan);
-        y += 24f;
+            orbitalUnlocked ? VolunUI.AccentGreen : VolunUI.TextMuted,
+            "Volunteers.HQ.Status.OrbitalLine".Translate(),
+            orbitalUnlocked
+                ? "Volunteers.HQ.Status.Unlocked".Translate().ToString()
+                : "Volunteers.HQ.Status.NeedPoints".Translate(VolunteerSystemComponent.OrbitalPoints.Named("POINTS")).ToString(),
+            orbitalUnlocked ? VolunUI.AccentGreen : VolunUI.TextMuted);
+        y += 20f;
+
+        VolunUI.DrawStatusLine(
+            new Rect(inner.x, y, inner.width, 20f),
+            miliraUnlocked ? VolunUI.AccentGreen : VolunUI.TextMuted,
+            "Volunteers.HQ.Status.MiliraLine".Translate(),
+            miliraUnlocked
+                ? "Volunteers.HQ.Status.Unlocked".Translate().ToString()
+                : "Volunteers.General.CompleteFortress".Translate().ToString(),
+            miliraUnlocked ? VolunUI.AccentGreen : VolunUI.TextMuted);
+        y += 22f;
 
         float tierProgress;
         string tierProgressLabel;
-        if (tier <= 0)
+        if (totalPts < VolunteerSystemComponent.Tier1Points)
         {
             tierProgress = totalPts / (float)VolunteerSystemComponent.Tier1Points;
             tierProgressLabel = $"{totalPts} / {VolunteerSystemComponent.Tier1Points}";
         }
-        else if (tier == 1)
+        else if (totalPts < VolunteerSystemComponent.Tier2Points)
         {
             tierProgress = (totalPts - VolunteerSystemComponent.Tier1Points) / (float)(VolunteerSystemComponent.Tier2Points - VolunteerSystemComponent.Tier1Points);
             tierProgressLabel = $"{totalPts} / {VolunteerSystemComponent.Tier2Points}";
         }
-        else if (tier == 2)
+        else if (totalPts < VolunteerSystemComponent.OrbitalPoints)
         {
-            tierProgress = 0f;
-            tierProgressLabel = "Volunteers.General.CompleteFortress".Translate();
+            tierProgress = (totalPts - VolunteerSystemComponent.Tier2Points) / (float)(VolunteerSystemComponent.OrbitalPoints - VolunteerSystemComponent.Tier2Points);
+            tierProgressLabel = $"{totalPts} / {VolunteerSystemComponent.OrbitalPoints}";
         }
         else
         {
             tierProgress = 1f;
-            tierProgressLabel = "Volunteers.HQ.Status.TierMax".Translate();
+            tierProgressLabel = "Volunteers.HQ.Status.PointsMax".Translate();
         }
         VolunUI.DrawProgressBar(new Rect(inner.x, y, inner.width, 18f), tierProgress, new Color(0.24f, 0.56f, 0.72f, 0.95f), tierProgressLabel);
-        TooltipHandler.TipRegion(new Rect(inner.x, y - 24f, inner.width, 42f),
+        TooltipHandler.TipRegion(new Rect(inner.x, tipTop, inner.width, (y + 18f) - tipTop),
             "Volunteers.ChooseLeader.Hint".Translate());
-        y += 30f;
+        y += 28f;
 
         // 区块 3：战线概览
         DrawSidebarHeader(inner.x, ref y, inner.width, "Volunteers.HQ.Panel.Overview".Translate());
@@ -831,7 +854,10 @@ public class Dialog_VolunteerHQ : Window
                     // 买蓝图 = 直接完成该研究（Scrap 系为天文成本，研究桌不可达，唯一完成途径）
                     Find.ResearchManager.FinishProject(project, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
                     SoundDefOf.ResearchStart.PlayOneShotOnCamera();
-                    Messages.Message("Volunteers.HQ.Tech.UnlockedMsg".Translate(project.LabelCap), MessageTypeDefOf.PositiveEvent, false);
+                    if (!ScrapTechTalk.TryNotifyUnlocked(project))
+                    {
+                        Messages.Message("Volunteers.HQ.Tech.UnlockedMsg".Translate(project.LabelCap), MessageTypeDefOf.PositiveEvent, false);
+                    }
                 }
             }
 

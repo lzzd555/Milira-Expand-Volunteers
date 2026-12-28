@@ -10,9 +10,9 @@ namespace MiliraVolunteers;
 /// <summary>复用正式剧情树和窗口。预览不调用任务入口，只拥有本次新生成的肖像角色。</summary>
 internal static class DevDialoguePreview
 {
-    private enum Scene { Contact, Held, Evacuated, Early, Radio, Awakening, Score }
+    private enum Scene { Contact, Held, Evacuated, Early, Radio, Awakening, Score, Scrap1, Scrap2, Scrap3, Scrap4, Scrap5, VeraTier1, VeraTier2, VeraOrbital }
 
-    [DebugAction("MiliraVolunteers", "Dialogue preview (Q1, Q2) · 对话预览")]
+    [DebugAction("MiliraVolunteers", "Dialogue preview (Q1, Q2, Tech, Support) · 对话预览")]
     private static List<DebugActionNode> PreviewMenu()
     {
         var actions = new List<DebugActionNode>();
@@ -39,10 +39,14 @@ internal static class DevDialoguePreview
         var story = VolunteersStoryComponent.GetOrCreate();
         Pawn vera = null, otto = null, matins = null;
         bool q2 = scene is Scene.Awakening or Scene.Score;
-        bool showCandidates = !q2 && scene != Scene.Contact;
+        bool isScrap = scene is Scene.Scrap1 or Scene.Scrap2 or Scene.Scrap3 or Scene.Scrap4 or Scene.Scrap5;
+        bool isVeraSupport = scene is Scene.VeraTier1 or Scene.VeraTier2 or Scene.VeraOrbital;
+        bool showCandidates = !q2 && !isScrap && !isVeraSupport && scene != Scene.Contact;
         try
         {
             if (q2) matins = Portrait(NpcIdentity.SisterTag);
+            else if (isScrap) otto = Portrait(NpcIdentity.ResearcherTag);
+            else if (isVeraSupport) vera = Portrait(NpcIdentity.GunnerTag);
             else if (scene != Scene.Radio)
             {
                 vera = Portrait(NpcIdentity.GunnerTag);
@@ -61,6 +65,14 @@ internal static class DevDialoguePreview
             {
                 Scene.Contact => VolunteerConversations.Contact(canAskVera: true, hasEscort: ModsConfig.BiotechActive),
                 Scene.Awakening or Scene.Score => VolunteerConversations.Awakening(scene == Scene.Score),
+                Scene.Scrap1 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap1),
+                Scene.Scrap2 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap2),
+                Scene.Scrap3 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap3),
+                Scene.Scrap4 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap4),
+                Scene.Scrap5 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap5),
+                Scene.VeraTier1 => VolunteerConversations.SupportTalk(SupportTalkId.HumanTier1),
+                Scene.VeraTier2 => VolunteerConversations.SupportTalk(SupportTalkId.HumanTier2),
+                Scene.VeraOrbital => VolunteerConversations.SupportTalk(SupportTalkId.Orbital),
                 _ => VolunteerConversations.Rescue(scene switch
                 {
                     Scene.Early => RescueOutcome.ClearedBeforeContact,
@@ -73,7 +85,8 @@ internal static class DevDialoguePreview
                 DialogueVoice.Player => player,
                 DialogueVoice.Otto => otto,
                 DialogueVoice.Vera => vera,
-                DialogueVoice.Matins or DialogueVoice.Narrator => matins,
+                DialogueVoice.Matins => matins,
+                DialogueVoice.Narrator => q2 ? matins : isVeraSupport ? vera : otto,
                 _ => null
             };
 

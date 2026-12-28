@@ -146,7 +146,24 @@ public static class DevDebug
         }
         // FinishProject 递归完成前置：Scrap1 → Base → Locked 一并完成
         Find.ResearchManager.FinishProject(scrap1, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
-        Messages.Message("[DEV] Volun_Tech_Scrap1 finished", MessageTypeDefOf.SilentInput, false);
+        if (!ScrapTechTalk.TryNotifyUnlocked(scrap1))
+        {
+            Messages.Message("[DEV] Volun_Tech_Scrap1 finished", MessageTypeDefOf.SilentInput, false);
+        }
+    }
+
+    [DebugAction("MiliraVolunteers", "Scrap tech talks: reset flags (dev)", actionType = DebugActionType.Action)]
+    private static void DevResetScrapTechTalkFlags()
+    {
+        ScrapTechTalk.ResetFlags();
+        Messages.Message("[DEV] Scrap tech talk flags reset", MessageTypeDefOf.SilentInput, false);
+    }
+
+    [DebugAction("MiliraVolunteers", "Support talks: reset flags (dev)", actionType = DebugActionType.Action)]
+    private static void DevResetSupportTalkFlags()
+    {
+        SupportTalk.ResetFlags();
+        Messages.Message("[DEV] Support talk flags reset", MessageTypeDefOf.SilentInput, false);
     }
 
     [DebugAction("MiliraVolunteers", "Research: finish ALL Volun research (dev)", actionType = DebugActionType.Action)]

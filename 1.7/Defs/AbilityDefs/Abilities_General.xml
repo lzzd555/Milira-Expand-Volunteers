@@ -23,6 +23,7 @@
 
   <AbilityDef ParentName="Volun_GeneralSupportBase">
     <defName>Volun_Ability_CallVolunteers4</defName>
+    <cooldownTicksRange>180000</cooldownTicksRange>
     <label>call 4 volunteers</label>
     <description>Call in four volunteers with bolt-action rifles by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
     <iconPath>Volun/UI/OpenHQ</iconPath>
@@ -36,6 +37,7 @@
 
   <AbilityDef ParentName="Volun_GeneralSupportBase">
     <defName>Volun_Ability_CallVolunteers8</defName>
+    <cooldownTicksRange>180000</cooldownTicksRange>
     <label>call 8 volunteers</label>
     <description>Call in eight volunteers with assault rifles, helmets and flak vests by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
     <iconPath>Volun/UI/OpenHQ</iconPath>
@@ -47,8 +49,10 @@
     </comps>
   </AbilityDef>
 
+  <!-- 仅保留以兼容旧档反序列化；现行进度只授予 4 人 / 8 人两档。 -->
   <AbilityDef ParentName="Volun_GeneralSupportBase">
     <defName>Volun_Ability_CallVolunteers12</defName>
+    <cooldownTicksRange>180000</cooldownTicksRange>
     <label>call 12 volunteers</label>
     <description>Call in twelve volunteers with assault rifles, helmets and flak vests by default. Choose an open landing zone during combat. The volunteers will leave after the battle.</description>
     <iconPath>Volun/UI/OpenHQ</iconPath>
@@ -56,6 +60,20 @@
     <comps>
       <li Class="MiliraVolunteers.CompProperties_AbilityVolunteerReinforcements">
         <count>12</count>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Volun_GeneralSupportBase">
+    <defName>Volun_Ability_CallMiliraVolunteers</defName>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <label>call 6 Milira volunteers</label>
+    <description>Call in six Milira volunteers equipped with magnetic rail rifles and Artemis armor. Choose an open landing zone during combat. They will leave after the battle.</description>
+    <iconPath>Milira/Faction/Faction_Icon</iconPath>
+    <hostile>false</hostile>
+    <comps>
+      <li Class="MiliraVolunteers.CompProperties_AbilityMiliraReinforcements">
+        <count>6</count>
       </li>
     </comps>
   </AbilityDef>

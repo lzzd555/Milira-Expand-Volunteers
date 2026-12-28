@@ -91,4 +91,130 @@
   <Volunteers.Dialogue.Relax>No rush. Once you’re steady, we’ll head upstairs.</Volunteers.Dialogue.Relax>
   <Volunteers.Dialogue.Rest>Leave the questions for later and let her rest</Volunteers.Dialogue.Rest>
   <Volunteers.Dialogue.RelaxDirect>Take a minute to steady yourself. We’ll head up when you’re ready.</Volunteers.Dialogue.RelaxDirect>
+
+  <Volunteers.Dialogue.Scrap1Title>Workshop Chat · Scrapheap Milians</Volunteers.Dialogue.Scrap1Title>
+  <Volunteers.Dialogue.Scrap1Intro>Got the blueprints, yeah? Scrap-I’s aim is rough and her frame’s thin, sure—but she’s dirt cheap, needs zero rare Caledo parts, and runs straight off a basic transcore. As for Scrap-II, I couldn’t copy the real drone bay, so I stuffed a signal jammer in the empty slot. Works wonders on those buzzing enemy drones.</Volunteers.Dialogue.Scrap1Intro>
+  <Volunteers.Dialogue.Scrap1AskCable>Ask about the exposed cables on the frames</Volunteers.Dialogue.Scrap1AskCable>
+  <Volunteers.Dialogue.Scrap1CableQ>I looked over the plans, and something caught my eye—Caledo Milians are sealed up tight, edge to edge. Why do our scrap units have bare cables hanging out with half the casing missing?</Volunteers.Dialogue.Scrap1CableQ>
+  <Volunteers.Dialogue.Scrap1CableA1>Hah, knew you’d ask that. It’s not laziness, and it’s not that I couldn’t box them in. The Milians Caledo builds—engraved trim, plated seams, every conduit tucked out of sight—those are cloud-born works of art built to show off.</Volunteers.Dialogue.Scrap1CableA1>
+  <Volunteers.Dialogue.Scrap1CableA2>The scrap series aren’t works of art. They were born as expendables for war. Skip the outer panels and labor, and you’ve got enough material for several more frames. Run the cables outside, and when one snaps under fire you spot it in a second—duck behind cover, twist it back with pliers, wrap some tape, and push her right back out. If she gets smashed to junk, pull the transcore, bolt it into a fresh frame, and she keeps going.</Volunteers.Dialogue.Scrap1CableA2>
+  <Volunteers.Dialogue.Scrap1ReplyPractical>Tough and easy to patch beats pretty in a fight</Volunteers.Dialogue.Scrap1ReplyPractical>
+  <Volunteers.Dialogue.Scrap1PracticalQ>Fair point. Out on the line, easy to fix and cheap to replace beats looking good any day.</Volunteers.Dialogue.Scrap1PracticalQ>
+  <Volunteers.Dialogue.Scrap1PracticalA>Now you’re talking! I love someone who gets it. …Even so, I still tightened every bolt on these tin kids myself. Every one we don’t have to scrap hurts a little less.</Volunteers.Dialogue.Scrap1PracticalA>
+  <Volunteers.Dialogue.Scrap1ReplyCare>You talk tough, but you don’t skimp on the tuning</Volunteers.Dialogue.Scrap1ReplyCare>
+  <Volunteers.Dialogue.Scrap1CareQ>You talk about them like throwaway tools, yet every time I catch you tuning a scrap unit in the workshop, you treat it like a fine watch.</Volunteers.Dialogue.Scrap1CareQ>
+  <Volunteers.Dialogue.Scrap1CareA>Hmph—well, that’s different! I put them together with my own two hands, and they actually take bullets for us. Hard not to care a bit. Alright, fine, I’m talking tough—when one finally gives out, just strip whatever parts you can save instead of leaving it all in the mud.</Volunteers.Dialogue.Scrap1CareA>
+
+  <Volunteers.Dialogue.Scrap2Title>Workshop Chat · Huntsman Scraps</Volunteers.Dialogue.Scrap2Title>
+  <Volunteers.Dialogue.Scrap2Intro>Pretty nasty kit, right? Trading shots straight up, the Milians always beat us on range and speed. Figured if we can’t win fair, we stop playing by their rules—hang back and I’ll yank you in with a hook; rush us and you get pinned under a net!</Volunteers.Dialogue.Scrap2Intro>
+  <Volunteers.Dialogue.Scrap2AskGrapple>Ask why the grapple is built to pull allies too</Volunteers.Dialogue.Scrap2AskGrapple>
+  <Volunteers.Dialogue.Scrap2GrappleQ>I noticed you added a cushioned winch to the grapple and specifically noted it can latch onto our own people?</Volunteers.Dialogue.Scrap2GrappleQ>
+  <Volunteers.Dialogue.Scrap2GrappleA>…Remember when you pulled us out of that camp? Grayfinch took hits to both legs, bullets pinning us flat, and I couldn’t haul her alone—just stuck there boiling over. After that, I kept thinking: a hook shouldn’t just drag enemies. Set two tension modes so it won’t break skin on a friendly, and if someone goes down in a kill zone, we can haul them back from dozens of paces out.</Volunteers.Dialogue.Scrap2GrappleA>
+  <Volunteers.Dialogue.Scrap2AskNet>Ask why the EMP net catches friendlies as well</Volunteers.Dialogue.Scrap2AskNet>
+  <Volunteers.Dialogue.Scrap2NetQ>Did you make a mistake on the netcaster sheet, though? It says when the net drops, friend, foe, and the caster itself all lock up inside it.</Volunteers.Dialogue.Scrap2NetQ>
+  <Volunteers.Dialogue.Scrap2NetA>Haha, no typo—my hand didn’t slip! A standard transcore only has so much compute. Adding friend-or-foe sorting would triple the cost and drag us right back into hunting rare Caledo parts. So I said screw it—lock everyone down for a few seconds! Just don’t toss it at our own boots, freeze those tin cans solid, and let the rifles do the rest.</Volunteers.Dialogue.Scrap2NetA>
+  <Volunteers.Dialogue.Scrap2Proceed>Take the plans and put them into field testing</Volunteers.Dialogue.Scrap2Proceed>
+  <Volunteers.Dialogue.Scrap2DoneQ>Wild approach, but it works. I’ll get the harpoon guns and visors built so we can test them.</Volunteers.Dialogue.Scrap2DoneQ>
+  <Volunteers.Dialogue.Scrap2DoneA>Deal! Let me know how they handle in a real fight—if the winch snags, I’ll tweak it!</Volunteers.Dialogue.Scrap2DoneA>
+
+  <Volunteers.Dialogue.Scrap3Title>Workshop Chat · Milian Guards</Volunteers.Dialogue.Scrap3Title>
+  <Volunteers.Dialogue.Scrap3Intro1>Those guard blueprints took a real bite out of me—our first proper run at high-tier transcores. The Bodyguard’s cobbled together off the Knight-II frame; the shield’s hammered from a salvaged hatch, ugly as sin, blocks a blade just fine. If something mean breaks our line, she grabs it, charges it out of our formation, and pops the thruster—better she eats the dents than our people.</Volunteers.Dialogue.Scrap3Intro1>
+  <Volunteers.Dialogue.Scrap3Intro2>…It’s the Deathstroke’s lamellar harness that left me staring at my own desk for half an hour.</Volunteers.Dialogue.Scrap3Intro2>
+  <Volunteers.Dialogue.Scrap3AskDeathstroke>Ask about the Deathstroke’s lamellar design</Volunteers.Dialogue.Scrap3AskDeathstroke>
+  <Volunteers.Dialogue.Scrap3DeathstrokeQ>The notes say the worse a Deathstroke is damaged, the faster it swings. How does that even work?</Volunteers.Dialogue.Scrap3DeathstrokeQ>
+  <Volunteers.Dialogue.Scrap3DeathstrokeA>Nothing clever about it. Plain truth is I stripped out the joint safety limiters. Original Milians throttle down and lock up once damage passes a mark, just to keep the frame intact. We can’t afford that luxury—instead of letting it sit there protecting its chassis while it gets chewed up, we squeeze every last drop of speed out of it before it falls apart. One more swing is one more swing.</Volunteers.Dialogue.Scrap3DeathstrokeA>
+  <Volunteers.Dialogue.Scrap3ReplyNeeded>Against heavy armor, the line needs something ruthless</Volunteers.Dialogue.Scrap3ReplyNeeded>
+  <Volunteers.Dialogue.Scrap3NeededQ>Against Captains and Knights, playing it safe won’t last three volleys. It’s harsh, sure, but the front needs it.</Volunteers.Dialogue.Scrap3NeededQ>
+  <Volunteers.Dialogue.Scrap3NeededA>Yeah… Every page of Grandpa’s notebook obsessed over keeping a gear train turning smoothly for decades. In my hands, I spend my days teaching an iron shell how to burn itself out.</Volunteers.Dialogue.Scrap3NeededA>
+  <Volunteers.Dialogue.Scrap3ReplyHarsh>Pulling the safety valves doesn’t sound like you</Volunteers.Dialogue.Scrap3ReplyHarsh>
+  <Volunteers.Dialogue.Scrap3HarshQ>You normally hate wasting a single bolt. How’d you talk yourself into running a frame this hard?</Volunteers.Dialogue.Scrap3HarshQ>
+  <Volunteers.Dialogue.Scrap3HarshA>We save bolts so living folks spill less blood. Yeah, stripping the limiters pushes the Deathstroke to the brink—but if it drops that ring wall and traps the chargers, maybe two fewer friends come back on stretchers. …Still feels heavy in my chest every time I hear that vibro-blade spool all the way up.</Volunteers.Dialogue.Scrap3HarshA>
+
+  <Volunteers.Dialogue.Scrap4Title>Workshop Chat · Milian Sapper</Volunteers.Dialogue.Scrap4Title>
+  <Volunteers.Dialogue.Scrap4Intro>Sapper plans are handed over—fair warning up front: that yellow-and-black hazard paint isn’t for style, it’s to tell everyone to back off! She’s got blast armor and won’t scratch herself, but our folks shouldn’t stand around watching the fireworks.</Volunteers.Dialogue.Scrap4Intro>
+  <Volunteers.Dialogue.Scrap4AskMines>Ask why the mines expire on a timer</Volunteers.Dialogue.Scrap4AskMines>
+  <Volunteers.Dialogue.Scrap4MinesQ>One thing didn’t add up for me. You normally split every rivet twice—why put self-neutralizing fuses on the cluster mines so they go dead after a bit? Wouldn’t permanent mines save parts?</Volunteers.Dialogue.Scrap4MinesQ>
+  <Volunteers.Dialogue.Scrap4MinesA1>Ha, caught me! On paper, sure—live mines are cheaper and simpler, bury them once and forget them. But {PLAYER}, have you ever seen a battlefield after the fighting moves on?</Volunteers.Dialogue.Scrap4MinesA1>
+  <Volunteers.Dialogue.Scrap4MinesA2>Back when I fixed pumps in the outer parishes, I knew more than a few families—war long over, Milians gone—and then a farmer turns his plow or a kid runs along the ridge and steps on an old mine. Powder doesn’t have eyes; the enemy leaves and it just keeps waiting in the dirt. Burn a few extra capacitors so the field only hits enemies and fades cleanly afterward—doesn’t bite our people, doesn’t kill whoever farms that soil later. That trade pays for itself every time.</Volunteers.Dialogue.Scrap4MinesA2>
+  <Volunteers.Dialogue.Scrap4ReplyWorth>Good call—those parts are well spent</Volunteers.Dialogue.Scrap4ReplyWorth>
+  <Volunteers.Dialogue.Scrap4WorthQ>I was only staring at the ledger. We still have to live on this land once we win—no skimping on those capacitors.</Volunteers.Dialogue.Scrap4WorthQ>
+  <Volunteers.Dialogue.Scrap4WorthA>Hah, now that’s talking! When things finally quiet down, nobody wants to step out the door onto iron they buried themselves.</Volunteers.Dialogue.Scrap4WorthA>
+  <Volunteers.Dialogue.Scrap4ReplyClever>Blocks a push without poisoning the road—solid work</Volunteers.Dialogue.Scrap4ReplyClever>
+  <Volunteers.Dialogue.Scrap4CleverQ>Stops a charge cold without permanently closing off the ground. That’s a smart bit of engineering.</Volunteers.Dialogue.Scrap4CleverQ>
+  <Volunteers.Dialogue.Scrap4CleverA>Naturally—look who drew it! Put her on the field and watch those tin cans at the front lose track of which way is up.</Volunteers.Dialogue.Scrap4CleverA>
+
+  <Volunteers.Dialogue.Scrap5Title>Workshop Chat · Milian Cuirassier</Volunteers.Dialogue.Scrap5Title>
+  <Volunteers.Dialogue.Scrap5Scene>For once, no hammer rings in the workshop. Otto sits at the bench slowly wiping an oil-stained wrench, the full Cuirassier blueprint spread out in front of him.</Volunteers.Dialogue.Scrap5Scene>
+  <Volunteers.Dialogue.Scrap5Intro1>…Here, {PLAYER}. Every decent armor plate the volunteers saved went into this cuirass—twin thrusters, heavy lance, build momentum and punch straight through the line. That’s about as far as I can push the translation method in Grandpa’s half notebook.</Volunteers.Dialogue.Scrap5Intro1>
+  <Volunteers.Dialogue.Scrap5Intro2>You’d think working out something this big would have me grinning. Instead I drew the last conduit line and sat staring at it half the night. …{PLAYER}, it’s quiet for once. Give me an honest answer: after everything so far, how do you see this war with the Milira?</Volunteers.Dialogue.Scrap5Intro2>
+  <Volunteers.Dialogue.Scrap5WarSurvive>They brought the fight to our doorstep—we fight to live</Volunteers.Dialogue.Scrap5WarSurvive>
+  <Volunteers.Dialogue.Scrap5WarSurviveQ>With guns at our heads, where’s left to retreat? Whatever the clouds want, staying alive means keeping up the fight.</Volunteers.Dialogue.Scrap5WarSurviveQ>
+  <Volunteers.Dialogue.Scrap5WarSurviveA>Yeah. One step back and we lose everything. Nobody gets much of a choice.</Volunteers.Dialogue.Scrap5WarSurviveA>
+  <Volunteers.Dialogue.Scrap5WarHurt>Until we make it hurt, this purge won’t stop</Volunteers.Dialogue.Scrap5WarHurt>
+  <Volunteers.Dialogue.Scrap5WarHurtQ>The ones running Caledo never cared about the ground. Until we make it cost them, this purge never ends.</Volunteers.Dialogue.Scrap5WarHurtQ>
+  <Volunteers.Dialogue.Scrap5WarHurtA>You’re right. When reason won’t reach them, you need something hard enough to make them think twice.</Volunteers.Dialogue.Scrap5WarHurtA>
+  <Volunteers.Dialogue.Scrap5WarPeace>A war can’t last forever—we need to reach a ceasefire</Volunteers.Dialogue.Scrap5WarPeace>
+  <Volunteers.Dialogue.Scrap5WarPeaceQ>We have to fight right now, sure, but fighting alone won’t buy lasting peace. I just hope we eventually force a ceasefire.</Volunteers.Dialogue.Scrap5WarPeaceQ>
+  <Volunteers.Dialogue.Scrap5WarPeaceA>If that day ever comes… I’m hoping for the exact same thing.</Volunteers.Dialogue.Scrap5WarPeaceA>
+  <Volunteers.Dialogue.Scrap5Origin1>You might think I’m losing it, but over the past few years I’ve stripped down hundreds of genuine Milian wrecks—and the more I take apart, the weirder it feels. Look at the curve of their joints, the balance in their hands, the little engravings that don’t stop a single bullet… those don’t look like machines built from day one just to kill.</Volunteers.Dialogue.Scrap5Origin1>
+  <Volunteers.Dialogue.Scrap5Origin2>Even the margins of Grandpa’s notebook had a few battered old footnotes copied in—careful, considerate notes. I keep wondering: when the Milira first created the Milians, what did they actually mean them for? To share the heavy work, guard their homes in the clouds… or maybe even keep them company?</Volunteers.Dialogue.Scrap5Origin2>
+  <Volunteers.Dialogue.Scrap5Look>He looks down at the Cuirassier schematic, knuckles tapping lightly over the lance and thruster sketches, and lets out a small, helpless smile.</Volunteers.Dialogue.Scrap5Look>
+  <Volunteers.Dialogue.Scrap5Church>When I slipped out of the church with Grandpa’s notebook, it wasn’t just because my hands itched to figure these machines out. Staying there long enough, I’d noticed the leadership was quietly dabbling in Milian research of their own—while using doctrine to lock ordinary people out. Probably some rotten political calculation of theirs. And what did that buy us? Innocent believers left without even decent arms to defend themselves, cut down by Caledo’s Milians for nothing.</Volunteers.Dialogue.Scrap5Church>
+  <Volunteers.Dialogue.Scrap5Tools>I couldn’t swallow that, so I set out to build something that could stand up for ordinary folks—even kept calling them “the kids” behind people’s backs. And look at us now: from the first scrap that could barely stand, all the way to a Cuirassier strapped with thrusters and a lance, charging flat out until it overheats and shuts down… I’ve made these scrap Milians meaner and meaner, turning every last one into a tool of war.</Volunteers.Dialogue.Scrap5Tools>
+  <Volunteers.Dialogue.Scrap5Wish>I’d be lying if I said it didn’t weigh on me. Yet people are still dying on the line—if I put my wrench down for a day, maybe another stretcher comes back tomorrow. …I just wish this war would end already, {PLAYER}.</Volunteers.Dialogue.Scrap5Wish>
+  <Volunteers.Dialogue.Scrap5EndAfter>Once the war ends, what do you want them doing?</Volunteers.Dialogue.Scrap5EndAfter>
+  <Volunteers.Dialogue.Scrap5EndAfterQ>When the ceasefire finally comes, what are you going to do with all these iron kids?</Volunteers.Dialogue.Scrap5EndAfterQ>
+  <Volunteers.Dialogue.Scrap5EndAfterA>Isn’t it obvious? Pull off the lances, rifles, and thrusters and melt them right back down! Swap them for crates, hoes, and ladders—put them to work fixing pumps, raising houses, tuning clock towers with me. Then I’ll take my time fitting proper sealed casings over them… let them be real “works of art” for once.</Volunteers.Dialogue.Scrap5EndAfterA>
+  <Volunteers.Dialogue.Scrap5EndNow>Get through what’s ahead—that day will come</Volunteers.Dialogue.Scrap5EndNow>
+  <Volunteers.Dialogue.Scrap5EndNowQ>Let’s just get through what’s in front of us. With you keeping the workshop running, we’ll make it to that ceasefire.</Volunteers.Dialogue.Scrap5EndNowQ>
+  <Volunteers.Dialogue.Scrap5EndNowA>Yeah—I’ll hold you to that. Alright, enough moping. Take the plans; once you build one, if the thrusters run hot, come straight back and I’ll retune them!</Volunteers.Dialogue.Scrap5EndNowA>
+
+  <Volunteers.Dialogue.VeraTier1Title>Line Talk · Four-Soldier Squad</Volunteers.Dialogue.VeraTier1Title>
+  <Volunteers.Dialogue.VeraTier1Scene>Grayfinch leans against a crate, cleaning her rifle. At your footsteps she snaps the bolt shut and tilts her chin at the frequency sheet on the table.</Volunteers.Dialogue.VeraTier1Scene>
+  <Volunteers.Dialogue.VeraTier1Intro1>Channels are linked. General calls, four drop in from outside. …Light kit. Bolt-actions.</Volunteers.Dialogue.VeraTier1Intro1>
+  <Volunteers.Dialogue.VeraTier1Intro2>Don’t drop them in a dead end. Keep clear of fire. Thin firepower—weakest right as they land. Hold the flanks. Leave a way out.</Volunteers.Dialogue.VeraTier1Intro2>
+  <Volunteers.Dialogue.VeraTier1AskPast>Ask if the volunteers ever reinforced like this before</Volunteers.Dialogue.VeraTier1AskPast>
+  <Volunteers.Dialogue.VeraTier1PastQ>Did volunteer squads never run drop-in support like this before?</Volunteers.Dialogue.VeraTier1PastQ>
+  <Volunteers.Dialogue.VeraTier1PastA1>No way to. Caledo kept chasing us. Channels scattered. Supplies cut. Every squad fought just to survive.</Volunteers.Dialogue.VeraTier1PastA1>
+  <Volunteers.Dialogue.VeraTier1PastA2>Eight fights out of ten, I held the rear. Looked back—fewer every time. …Not now. Line’s catching its breath.</Volunteers.Dialogue.VeraTier1PastA2>
+  <Volunteers.Dialogue.VeraTier1ReplyRearguard>You won’t have to hold the rear alone anymore</Volunteers.Dialogue.VeraTier1ReplyRearguard>
+  <Volunteers.Dialogue.VeraTier1RearguardQ>We have backup now. You don’t have to stay behind alone every time.</Volunteers.Dialogue.VeraTier1RearguardQ>
+  <Volunteers.Dialogue.VeraTier1RearguardA>Backup’s good. …Still staying when it counts. Don’t worry.</Volunteers.Dialogue.VeraTier1RearguardA>
+  <Volunteers.Dialogue.VeraTier1ReplyStart>This is only the start—the line will grow</Volunteers.Dialogue.VeraTier1ReplyStart>
+  <Volunteers.Dialogue.VeraTier1StartQ>Four is just the beginning. With the hub running, this line only gets stronger.</Volunteers.Dialogue.VeraTier1StartQ>
+  <Volunteers.Dialogue.VeraTier1StartA>Mm. Better than before. …Keep that channel.</Volunteers.Dialogue.VeraTier1StartA>
+
+  <Volunteers.Dialogue.VeraTier2Title>Line Talk · Full Squad</Volunteers.Dialogue.VeraTier2Title>
+  <Volunteers.Dialogue.VeraTier2Intro1>New roster. Eight soldiers. Assault rifles. Helmets. Flak vests. All there.</Volunteers.Dialogue.VeraTier2Intro1>
+  <Volunteers.Dialogue.VeraTier2Intro2>Caledo kept us pinned down. Couldn’t even scrape together flak vests. Plugged gaps with bodies. Hub’s steady now—squad’s finally growing. …Can hold the front.</Volunteers.Dialogue.VeraTier2Intro2>
+  <Volunteers.Dialogue.VeraTier2Letter>She folds the roster into her inner pocket. Her fingers pause against her chest, as if touching another scrap of paper. After two seconds, she looks up.</Volunteers.Dialogue.VeraTier2Letter>
+  <Volunteers.Dialogue.VeraTier2Personal>{PLAYER}. One thing. Never told you the rest.</Volunteers.Dialogue.VeraTier2Personal>
+  <Volunteers.Dialogue.VeraTier2AskPersonal>Ask what it is</Volunteers.Dialogue.VeraTier2AskPersonal>
+  <Volunteers.Dialogue.VeraTier2PersonalQ>Go ahead.</Volunteers.Dialogue.VeraTier2PersonalQ>
+  <Volunteers.Dialogue.VeraTier2PersonalA1>Caledo hunted me and Wrench—not just for his notebook. My parents knew the church leaders’ dirty secret. Died for it. Rest of my family got pushed to remote parishes. I climbed the wall looking for someone who could shield them.</Volunteers.Dialogue.VeraTier2PersonalA1>
+  <Volunteers.Dialogue.VeraTier2PersonalA2>Volunteers could barely save themselves before. Wouldn’t drag family into it. …Now the squad wears armor, holds the line, keeps people alive. Asked a contact. Quietly moving them inside the perimeter.</Volunteers.Dialogue.VeraTier2PersonalA2>
+  <Volunteers.Dialogue.VeraTier2ReplyChurch>Ask what the church leaders are hiding</Volunteers.Dialogue.VeraTier2ReplyChurch>
+  <Volunteers.Dialogue.VeraTier2ChurchQ>What’s between the church leadership and Caledo?</Volunteers.Dialogue.VeraTier2ChurchQ>
+  <Volunteers.Dialogue.VeraTier2ChurchA>Parents left half a coded letter. Carry it on me. Not enough to bring them down alone. …When we hit the fortress, take the proof. Settle it then.</Volunteers.Dialogue.VeraTier2ChurchA>
+  <Volunteers.Dialogue.VeraTier2ReplyProtect>Tell her the line will protect her family</Volunteers.Dialogue.VeraTier2ReplyProtect>
+  <Volunteers.Dialogue.VeraTier2ProtectQ>Bring them in. While this line stands, nobody pushes them around again.</Volunteers.Dialogue.VeraTier2ProtectQ>
+  <Volunteers.Dialogue.VeraTier2ProtectA>…Mm. Enough. Front or rear—my rifle’s yours.</Volunteers.Dialogue.VeraTier2ProtectA>
+
+  <Volunteers.Dialogue.VeraOrbitalTitle>Line Talk · Orbital Fire</Volunteers.Dialogue.VeraOrbitalTitle>
+  <Volunteers.Dialogue.VeraOrbitalScene>Grayfinch stands at the edge of the clearing, glancing up at the sky. When she looks back, her brow is furrowed.</Volunteers.Dialogue.VeraOrbitalScene>
+  <Volunteers.Dialogue.VeraOrbitalIntro>Orbital channel’s live. Ten shells a salvo. General’s call. …Long way from a busted radio.</Volunteers.Dialogue.VeraOrbitalIntro>
+  <Volunteers.Dialogue.VeraOrbitalAskWorry>Ask why she doesn’t seem pleased</Volunteers.Dialogue.VeraOrbitalAskWorry>
+  <Volunteers.Dialogue.VeraOrbitalWorryQ>You don’t look glad. Something bothering you?</Volunteers.Dialogue.VeraOrbitalWorryQ>
+  <Volunteers.Dialogue.VeraOrbitalWorryA1>Know this kind of shelling too well. Served in the church garrison. Mortars, orbital strikes—church never lacked them.</Volunteers.Dialogue.VeraOrbitalWorryA1>
+  <Volunteers.Dialogue.VeraOrbitalWorryA2>Locks stayed with the top brass. Protected the core parishes only. Outposts called—silence. When they did fire, drew a circle from behind high walls. Friendly troops below? Didn’t care.</Volunteers.Dialogue.VeraOrbitalWorryA2>
+  <Volunteers.Dialogue.VeraOrbitalWorryA3>General holds the switch now. That’s good. Still, {PLAYER}—listen. Shells fall slow. Red ring hits everyone. Better miss two Milians than drop it on folks who haven’t cleared out.</Volunteers.Dialogue.VeraOrbitalWorryA3>
+  <Volunteers.Dialogue.VeraOrbitalReplyLine>Promise not to fire with friendlies in the ring</Volunteers.Dialogue.VeraOrbitalReplyLine>
+  <Volunteers.Dialogue.VeraOrbitalLineQ>Friendlies inside the ring, that switch stays down. We’re not the church brass.</Volunteers.Dialogue.VeraOrbitalLineQ>
+  <Volunteers.Dialogue.VeraOrbitalLineA>…Mm. Different hand on the switch, different gun. Good.</Volunteers.Dialogue.VeraOrbitalLineA>
+  <Volunteers.Dialogue.VeraOrbitalReplyBreak>That firepower is for cracking the front open</Volunteers.Dialogue.VeraOrbitalReplyBreak>
+  <Volunteers.Dialogue.VeraOrbitalBreakQ>Heavy guns don’t belong behind walls. They’re meant to tear gaps for the front line.</Volunteers.Dialogue.VeraOrbitalBreakQ>
+  <Volunteers.Dialogue.VeraOrbitalBreakA>Right. Hit Milian lines, fewer body bags. …Just watch the ring.</Volunteers.Dialogue.VeraOrbitalBreakA>
+  <Volunteers.Dialogue.VeraOrbitalReplyGround>Shelling only buys time—people hold the ground</Volunteers.Dialogue.VeraOrbitalReplyGround>
+  <Volunteers.Dialogue.VeraOrbitalGroundQ>Shells help in a pinch. People with rifles still hold the line.</Volunteers.Dialogue.VeraOrbitalGroundQ>
+  <Volunteers.Dialogue.VeraOrbitalGroundA>True. Dust settles, we finish it. Keep that in mind.</Volunteers.Dialogue.VeraOrbitalGroundA>
 </LanguageData>

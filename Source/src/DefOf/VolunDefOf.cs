@@ -75,6 +75,7 @@ public static class VolunDefOf
     public static AbilityDef Volun_Ability_CallVolunteers8;
     public static AbilityDef Volun_Ability_CallVolunteers12;
     public static AbilityDef Volun_Ability_VolunteerOrbitalStrike;
+    public static AbilityDef Volun_Ability_CallMiliraVolunteers;
     public static AbilityDef Volun_Ability_SignalDisruption;
     public static AbilityDef Volun_Ability_Grapple;
     public static AbilityDef Volun_Ability_Netcast;
@@ -111,6 +112,8 @@ public static class VolunDefOf
     public static QuestScriptDef Volun_FieldBlackout;
     public static SitePartDef Volun_BlackoutSite;
     public static JobDef Volun_Q1Contact;
+    public static JobDef Volun_ScrapTechTalk;
+    public static JobDef Volun_SupportTalk;
     public static QuestScriptDef Volun_Q1_Rescue;
     public static SitePartDef Volun_RaidSite;
     public static QuestScriptDef Volun_Q2_Ruins;

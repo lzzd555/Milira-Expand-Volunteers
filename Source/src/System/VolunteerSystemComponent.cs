@@ -14,9 +14,10 @@ namespace MiliraVolunteers;
 public class VolunteerSystemComponent : GameComponent
 {
     public const int Q1TriggerTicks = 60000;          // 落地 1 天
-    public const int Tier1Points = 300;               // 将军一档（Q2 触发线）
-    public const int Tier2Points = 1500;
-    public const int Q3Points = 2500;                 // 攻坚资格，三档另查 Q3Completed
+    public const int Tier1Points = 300;               // 人类增援一档（4 人，兼 Q2 触发线）
+    public const int Tier2Points = 1500;              // 人类增援二档（8 人）
+    public const int OrbitalPoints = 2500;            // 轨道打击独立解锁线
+    public const int Q3Points = 2500;                 // 攻坚资格，米莉拉援军另查 Q3Completed
 
     private int points;
     private int totalPointsEarned;
@@ -130,7 +131,7 @@ public class VolunteerSystemComponent : GameComponent
         base.LoadedGame();
         Q1Rescue.RestoreContact();
         NpcIdentity.RestoreStoryBackstories();
-        Command.Restore(GeneralAbilityTier);
+        Command.Restore(GeneralState);
     }
 
     public override void GameComponentTick()
@@ -159,17 +160,20 @@ public class VolunteerSystemComponent : GameComponent
         }
     }
 
-    /// <summary>前两档按累计收入，最高档只认攻坚成功。</summary>
+    /// <summary>人类义勇军增援档位（0/1/2），轨道打击与米莉拉援军各自独立解锁。</summary>
     public int GeneralAbilityTier
     {
         get
         {
-            if (Q3Completed) return 3;
             if (totalPointsEarned >= Tier2Points) return 2;
             if (totalPointsEarned >= Tier1Points) return 1;
             return 0;
         }
     }
+
+    public bool OrbitalSupportUnlocked => totalPointsEarned >= OrbitalPoints;
+    public bool MiliraSupportUnlocked => q3Completed;
+    internal GeneralSupportState GeneralState => new(GeneralAbilityTier, OrbitalSupportUnlocked, MiliraSupportUnlocked);
 
     /// <summary>加义勇军点数（任务结算/调试共用）：当前与累计同增，累计不减少。</summary>
     public void EarnPoints(int amount)
@@ -179,10 +183,25 @@ public class VolunteerSystemComponent : GameComponent
             return;
         }
         int previousTier = GeneralAbilityTier;
+        bool previousOrbital = OrbitalSupportUnlocked;
         int previousTotal = totalPointsEarned;
         points += amount;
         totalPointsEarned += amount;
-        if (GeneralAbilityTier != previousTier) Command.Sync(GeneralAbilityTier, notify: true);
+        if (GeneralAbilityTier != previousTier || OrbitalSupportUnlocked != previousOrbital)
+        {
+            Command.Sync(GeneralState);
+        }
+        if (GeneralAbilityTier != previousTier)
+        {
+            Command.Notify("Volunteers.General.Tier" + GeneralAbilityTier);
+            if (previousTier < 1 && GeneralAbilityTier >= 1) SupportTalk.TryNotifyUnlocked(SupportTalkId.HumanTier1);
+            if (previousTier < 2 && GeneralAbilityTier >= 2) SupportTalk.TryNotifyUnlocked(SupportTalkId.HumanTier2);
+        }
+        if (!previousOrbital && OrbitalSupportUnlocked)
+        {
+            Command.Notify("Volunteers.General.Orbital");
+            SupportTalk.TryNotifyUnlocked(SupportTalkId.Orbital);
+        }
         // 和平期间跨档只记下待发提醒。接到正式任务时取消尚未发出的提醒。
         if (previousTotal < Tier1Points && totalPointsEarned >= Tier1Points && !q2QuestIssued && !q2Completed)
         {
@@ -235,7 +254,8 @@ public class VolunteerSystemComponent : GameComponent
     {
         if (!Q3InProgress) return;
         q3Completed = true;
-        Command.Sync(GeneralAbilityTier, notify: true);
+        Command.Sync(GeneralState);
+        Command.Notify("Volunteers.General.Milira");
     }
 
     /// <summary>
@@ -275,7 +295,7 @@ public class VolunteerSystemComponent : GameComponent
         q2Completed = false;
         q3PlaceholderSent = false;
         q3Completed = false;
-        Command.Sync(GeneralAbilityTier);
+        Command.Sync(GeneralState);
     }
 
     private static void SendPlaceholderLetter(string debugTag, TaggedString title, TaggedString text)
