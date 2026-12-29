@@ -118,6 +118,8 @@ public static class VolunDefOf
     public static SitePartDef Volun_RaidSite;
     public static QuestScriptDef Volun_Q2_Ruins;
     public static SitePartDef Volun_ChurchRuins;
+    public static QuestScriptDef Volun_Q3_Fortress;
+    public static SitePartDef Volun_PrisonFortress;
     public static LetterDef Volun_Q1Letter;
     public static PrefabDef Volun_RaidCamp;
 

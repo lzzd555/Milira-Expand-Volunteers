@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Q3.FoundCells>Prison cells found. Release the restraints at the console in the guard room south of the partition.</Volun.Q3.FoundCells>
+  <Volun.Q3.RecoveredDevice>Device destroyed. Resume work at the {DEVICE}. Your progress has been saved.</Volun.Q3.RecoveredDevice>
+  <Volun.Q3.FoundPrison>Cell block found. Select a colonist and right-click the transfer console or the surviving lock assembly to release the prisoners.</Volun.Q3.FoundPrison>
+  <Volun.Q3.FoundArchive>Archive found. Select a colonist and right-click the terminal or the surviving drive to transmit the records.</Volun.Q3.FoundArchive>
+  <Volun.Q3.Release>Release prisoners</Volun.Q3.Release>
+  <Volun.Q3.UsePass>Release prisoners with transfer code</Volun.Q3.UsePass>
+  <Volun.Q3.Send>Access and transmit records</Volun.Q3.Send>
+  <Volun.Q3.UseIndex>Transmit records by file number</Volun.Q3.UseIndex>
+  <Volun.Q3.WorkTime>{ACTION} ({SECONDS} s remaining)</Volun.Q3.WorkTime>
+  <Volun.Q3.Confirm>{ACTION} (awaiting confirmation on site)</Volun.Q3.Confirm>
+  <Volun.Q3.NeedOperator>Requires a free colonist capable of moving and manipulating objects</Volun.Q3.NeedOperator>
+  <Volun.Q3.InUse>Already assigned</Volun.Q3.InUse>
+  <Volun.Q3.Undiscovered>Undiscovered</Volun.Q3.Undiscovered>
+  <Volun.Q3.FindFirst>Find the device first. {WORK}</Volun.Q3.FindFirst>
+  <Volun.Q3.Progress>{WORK} · {PERCENT}% complete</Volun.Q3.Progress>
+  <Volun.Q3.Released>Prisoners released</Volun.Q3.Released>
+  <Volun.Q3.Sent>Records transmitted</Volun.Q3.Sent>
+  <Volun.Q3.Devices>Cell block — {PRISON}\nArchive — {ARCHIVE}</Volun.Q3.Devices>
+  <Volun.Q3.GotIndex>Prisoners released. A file number etched into the base of the console cuts the total archive search time to 6 seconds.</Volun.Q3.GotIndex>
+  <Volun.Q3.GotPass>Headquarters received the records. The transfer code cuts the total time to release prisoners to 2 seconds.</Volun.Q3.GotPass>
+  <Volun.Q3.ReleaseLast>Prisoners released. Escort all survivors to safety.</Volun.Q3.ReleaseLast>
+  <Volun.Q3.SendLast>Headquarters received the original orders and signatures.</Volun.Q3.SendLast>
+</LanguageData>

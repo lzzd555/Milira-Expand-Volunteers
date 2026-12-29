@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Q3.FoundCells>发现牢房。押送控制台在隔墙南侧的看守区，可从那里解除拘束。</Volun.Q3.FoundCells>
+  <Volun.Q3.RecoveredDevice>设施损毁。可在{DEVICE}继续操作，已有进度保留。</Volun.Q3.RecoveredDevice>
+  <Volun.Q3.FoundPrison>发现监押区。选中殖民者，右键押送控制台或残留的锁座，解除监押。</Volun.Q3.FoundPrison>
+  <Volun.Q3.FoundArchive>发现密档室。选中殖民者，右键密档终端或残留的存储匣，回传密档。</Volun.Q3.FoundArchive>
+  <Volun.Q3.Release>解除监押</Volun.Q3.Release>
+  <Volun.Q3.UsePass>使用放行码解除监押</Volun.Q3.UsePass>
+  <Volun.Q3.Send>接管并回传密档</Volun.Q3.Send>
+  <Volun.Q3.UseIndex>按卷宗编号回传密档</Volun.Q3.UseIndex>
+  <Volun.Q3.WorkTime>{ACTION}（还需 {SECONDS} 秒）</Volun.Q3.WorkTime>
+  <Volun.Q3.Confirm>{ACTION}（等待现场确认）</Volun.Q3.Confirm>
+  <Volun.Q3.NeedOperator>需要能行动和操作的自由殖民者</Volun.Q3.NeedOperator>
+  <Volun.Q3.InUse>已有其他人负责</Volun.Q3.InUse>
+  <Volun.Q3.Undiscovered>尚未发现</Volun.Q3.Undiscovered>
+  <Volun.Q3.FindFirst>尚未发现，找到后可{WORK}</Volun.Q3.FindFirst>
+  <Volun.Q3.Progress>{WORK} · 已完成 {PERCENT}%</Volun.Q3.Progress>
+  <Volun.Q3.Released>已解除监押</Volun.Q3.Released>
+  <Volun.Q3.Sent>密档已回传</Volun.Q3.Sent>
+  <Volun.Q3.Devices>监押区　{PRISON}\n密档室　{ARCHIVE}</Volun.Q3.Devices>
+  <Volun.Q3.GotIndex>已解除监押。在押送台底板上找到卷宗编号，检索密档的总工时缩短至 6 秒。</Volun.Q3.GotIndex>
+  <Volun.Q3.GotPass>密档已送达指挥部。取得押送放行码，解押总工时缩短至 2 秒。</Volun.Q3.GotPass>
+  <Volun.Q3.ReleaseLast>已解除监押。请接应所有幸存者。</Volun.Q3.ReleaseLast>
+  <Volun.Q3.SendLast>指挥部已收到原始调令和签章。</Volun.Q3.SendLast>
+</LanguageData>

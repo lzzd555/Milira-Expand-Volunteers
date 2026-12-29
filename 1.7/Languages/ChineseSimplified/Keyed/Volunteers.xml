@@ -83,9 +83,7 @@
 
 抵达后有 45 秒布防。南面集结的 13 台米莉安将同时进攻，合计战力 2496。没有赶路期限。</Volunteers.Q2.LetterText>
 	<Volunteers.Q3.LetterTitle>破晓攻坚</Volunteers.Q3.LetterTitle>
-	<Volunteers.Q3.LetterText>义勇军的情报网定位了一座监押要塞。将军，是时候了。
-
-（Q3 任务将于后续阶段实装，本信为占位通知。）</Volunteers.Q3.LetterText>
+	<Volunteers.Q3.LetterText>我们截到了一份发往卡利多的押送单。三个人，罪名都是协助地面居民。最后一栏写着「抵达后执行」。\n\n随信附着半张复写纸。把它斜对着灯，第三行下面还能看见笔尖压出来的第四个名字。\n\n把四个人都找出来。押送单上的签章，跟灰雀父母留下的那半封信一样。查清是谁签的字，把密档传回来。</Volunteers.Q3.LetterText>
 	<Volunteers.HQ.Title>义勇军指挥部</Volunteers.HQ.Title>
 	<Volunteers.HQ.Status>义勇军点数：{POINTS}    累计：{TOTAL}    将军能力档位：{TIER} / 3</Volunteers.HQ.Status>
 	<Volunteers.HQ.TabMissions>任务</Volunteers.HQ.TabMissions>

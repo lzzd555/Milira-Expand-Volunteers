@@ -81,7 +81,7 @@ internal sealed class Dialog_VolunteerDialogue : Window
         if (!PlayerSpeaking)
         {
             // 旁白描述画面中的人物，不把旁白台词算作她的发言。
-            visitor = actor(line.Voice);
+            visitor = actor(line.Portrait ?? line.Voice);
             visitorName = !IsNarration ? name
                 : Available(visitor) ? visitor.LabelShortCap.ToString() : null;
         }

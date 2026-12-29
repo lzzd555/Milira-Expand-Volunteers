@@ -1,0 +1,498 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q3 破晓攻坚 · 双环监押要塞 · 中央骑队</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1719;color:#f3efde;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1480px;margin:auto;padding:20px 30px}header,.line,.flex{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}header{border-bottom:1px solid #354647;padding-bottom:14px;margin-bottom:14px}h1,h2,h3,p{margin:0}h1{font:700 clamp(24px,2.5vw,34px)/1.5 "Songti SC",serif;letter-spacing:.04em}h1 span,b,.gold{color:#ffd18a}h2{font-size:19px}h3{font-size:15px;color:#b9d6cf}small,p{color:#b9c9c6}small{font-size:13px}.eyebrow{color:#93e0ce;font-size:12px;letter-spacing:.14em;font-weight:600}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(410px,1fr);gap:22px}.board{position:relative}.board canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;border:1px solid #4a6160;border-radius:6px;touch-action:manipulation}aside{display:flex;flex-direction:column;gap:12px}.panel{padding:14px 16px;background:#172629;border:1px solid #304446;border-radius:7px}button,select{font:inherit;font-size:14px;background:#1c3032;color:#e3ebe4;cursor:pointer;border:1px solid #425a59;padding:5px 11px;border-radius:5px}button.on,button:hover{background:#244c45;border-color:#80e0bb;color:#abffde}input{accent-color:#80e0bb;vertical-align:middle}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls label{cursor:pointer}.side{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0}.side button{padding:6px 1px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stats div{background:#1c2e30;padding:11px 10px;border-radius:5px}.stats strong{display:block;font-size:23px;color:#ffd18a}.stats div:last-child{background:#204339}.stats div:last-child strong{color:#a3ffda}.note{padding:10px 13px;margin-top:11px;background:#102022;border-left:2px solid #ffcb7c;font-size:14px}.note p{margin-top:5px}.note strong{color:#ffd18a}table{width:100%;font-size:14px;border-collapse:collapse}th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #344648}th{color:#a6bcb8;font-weight:500}td:first-child{white-space:nowrap}td:nth-last-child(1),td:nth-last-child(2),th:nth-last-child(1),th:nth-last-child(2){text-align:right}td:last-child{color:#fed297}tr:last-child td{border:0}.tag{font-size:13px;color:#8de5bf}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;padding:9px 0 4px;font-size:13px}.legend i{display:inline-block;min-width:16px;text-align:center;font-style:normal;font-weight:bold;font-size:16px;margin-right:3px}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0}p{font-size:14px}a{color:#9ee0c9}footer{padding:12px 0;border-top:1px solid #354647;color:#a4b8b6;font-size:13px}summary{cursor:pointer;color:#a3ebcf}#details{font-size:14px;min-height:62px}#hover{color:#9adccb}#rooms{padding-bottom:8px}.sign{margin-left:12px}button:focus-visible{outline:2px solid #ffd18a}.spacer{margin-top:9px}.controls button{flex:1} @media(max-width:1000px){.layout,.guide{grid-template-columns:1fr}main{padding:12px}.layout{gap:12px}aside{display:grid;grid-template-columns:1fr 1fr}.stats{grid-column:1/-1}#rooms{grid-column:1/-1}.board{max-width:810px;margin:auto;width:100%}}@media(max-width:660px){aside{display:flex}.stats strong{font-size:19px}.stats div{padding:8px}.stats small{font-size:11px}.panel{padding:11px}table{font-size:13px}p{font-size:13px}.legend{gap:0 10px;font-size:12px}.controls label{font-size:13px}#hover{display:none}}
+[hidden]{display:none!important}.phase{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.phase button{flex:1;min-width:76px;padding:7px 4px}.on.go{background:#713c31;border-color:#ffad7d;color:#ffdbb2}#report{padding:9px 0}.tag{font-weight:600}#status{color:#fcce88}#side button{font-size:13px}#attackhint{padding-top:7px}.board{align-self:start}.board canvas{border-color:#4b6260}.controls select{font-size:13px}#sensors{color:#a5e6d3}.scout b{color:#ffbd83}.post{color:#9bddc8} .phase button:hover{border-color:#9cddbf}
+@media(max-width:660px){#side{grid-template-columns:repeat(4,1fr)}.phase button{font-size:13px}}
+.side{grid-template-columns:repeat(4,1fr)}.side button{font-size:13px}.stats[hidden]{display:none!important}#samples{display:flex;gap:10px;margin:10px 0}#samples>div{background:#111d1f;flex:1;padding:9px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:5px}#samples p{font-size:13px}.sample{display:grid;width:66px;height:66px;gap:2px;padding:2px}.sample i{background:#d5bb89;box-shadow:inset 0 2px #fbe1ae,inset 0 -3px #927957;border-radius:3px}.sample strong{display:grid;place-items:center;background:#463723;color:#ffc061;border:1px solid #d9a458;font-size:13px;line-height:1;border-radius:3px}.sample#large strong{background:#522e24;color:#ff895d;border-color:#eb8762}.sample strong:after{content:'●'}@media(max-width:520px){#samples>div{gap:6px;padding:7px 2px}#samples p{font-size:12px}.sample{width:53px;height:53px}} </style>
+<style>
+.mission-view aside,.mission-view .guide,.mission-view #mapHelp{display:none}
+.mission-view canvas{cursor:default}
+#switchView{display:inline-block;padding:6px 12px;border:1px solid #80e0bb;border-radius:5px;text-decoration:none}
+#missionPanel{min-width:0;align-self:start}
+#missionPanel h2{margin:8px 0;font:700 24px/1.55 "Songti SC",serif}
+#missionPanel h3{margin-top:12px}
+#missionPanel p{margin:7px 0}
+#missionPanel button{flex:1 1 140px;min-height:40px}
+#missionPanel .line button{flex:none}
+#missionPanel .objective{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:9px 0;border-bottom:1px solid #344648}
+#missionPanel .objective b{text-align:right}
+#missionPanel .complete{color:#8de5bf}
+#missionPanel .chapter{padding:14px 0 0;margin-top:16px;border-top:1px solid #354647}
+#missionPanel #dispatch{color:#f6e6c6;white-space:pre-line}
+#missionPanel .footnote{display:block;margin-top:14px}
+@media(max-width:1000px){.mission-view #missionPanel{grid-row:1}.mission-view .board{grid-row:2}}
+</style>
+<main id="fortress"><header><div><div class="eyebrow">MILIRA　 /　义勇军　·　防区推演 11</div><h1><span>Q3</span>　破晓攻坚 · 双环监押要塞</h1></div><div class="flex"><small>完成 Q2 · 累计 2500 点 · 敌对　｜　第 11 版</small><a id="switchView" href="#mission">推演任务流程 →</a></div></header>
+<div class="layout"><div class="board">
+<canvas id="map" width="1600" height="1600" aria-label="双层方形城墙、中间露天防区及八方向进攻推演"></canvas>
+<div class="legend"><span><i style="color:#ffc986">●</i>离子炮</span><span><i style="color:#ff885d">▣</i>重型电磁炮</span><span><i style="color:#f1abff">＋</i>引力陷阱</span><span><i style="color:#8bc9ff">−</i>斥力陷阱</span><span><i style="color:#ffe2ac">◆</i>守军</span><span><i style="color:#ff987d">堡</i>不落要塞</span><span><i style="color:#86edce">⇢</i>试攻方向</span><span><i style="color:#f4d693">▰</i>沙袋</span><span><i style="color:#a9d2db">╫</i>低路障</span><span id="legendextra"><span style="color:#8ee8ff">甲组</span>　<span style="color:#ff98bc">乙组</span>　◆ 征战骑士　◎ 骑士Ⅰ</span></div>
+<div class="line" id="mapHelp"><small>点击任一炮位查看支援线。点击外墙试攻。北面朝上。</small><small id="hover">外墙 93 × 93 格</small></div>
+<small id="missionCaption" hidden>地图为战术示意。金框表示待办目标，绿框表示已完成。切回防区推演可更换突破口。</small>
+</div>
+<section id="missionPanel" class="panel" hidden aria-label="任务流程推演">
+ <div class="line"><span class="eyebrow">义勇军指挥部　 /　行动简报</span><button id="restartMission">重新推演</button></div>
+ <h2>第四个名字</h2>
+ <p>押送单上只有三行。把复写纸斜对着灯，第三行下面还压着第四个名字。把人带出来，再查清是谁签的字。</p>
+ <div aria-live="polite" aria-atomic="true">
+  <div class="objective"><span id="prisonLabel">监押区</span><b id="prisonState"></b></div>
+  <div class="objective"><span id="archiveLabel">密档室</span><b id="archiveState"></b></div>
+  <div class="objective"><span>接应</span><b id="rescueState"></b></div>
+  <div class="note"><strong id="missionPhase"></strong><p id="dispatch"></p></div>
+ </div>
+ <div class="controls" id="missionActions">
+  <button id="enterFort" class="on">突破外墙</button>
+  <button id="enterCourt">进入内院</button>
+  <button id="unlockCells"></button>
+  <button id="sendArchive"></button>
+  <button id="escort">护送 3 名能行走者撤出</button>
+  <button id="carry">背负机械师撤出</button>
+  <button id="secure">清场后原地接应</button>
+ </div>
+ <div id="roster" class="chapter" hidden>
+  <div class="line"><h3>牢区名册</h3><small id="workTime"></small></div>
+  <p id="namesList"></p>
+  <p>机械师的腿伤已经包扎。医者的处决勾被划掉了，底下还有一行小字。</p>
+  <p class="gold">「她还得给另外三个换药。」</p>
+ </div>
+ <div id="epilogue" class="chapter" hidden>
+  <h3>灰雀 · 密信残页</h3>
+  <p>「把这一页寄给我家里。告诉他们，往后可以用自己的姓了。」</p>
+  <h3>扳手 · 祖父的手札</h3>
+  <p>「你看这几台，出库那天，领用人签在了背面。」</p>
+  <h3>晨祷 · 押送单</h3>
+  <p>「我一直以为，那天晚上肯开门的，只有那位老执事。」</p>
+  <p>她把每个人的名字都念了一遍。「把电台接过来吧。下一次有人在那头求救，我来回答。」</p>
+  <p class="tag">米莉拉增援 6 人 · 流放者与精英招募 · 军团任务与军需 · 熄灯行动 · 第四段电文</p>
+  <div class="controls" id="settleOptions">
+   <label>安置 <select id="volunteer"><option>全部加入游击军团</option><option>邀请地下信使</option><option>邀请机械师</option><option>邀请无名的鼓手</option><option>邀请牢区的医者</option></select></label>
+   <button id="settle">确认安置</button>
+  </div>
+  <p id="settled" aria-live="polite"></p>
+ </div>
+ <small class="footnote">推演采用四人全救、单人依次操作的路线。只统计开锁与取档用时，略去战斗、移动和伤亡。实战可分兵，至少一人生还且所有幸存者获救才能完成救援。</small>
+</section>
+<aside>
+<div class="stats" id="stats" hidden><div><small>守军 · 37 台</small><strong>8400</strong></div><div><small>炮塔 · 28 座</small><strong>3200</strong></div><div><small>陷阱 · 24 个</small><strong>120</strong></div><div><small>合计战力</small><strong>11720</strong></div></div>
+<div class="panel scout"><div class="line"><h2>突入推演</h2><button id="reset">重新侦察</button></div>
+<div id="side" class="side"></div>
+<div class="controls"><button id="gap">穿过缺口</button><button id="breach">另行破墙</button><label>破口 <select id="width"><option value="1">1 格</option><option value="3" selected>3 格</option><option value="5">5 格</option></select></label></div>
+<div class="controls"><button id="one">单侧突入</button><button id="two">对侧同时突入</button></div>
+<div class="phase" id="phase"><button>① 观察</button><button>② 到达墙线</button><button class="go">③ 越过外墙</button><button>④ 接敌</button></div>
+<div id="read" class="note"></div><p id="orders" class="spacer" aria-live="polite"></p>
+</div>
+<div class="panel"><div class="line"><h2>视野与射界</h2><label class="tag"><input type="checkbox" id="designer" checked>完整部署</label></div>
+<p id="report"></p><div class="controls" id="versions"><button id="new" class="on">逐炮环围</button><button id="old">对照 · 分散沙袋</button></div>
+<p id="coverinfo" class="spacer"></p><div id="samples"><div><div class="sample" id="small"></div><p>离子炮 ×24<br><b>每座 8 格</b></p></div><div><div class="sample" id="large"></div><p>电磁炮 ×4<br><b>每座 12 格</b></p></div></div>
+<div class="controls"><label><input id="heat" type="checkbox" checked>炮塔射界</label><label><input id="fields" type="checkbox">陷阱触发区</label><label><input id="grid" type="checkbox">格线</label><label><input id="names" type="checkbox" checked>标注</label><label><input id="routes" type="checkbox" checked>驰援路线</label></div>
+</div>
+<div class="panel"><div class="line"><h2>露天炮位</h2><label class="tag">不落要塞 <select id="fort"><option>北</option><option>东</option><option>南</option><option>西</option></select></label></div><p class="spacer" id="details"></p><div class="controls"><button id="fortview">查看要塞炮程</button><button id="all">全部炮塔</button></div></div>
+<div class="panel" id="rooms" hidden><div class="line"><h2>守军部署</h2><small>主体战力，不含炮塔</small></div><table><thead><tr><th>位置</th><th>编制</th><th>台数</th><th>战力</th></tr></thead><tbody>
+<tr><td>普通墙段<br>每面</td><td>士兵Ⅰ、士兵Ⅱ、禁卫军 ×2、骑士Ⅱ、主教Ⅰ</td><td>6</td><td>1200</td></tr>
+<tr><td>要塞墙段</td><td>士兵Ⅰ、士兵Ⅱ、禁卫军、主教Ⅰ、不落要塞</td><td>5</td><td>1200</td></tr>
+<tr><td class="tag">中央骑队</td><td>征战骑士 ×2、骑士Ⅰ ×4</td><td>6</td><td>1632</td></tr>
+<tr><td>监押区</td><td>百夫长、禁卫军 ×2、骑士Ⅰ</td><td>4</td><td>936</td></tr>
+<tr><td>密档室</td><td>执政官、主教Ⅱ、禁卫军、骑士Ⅰ</td><td>4</td><td>1032</td></tr>
+</tbody></table><p class="spacer">四面常驻 23 台，6 台骑士在内院待命。两个内区各留 4 台，不追出内墙。全员开局在场。</p></div>
+</aside></div>
+<div class="guide"><div class="panel"><h3>01　炮位互相掩护</h3><p>外墙每面两个 5 格缺口，常开且无门。环带内撤去全部实心短墙。每座固定炮塔外围紧贴一圈沙袋，四角补齐。路障仍设在入口两侧，缺口正前方留空。</p></div><div class="panel"><h3>02　越线才响应</h3><p>以两格厚外墙的内沿为界。墙外射击、破墙或在缺口中停留均不触发。玩家角色或受控机兵实际踏入墙内、跳入或空投落地时才触发。</p></div><div class="panel"><h3>03　内院隐蔽</h3><p>内门初始关闭，内院保持未探索。墙外只能判断外圈火力。通过内门才揭示相应区域。勾选「完整部署」可检查内院与兵力。</p></div></div>
+<footer><details><summary>推演口径与原模组数据</summary><p>图中以格心直线估算固定炮塔视野，双层墙、关闭的门和室内墙体挡射，沙袋与低路障提供掩护和通行代价，不计作封闭射界的实墙。射界颜色由浅黄到深红表示覆盖炮位数量增加。选中固定炮位时，蓝色虚线表示射程和视线可到达该炮位中心的其他炮塔。按格心估算，不等于实际命中率或同时开火数。四面预留八处缺口。点选其他墙段会额外打开破口。双侧进攻时只统计第一处的固定炮射界。侦察态隐藏内院信息，环带展示为战术示意，未模拟实际迷雾扩散。不使用全图预先揭雾。中央骑队开场已在场，首次越线后主动拦截。单路进攻时两组同时迎击，多路时各应对一处。出击一次，进出或读档不重刷。蓝色实线与粉色虚线分别表示甲、乙两组的地面路线，每队共用一条示意线，优先尝试绕开低掩体，必要时可跨越，不能停在掩体格。路线避开墙体、炮位、陷阱和室内区域。图中四阶段表示战术状态，不是按秒定时。未模拟真实移动 AI、命中、弹道、冲锋及开门耗时。</p><p>小型离子炮塔 1×1 格，射程 44.9；重型电磁加农炮塔 2×2 格，射程 4.9～47.9。引力与斥力陷阱触发半径分别为 7.9 和 4.9 格，作用范围分别为 11.9、10.9 格。显示的是触发圈。实际触发和位移受游戏逻辑影响。</p><p>不落要塞独立于固定炮塔统计，展开需 3×3 格、准备 8 秒，炮弹可越墙。只在露天展开，距中心切比雪夫距离 28 格以内为禁射区。图上标出的理论射程尚未施加这一索敌限制。敌人部署在任务生成时确定，不随玩家入场改变。</p><p>取自本机 Milira Race 1.7 的 Buildings_Security.xml、Buildings_Traps.xml、Buildings_Deploy.xml、MilianAbilities.xml 及 16 种米莉安定义。要塞已在 1.7 生成验证。此图只推演路线和目标顺序，不计算实战命中与伤亡。</p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),can=$('map'),ctx=can.getContext('2d'),N=112,Z=800,unit=Z/N;
+ctx.scale(2,2);
+const axes=['北','东北','东','东南','南','西南','西','西北'],dirs=['北','东','南','西'],gold='#ffd98d',mint='#86efd0';
+let face=0,mode='gap',custom=null,chosen=null,fortID=0,wall=new Map(),towers=[],traps=[],units=[],fort,holes=[],target=null,heat=[],entry=null;
+const key=(x,y)=>Math.round(y)*151+Math.round(x),rot=([x,y],r)=>[[x,y],[-y,x],[-x,-y],[y,-x]][r%4],px=x=>400+x*unit,dist=([x,y],[a,b])=>Math.hypot(x-a,y-b);
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(px(x-w/2),px(y-h/2),unit*w,unit*h)}
+function border(x,y,w,h,c,l=1){ctx.lineWidth=l;ctx.strokeStyle=c;ctx.strokeRect(px(x-w/2),px(y-h/2),unit*w,unit*h)}
+function path(arr,color,width=1,dash=[]){ctx.beginPath();ctx.lineWidth=width;ctx.setLineDash(dash);ctx.strokeStyle=color;for(let [x,y] of arr)ctx.lineTo(px(x),px(y));ctx.stroke();ctx.setLineDash([])}
+function dot([x,y],r,fill,stroke,w=1){ctx.beginPath();ctx.arc(px(x),px(y),r*unit,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke()}}
+function label([x,y],text,col='#fcf3d7',size=13,bg=true){
+ctx.font='600 '+size+'px -apple-system, "PingFang SC", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+if(bg){let w=ctx.measureText(text).width+12;ctx.fillStyle='#0d171bec';ctx.beginPath();ctx.roundRect(px(x)-w/2,px(y)-size/2-4,w,size+8,4);ctx.fill()}
+ctx.fillStyle=col;ctx.fillText(text,px(x),px(y)+.5)}
+function put([x,y],kind='wall'){wall.set(key(x,y),[x,y,kind]);}
+// 两队中心对称，首位为征战骑士，另两位为骑士Ⅰ。
+const alpha=[[1,-3],[1,0],[4,-3]];
+const squads=[alpha,alpha.map(p=>rot(p,2))],colorsTeam=['#8ee8ff','#ff98bc'];
+let legacy=false,low=new Map(),split=false,stage=0,observed=[],movements=[];
+const gaps=[-24,24],access=['北偏西','北偏东','东偏北','东偏南','南偏东','南偏西','西偏南','西偏北'];
+const missionView=()=>!$('missionPanel').hidden;
+const designer=()=>missionView()?mission.inside:$('designer').checked;
+const within=p=>Math.max(...p.map(Math.abs))<=44;
+for(const [id,span] of [['small',1],['large',2]]){
+ const n=span+2,el=$(id);
+ el.style.gridTemplateColumns=el.style.gridTemplateRows='repeat('+n+',1fr)';
+ el.innerHTML='<strong style="grid-area:2/2/'+n+'/'+n+'"></strong>'+'<i></i>'.repeat(n*n-span*span)
+}
+function ring(t){
+ const radius=t.min?1.5:1;
+ for(let dx=-radius;dx<=radius;dx++)for(let dy=-radius;dy<=radius;dy++){
+  if(Math.max(Math.abs(dx),Math.abs(dy))!==radius)continue;
+  const p=[t.p[0]+dx,t.p[1]+dy],k=key(...p);
+  if(low.has(k)||wall.has(k))throw Error('Overlapping sandbag at '+p);
+  low.set(k,{p,angle:Math.abs(dx)>Math.abs(dy)?1:0,kind:'bag',owner:t})
+ }
+}
+function build(){
+ low.clear();wall.clear();towers=[];traps=[];units=[];holes=[];entry=null;target=null;
+ for(let i=0;i<4;i++){
+ const R=(x,y)=>rot([x,y],i)
+ for(const r of [46,45,20,19])for(let t=-r;t<r;t++)if(r<=20||!gaps.some(g=>Math.abs(t-g)<=2))put(R(t,-r),r<=20&&Math.abs(t-9)<=1?'door':'wall');
+ for(const [x,y] of [[-27,-39],[-16,-26],[15,-39],[26,-26],[34,-40],[40,-34]])towers.push({p:R(x,y),r:44.9,min:0,type:'小型离子炮',side:i});
+ towers.push({p:R(1.5,-27.5),r:47.9,min:4.9,type:'重型电磁炮',side:i});
+ for(let [x,y,attr] of [[-34,-34,1],[-22,-32,0],[-11,-32,1],[1,-34,0],[13,-32,1],[25,-34,0]])traps.push({p:R(x,y),attr,r:attr?7.9:4.9});
+ const bands=[[-32,-36,4,1],[-21,-35,4,1],[16,-36,4,1],[28,-35,4,1]];
+ if(legacy)bands.push([-26,-29,4],[-15,-40,4],[-6,-26,4],[9,-40,4],[30,-42,4],[0,-30,4]);
+ for(let [x,y,n,rail] of bands)for(let z=0;z<n;z++){
+   let p=R(x+z,y);
+   if(low.has(key(...p)))throw Error('Cover overlap at '+p);
+   low.set(key(...p),{p,angle:i,kind:rail?'rail':'bag'});
+ }
+ const positions=[[-25,-28],[-14,-39],[-5,-25],[10,-39],[18,-26],[31,-41]];
+ positions.forEach(([x,y],j)=>{if(i===fortID&&j===4){fort={p:R(x,y),r:67.9,min:4.9,type:'不落要塞'};units.push(fort.p)}
+ else if(i!==fortID||j!==5)units.push(R(x,y))})
+ }
+ if(!legacy)towers.forEach(ring);
+ for(const [cx,cy] of [[-9,-8],[9,8]]){
+  for(let n=-6;n<=6;n++){put([cx+n,cy-6]);put([cx+n,cy+6]);put([cx+6,cy+n]);put([cx-6,cy+n])}
+  put([cx-Math.sign(cy)*6,cy],'door');
+  put([cx,cy-Math.sign(cy)*6],'door');
+ }
+ for(let x=-14;x<=-4;x++)put([x,-9],x===-9?'door':'wall');
+ units.push([-13,-7],[-12,-4],[-6,-7],[-5,-4],[6,6],[12,5],[12,11],[6,11]);
+
+ let i=Math.floor(face/2),corner=face%2===1;
+ const R=(x,y)=>rot([x,y],i)
+ const half=(Number($('width').value)-1)/2;
+ const breach=(t,r)=>{for(let y of [-46,-45])for(let j=t-half;j<=t+half;j++){let p=rot([j,y],r);wall.delete(key(...p));holes.push(p)}};
+ if(mode==='gap'){
+   let t=gaps[face%2];entry=R(t,-52);target=R(t,-42);
+ }else if(corner){breach(44-half,i);breach(-44+half,i+1);for(let x=45;x<=46;x++)for(let y=-46;y<=-45;y++){let p=R(x,y);wall.delete(key(...p));holes.push(p)}entry=R(52,-52);target=R(41,-41)}
+ else{let t=custom??0;breach(t,i);entry=R(t,-52);target=R(t,-42);if(wall.has(key(...target)))target=R(t,-43)}
+ if(split)for(let p of holes)wall.delete(key(...rot(p,2)));
+ observed=[entry,entry.map((v,i)=>Math.abs(v)===52?Math.sign(v)*45:v),entry.map((v,i)=>Math.abs(v)===52?Math.sign(v)*44:v),target][stage];
+
+
+}
+function relief(start,goal,stop,avoidCover=true){
+ const blocked=new Set();
+ for(const [k,[x,y,type]] of wall){
+  const radius=Math.max(Math.abs(x),Math.abs(y));
+  if(type!=='door'||radius<19||radius>20)blocked.add(k);
+ }
+ for(let t of [...traps,...towers,fort]){
+  let r=t===fort?1:t.min?.5:0;
+  for(let x=t.p[0]-r;x<=t.p[0]+r;x++)for(let y=t.p[1]-r;y<=t.p[1]+r;y++)blocked.add(key(x,y))
+ }
+ if(avoidCover)for(const k of low.keys())blocked.add(k);
+ const q=[start],back=new Map([[key(...start),null]]);
+ for(let n=0;n<q.length;n++){
+  let p=q[n], [x,y]=p;
+  if(dist(p,goal)<=stop&&!low.has(key(...p))){
+   const steps=[];while(p){steps.push(p);p=back.get(key(...p))}return steps.reverse()
+  }
+  for(let next of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].sort((a,b)=>dist(a,goal)-dist(b,goal))){
+   let [a,b]=next,k=key(a,b);
+   if(Math.max(Math.abs(a),Math.abs(b))>44||blocked.has(k)||back.has(k))continue;
+   back.set(k,p);q.push(next)
+  }
+ }
+ return avoidCover?relief(start,goal,stop,false):[]
+}
+function drawSquad(points,team){
+ const color=colorsTeam[team];
+ points.forEach(([x,y],index)=>{
+  if(index===0){
+   path([[x-1.25,y],[x,y-1.25],[x+1.25,y],[x,y+1.25],[x-1.25,y]],'#0b2027',3);
+   ctx.fillStyle=color;ctx.fill();
+  }else{
+   dot([x,y],.88,'#0b2027',color,1.4);
+   dot([x,y],.42,color);
+  }
+ });
+}
+// 每队共用一条示意路线。接敌时从路线前端向后排，避免两队的标记互相遮挡。
+function formation(steps,count,taken){
+ const positions=[];
+ for(let i=steps.length-1;i>=0 && positions.length<count;i--){
+  const p=steps[i];
+  if(low.has(key(...p))||wall.has(key(...p))||taken.some(q=>dist(q,p)<2.3))continue;
+  positions.push(p);taken.push(p);
+ }
+ return positions;
+}
+function drawOrder(){
+ const active=within(observed);
+ const side=(mode==='gap'?access:axes)[face];
+ $('one').classList.toggle('on',!split);$('two').classList.toggle('on',split);
+ $('rooms').hidden=$('stats').hidden=!designer();
+ $('legendextra').hidden=!designer()&&stage<2;
+ $('report').textContent=designer()?'中央骑队共 6 台，甲乙两组各 816 战力。每组由 1 台征战骑士带领 2 台骑士Ⅰ。':'侦察视角 · 红褐色越亮，固定炮交叉火力越密。内院仍被遮蔽。';
+ $('orders').textContent=stage===0?'可以看到炮位。此时从墙外射击或轰开墙体，内门仍保持关闭。':stage===1?'玩家单位已到墙线，尚未踏入墙内。外圈守军可以交火，内院没有动静。':stage===2?'第一名玩家单位越线，两组骑士立即出击。征战骑士跳跃拦截，骑士Ⅰ沿通道跟进。':(split?'甲组和乙组各拦截一处突入点。':'两组骑士同时迎击，甲组正面拦截，乙组从侧面合围。')+'每组 1 台征战骑士、2 台骑士Ⅰ。';
+ movements=[];
+ if(designer()&&!active)squads.forEach(drawSquad);
+ if(!active)return;
+ let a=relief(squads[0][0],observed,5);
+ let opposite=rot(observed,2);
+ let toward=Math.floor(face/2);
+ let offset=rot(observed,4-toward);
+ let first=rot(a.at(-1)??observed,4-toward);
+ let sideStep=first[0]>=offset[0]?-7:7;
+ if(Math.abs(offset[0]+sideStep)>42)sideStep=-sideStep;
+ let flank=rot([offset[0]+sideStep,offset[1]+4],toward);
+ let b=relief(squads[1][0],split?opposite:flank,split?5:3);
+ movements=[a,b];
+ const taken=[...units,observed,...(split?[opposite]:[])];
+ for(let [j,steps] of movements.entries()){
+  if(!steps.length)continue;
+  let ps=steps.map(([x,y])=>[x+(j?-.26:.26),y+(j?.26:-.26)]);
+  const c=colorsTeam[j];
+  if($('routes').checked&&(designer()||stage===3)){path(ps,'#0e242bf5',4);path(ps,c,2.25,j?[6,3]:[])}
+ }
+ for(const [j,steps] of movements.entries()){
+  const exit=steps.findIndex(([x,y])=>Math.max(Math.abs(x),Math.abs(y))===21);
+  const advance=stage===2?steps.slice(0,exit+11):steps;
+  drawSquad(formation(advance,squads[j].length,taken),j);
+ }
+}
+function los(a,b){let dx=b[0]-a[0],dy=b[1]-a[1],n=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*1.8);for(let j=1;j<n;j++)if(wall.has(key(a[0]+dx*j/n,a[1]+dy*j/n)))return false;return true}
+function covers(t,p){let d=dist(t.p,p);return d<=t.r&&d>=t.min&&(t===fort||los(t.p,p))}
+function turret(t){
+ let [x,y]=t.p,big=t.min>0,selected=chosen===t,focus=!chosen&&target&&covers(t,observed);
+ if(focus||selected)border(x,y,big?4.6:3.6,big?4.6:3.6,selected?mint:gold,1.6);
+ ctx.save();ctx.translate(px(x),px(y));ctx.rotate(t.side*Math.PI/2);
+ let s=big?12.8:7.4;
+ ctx.fillStyle='#101616';ctx.fillRect(-s/2-1,-s/2-1,s+2,s+2);ctx.fillStyle=big?'#df744d':'#efb85d';ctx.fillRect(-s/2,-s/2,s,s);
+ ctx.fillStyle='#313536';ctx.beginPath();ctx.arc(0,0,s*.36,0,Math.PI*2);ctx.fill();
+ ctx.rotate(big?-.45:x*y<0?-.72:.72);
+ ctx.fillStyle=big?'#ff9b78':'#ffdc9b';ctx.fillRect(-1.4,-s*.77,2.8,s*.77);
+ if(big){ctx.fillRect(2.2,-s*.72,2,s*.65)}
+ ctx.restore()
+}
+function terrain(){
+ box(0,0,114,114,'#172728');box(0,0,93,93,'#3e453d');box(0,0,41,41,'#314143');
+ for(let i=0;i<4;i++){
+ const r=(x,y)=>rot([x,y],i),rect=(x,y,w,h,c)=>box(...r(x,y),i%2?h:w,i%2?w:h,c)
+ for(let t of gaps){rect(t,-46,5,14,'#63624d');rect(t,-45.5,5,2,'#827653');}
+ rect(0,-37,82,4.5,'#53554a');rect(0,-25,50,4,'#52564a');rect(9,-22.5,4,8,'#53554a');
+ }
+ let seed=2414;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ for(let y=-55;y<=55;y++)for(let x=-55;x<=55;x++){let q=rand();if(q>.7)box(x,y,.97,.97,q>.9?'#ffeaad08':'#0313120c')}
+ for(let i=0;i<180;i++){let x=rand()*108-54,y=rand()*108-54;if(Math.max(Math.abs(x),Math.abs(y))>47){dot([x,y],rand()*.8+.18,'#364942');dot([x-.08,y-.12],.26,'#697252')}}
+ box(-9,-8,12,12,'#5a5043');box(9,8,12,12,'#43535a');
+ for(let n of [-13,-10,-7,-4]){box(n,-12,1.6,3,'#9a8065');box(n,-12.8,1.2,1,'#d4c796');box(n,-10.25,2.4,.45,'#271e19')}
+ for(let n of [5,8,11,13]){box(n,12,1.4,2,'#151d23');border(n,12,1.4,2,'#859ca2')}
+ box(-9,-5,1,1,'#96c9b4');box(9,8,1,1,'#96c9b4');
+ if($('grid').checked)for(let i=-55.5;i<56;i++){path([[i,-56],[i,56]],'#cee5d81b',.55);path([[-56,i],[56,i]],'#cee5d81b',.55)}
+}
+function coverGraphics(){
+ for(let {p,kind,angle} of low.values()){
+  ctx.save();ctx.translate(px(p[0]),px(p[1]));ctx.rotate(angle*Math.PI/2);
+  if(kind==='bag'){
+    ctx.fillStyle='#302d20';ctx.beginPath();ctx.roundRect(-3.85,-3.55,7.7,7.1,2);ctx.fill();
+    ctx.fillStyle='#dbc38c';ctx.beginPath();ctx.roundRect(-3.25,-2.85,6.5,5.7,1.6);ctx.fill();
+    ctx.fillStyle='#f6dfa3';ctx.fillRect(-2.55,-2.4,5,1.2);
+    ctx.fillStyle='#af905b';ctx.fillRect(-2.65,1.1,5.3,1.15);
+  }else{
+    ctx.fillStyle='#14262b';ctx.fillRect(-3.75,-2.9,7.5,5.8);
+    ctx.fillStyle='#9cc6ce';ctx.fillRect(-3.75,-1.65,7.5,3.3);
+    ctx.fillStyle='#10252c';ctx.fillRect(-1.8,-4.8,3.6,9.6);
+    ctx.fillStyle='#badde7';ctx.fillRect(-1,-4,2,8);
+  }
+  ctx.restore()
+ }
+}
+function render(){
+ let prev=chosen,oldIndex=towers.indexOf(prev),wasFort=chosen&&chosen===fort;
+ build();chosen=wasFort?fort:(oldIndex>=0?towers[oldIndex]:null);
+ terrain();
+ const heatOn=!missionView()&&($('heat').checked||chosen);
+ if(heatOn){
+ const list=chosen?[chosen]:towers;let colors=['','#f8d07415','#f8d0741e','#f8d07426','#f7c35d30','#f5ac4635','#ec963a40','#e887304a','#f4763554','#f9613261','#ee492e6e','#eb432984','#df402794','#cf35279d','#c628259e'];
+ for(let y=-55;y<=55;y++)for(let x=-55;x<=55;x++){
+ if(wall.has(key(x,y)))continue;
+ let n=0;for(let t of list){if(covers(t,[x,y]))n++;if(n===colors.length-1)break}
+ if(n)box(x,y,1.04,1.04,chosen?'#e9b34e55':colors[n]);
+ }}
+ for(let [x,y,kind] of wall.values()){
+ box(x,y,.99,.99,kind==='door'?'#cd995f':'#b3b8a3');
+ box(x,y+.34,.99,.2,'#222f30a0');
+ if(kind==='door')box(x,y,.51,.45,'#674833')
+ }
+ coverGraphics();
+ for(let t of traps){let col=t.attr?'#f4aaff':'#8bceff';if($('fields').checked)dot(t.p,t.r,col+'12',col+'b0',1);
+ dot(t.p,.94,'#232334',col,1.2);label(t.p,t.attr?'+':'−',col,12,false)}
+ const supports=chosen&&chosen!==fort?towers.filter(t=>t!==chosen&&covers(t,chosen.p)):[];
+ for(let t of supports){
+   path([t.p,chosen.p],'#102829a1',2.7);
+   path([t.p,chosen.p],'#98e8ff',1.45,[5,3]);border(...t.p,t.min?4.35:3.35,t.min?4.35:3.35,'#91e4ff',1.3)
+ }
+ if(target){for(let t of towers)if(!chosen&&covers(t,observed))path([t.p,observed],'#ffda8eb0',1.3,[4,4]);
+ let ang=Math.atan2(target[1]-entry[1],target[0]-entry[0]);path([entry,target],mint,3.5);dot(target,.55,mint);
+ for(let k of [-.48,.48])path([target,[target[0]-1.6*Math.cos(ang+k),target[1]-1.6*Math.sin(ang+k)]],mint,3)}
+ if(split)path([rot(entry,2),rot(target,2)],mint,3,[4,3]);
+ for(let p of (split?[observed,rot(observed,2)]:[observed])){dot(p,1.13,'#13241e',mint,1.5);dot(p,.65,mint)}
+ towers.forEach(turret);
+ for(let p of units){if(p===fort.p)continue;let[x,y]=p;path([[x-1,y],[x,y-1],[x+1,y],[x,y+1],[x-1,y]],'#122023',3);ctx.fillStyle='#ffdda0';ctx.fill()}
+ box(...fort.p,3.4,3.4,'#311f20');border(...fort.p,3.4,3.4,'#ff9071',2);label(fort.p,'堡','#ffba91',15,false);
+ if($('names').checked){
+ for(let i=0;i<4;i++){label(rot([i%2?10:1,-50],i),dirs[i]+'段 1200',gold,13);label(rot([9,-19.5],i),'内门','#ffdc9b',11)}
+ label([-9,-16.5],'监押区 · 四床',gold,11);label([-9,-6],'看守区',mint,10);
+ label([9,8],'密档室');label([8,-7],'开阔内院','#9fbcba',12);if(stage<2)label([-9,7],'中央骑队 · 6 台',mint,12);
+ }
+ drawOrder();
+ if(missionView()&&mission.inside){
+  for(const [x,y,done] of [[-9,-8,mission.open],[9,8,mission.sent]]){
+   border(x,y,13.4,13.4,done?mint:gold,2.6);
+  }
+ }
+ if(!designer()){
+  box(0,0,37,37,'#101b1e');
+  for(let j=-32;j<33;j+=2){const k=36-Math.abs(j);path([[(j-k)/2,(j+k)/2],[(j+k)/2,(j-k)/2]],'#18292c',1)}
+  label([0,-1],'内院 · 未探索','#9eb1b2',16,false);
+  label([0,2],stage>=2?'内门出现动静':'内门关闭','#a4bcc0',12,false);
+ }
+ for(let i=0;i<4;i++)for(let x of gaps){
+   const g=rot([x,-45.5],i);for(let p of [-2.75,2.75])path([rot([x+p,-47],i),rot([x+p,-44],i)],'#ffce7a',2.4);
+   if($('names').checked)label(rot([x,i%2?-51:-54],i),access[2*i+(x>0)],mint,11,true);
+ }
+ for(let i=1;i<8;i+=2){let a=i*Math.PI/4;let r=i%2?72.8:54;label([r*Math.sin(a),-r*Math.cos(a)],axes[i],mode==='breach'&&face===i?mint:'#90afa6',13,true)}
+
+ document.querySelectorAll('#side button').forEach((e,i)=>{e.textContent=(mode==='gap'?access:axes)[i];e.classList.toggle('on',i===face)});
+ for(let k of ['gap','breach'])$(k).classList.toggle('on',mode===k);
+ $('width').disabled=mode==='gap';
+ document.querySelectorAll('#phase button').forEach((el,i)=>el.classList.toggle('on',i===stage));
+ const out=towers.filter(t=>covers(t,entry)).length,inside=towers.filter(t=>covers(t,target)).length;
+ const tt=towers.filter(t=>covers(t,observed));
+ const side=(mode==='gap'?access:axes)[face];
+ $('read').innerHTML='<strong>'+side+(mode==='gap'?' · 常开 5 格':' · 破墙 '+$('width').value+' 格')+'　'+['墙外侦察','仍在墙线','越线触发','骑队拦截'][stage]+'</strong><p>可直射当前单位的固定炮塔有 '+tt.length+' 座。墙外观察点 '+out+' 座，深入约 3 格后 '+inside+' 座。'+(chosen?'已切换为单炮分析。':'虚线表示当前射界。')+'</p>';
+ $('old').classList.toggle('on',legacy);$('new').classList.toggle('on',!legacy);
+ $('coverinfo').innerHTML=legacy?'第 9 版 · 96 格沙袋分散在守军和重炮前方，入口两侧保留 64 格路障。':'28 座固定炮塔各围一圈，四角闭合，共 <b>240 格沙袋</b>。另有 64 格低路障。';
+ $('samples').hidden=legacy;
+ $('details').innerHTML=chosen===fort?'不落要塞的理论炮程为 4.9～67.9 格，可越墙。仅限露天部署，距中心切比雪夫距离 28 格以内为禁射区。':chosen?'<b>'+dirs[chosen.side]+'段 · '+chosen.type+'</b>　'+(chosen.min?'4.9～47.9 格 · 260 战力':'44.9 格 · 90 战力')+'。金色为本炮射界，蓝线标出可覆盖此炮位的另外 <b>'+supports.length+' 座炮塔</b>。':'不落要塞为机动单位，预留露天展开区。点选任意固定炮位可查看射界和邻炮支援线。';
+ $('all').classList.toggle('on',!chosen);$('fortview').classList.toggle('on',chosen===fort);
+}
+$('side').innerHTML=access.map((s,i)=>'<button onclick="orient('+i+')">'+s+'</button>').join('');
+function orient(i){face=i;stage=0;custom=null;chosen=null;render()}
+for(let k of ['breach','gap'])$(k).onclick=()=>{mode=k;orient(face)}
+$('width').onchange=()=>{stage=0;chosen=null;render()};
+for(let k of ['new','old'])$(k).onclick=()=>{legacy=k==='old';render()};
+for(let k of ['one','two'])$(k).onclick=()=>{split=k==='two';render()};
+for(let k of ['grid','heat','fields','names','routes','designer'])$(k).onchange=()=>{if(k==='heat')chosen=null;render()}
+document.querySelectorAll('#phase button').forEach((el,i)=>el.onclick=()=>{stage=i;chosen=null;render()});
+$('fort').onchange=()=>{fortID=$('fort').selectedIndex;render()};
+$('fortview').onclick=()=>{chosen=fort;render()};$('all').onclick=()=>{chosen=null;$('heat').checked=true;render()};
+$('reset').onclick=()=>{legacy=false;$('width').value='3';split=false;$('routes').checked=true;mode='gap';fortID=$('fort').selectedIndex=0;$('designer').checked=$('grid').checked=$('fields').checked=false;$('heat').checked=$('names').checked=true;orient(0)};
+function at(e){let r=can.getBoundingClientRect();return [(e.clientX-r.left)*N/r.width-56,(e.clientY-r.top)*N/r.height-56]}
+can.onmousemove=e=>{let p=at(e),t=[fort,...towers,...traps].find(t=>dist(p,t.p)<1.75),c=low.get(key(...p));$('hover').textContent=c?(c.kind==='bag'?(c.owner?c.owner.type+' · 环形沙袋':'沙袋 · 低掩体'):'路障 · 低掩体'):t?(t.type||(t.attr?'引力陷阱':'斥力陷阱'))+' · '+t.r+' 格':'格位 ('+p.map(v=>Math.round(v)+56).join(', ')+')'};
+can.onclick=e=>{if(missionView())return;let p=at(e),[x,y]=p,t=low.get(key(...p))?.owner??[fort,...towers].find(t=>dist(p,t.p)<2.5);
+ if(t){chosen=chosen===t?null:t;render();return}
+ if(Math.abs(Math.max(Math.abs(x),Math.abs(y))-45.5)<2.5){
+ let i=Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0);let k=Math.round(rot(p,4-i)[0]);let ix=gaps.findIndex(g=>Math.abs(k-g)<=2);if(ix>=0){mode='gap';orient(i*2+ix);return}
+ mode='breach';stage=0;if(Math.abs(k)>42){orient((i*2+(k>0?1:7))%8);return}
+ face=i*2;mode='breach';custom=k;chosen=null;render()
+ }else if(chosen){chosen=null;render()}
+};
+
+// 只预览依次操作、全员生还的任务分支。地图显示各阶段的初始防区，战斗结果由读者选择。
+function newMission(){
+ return {crossed:false,inside:false,open:false,sent:false,walking:false,carried:false,seconds:0,choice:null};
+}
+let mission=newMission(),defenseState=null;
+function missionStatus(m){
+ const saved=(m.walking?3:0)+(m.carried?1:0);
+ const success=m.sent&&m.open&&saved===4;
+ return {saved,success,lockTime:m.sent?2:8,archiveTime:m.open?6:12};
+}
+function missionActions(m){
+ if(!m.crossed)return ['enterFort'];
+ if(!m.inside)return ['enterCourt'];
+ const options=[];
+ if(!m.open)options.push('unlockCells');
+ if(!m.sent)options.push('sendArchive');
+ if(m.open&&!m.walking)options.push('escort');
+ if(m.open&&!m.carried)options.push('carry');
+ if(m.open&&missionStatus(m).saved<4)options.push('secure');
+ return options;
+}
+function advanceMission(m,action){
+ if(!missionActions(m).includes(action))return;
+ const {lockTime,archiveTime}=missionStatus(m);
+ switch(action){
+  case 'enterFort': m.crossed=true;break;
+  case 'enterCourt': m.inside=true;break;
+  case 'unlockCells': m.open=true;m.seconds+=lockTime;break;
+  case 'sendArchive': m.sent=true;m.seconds+=archiveTime;break;
+  case 'escort': m.walking=true;break;
+  case 'carry': m.carried=true;break;
+  case 'secure': m.walking=m.carried=true;break;
+ }
+}
+function missionBrief(m){
+ const {saved,success}=missionStatus(m);
+ if(!m.crossed)return ['01　墙外侦察','八处缺口，外圈有固定炮位。留一条能背着伤员撤出的路。墙外开火不会惊动内院。'];
+ if(!m.inside)return ['02　骑队出击',split?'两个方向同时越线，甲乙两组各带三骑迎击一处。':'内门打开了。甲组三骑正面拦截，乙组三骑从侧面合围。每组 1 台征战骑士先跳，2 台骑士Ⅰ跟进。'];
+ if(success)return ['行动成功　·　四人获救','密档已回传，义勇军接到了全部四人。现在可以撤离，安置决定可留到回营后再做。'];
+ if(!m.sent&&!m.open)return ['03　选择先手','先解押，伤员能更早得到照料。先取档，拿到放行码后可直接从牢区带人撤出。'];
+ if(!m.open)return ['已取得放行码','原始调令已回传。凭押送单上的放行码，解除监押从 8 秒缩短到 2 秒。'];
+ if(!m.sent)return ['已找到卷宗编号',(saved===4?'幸存者已全部撤出。':'已解押，可先分批送人离场。')+'押送台底板上刻着卷宗编号，取档从 12 秒缩短到 6 秒。'];
+ return ['04　接应幸存者',m.walking?'还差机械师。她无法行走，必须有人把她背出战场。':m.carried?'伤员已交接。还有三名能行走的同胞在等你。':'可以分批突围。若已肃清本次守军和固定炮塔，义勇军可以原地接走全部幸存者。'];
+}
+function showMission(){
+ const m=mission,{saved,success,lockTime,archiveTime}=missionStatus(m);
+ const state=(id,text,done)=>{
+  $(id).textContent=text;
+  $(id).classList.toggle('complete',done);
+ };
+ $('prisonLabel').textContent=m.inside?'西北 · 监押区':'监押区';
+ $('archiveLabel').textContent=m.inside?'东南 · 密档室':'密档室';
+ state('prisonState',m.open?'已解押':m.inside?'解除监押 · '+lockTime+' 秒':'待侦察',m.open);
+ state('archiveState',m.sent?'已回传':m.inside?'接管回传 · '+archiveTime+' 秒':'待侦察',m.sent);
+ state('rescueState',m.inside?saved+' / 4 人':'待核对名册',saved===4);
+ const [title,body]=missionBrief(m);
+ $('missionPhase').textContent=title;
+ $('dispatch').textContent=body;
+ const actions=missionActions(m);
+ for(const button of $('missionActions').children)button.hidden=!actions.includes(button.id);
+ $('unlockCells').textContent='解除监押 · '+lockTime+' 秒';
+ $('sendArchive').textContent='回传密档 · '+archiveTime+' 秒';
+ $('roster').hidden=!m.inside;
+ $('workTime').textContent='操作用时 '+m.seconds+' 秒';
+ $('namesList').textContent='地下信使、鼓手、医者'+(m.walking?'已接应。':m.open?'在等候撤离。':'仍被关押。')+
+   (m.carried?'机械师已接应。':'机械师需要背负。');
+ $('epilogue').hidden=!success;
+ $('settleOptions').hidden=m.choice!==null;
+ $('settled').textContent=m.choice===null?'':m.choice===0?'四人都加入了游击军团。':
+   $('volunteer').options[m.choice].textContent.slice(2)+'加入了殖民地，其余三人加入游击军团。';
+ stage=m.inside?3:m.crossed?2:0;
+ render();
+}
+for(const button of $('missionActions').children)button.onclick=()=>{
+ advanceMission(mission,button.id);
+ showMission();
+};
+$('restartMission').onclick=()=>{
+ mission=newMission();$('volunteer').selectedIndex=0;showMission();
+};
+$('settle').onclick=()=>{
+ if(missionStatus(mission).success&&mission.choice===null){
+  mission.choice=$('volunteer').selectedIndex;showMission();
+ }
+};
+function switchView(){
+ const active=location.hash==='#mission';
+ $('missionPanel').hidden=$('missionCaption').hidden=!active;
+ $('fortress').classList.toggle('mission-view',active);
+ $('switchView').href=active?'#defense':'#mission';
+ $('switchView').textContent=active?'查看防区推演 →':'推演任务流程 →';
+ if(active){
+  defenseState={stage,legacy};
+  chosen=null;legacy=false;showMission();
+ }else{
+  if(defenseState){stage=defenseState.stage;legacy=defenseState.legacy;defenseState=null}
+  render();
+ }
+}
+window.addEventListener('hashchange',switchView);
+switchView();
+</script></html>

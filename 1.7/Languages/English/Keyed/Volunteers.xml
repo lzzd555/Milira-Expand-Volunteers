@@ -83,9 +83,7 @@ The Milira kill team left no one alive. The volunteer storyline ends here.</Volu
 
 You have 45 seconds to prepare after arrival. All 13 Milians will attack together from the south with 2,496 combat power. There is no travel deadline.</Volunteers.Q2.LetterText>
 	<Volunteers.Q3.LetterTitle>Assault at Dawn</Volunteers.Q3.LetterTitle>
-	<Volunteers.Q3.LetterText>The volunteer intelligence network has located a prison fortress. General, it is time.
-
-(Q3 mission lands in a later phase; placeholder letter.)</Volunteers.Q3.LetterText>
+	<Volunteers.Q3.LetterText>We intercepted a transfer order. Three names, all charged with aiding the people on the ground. The last column reads “Execute on arrival.”\n\nHold the carbon copy at an angle to the light. A pen has left the impression of a fourth name below the third line.\n\nFind all four. The seal matches the one on the letter Grayfinch’s parents left her. Find out who signed it and transmit the archive.</Volunteers.Q3.LetterText>
 	<Volunteers.HQ.Title>Volunteer Headquarters</Volunteers.HQ.Title>
 	<Volunteers.HQ.Status>Points: {POINTS}    Total earned: {TOTAL}    General tier: {TIER} / 3</Volunteers.HQ.Status>
 	<Volunteers.HQ.TabMissions>Missions</Volunteers.HQ.TabMissions>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>Volun_Q3Release</defName>
+    <driverClass>MiliraVolunteers.JobDriver_FortressDevice</driverClass>
+    <reportString>releasing the prisoners at TargetA.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>Volun_Q3Send</defName>
+    <driverClass>MiliraVolunteers.JobDriver_FortressDevice</driverClass>
+    <reportString>transmitting records from TargetA.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <ThingDef Name="Volun_Q3DeviceBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>MiliraVolunteers.Building_FortressDevice</thingClass>
+    <rotatable>false</rotatable>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <size>(1,1)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <passability>Impassable</passability>
+    <fillPercent>0.3</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+  <ThingDef Name="Volun_Q3ConsoleBase" ParentName="Volun_Q3DeviceBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/Misc/AncientTerminal/AncientTerminal</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="Volun_Q3ConsoleBase">
+    <defName>Volun_Q3PrisonConsole</defName>
+    <label>prison transfer console</label>
+    <description>Controls the restraints in the cell block. Order a colonist to release all surviving prisoners. The transfer code in the archives speeds up the procedure.</description>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData><color>(255,210,145)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="Volun_Q3ConsoleBase">
+    <defName>Volun_Q3ArchiveConsole</defName>
+    <label>classified archive terminal</label>
+    <description>A sealed record of the fortress's transfer orders. Order a colonist to transmit the records to headquarters. A file number from the prison console speeds up the search.</description>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
+    <graphicData><color>(155,231,255)</color></graphicData>
+  </ThingDef>
+
+  <!-- 残件保留原设施的操作方向与已做工作，不允许反复轰炸永久锁死主线。 -->
+  <ThingDef Name="Volun_Q3DeviceRemains" ParentName="Volun_Q3DeviceBase" Abstract="True">
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <building><isTargetable>false</isTargetable></building>
+  </ThingDef>
+  <ThingDef ParentName="Volun_Q3DeviceRemains">
+    <defName>Volun_Q3Lock</defName>
+    <label>restraint lock assembly</label>
+    <description>The console is wrecked, but the mechanical override is intact. A colonist can continue releasing the prisoners here.</description>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/Power/PowerSwitch_Off</texPath>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="Volun_Q3DeviceRemains">
+    <defName>Volun_Q3Storage</defName>
+    <label>armored archive drive</label>
+    <description>The archive terminal's shielded storage survived the blast. A colonist can continue transmitting the records from this drive.</description>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/Ruins/AncientCrate/CrateC</texPath>
+    </graphicData>
+  </ThingDef>
+</Defs>

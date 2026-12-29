@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volunteers.Q3.Description>攻入双环监押要塞，回传密档，接走所有幸存者。四人中至少一人生还。没有行动期限，可撤退后再攻。\n\n外墙有八个缺口，墙内有机动守军。选中一名能操作的殖民者，右键押送台解除监押，右键密档终端回传档案。两处可任意先后，也可分兵。先完成一处会缩短另一处的工作时间。设备损毁时可操作残件。\n\n一名伤员可能需要背负。可以分批突围，或在消灭守军、永久停用所有固定炮塔后原地接应。只开锁或只拿到密档都不算完成。</Volunteers.Q3.Description>
+  <Volunteers.Q3.Active>「破晓攻坚」进行中。打开任务栏查看监押要塞的位置和两项目标。</Volunteers.Q3.Active>
+  <Volunteers.Q3.NoSite>暂时无法定位可抵达的监押要塞。下次打开指挥部时将再次尝试。</Volunteers.Q3.NoSite>
+  <Volunteers.Q3.Leave>上次行动的战场尚未撤空。请先撤离，再打开指挥部。</Volunteers.Q3.Leave>
+  <Volunteers.Q3.Escort>选中获释人员，让他们从地图边缘撤离。背起行动不便的伤员，直到实际离图才计入接应。</Volunteers.Q3.Escort>
+  <Volunteers.Q3.Success>密档已送达指挥部，幸存者已由义勇军接应。\n\n原始调令、押送单和回传附件均已归档。战斗结束或队伍撤出要塞后，可在指挥部核对证物与名册。</Volunteers.Q3.Success>
+  <Volunteers.Q3.Unlocks>将军可呼叫 6 名米莉拉志愿者。指挥部已开放流放者与精英招募、米莉拉军团任务及相应军需。新增「熄灯行动」和第四段电文。\n\n选中指挥部，点击「安置获救者」，可邀请一人加入殖民地，或让全部幸存者加入游击军团。</Volunteers.Q3.Unlocks>
+  <Volunteers.Q3.Lost>本次营救失败。义勇军会继续追查下一批押送。撤离战场后，在与米莉拉敌对时重新打开指挥部即可重试。已完成的章节和累计点数不受影响。</Volunteers.Q3.Lost>
+  <Volunteers.Q3.LostSite>监押要塞已无法继续行动。请撤离战场，重新打开指挥部以定位另一处要塞。先前的章节和累计点数保留。</Volunteers.Q3.LostSite>
+  <Volunteers.Q3.Simulated>开发者模拟完成了「破晓攻坚」。仅更新章节和解锁，不生成获救者或播放剧情。</Volunteers.Q3.Simulated>
+  <Volunteers.Q3.Settle>安置获救者</Volunteers.Q3.Settle>
+  <Volunteers.Q3.SettleDesc>查看从监押要塞救出的米莉拉。可免费邀请一名幸存者加入殖民地，其余人加入游击军团。</Volunteers.Q3.SettleDesc>
+  <Volunteers.Q3.Healed>晨祷接过了名册</Volunteers.Q3.Healed>
+  <Volunteers.Q3.Testimony>晨祷看完了回传的密档与押送单，终于指认出那晚的真相，并提出亲自联络流放的同胞。\n\n「不堪回首的过去」已移除。晨祷获得了「光明美好的未来」。</Volunteers.Q3.Testimony>
+  <Volunteers.Q3.Epilogue>破晓攻坚 · 第四个名字</Volunteers.Q3.Epilogue>
+  <Volunteers.Preview.Fortress>Q3 · 第四个名字</Volunteers.Preview.Fortress>
+  <Volunteers.Dialogue.Q3Scene>枪声彻底停了下来。指挥部的长桌上摊着三样东西：刚传回的加密密档、一份沾着蓝墨的押送单，还有那半页被摩挲得起毛的旧信。押送单第四行医者的名字旁，原本画着处决勾，却被人用笔轻轻划掉了——旁边挤着一行小字：「她还得给另外三个换药。」</Volunteers.Dialogue.Q3Scene>
+  <Volunteers.Dialogue.Q3Page>密档里夹着一封被撕开的往来密信，下半页恰好拼上灰雀父母遗留的那半页——那是卡利多守旧派与教会内应约定当晚调开巡逻、突袭修女的密函，末尾压着与押送单相同的暗红签章。随函封存的，还有一张从现场搜走的仓促便条。</Volunteers.Dialogue.Q3Page>
+  <Volunteers.Dialogue.Q3Vera1>……对上了。纸边撕口都严丝合缝。</Volunteers.Dialogue.Q3Vera1>
+  <Volunteers.Dialogue.Q3Vera2>还有这张便条——上面写着「带修女走侧门，别等钟响」。最后一个字最后一笔拖得很长，跟我爸写我名字时一样。……他们那天夜里是截下了密信、冲去救修女的。可事后教会却反咬他们私开侧门放凶手进来，把活着的家人全塞去了边远教区。</Volunteers.Dialogue.Q3Vera2>
+  <Volunteers.Dialogue.Q3ReplyVeraClear>这页纸能还你家一个清白</Volunteers.Dialogue.Q3ReplyVeraClear>
+  <Volunteers.Dialogue.Q3VeraClearQ>密信原件、签章和你父亲的便条都在这儿。等风声稳一点，你家人再也不用背着那个脏名过日子了。</Volunteers.Dialogue.Q3VeraClearQ>
+  <Volunteers.Dialogue.Q3VeraClearA>……嗯。义勇军已经在接我家里人了。把这两张抄一份送过去。告诉他们，爸妈是救人死的——以后不用再躲着姓了。</Volunteers.Dialogue.Q3VeraClearA>
+  <Volunteers.Dialogue.Q3ReplyVeraSign>先记下这个签章，后面还要算总账</Volunteers.Dialogue.Q3ReplyVeraSign>
+  <Volunteers.Dialogue.Q3VeraSignQ>能盖这个暗红签章的人，在教会里地位不低。先记住它，这笔账还没完。</Volunteers.Dialogue.Q3VeraSignQ>
+  <Volunteers.Dialogue.Q3VeraSignA>记着呢。我爸把上半页藏在家里，就是等着有人把它掀到明面上。……义勇军已经去接我家里人了。这页纸，算个交代。</Volunteers.Dialogue.Q3VeraSignA>
+  <Volunteers.Dialogue.Q3Ledger>桌角的另一沓调令被抽了出来。密档里藏着几份当年的出库清单——名目写着「诊所与水泵援助器材」，下面却跟着一长串机体铭牌编号。</Volunteers.Dialogue.Q3Ledger>
+  <Volunteers.Dialogue.Q3LedgerNoOtto>经核对，这批假借援助名义入库的编号，与奥托祖父手札上记的温和派援助设备正好错位重合：守旧派把袭击队的米莉安混进调令里，由教会内应签收放行。背面那位经手人的签字，后来出现在了教会高层名单里。</Volunteers.Dialogue.Q3LedgerNoOtto>
+  <Volunteers.Dialogue.Q3Otto1>{PLAYER}，你过来瞧这个！我爷爷当年替温和派修水泵、调诊所设备，每台机器的出厂铭牌他都拿细笔描在手札边角。我刚才拿它逐条对调令——</Volunteers.Dialogue.Q3Otto1>
+  <Volunteers.Dialogue.Q3Otto2>好家伙，编号前几位全对得上！可后头这几台根本没进过任何诊所！卡利多守旧派把假旗用的米莉安伪装成「援助器材」塞进出库单里，一路放过了关卡。</Volunteers.Dialogue.Q3Otto2>
+  <Volunteers.Dialogue.Q3Otto3>你翻到背面看。签收放行的那个教会军需官……他签得特别工整，就跟爷爷手札里那些讲究人一样。后来教会上位的那批高层名单里，就有这个名字。</Volunteers.Dialogue.Q3Otto3>
+  <Volunteers.Dialogue.Q3VeraOtto>……就是那个暗红签章？</Volunteers.Dialogue.Q3VeraOtto>
+  <Volunteers.Dialogue.Q3OttoVera>一模一样。灰雀，我早说过你爸妈不是开门迎贼的人。放贼进来的，是后来站在高台上喊「神罚」的那些人。</Volunteers.Dialogue.Q3OttoVera>
+  <Volunteers.Dialogue.Q3ReplyConspiracy>两边一合，假旗的整条线就通了</Volunteers.Dialogue.Q3ReplyConspiracy>
+  <Volunteers.Dialogue.Q3ConspiracyQ>守旧派伪装成教会清场，内应把米莉安混进援助调令签收放行——难怪他们一直拿「神罚」封口。</Volunteers.Dialogue.Q3ConspiracyQ>
+  <Volunteers.Dialogue.Q3ConspiracyA>是啊。教义里写着米莉安是禁忌，普通教众连碰都不敢碰；偏偏签字的那位比谁都清楚自己放进来的是什么。最脏的不是铁壳子，是拿活人当筹码的账本。</Volunteers.Dialogue.Q3ConspiracyA>
+  <Volunteers.Dialogue.Q3ReplyReckon>这事牵连太大，普通信众未必知情</Volunteers.Dialogue.Q3ReplyReckon>
+  <Volunteers.Dialogue.Q3ReckonQ>记住签字的是那几个高层，别把外头那些一无所知的信众也算进去。</Volunteers.Dialogue.Q3ReckonQ>
+  <Volunteers.Dialogue.Q3ReckonA>明白。我爹妈、老街坊，还有以前帮我藏过扳手的学徒，都是被他们蒙在鼓里的。真要算账，找准背面签名那几位就行。</Volunteers.Dialogue.Q3ReckonA>
+  <Volunteers.Dialogue.Q3MatinsStep>一直沉默的晨祷往前走了一步。她的指尖轻轻停在调令背面那个签名上，久久没有移开，羽翼这一次没有再失控地绷紧。</Volunteers.Dialogue.Q3MatinsStep>
+  <Volunteers.Dialogue.Q3Witness1>……这个名字，我记得。那天晚上，我们刚接到急信、正准备趁夜从侧门撤离，就是他带着一队披着教袍的「巡查官」，先一步把侧门外头堵死了。</Volunteers.Dialogue.Q3Witness1>
+  <Volunteers.Dialogue.Q3Witness2>钟声刚乱起来，门廊里就动了手。交火中兜帽滑落，我认出了底下那几张脸——他们穿着教袍，却来自卡利多。灰雀的父母和教堂里的人拼死顶在侧门，才替我们拖住了那几分钟。</Volunteers.Dialogue.Q3Witness2>
+  <Volunteers.Dialogue.Q3Witness3>老执事趁乱把重伤的我拽进告解间，掀开底板暗道塞进地下休眠舱。舱门合上前，他只来得及对我说一句「活下去」，便合上暗板、故意留着楼下的应急灯，自己回了楼上引开追兵。……醒来后，我一直不敢开口——我怕一说出来，就是承认我自己的族人亲手杀了护着我的朋友。</Volunteers.Dialogue.Q3Witness3>
+  <Volunteers.Dialogue.Q3Names>她转过身，把目光落回押送单上。指尖顺着那道划掉的处决勾滑过，停在「她还得给另外三个换药」那行小字上。随后，她向接应人员问清了每位获救者的姓名，低声、清晰地一个一个念了出来。</Volunteers.Dialogue.Q3Names>
+  <Volunteers.Dialogue.Q3NamesOne>她转过身，把目光落回押送单上。指尖顺着那道划掉的处决勾滑过，停在「她还得给另外三个换药」那行小字上。随后，她向接应人员问清了那位幸存者的姓名，轻声念了一遍，像是替未归的人也留下一句回音。</Volunteers.Dialogue.Q3NamesOne>
+  <Volunteers.Dialogue.Q3Realize>……我一直以为，那天晚上之后，肯冒死替人留一扇门的，只剩下老执事一个。可牢区里关着的，还有这么多不肯向守旧派低头的卡利多同胞；连押送单上，都有人偷偷替那个医者划掉了处决勾。罪恶之外还有抗争。……我不是一个人背着这一切。</Volunteers.Dialogue.Q3Realize>
+  <Volunteers.Dialogue.Q3VeraMatins>……我以前恨透了长翅膀的。以为天上下来的人，全是一样的。……那晚的事，是我认错人了。</Volunteers.Dialogue.Q3VeraMatins>
+  <Volunteers.Dialogue.Q3MatinsVera>你没有认错——伤害你的，确实有我的族人。……但现在站在这里的，是我，还有牢里那些人。我们一起把路走下去。</Volunteers.Dialogue.Q3MatinsVera>
+  <Volunteers.Dialogue.Q3OttoMatins>嘿，这就对了！我爷爷那半本手札记着云端当年怎么帮地面修水泵，今天你站出来，也算接上了那条线！</Volunteers.Dialogue.Q3OttoMatins>
+  <Volunteers.Dialogue.Q3Radio>{PLAYER}，把电台接过来吧。要塞之外，还有不少被流放、被关押的同胞不敢出声。下一次有人在频段那头求救……让我来回答。</Volunteers.Dialogue.Q3Radio>
+  <Volunteers.Dialogue.Q3EndWelcome>频道交给你，以后你就是联络人</Volunteers.Dialogue.Q3EndWelcome>
+  <Volunteers.Dialogue.Q3EndWelcomeQ>电台就在这儿。往后流放同胞的频段，交给你亲自守着。</Volunteers.Dialogue.Q3EndWelcomeQ>
+  <Volunteers.Dialogue.Q3EndWelcomeA>谢谢你。我会守住每一个响起来的呼号——就像老执事当年守住我一样。</Volunteers.Dialogue.Q3EndWelcomeA>
+  <Volunteers.Dialogue.Q3EndFight>光靠证词不够，接下来还得硬碰硬</Volunteers.Dialogue.Q3EndFight>
+  <Volunteers.Dialogue.Q3EndFightQ>真相拿到了，但教会高层和守旧派不会自己认账。往后免不了还有硬仗。</Volunteers.Dialogue.Q3EndFightQ>
+  <Volunteers.Dialogue.Q3EndFightA>我知道。可这一次，我们不再只躲在暗处沉默了。叫上愿意站出来的同胞，我们一起顶上去。</Volunteers.Dialogue.Q3EndFightA>
+  <Volunteers.Dialogue.Q3EndNames>你念出来的那些名字，我们都会记住</Volunteers.Dialogue.Q3EndNames>
+  <Volunteers.Dialogue.Q3EndNamesQ>那些名字，还有那行划掉处决勾的小字，我们都不会忘。</Volunteers.Dialogue.Q3EndNamesQ>
+  <Volunteers.Dialogue.Q3EndNamesA>……谢谢你，{PLAYER}。有你在前线守着，这副担子，没那么沉了。</Volunteers.Dialogue.Q3EndNamesA>
+  <Volunteers.Dialogue.Q3Absent>长桌旁少了一个本该开口作证的人。义勇军将两半密信、抄录的手札编号，以及那份划掉处决勾的押送单逐页封存归档。纸上的名字没有人当场念出声，但它们不会再被抹掉。</Volunteers.Dialogue.Q3Absent>
+  <Volunteers.Dialogue.Q3AbsentClose>封存原件，留着它替没回来的人作证</Volunteers.Dialogue.Q3AbsentClose>
+  <Volunteers.Dialogue.Q3AbsentCloseQ>把原件锁好，副本抄出去。人不在了，这些纸也会替他们说话。</Volunteers.Dialogue.Q3AbsentCloseQ>
+  <Volunteers.Dialogue.Q3AbsentVera>……嗯。留着。等到了该算账的那一天，一份都不少。</Volunteers.Dialogue.Q3AbsentVera>
+  <Volunteers.Dialogue.Q3AbsentOtto>放心，我拿最厚实的油布包好。哪一天真能摊在日光底下，咱们替她念完。</Volunteers.Dialogue.Q3AbsentOtto>
+</LanguageData>

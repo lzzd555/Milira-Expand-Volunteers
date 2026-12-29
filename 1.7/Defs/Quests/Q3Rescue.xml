@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 控制台解押时解除。仅在受拘束期间由监押区维持口粮，腿部实际伤势独立处理。 -->
+  <HediffDef>
+    <defName>Volun_Q3Restraints</defName>
+    <label>prison restraints</label>
+    <description>Ankle restraints prevent this prisoner from walking. Release the prisoners from the transfer console.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <recordDownedTale>false</recordDownedTale>
+    <preventsCrawling>true</preventsCrawling>
+    <stages>
+      <li>
+        <hungerRateFactor>0</hungerRateFactor>
+        <capMods><li><capacity>Moving</capacity><setMax>0</setMax></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <!-- 由生成器在分配技能前确定成年背景，不改全局流放者池，离开生成器即恢复通用流放者类型。 -->
+  <PawnKindDef Name="Volun_Q3CaptiveBase" ParentName="Volun_MiliraBase" Abstract="True">
+    <label>Milira detainee</label>
+    <defaultFactionType>Volun_Faction</defaultFactionType>
+    <combatPower>110</combatPower>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <backstoryFiltersOverride>
+      <li><categories><li>Volun_ExilePool</li><li>Milira_General</li></categories></li>
+    </backstoryFiltersOverride>
+    <fixedChildBackstories>
+      <li>Milira_BackstoryChild_01</li>
+      <li>Milira_BackstoryChild_02</li>
+      <li>Milira_BackstoryChild_03</li>
+      <li>Milira_BackstoryChild_04</li>
+      <li>Milira_BackstoryChild_05</li>
+      <li>Milira_BackstoryChild_06</li>
+    </fixedChildBackstories>
+  </PawnKindDef>
+  <PawnKindDef ParentName="Volun_Q3CaptiveBase">
+    <defName>Volun_Q3Courier</defName>
+    <fixedAdultBackstories><li>Volun_ExileAdult_Courier</li></fixedAdultBackstories>
+  </PawnKindDef>
+  <PawnKindDef ParentName="Volun_Q3CaptiveBase">
+    <defName>Volun_Q3Mechanist</defName>
+    <fixedAdultBackstories><li>Volun_ExileAdult_Mechanist</li></fixedAdultBackstories>
+  </PawnKindDef>
+  <PawnKindDef ParentName="Volun_Q3CaptiveBase">
+    <defName>Volun_Q3Drummer</defName>
+    <fixedAdultBackstories><li>Volun_ExileAdult_Drummer</li></fixedAdultBackstories>
+  </PawnKindDef>
+  <PawnKindDef ParentName="Volun_Q3CaptiveBase">
+    <defName>Volun_Q3JailDoctor</defName>
+    <fixedAdultBackstories><li>Volun_ExileAdult_JailDoctor</li></fixedAdultBackstories>
+  </PawnKindDef>
+</Defs>

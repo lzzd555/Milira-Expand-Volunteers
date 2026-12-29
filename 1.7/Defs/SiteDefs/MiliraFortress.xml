@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>Volun_Q3_Fortress</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <questNameRules><rulesStrings><li>questName->Assault at Dawn</li></rulesStrings></questNameRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->Transmit the archive and rescue the prisoners.</li></rulesStrings></questDescriptionRules>
+    <root Class="MiliraVolunteers.QuestNode_Root_VolunFortress" />
+  </QuestScriptDef>
+  <SitePartDef ParentName="Outpost">
+    <defName>Volun_PrisonFortress</defName>
+    <label>prison fortress</label>
+    <description>Two rings of fortifications protect a Milira archive and a detention block. Four dissidents are being held here pending transport.</description>
+    <workerClass>RimWorld.SitePartWorker</workerClass>
+    <approachOrderString>Approach {0}</approachOrderString>
+    <approachingReportString>Approaching {0}.</approachingReportString>
+    <arrivedLetter>Scout the eight gaps or breach a wall. Expect a counterattack when you cross the outer wall. Leave a way out for a wounded prisoner. You can rescue the prisoners and transmit the archive in either order.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <requiresFaction>false</requiresFaction>
+    <applyFactionColorToSiteTexture>false</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>false</showFactionInInspectString>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <minThreatPoints>0</minThreatPoints>
+    <tags Inherit="False" />
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Volun_PrisonFortress</defName>
+    <linkWithSite>Volun_PrisonFortress</linkWithSite>
+    <order>1100</order>
+    <genStep Class="MiliraVolunteers.GenStep_VolunFortress" />
+  </GenStepDef>
+</Defs>

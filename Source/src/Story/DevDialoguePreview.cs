@@ -10,9 +10,9 @@ namespace MiliraVolunteers;
 /// <summary>复用正式剧情树和窗口。预览不调用任务入口，只拥有本次新生成的肖像角色。</summary>
 internal static class DevDialoguePreview
 {
-    private enum Scene { Contact, Held, Evacuated, Early, Radio, Awakening, Score, Scrap1, Scrap2, Scrap3, Scrap4, Scrap5, VeraTier1, VeraTier2, VeraOrbital }
+    private enum Scene { Contact, Held, Evacuated, Early, Radio, Awakening, Score, Scrap1, Scrap2, Scrap3, Scrap4, Scrap5, VeraTier1, VeraTier2, VeraOrbital, Fortress }
 
-    [DebugAction("MiliraVolunteers", "Dialogue preview (Q1, Q2, Tech, Support) · 对话预览")]
+    [DebugAction("MiliraVolunteers", "Dialogue preview (Q1, Q2, Q3, Tech, Support) · 对话预览")]
     private static List<DebugActionNode> PreviewMenu()
     {
         var actions = new List<DebugActionNode>();
@@ -41,7 +41,7 @@ internal static class DevDialoguePreview
         bool q2 = scene is Scene.Awakening or Scene.Score;
         bool isScrap = scene is Scene.Scrap1 or Scene.Scrap2 or Scene.Scrap3 or Scene.Scrap4 or Scene.Scrap5;
         bool isVeraSupport = scene is Scene.VeraTier1 or Scene.VeraTier2 or Scene.VeraOrbital;
-        bool showCandidates = !q2 && !isScrap && !isVeraSupport && scene != Scene.Contact;
+        bool showCandidates = !q2 && !isScrap && !isVeraSupport && scene != Scene.Contact && scene != Scene.Fortress;
         try
         {
             if (q2) matins = Portrait(NpcIdentity.SisterTag);
@@ -49,6 +49,7 @@ internal static class DevDialoguePreview
             else if (isVeraSupport) vera = Portrait(NpcIdentity.GunnerTag);
             else if (scene != Scene.Radio)
             {
+                if (scene == Scene.Fortress) matins = Portrait(NpcIdentity.SisterTag);
                 vera = Portrait(NpcIdentity.GunnerTag);
                 otto = Portrait(NpcIdentity.ResearcherTag);
             }
@@ -63,6 +64,7 @@ internal static class DevDialoguePreview
 
             DialogueLine first = scene switch
             {
+                Scene.Fortress => VolunteerConversations.FortressEpilogue(true, true, true, 4),
                 Scene.Contact => VolunteerConversations.Contact(canAskVera: true, hasEscort: ModsConfig.BiotechActive),
                 Scene.Awakening or Scene.Score => VolunteerConversations.Awakening(scene == Scene.Score),
                 Scene.Scrap1 => VolunteerConversations.ScrapTech(ScrapTechTalkId.Scrap1),
@@ -86,7 +88,7 @@ internal static class DevDialoguePreview
                 DialogueVoice.Otto => otto,
                 DialogueVoice.Vera => vera,
                 DialogueVoice.Matins => matins,
-                DialogueVoice.Narrator => q2 ? matins : isVeraSupport ? vera : otto,
+                DialogueVoice.Narrator => q2 ? matins : isVeraSupport ? vera : isScrap ? otto : null,
                 _ => null
             };
 

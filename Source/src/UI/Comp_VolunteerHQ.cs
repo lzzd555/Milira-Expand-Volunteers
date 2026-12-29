@@ -36,6 +36,16 @@ public class Comp_VolunteerHQ : ThingComp
 
         if (QuestPart_VolunSupply.ValidHQ(parent))
         {
+            if (FortressRescue.HasPlacement)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "Volunteers.Q3.Settle".Translate(),
+                    defaultDesc = "Volunteers.Q3.SettleDesc".Translate(),
+                    icon = VolunTextures.OpenHQ,
+                    action = () => FortressRescue.OpenPlacement(parent.Map),
+                };
+            }
             foreach (var part in QuestPart_VolunSupply.Active())
             {
                 if (!part.CanDeliverAt(parent)) continue;

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_PrisonFortress.label>监押要塞</Volun_PrisonFortress.label>
+  <Volun_PrisonFortress.description>两道高墙围住了米莉拉的密档室和监押区。四名反对守旧派的米莉拉正被关在这里，等待押送。</Volun_PrisonFortress.description>
+  <Volun_PrisonFortress.approachOrderString>前往{0}</Volun_PrisonFortress.approachOrderString>
+  <Volun_PrisonFortress.approachingReportString>正在前往{0}。</Volun_PrisonFortress.approachingReportString>
+  <Volun_PrisonFortress.arrivedLetter>外墙有八个缺口，也可自行破墙。越过外墙后提防机动守军反扑。留一条能背着伤员撤出的路。救人和回传密档可以任意先后。</Volun_PrisonFortress.arrivedLetter>
+</LanguageData>

@@ -30,8 +30,8 @@ public class VolunteerSystemComponent : GameComponent
     private bool q2Triggered;
     private bool q2QuestIssued;
     private bool q2Completed;
-    private bool q3PlaceholderSent;
     private bool q3Completed;
+    internal FortressFinale Finale = new();
     private VolunteerMissionPool missionPool = new();
     internal readonly GeneralProgress Command = new();
 
@@ -39,14 +39,15 @@ public class VolunteerSystemComponent : GameComponent
     public bool Q3Completed => q3Completed;
     public int MissionChapter => Q3Completed ? 3 : Q2Completed ? 2 : 1;
     public bool Q3Eligible => q2Completed && totalPointsEarned >= Q3Points && !q3Completed;
-    public bool Q3InProgress => Q3Eligible && q3PlaceholderSent;
+    public bool Q3InProgress => !q3Completed && QuestPart_VolunQ3.Active != null;
     public bool Q2Completed => q2Completed;
     public bool Q2InProgress => q2Triggered && !q2Completed;
 
     // 指挥部和委托结算共用当前目标。旧档的占位信不等同于遗址任务。
     internal string StoryGuidance()
     {
-        if (Q3Completed || Q3InProgress) return string.Empty;
+        if (Q3Completed) return string.Empty;
+        if (Q3InProgress) return "Volunteers.Q3.Active".Translate();
         if (!q2Completed && q2QuestIssued)
         {
             if (VolunteersStoryComponent.GetOrCreate()?.IsStoryNpcMarkedDead(NpcIdentity.SisterTag) == true)
@@ -97,12 +98,12 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Values.Look(ref ruinsNoticePending, "ruinsNoticePending");
         // 存档键沿用旧章节编号，避免旧档把遗址信误认成要塞信。
         Scribe_Values.Look(ref q2Triggered, "q3Triggered");
-        // 这是占位信的发送记录，不能用作 Q3 任务已创建或已经通关的依据。
-        Scribe_Values.Look(ref q3PlaceholderSent, "q4Triggered");
+        // 旧档 q4Triggered 仅代表占位信。正式 Q3 以原版任务实例和完成记录为准。
         // 旧档只有发信记录，不能据此推断 Q2 已成功。
         Scribe_Values.Look(ref q2QuestIssued, "q2QuestIssued");
         Scribe_Values.Look(ref q2Completed, "q2Completed", false);
         Scribe_Values.Look(ref q3Completed, "q3Completed");
+        Scribe_Deep.Look(ref Finale, "fortressFinale");
         Command.ExposeData();
         Scribe_Deep.Look(ref missionPool, "volunteerMissionPool");
         // 旧版 outposts 只有空占位，未开放建造和结算。
@@ -113,8 +114,7 @@ public class VolunteerSystemComponent : GameComponent
         Scribe_Collections.Look(ref unlockedResearches, "unlockedResearches", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            // 旧版曾在将军二档提前发出占位信。未达到新门槛时，重新等待开窗通知。
-            if (!q3Completed && !Q3Eligible) q3PlaceholderSent = false;
+            Finale ??= new();
             missionPool ??= new VolunteerMissionPool();
             Corps ??= new CorpsCommand();
             Recruits ??= new RecruitRoster();
@@ -157,6 +157,7 @@ public class VolunteerSystemComponent : GameComponent
             DispatchReports.TryShow();
             Q1Rescue.Tick();
             if (q2QuestIssued) Q2Dialogue.TryShow();
+            if (q3Completed) Finale.TryShow();
         }
     }
 
@@ -250,17 +251,23 @@ public class VolunteerSystemComponent : GameComponent
         }
     }
 
-    public void MarkQ3Completed()
+    internal void CompleteFortress(QuestPart_VolunQ3 part)
     {
-        if (!Q3InProgress) return;
+        if (q3Completed || part == null || part != QuestPart_VolunQ3.Active) return;
         q3Completed = true;
         Command.Sync(GeneralState);
         Command.Notify("Volunteers.General.Milira");
     }
 
+    // 调试结算不发放剧情角色，不写入真实的救援和证词记录。
+    public void MarkQ3Completed()
+    {
+        if (Prefs.DevMode && DebugSettings.godMode) QuestPart_VolunQ3.Active?.Simulate();
+    }
+
     /// <summary>
     /// 开窗剧情触发（§2.1）：开指挥部时先消费待触发剧情。
-    /// Q2 遗址接入原版任务。旧档只有占位信时也要补建遗址。Q3 暂时保留占位信。
+    /// 旧档中的占位信不影响正式任务创建。
     /// 返回是否有剧情被触发（用于开窗提示）。
     /// </summary>
     public bool TryConsumeStoryTriggersOnOpen()
@@ -274,13 +281,7 @@ public class VolunteerSystemComponent : GameComponent
             ruinsNoticePending = false;
             return true;
         }
-        if (!q3PlaceholderSent && Q3Eligible)
-        {
-            q3PlaceholderSent = true;
-            SendPlaceholderLetter("Q3Placeholder", "Volunteers.Q3.LetterTitle".Translate(), "Volunteers.Q3.LetterText".Translate());
-            return true;
-        }
-        return false;
+        return Q3Eligible && !Q3InProgress && FortressQuest.TryStart();
     }
 
     // ── Dev 调试 ───────────────────────────────────────────────
@@ -293,15 +294,7 @@ public class VolunteerSystemComponent : GameComponent
         q2Triggered = false;
         q2QuestIssued = false;
         q2Completed = false;
-        q3PlaceholderSent = false;
         q3Completed = false;
         Command.Sync(GeneralState);
-    }
-
-    private static void SendPlaceholderLetter(string debugTag, TaggedString title, TaggedString text)
-    {
-        Letter letter = LetterMaker.MakeLetter(title, text, LetterDefOf.NeutralEvent);
-        Find.LetterStack.ReceiveLetter(letter);
-        Log.Message($"[MiliraVolunteers] story letter sent: {debugTag}");
     }
 }

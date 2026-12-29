@@ -12,6 +12,7 @@ internal sealed record DialogueReply(string Key, DialogueLine Next = null, Actio
 internal sealed record DialogueLine(DialogueVoice Voice, string Key, params DialogueReply[] Replies)
 {
     internal DialogueLine Next { get; }
+    internal DialogueVoice? Portrait { get; init; }
 
     internal DialogueLine(DialogueVoice voice, string key, DialogueLine next)
         : this(voice, key, Array.Empty<DialogueReply>()) => Next = next;
@@ -217,4 +218,111 @@ internal static class VolunteerConversations
                                 new DialogueReply("VeraOrbitalReplyGround", new DialogueLine(Player, "VeraOrbitalGroundQ",
                                     new DialogueLine(Vera, "VeraOrbitalGroundA"))))))))))
     };
+
+    internal static DialogueLine FortressEpilogue(bool vera, bool otto, bool matins, int savedCount = 4)
+    {
+        // Act 3: 晨祷见证与接过电台（或缺席归档）
+        DialogueLine act3;
+        if (matins)
+        {
+            var radio = new DialogueLine(Matins, "Q3Radio",
+                new DialogueReply("Q3EndWelcome", new DialogueLine(Player, "Q3EndWelcomeQ",
+                    new DialogueLine(Matins, "Q3EndWelcomeA"))),
+                new DialogueReply("Q3EndFight", new DialogueLine(Player, "Q3EndFightQ",
+                    new DialogueLine(Matins, "Q3EndFightA"))),
+                new DialogueReply("Q3EndNames", new DialogueLine(Player, "Q3EndNamesQ",
+                    new DialogueLine(Matins, "Q3EndNamesA"))));
+
+            DialogueLine afterRealize = otto
+                ? new DialogueLine(Otto, "Q3OttoMatins", radio)
+                : radio;
+            if (vera)
+                afterRealize = new DialogueLine(Vera, "Q3VeraMatins",
+                    new DialogueLine(Matins, "Q3MatinsVera", afterRealize));
+
+            var realize = new DialogueLine(Matins, "Q3Realize", afterRealize);
+            var namesKey = savedCount > 1 ? "Q3Names" : "Q3NamesOne";
+            act3 = new DialogueLine(Narrator, "Q3MatinsStep",
+                new DialogueLine(Matins, "Q3Witness1",
+                    new DialogueLine(Matins, "Q3Witness2",
+                        new DialogueLine(Matins, "Q3Witness3",
+                            new DialogueLine(Narrator, namesKey, realize) { Portrait = Matins }))))
+            {
+                Portrait = Matins
+            };
+        }
+        else
+        {
+            DialogueLine closing = vera
+                ? new DialogueLine(Vera, "Q3AbsentVera")
+                : otto ? new DialogueLine(Otto, "Q3AbsentOtto") : null;
+            var playerLine = closing != null
+                ? new DialogueLine(Player, "Q3AbsentCloseQ", closing)
+                : new DialogueLine(Player, "Q3AbsentCloseQ");
+            act3 = new DialogueLine(Narrator, "Q3Absent",
+                new DialogueReply("Q3AbsentClose", playerLine))
+            {
+                Portrait = vera ? Vera : otto ? Otto : null
+            };
+        }
+
+        // Act 2: 扳手核对祖父手札与调令编号
+        DialogueVoice? ledgerFocus = otto ? Otto : vera ? Vera : matins ? Matins : null;
+        DialogueLine act2;
+        if (otto)
+        {
+            var replies = new[]
+            {
+                new DialogueReply("Q3ReplyConspiracy", new DialogueLine(Player, "Q3ConspiracyQ",
+                    new DialogueLine(Otto, "Q3ConspiracyA", act3))),
+                new DialogueReply("Q3ReplyReckon", new DialogueLine(Player, "Q3ReckonQ",
+                    new DialogueLine(Otto, "Q3ReckonA", act3)))
+            };
+            var choiceHost = vera
+                ? new DialogueLine(Vera, "Q3VeraOtto",
+                    new DialogueLine(Otto, "Q3OttoVera", replies))
+                : null;
+            var otto3 = choiceHost != null
+                ? new DialogueLine(Otto, "Q3Otto3", choiceHost)
+                : new DialogueLine(Otto, "Q3Otto3", replies);
+            act2 = new DialogueLine(Narrator, "Q3Ledger",
+                new DialogueLine(Otto, "Q3Otto1",
+                    new DialogueLine(Otto, "Q3Otto2", otto3)))
+            {
+                Portrait = Otto
+            };
+        }
+        else
+        {
+            act2 = new DialogueLine(Narrator, "Q3Ledger",
+                new DialogueLine(Narrator, "Q3LedgerNoOtto", act3) { Portrait = ledgerFocus })
+            {
+                Portrait = ledgerFocus
+            };
+        }
+
+        // Act 1: 灰雀拼合半封密信
+        DialogueVoice? pageFocus = vera ? Vera : otto ? Otto : matins ? Matins : null;
+        DialogueLine act1;
+        if (vera)
+        {
+            act1 = new DialogueLine(Narrator, "Q3Page",
+                new DialogueLine(Vera, "Q3Vera1",
+                    new DialogueLine(Vera, "Q3Vera2",
+                        new DialogueReply("Q3ReplyVeraClear", new DialogueLine(Player, "Q3VeraClearQ",
+                            new DialogueLine(Vera, "Q3VeraClearA", act2))),
+                        new DialogueReply("Q3ReplyVeraSign", new DialogueLine(Player, "Q3VeraSignQ",
+                            new DialogueLine(Vera, "Q3VeraSignA", act2))))))
+            {
+                Portrait = Vera
+            };
+        }
+        else
+        {
+            act1 = new DialogueLine(Narrator, "Q3Page", act2) { Portrait = pageFocus };
+        }
+
+        // Act 0: 开场
+        return new DialogueLine(Narrator, "Q3Scene", act1) { Portrait = pageFocus };
+    }
 }

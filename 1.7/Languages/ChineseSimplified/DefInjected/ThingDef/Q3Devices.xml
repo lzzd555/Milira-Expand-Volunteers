@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun_Q3PrisonConsole.label>押送控制台</Volun_Q3PrisonConsole.label>
+  <Volun_Q3PrisonConsole.description>控制牢区内所有拘束装置。指派一名殖民者操作，一次解开全部幸存者的拘束。从密档取得放行码可加快解押。</Volun_Q3PrisonConsole.description>
+  <Volun_Q3ArchiveConsole.label>密档终端</Volun_Q3ArchiveConsole.label>
+  <Volun_Q3ArchiveConsole.description>存有要塞历次押送调令的密档终端。指派一名殖民者接管终端，把密档传回指挥部。在押送台找到卷宗编号后可加快检索。</Volun_Q3ArchiveConsole.description>
+  <Volun_Q3Lock.label>拘束锁座</Volun_Q3Lock.label>
+  <Volun_Q3Lock.description>押送控制台已经损毁，底座上的机械锁仍然完好。指派一名殖民者在这里继续解押。</Volun_Q3Lock.description>
+  <Volun_Q3Storage.label>密档存储匣</Volun_Q3Storage.label>
+  <Volun_Q3Storage.description>密档终端已经损毁，匣内的数据仍可读取。指派一名殖民者在这里继续回传密档。</Volun_Q3Storage.description>
+</LanguageData>

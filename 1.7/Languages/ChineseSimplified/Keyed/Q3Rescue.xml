@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Volun.Q3.Rescue.Summary>监押名册　已接应 {SAFE} 人，待救 {WAITING} 人，遇难 {DEAD} 人。</Volun.Q3.Rescue.Summary>
+  <Volun.Q3.Rescue.Row>{NAME}（{ROLE}）　{STATE}</Volun.Q3.Rescue.Row>
+  <Volun.Q3.Rescue.Courier>地下信使</Volun.Q3.Rescue.Courier>
+  <Volun.Q3.Rescue.Mechanist>机械师</Volun.Q3.Rescue.Mechanist>
+  <Volun.Q3.Rescue.Drummer>无名的鼓手</Volun.Q3.Rescue.Drummer>
+  <Volun.Q3.Rescue.JailDoctor>牢区的医者</Volun.Q3.Rescue.JailDoctor>
+  <Volun.Q3.Rescue.ClueCourier>袖口沾着复写纸的蓝墨。</Volun.Q3.Rescue.ClueCourier>
+  <Volun.Q3.Rescue.ClueMechanist>两条腿都打了绷带，准备背人。</Volun.Q3.Rescue.ClueMechanist>
+  <Volun.Q3.Rescue.ClueDrummer>床架上最新一组刻痕有四道。</Volun.Q3.Rescue.ClueDrummer>
+  <Volun.Q3.Rescue.ClueJailDoctor>处决勾被划掉了。旁注写着「她还得给另外三个换药」。</Volun.Q3.Rescue.ClueJailDoctor>
+  <Volun.Q3.Rescue.Saved>已由义勇军接应</Volun.Q3.Rescue.Saved>
+  <Volun.Q3.Rescue.Dead>遇难</Volun.Q3.Rescue.Dead>
+  <Volun.Q3.Rescue.Missing>失踪</Volun.Q3.Rescue.Missing>
+  <Volun.Q3.Rescue.Locked>尚未解除拘束</Volun.Q3.Rescue.Locked>
+  <Volun.Q3.Rescue.Captured>被俘</Volun.Q3.Rescue.Captured>
+  <Volun.Q3.Rescue.Release>请先解除己方拘押</Volun.Q3.Rescue.Release>
+  <Volun.Q3.Rescue.Carry>需要背负</Volun.Q3.Rescue.Carry>
+  <Volun.Q3.Rescue.Walk>可自行行走</Volun.Q3.Rescue.Walk>
+  <Volun.Q3.Rescue.Title>破晓攻坚 · 安置获救者</Volun.Q3.Rescue.Title>
+  <Volun.Q3.Rescue.Hint>你可以免费邀请一人加入殖民地，其余人将加入游击军团。获救者的伤势会保留。也可以稍后再回指挥部决定。</Volun.Q3.Rescue.Hint>
+  <Volun.Q3.Rescue.Invite>邀请加入</Volun.Q3.Rescue.Invite>
+  <Volun.Q3.Rescue.SendAll>全部加入游击军团</Volun.Q3.Rescue.SendAll>
+  <Volun.Q3.Rescue.Later>稍后决定</Volun.Q3.Rescue.Later>
+  <Volun.Q3.Rescue.ConfirmOne>邀请 {NAME} 加入殖民地？她会在本处指挥部附近报到。其他获救者将加入游击军团。</Volun.Q3.Rescue.ConfirmOne>
+  <Volun.Q3.Rescue.ConfirmAll>让所有获救者加入游击军团？确认后将无法再从这份名单中邀请成员。</Volun.Q3.Rescue.ConfirmAll>
+  <Volun.Q3.Rescue.NoSpace>指挥部附近没有可用的交接位置。名单已保留，请稍后再试。</Volun.Q3.Rescue.NoSpace>
+  <Volun.Q3.Rescue.Joined>{NAME} 已在指挥部附近报到。请留意她的伤势。</Volun.Q3.Rescue.Joined>
+</LanguageData>
